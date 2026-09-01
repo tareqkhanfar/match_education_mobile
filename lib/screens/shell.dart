@@ -1,0 +1,681 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../api/api.dart';
+import '../l10n/strings.dart';
+import '../models/models.dart';
+import '../state/app_state.dart';
+import '../theme/nav.dart';
+import '../theme/tokens.dart';
+import '../widgets/kit.dart';
+import 'activities_screen.dart';
+import 'admissions_screen.dart';
+import 'alerts_screen.dart';
+import 'assignments_screen.dart';
+import 'attendance_screen.dart';
+import 'certificates_screen.dart';
+import 'chat_screen.dart';
+import 'enrollment_screen.dart';
+import 'exams_screen.dart';
+import 'classes_screen.dart';
+import 'fees_screen.dart';
+import 'grades_screen.dart';
+import 'home_screen.dart';
+import 'calendar_screen.dart';
+import 'finals_screen.dart';
+import 'library_screen.dart';
+import 'security_screen.dart';
+import 'transport_screen.dart';
+import 'appointments_screen.dart';
+import 'class_files_screen.dart';
+import 'class_log_screen.dart';
+import 'community_screen.dart';
+import 'comparison_screen.dart';
+import 'evaluations_screen.dart';
+import 'gallery_screen.dart';
+import 'mail_screen.dart';
+import 'menu_screen.dart';
+import 'people_screen.dart';
+import 'print_requests_screen.dart';
+import 'quizzes_screen.dart';
+import 'reports_screen.dart';
+import 'resources_screen.dart';
+import 'schedule_screen.dart';
+import 'surveys_screen.dart';
+import 'wellbeing_screen.dart';
+
+/// The signed-in shell: header, scrolling body and the five-tab bar, matching
+/// the prototype's `inApp` branch.
+class AppShell extends StatefulWidget {
+  const AppShell({super.key});
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  /// سجلّ التنقّل داخل الصدفة.
+  ///
+  /// التبويبات لا تُكدّس: الضغط على تبويب يبدأ مساراً جديداً، بينما فتح
+  /// شاشة من القائمة أو من "يحتاج انتباهك" يُضاف فوق الحالي — وهذا ما
+  /// يجعل زر الرجوع (وزر أندرويد الخلفي) يعود للمكان الصحيح.
+  // المجتمع هو شاشة الهبوط: أول ما يُفتح التطبيق تظهر أخبار المدرسة وصفوفها،
+  // كما تفتح شبكات التواصل على ما استجدّ لا على قائمة أدوات. القائمة على بعد
+  // ضغطة، والرجوع من أي شاشة ينتهي هنا.
+  final NavStack _nav = NavStack(AppScreen.community);
+  int _notifCount = 0;
+
+  AppScreen get _screen => _nav.current;
+  bool get _canPop => _nav.canPop;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadNotifCount();
+  }
+
+  Future<void> _loadNotifCount() async {
+    try {
+      final count = await context.read<Api>().unreadCount();
+      if (mounted) setState(() => _notifCount = count);
+    } catch (_) {
+      // A failed badge must never block the shell.
+    }
+  }
+
+  /// فتح شاشة فوق الحالية.
+  void _go(AppScreen? screen) {
+    if (screen == null) {
+      showAppToast(context, kNextPhaseMessage);
+      return;
+    }
+    if (_nav.push(screen)) setState(() {});
+  }
+
+  /// اختيار تبويب: يبدأ مساراً جديداً بدل التكديس.
+  void _selectTab(AppScreen screen) {
+    if (_nav.selectTab(screen)) setState(() {});
+  }
+
+  /// رجوع خطوة واحدة. يعيد false إذا لم يعد هناك ما نرجع إليه.
+  bool _pop() {
+    if (!_nav.pop()) return false;
+    setState(() {});
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final app = context.watch<AppState>();
+    final role = app.role;
+    final tabs = tabsByRole[role]!;
+    // القائمة هي شاشة الهبوط، والرئيسية تبويب داخلها. كلتاهما تُصدَّران
+    // بترويسة شخصية: الاسم والصورة والفصل الحالي، لا عنوان شاشة جافّ.
+    final personal =
+        _screen == AppScreen.home || _screen == AppScreen.menu;
+    final meta = screenMeta[_screen];
+
+    // التسميات ثنائية اللغة: تُحلّ وفق لغة الشاشة الحالية.
+    final title = personal
+        ? (homeTitles[role]?.of(context) ?? '')
+        : (meta?.title.of(context) ?? '');
+    final sub = personal ? _homeSubtitle(app) : (meta?.sub.of(context) ?? '');
+
+    return PopScope(
+      // نتولّى زر الرجوع بأنفسنا ما دام في السجل شاشات؛ وإلا نترك
+      // النظام يخرج من التطبيق كالمعتاد.
+      canPop: !_canPop,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _pop();
+      },
+      child: Scaffold(
+        backgroundColor: c.bg,
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              _Header(
+                title: title,
+                subtitle: sub,
+                initials: app.session?.initials ?? '',
+                showBack: _canPop,
+                showAvatar: personal,
+                notifCount: _notifCount,
+                onBack: _pop,
+                onNotifications: _openNotifications,
+              ),
+              // الشاشات تبقى حيّة بين التنقّلات: التبديل فوري ولا يُعاد
+              // تحميل الشبكة في كل ضغطة تبويب. المفتاح يحمل الابن المختار
+              // حتى يُعاد البناء عند تبديل ولي الأمر لابنه فقط.
+              Expanded(
+                child: _ScreenHost(
+                  key: ValueKey(app.activeChild),
+                  screen: _screen,
+                  role: role,
+                  onNavigate: _go,
+                ),
+              ),
+            ],
+          ),
+        ),
+        bottomNavigationBar: _TabBar(
+          tabs: tabs,
+          current: _screen,
+          onSelect: _selectTab,
+        ),
+      ),
+    );
+  }
+
+  String _homeSubtitle(AppState app) {
+    final session = app.session;
+    if (session == null) return '';
+    // A guardian's home is scoped to one child; everyone else sees the term.
+    if (app.role == Role.parent) {
+      final child = app.activeChildRef;
+      final term = session.academicTerm;
+      return [
+        child?.name,
+        term,
+      ].where((v) => v != null && v.isNotEmpty).join(' · ');
+    }
+    return [
+      session.academicYear,
+      session.academicTerm,
+    ].whereType<String>().where((v) => v.isNotEmpty).join(' · ');
+  }
+
+  Future<void> _openNotifications() async {
+    final api = context.read<Api>();
+    await showAppSheet<void>(
+      context,
+      child: _NotificationsSheet(
+        api: api,
+        onAllRead: () {
+          setState(() => _notifCount = 0);
+        },
+      ),
+    );
+  }
+}
+
+/// يحافظ على الشاشات التي زارها المستخدم حيّة داخل `IndexedStack`.
+///
+/// الشاشة تُبنى أول مرة تُطلب فقط (كسول)، ثم يحتفظ بحالتها — موضع
+/// التمرير والبيانات المحمّلة — فيصبح التنقّل فورياً بلا وميض ولا
+/// طلبات شبكة مكرّرة.
+class _ScreenHost extends StatefulWidget {
+  const _ScreenHost({
+    super.key,
+    required this.screen,
+    required this.role,
+    required this.onNavigate,
+  });
+
+  final AppScreen screen;
+  final Role role;
+  final ValueChanged<AppScreen?> onNavigate;
+
+  @override
+  State<_ScreenHost> createState() => _ScreenHostState();
+}
+
+class _ScreenHostState extends State<_ScreenHost> {
+  /// الشاشات التي زارها المستخدم، بترتيب أول زيارة.
+  final List<AppScreen> _built = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _built.add(widget.screen);
+  }
+
+  @override
+  void didUpdateWidget(covariant _ScreenHost old) {
+    super.didUpdateWidget(old);
+    if (!_built.contains(widget.screen)) _built.add(widget.screen);
+  }
+
+  Widget _build(AppScreen screen) => switch (screen) {
+    AppScreen.home => HomeScreen(onNavigate: widget.onNavigate),
+    AppScreen.schedule => const ScheduleScreen(),
+    AppScreen.attendance => const AttendanceScreen(),
+    AppScreen.grades => const GradesScreen(),
+    AppScreen.assignments => const AssignmentsScreen(),
+    AppScreen.fees => const FeesScreen(),
+    AppScreen.chat => const ChatScreen(),
+    AppScreen.alerts => const AlertsScreen(),
+    AppScreen.quizzes => const QuizzesScreen(),
+    AppScreen.reports => const ReportsScreen(),
+    AppScreen.wellbeing => const WellbeingScreen(),
+    AppScreen.activities => const ActivitiesScreen(),
+    AppScreen.resources => const ResourcesScreen(),
+    AppScreen.surveys => const SurveysScreen(),
+    AppScreen.certificates => const CertificatesScreen(),
+    AppScreen.people => const PeopleScreen(),
+    AppScreen.classes => const ClassesScreen(),
+    AppScreen.admissions => const AdmissionsScreen(),
+    AppScreen.exams => const ExamsScreen(),
+    AppScreen.enrollment => const EnrollmentScreen(),
+    AppScreen.finals => const FinalsScreen(),
+    AppScreen.library => const LibraryScreen(),
+    AppScreen.transport => const TransportScreen(),
+    AppScreen.calendar => const CalendarScreen(),
+    AppScreen.security => const SecurityScreen(),
+    AppScreen.mail => const MailScreen(),
+    AppScreen.evaluations => const EvaluationsScreen(),
+    AppScreen.classLog => const ClassLogScreen(),
+    AppScreen.appointments => const AppointmentsScreen(),
+    AppScreen.comparison => const ComparisonScreen(),
+    AppScreen.classFiles => const ClassFilesScreen(),
+    AppScreen.community => const CommunityScreen(),
+    AppScreen.gallery => const GalleryScreen(),
+    AppScreen.printRequests => const PrintRequestsScreen(),
+    AppScreen.menu => MenuScreen(onNavigate: widget.onNavigate),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final index = _built.indexOf(widget.screen);
+    return IndexedStack(
+      index: index < 0 ? 0 : index,
+      sizing: StackFit.expand,
+      children: [for (final s in _built) _build(s)],
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({
+    required this.title,
+    required this.subtitle,
+    required this.initials,
+    required this.showBack,
+    required this.showAvatar,
+    required this.notifCount,
+    required this.onBack,
+    required this.onNotifications,
+  });
+
+  final String title;
+  final String subtitle;
+  final String initials;
+  final bool showBack;
+  final bool showAvatar;
+  final int notifCount;
+  final VoidCallback onBack;
+  final VoidCallback onNotifications;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 6, 18, 12),
+      child: Row(
+        children: [
+          if (showBack) ...[
+            _IconButtonBox(
+              // RTL: "back" points forward, towards the start of the line.
+              icon: Icons.arrow_forward_rounded,
+              onTap: onBack,
+            ),
+            const SizedBox(width: 11),
+          ],
+          if (showAvatar) ...[
+            Monogram(initials, size: 40),
+            const SizedBox(width: 11),
+          ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 16.5,
+                    fontWeight: FontWeight.w800,
+                    color: c.fg,
+                  ),
+                ),
+                if (subtitle.isNotEmpty) ...[
+                  const SizedBox(height: 1.5),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11.5, color: c.muted),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              _IconButtonBox(
+                icon: Icons.notifications_rounded,
+                onTap: onNotifications,
+              ),
+              if (notifCount > 0)
+                Positioned(
+                  top: -4,
+                  left: -4,
+                  child: Container(
+                    constraints: const BoxConstraints(minWidth: 18),
+                    height: 18,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    decoration: BoxDecoration(
+                      color: c.danger,
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                    child: Num(
+                      '$notifCount',
+                      style: const TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _IconButtonBox extends StatelessWidget {
+  const _IconButtonBox({required this.icon, required this.onTap});
+
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Material(
+      color: c.card,
+      borderRadius: BorderRadius.circular(13),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(13),
+        child: Container(
+          width: 38,
+          height: 38,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(13),
+            border: Border.all(color: c.border),
+          ),
+          child: Icon(icon, size: 19, color: c.muted),
+        ),
+      ),
+    );
+  }
+}
+
+class _TabBar extends StatelessWidget {
+  const _TabBar({
+    required this.tabs,
+    required this.current,
+    required this.onSelect,
+  });
+
+  final List<TabItem> tabs;
+  final AppScreen current;
+  final ValueChanged<AppScreen> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Container(
+      decoration: BoxDecoration(
+        color: c.card,
+        border: Border(top: BorderSide(color: c.border)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 9, 10, 9),
+          child: Row(
+            children: [
+              for (final tab in tabs)
+                Expanded(
+                  child: _Tab(
+                    tab: tab,
+                    active: tab.screen == current,
+                    onTap: () => onSelect(tab.screen),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Tab extends StatelessWidget {
+  const _Tab({required this.tab, required this.active, required this.onTap});
+
+  final TabItem tab;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 52),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+          decoration: BoxDecoration(
+            color: active ? c.primarySoft : Colors.transparent,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(tab.icon, size: 23, color: active ? c.primary : c.muted),
+              const SizedBox(height: 4),
+              Text(
+                tab.label.of(context),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w700,
+                  color: active ? c.primary : c.muted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NotificationsSheet extends StatefulWidget {
+  const _NotificationsSheet({required this.api, required this.onAllRead});
+
+  final Api api;
+  final VoidCallback onAllRead;
+
+  @override
+  State<_NotificationsSheet> createState() => _NotificationsSheetState();
+}
+
+class _NotificationsSheetState extends State<_NotificationsSheet> {
+  late Future<List<NotificationRow>> _future = widget.api.notifications();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Strings.of(context);
+    final c = context.c;
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.of(context).size.height * 0.7,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SheetHeader(
+            title: s.notifications,
+            action: GestureDetector(
+              onTap: () async {
+                try {
+                  await widget.api.markAllRead();
+                  widget.onAllRead();
+                  if (!mounted) return;
+                  setState(() => _future = widget.api.notifications());
+                } catch (_) {
+                  if (!mounted) return;
+                  showAppToast(this.context, s.cannotUpdateNotifications);
+                }
+              },
+              child: Text(
+                s.markAllRead,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: c.primary,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 13),
+          Flexible(
+            child: FutureBuilder<List<NotificationRow>>(
+              future: _future,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 30),
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+                final items = snapshot.data ?? const <NotificationRow>[];
+                if (items.isEmpty) {
+                  return EmptyState(
+                    icon: Icons.notifications_off_rounded,
+                    title: s.noNotifications,
+                  );
+                }
+                return ListView.separated(
+                  shrinkWrap: true,
+                  itemCount: items.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 9),
+                  itemBuilder: (context, i) => _NotificationTile(row: items[i]),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NotificationTile extends StatelessWidget {
+  const _NotificationTile({required this.row});
+
+  final NotificationRow row;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    // The feed already carries the severity it wants shown; fall back to the
+    // category only when an older payload omits it.
+    final tone = switch (row.tone.toLowerCase()) {
+      'danger' || 'critical' => Tone.danger,
+      'warning' || 'warn' => Tone.warm,
+      'success' => Tone.success,
+      'info' => Tone.info,
+      _ => switch (row.type.toLowerCase()) {
+        'grade' || 'gradebook' => Tone.success,
+        'attendance' => Tone.primary,
+        'assignment' => Tone.warm,
+        'fee' || 'fees' || 'payment' => Tone.danger,
+        _ => Tone.info,
+      },
+    };
+    final icon = switch (row.type.toLowerCase()) {
+      'grade' || 'gradebook' => Icons.grade_rounded,
+      'attendance' => Icons.how_to_reg_rounded,
+      'assignment' => Icons.assignment_rounded,
+      'fee' || 'fees' || 'payment' => Icons.payments_rounded,
+      'announcement' => Icons.campaign_rounded,
+      _ => Icons.notifications_rounded,
+    };
+    final (bg, fg) = c.tone(tone);
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: c.border),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(7),
+            decoration: BoxDecoration(
+              color: bg,
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: Icon(icon, size: 19, color: fg),
+          ),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  row.title,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: c.fg,
+                  ),
+                ),
+                if (row.body.isNotEmpty) ...[
+                  const SizedBox(height: 3),
+                  Text(
+                    row.body,
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      height: 1.6,
+                      color: c.muted,
+                    ),
+                  ),
+                ],
+                if (row.time.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Num(
+                    row.time,
+                    style: TextStyle(fontSize: 10.5, color: c.muted),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
