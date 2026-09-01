@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -173,11 +174,24 @@ class Notifications {
     }
   }
 
-  /// نقطة الوصل لدفع فوري عبر FCM حين يُنشأ مشروع Firebase.
+  /// عرض رسالة وصلت من Firebase.
   ///
-  /// تُترك فارغة عن قصد: تسجيل رمز جهاز يحتاج نقطة على الخادم تحفظه، وكلاهما
-  /// بلا معنى دون مشروع Firebase قائم. الشكل هنا ليعرف من يضيفه أين يضعه.
-  static Future<void> registerPushToken(String token) async {
-    // client.post('notifications.register_device', {'token': token});
+  /// يقرأ الحمولة أولاً ثم كتلة `notification`: الخادم يرسل معرّفاً وقناة في
+  /// `data` ليمنع التكرار ويوجّه الإشعار إلى قناته، بينما `notification` هي ما
+  /// يعرضه النظام تلقائياً حين يكون التطبيق مغلقاً.
+  static Future<void> showRemote(
+    Map<String, dynamic> data,
+    RemoteNotification? notification,
+  ) async {
+    final id = data['id'] as String? ?? data['ref'] as String?;
+    final title = data['title'] as String? ?? notification?.title ?? '';
+    final body = data['body'] as String? ?? notification?.body ?? '';
+    if (title.isEmpty && body.isEmpty) return;
+    await show(
+      id: id ?? '$title|$body',
+      title: title,
+      body: body,
+      channel: data['channel'] as String? ?? 'general',
+    );
   }
 }

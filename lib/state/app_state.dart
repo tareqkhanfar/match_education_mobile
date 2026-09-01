@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -5,6 +6,7 @@ import '../api/api.dart';
 import '../api/client.dart';
 import '../l10n/strings.dart';
 import '../models/models.dart';
+import 'push.dart';
 
 /// Session, theme and the active-child choice — the mobile counterpart of the
 /// web app's `AppProvider` (`src/lib/app-context.tsx`).
@@ -114,6 +116,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       try {
         _session = await api.me();
         await _restoreActiveChild(prefs);
+        unawaited(Push.init(api));
       } on ApiError {
         // A stale cookie: drop it and show the login screen.
         await api.client.clearSession();
@@ -146,6 +149,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       _session = await api.login(email, password);
       final prefs = await SharedPreferences.getInstance();
       await _restoreActiveChild(prefs);
+      // تسجيل الجهاز بعد الدخول لا قبله: التسجيل يربط الرمز بالحساب،
+      // ويحتاج جلسة قائمة.
+      unawaited(Push.init(api));
       return true;
     } on ApiError catch (error) {
       _signInError = error.displayIn(_language == AppLanguage.ar);
@@ -173,6 +179,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> signOut() async {
+    // قبل إسقاط الجلسة: بعدها لن يقبل الخادم طلب إلغاء التسجيل، ويبقى
+    // الجهاز مرتبطاً بالحساب السابق فتصل إشعاراته إلى من يدخل بعده.
+    await Push.unregister(api);
     await api.logout();
     _session = null;
     _activeChild = null;

@@ -1280,6 +1280,19 @@ class Api {
   Future<void> markAllRead() =>
       client.post<dynamic>('notifications.mark_read', {'all': 1});
 
+  /// تسجيل رمز جهاز Firebase لاستقبال إشعارات الدفع.
+  Future<void> registerDevice({
+    required String token,
+    String platform = 'android',
+  }) => client.post<dynamic>('notifications.register_device', {
+    'token': token,
+    'platform': platform,
+  });
+
+  /// إلغاء تسجيل الجهاز — عند تسجيل الخروج.
+  Future<void> unregisterDevice({required String token}) =>
+      client.post<dynamic>('notifications.unregister_device', {'token': token});
+
   // ------------------------------------------------------------- quizzes
 
   Future<List<QuizRow>> listQuizzes({String? student, String? status}) async {
