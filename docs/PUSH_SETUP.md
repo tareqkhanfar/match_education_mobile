@@ -1,47 +1,44 @@
 # تشغيل إشعارات الدفع (FCM)
 
-كل شيء في التطبيق والخادم جاهز. تبقّت خطوة واحدة لا يمكن إتمامها إلا من
-حسابك على Firebase: **مفتاح حساب الخدمة**.
+**الحالة: مضبوطة وتعمل على `test3` و`sis` منذ ١ أيلول ٢٠٢٦.**
 
-`google-services.json` الذي زوّدتَنا به هو إعداد **العميل** — يخبر التطبيق
-بأي مشروع يتصل، ولا يحمل أي صلاحية إرسال. الإرسال من الخادم يحتاج مفتاحاً
-منفصلاً.
+مفتاح حساب الخدمة مثبَّت على الخادم:
 
-## ١) تنزيل المفتاح
+- المسار: `/home/frappe/frappe-bench/sites/fcm.json` بصلاحيات `600`
+- الحساب: `firebase-adminsdk-fbsvc@matcheducationmobile.iam.gserviceaccount.com`
+- مُشار إليه عبر `fcm_service_account` في إعداد الموقعين
 
-Firebase Console → المشروع `matcheducationmobile` →
-⚙️ Project settings → تبويب **Service accounts** →
-**Generate new private key** → سيُنزَّل ملف JSON.
+`google-services.json` داخل التطبيق شيء آخر تماماً: إعداد **العميل**، يخبر
+التطبيق بأي مشروع يتصل، ولا يحمل أي صلاحية إرسال.
 
-## ٢) وضعه على الخادم
+## التحقق أن كل شيء حيّ
+
+```bash
+cd /home/frappe/frappe-bench
+bench --site test3.matchprosys.com console
+>>> from match_schools import push
+>>> push.is_configured()
+True
+>>> creds, project = push._credentials(); push._access_token(creds)[:20]
+```
+
+الحصول على رمز وصول يعني أن المصادقة مع Google سليمة. وإرسال إلى رمز جهاز
+مختلق يجب أن يعيد `400 INVALID_ARGUMENT` — وهذا بحدّ ذاته دليل نجاح
+المصادقة، إذ إن فشلها يظهر `401` أو `403`.
+
+## تبديل المفتاح لاحقاً
+
+Firebase Console ← Project settings ← Service accounts ←
+**Generate new private key**، ثم:
 
 ```bash
 scp fcm.json frappe@62.84.179.155:/home/frappe/frappe-bench/sites/fcm.json
 ssh frappe@62.84.179.155 'chmod 600 /home/frappe/frappe-bench/sites/fcm.json'
+ssh frappe@62.84.179.155 'echo "..." | sudo -S supervisorctl restart frappe-bench-web: frappe-bench-workers:'
 ```
 
-ضعه في `sites/` لا داخل مجلد موقع بعينه، ليخدم الموقعين معاً.
-
-## ٣) الإشارة إليه في إعداد كل موقع
-
-```bash
-cd /home/frappe/frappe-bench
-bench --site test3.matchprosys.com set-config fcm_service_account /home/frappe/frappe-bench/sites/fcm.json
-bench --site sis.matchprosys.com  set-config fcm_service_account /home/frappe/frappe-bench/sites/fcm.json
-sudo supervisorctl restart frappe-bench-web: frappe-bench-workers:
-```
-
-## ٤) التحقق
-
-```bash
-bench --site test3.matchprosys.com console
->>> from match_schools import push
->>> push.is_configured()      # يجب أن تعود True
->>> push.send_to_users(["<بريد مستخدم سجّل دخوله من التطبيق>"], "تجربة", "وصلت")
-{'sent': 1, 'failed': 0, 'skipped': 0}
-```
-
-`sent: 1` يعني أن الإشعار غادر الخادم ووصل إلى Firebase.
+لا شيء في الكود يتغيّر — المسار نفسه، والموقعان يقرآن الملف نفسه. بعدها
+احذف المفتاح القديم من Firebase Console.
 
 ---
 
