@@ -31,12 +31,29 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
       ? [s.needsGrading, s.open, s.closed]
       : [s.due, s.submitted, s.graded];
 
-  /// The backend's `status` filter for each tab.
-  String? get _statusFilter => switch (_tab) {
-    0 => 'pending',
-    1 => 'submitted',
-    _ => 'graded',
-  };
+  /// التبويب يُطبَّق هنا لا على الخادم.
+  ///
+  /// كان التطبيق يمرّر `status: pending|submitted|graded` إلى الخادم، وهي
+  /// حالات **تسليم الطالب**؛ بينما `MS Assignment.status` حالة الواجب نفسه
+  /// ولا تقبل إلا Open وGrading وClosed. فلا يتطابق شيء أبداً وتعود كل
+  /// تبويبات الأسرة فارغة مهما كان لديها من واجبات. الويب لا يرسل الحقل
+  /// أصلاً ويصنّف من `my_submission` — وهذا ما نفعله الآن.
+  bool _inTab(AssignmentRow a, bool staff) {
+    final raw = a.mine?.statusRaw ?? '';
+    if (staff) {
+      return switch (_tab) {
+        0 => raw == 'Submitted',
+        1 => a.statusRaw == 'Open' || a.status == 'Open',
+        _ => a.statusRaw == 'Closed' || a.status == 'Closed',
+      };
+    }
+    return switch (_tab) {
+      // «مستحقة»: لم يُسلّم بعد.
+      0 => raw.isEmpty,
+      1 => raw == 'Submitted' || raw == 'Late' || raw == 'Returned',
+      _ => raw == 'Graded',
+    };
+  }
 
   @override
   void initState() {
@@ -56,18 +73,11 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
 
   Future<List<AssignmentRow>> _load() {
     final app = context.read<AppState>();
-    return context.read<Api>().listAssignments(
-      student: app.viewedStudent,
-      status: _statusFilter,
-    );
+    return context.read<Api>().listAssignments(student: app.viewedStudent);
   }
 
-  void _pick(int index) {
-    setState(() {
-      _tab = index;
-      _future = _load();
-    });
-  }
+  // تبديل التبويب صار تصفيةً محلّية: لا نداء شبكة لكل ضغطة.
+  void _pick(int index) => setState(() => _tab = index);
 
   /// يفتح صفحة الواجب. الشاشة نفسها تنادي `record_view` عند بنائها، فمجرّد
   /// وصول الأسرة إليها يُسجَّل — وعليه يقوم تمييز المعلّم بين «لم يطّلع»
@@ -170,7 +180,8 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
                 );
               }
 
-              final items = snapshot.data ?? const <AssignmentRow>[];
+              final all = snapshot.data ?? const <AssignmentRow>[];
+              final items = all.where((a) => _inTab(a, staff)).toList();
               if (items.isEmpty) {
                 return EmptyState(
                   icon: Icons.assignment_turned_in_rounded,
