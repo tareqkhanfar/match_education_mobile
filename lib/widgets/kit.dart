@@ -306,6 +306,40 @@ class CardHeader extends StatelessWidget {
 }
 
 /// Square monogram tile used for avatars throughout the prototype.
+/// صورة الشخص، وإن لم تكن فحرفا اسمه.
+///
+/// الخادم يرسل `image` في الجلسة منذ البداية، لكن الواجهة كانت ترسم
+/// [Monogram] دائماً — فبدا للمستخدم أن التطبيق لا يعرف صورته أصلاً. هذا
+/// العنصر يجعل الصورة هي الأصل والأحرف بديلاً عند غيابها أو تعذّر تحميلها.
+class Avatar extends StatelessWidget {
+  const Avatar({
+    super.key,
+    required this.initials,
+    this.image,
+    this.size = 40,
+    this.fontSize = 13.5,
+  });
+
+  final String initials;
+  final String? image;
+  final double size;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final fallback = Monogram(initials, size: size, fontSize: fontSize);
+    if (image == null || image!.trim().isEmpty) return fallback;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.35),
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: RemoteImage(url: image, width: size, height: size),
+      ),
+    );
+  }
+}
+
 class Monogram extends StatelessWidget {
   const Monogram(
     this.initials, {

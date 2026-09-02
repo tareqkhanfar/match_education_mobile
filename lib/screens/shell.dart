@@ -141,6 +141,7 @@ class _AppShellState extends State<AppShell> {
                 title: title,
                 subtitle: sub,
                 initials: app.session?.initials ?? '',
+                avatar: app.session?.image,
                 showBack: _canPop,
                 showAvatar: personal,
                 notifCount: _notifCount,
@@ -312,6 +313,7 @@ class _Header extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.initials,
+    required this.avatar,
     required this.showBack,
     required this.showAvatar,
     required this.notifCount,
@@ -323,6 +325,9 @@ class _Header extends StatelessWidget {
   final String title;
   final String subtitle;
   final String initials;
+
+  /// صورة المستخدم إن وُجدت؛ الأحرف بديلها.
+  final String? avatar;
   final bool showBack;
   final bool showAvatar;
   final int notifCount;
@@ -348,7 +353,7 @@ class _Header extends StatelessWidget {
             const SizedBox(width: 11),
           ],
           if (showAvatar) ...[
-            Monogram(initials, size: 40),
+            Avatar(initials: initials, image: avatar, size: 40),
             const SizedBox(width: 11),
           ],
           Expanded(

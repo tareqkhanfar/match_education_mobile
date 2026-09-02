@@ -84,7 +84,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           padding: const EdgeInsets.all(15),
           child: Row(
             children: [
-              Monogram(session?.initials ?? '', size: 46, fontSize: 15),
+              Avatar(
+                initials: session?.initials ?? '',
+                image: session?.image,
+                size: 46,
+                fontSize: 15,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

@@ -110,7 +110,12 @@ class _MenuScreenState extends State<MenuScreen> {
           padding: const EdgeInsets.all(15),
           child: Row(
             children: [
-              Monogram(session?.initials ?? '', size: 48, fontSize: 15),
+              Avatar(
+                initials: session?.initials ?? '',
+                image: session?.image,
+                size: 48,
+                fontSize: 15,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
