@@ -374,9 +374,11 @@ class Api {
   // ------------------------------------------------------- ملفات الشعبة
 
   /// الباب الوحيد للأسرة إلى مساحة ملفات المعلّم: المنشور لشعبتها فقط.
-  Future<List<Map<String, dynamic>>> classFiles(String studentGroup) async {
+  /// ملفات الشعبة. الطالب وولي الأمر يتركان `studentGroup` فارغاً فيستنتجه
+  /// الخادم من الجلسة — وحدهما الموظفون يحدّدون شعبةً بعينها.
+  Future<List<Map<String, dynamic>>> classFiles([String? studentGroup]) async {
     final d = await client.get<dynamic>('drive.class_files', {
-      'student_group': studentGroup,
+      'student_group': ?studentGroup,
     });
     final items = d is Map ? (d['files'] ?? d['items']) as List? : d as List?;
     return items?.cast<Map<String, dynamic>>() ?? const [];
@@ -660,10 +662,18 @@ class Api {
       .get<Map<String, dynamic>>('surveys.get_survey', {'survey': survey});
 
   /// `answers` خريطة من معرّف السؤال إلى الإجابة.
+  /// إرسال إجابات استبيان.
+  ///
+  /// الخادم ينتظر قائمة `[{idx, answer}]` وهي الصيغة التي يرسلها الويب.
+  /// كان التطبيق يرسل خريطة `{idx: answer}` فيردّ الخادم 417 ويسقط الإرسال
+  /// كلّه — أي أن الاستبيانات لم تكن تُرسَل من الهاتف إطلاقاً.
   Future<void> submitSurvey(String survey, Map<String, dynamic> answers) =>
       client.post<dynamic>('surveys.submit_response', {
         'survey': survey,
-        'answers': answers,
+        'answers': [
+          for (final e in answers.entries)
+            {'idx': int.tryParse(e.key) ?? e.key, 'answer': '${e.value ?? ''}'},
+        ],
       });
 
   // --------------------------------------------------------- certificates

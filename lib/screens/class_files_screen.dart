@@ -21,12 +21,11 @@ class ClassFilesScreen extends StatefulWidget {
 class _ClassFilesScreenState extends State<ClassFilesScreen> {
   late Future<List<Map<String, dynamic>>> _future = _load();
 
-  Future<List<Map<String, dynamic>>> _load() async {
-    final api = context.read<Api>();
-    final groups = await api.myGroups();
-    if (groups.isEmpty) return const [];
-    // شعبة الطالب واحدة؛ ولي الأمر يرى شعبة الابن المختار في الترويسة.
-    return api.classFiles(groups.first.name);
+  Future<List<Map<String, dynamic>>> _load() {
+    // لا نسأل عن الشعبة أولاً: `attendance.my_groups` نقطةُ موظفين تردّ 403
+    // على الطالب وولي الأمر، وهما وحدهما من تُفتح لهما هذه الشاشة. الخادم
+    // يعرف شعبتهم من الجلسة، فنتركه يستنتجها.
+    return context.read<Api>().classFiles();
   }
 
   void _reload() => setState(() => _future = _load());

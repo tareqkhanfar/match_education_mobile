@@ -3,10 +3,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// بيانات الدخول المحفوظة على الجهاز.
 ///
-/// تُخزَّن مُعمّاة بمفتاح من Android Keystore (AES-GCM ومفتاحه ملفوف بـ
-/// RSA-OAEP، وهو السلوك الافتراضي في الإصدار ١١)، لا في `SharedPreferences`
-/// العادية: كلمة المرور في تفضيلات عادية تُقرأ نصّاً صريحاً من أي نسخة
-/// احتياطية أو جهاز مفتوح الجذر، وهذه بيانات أولياء أمور وطلاب.
+/// تُخزَّن في `EncryptedSharedPreferences` المدعومة بمفتاح من Android
+/// Keystore، لا في `SharedPreferences` العادية: كلمة المرور في تفضيلات عادية
+/// تُقرأ نصّاً صريحاً من أي نسخة احتياطية أو جهاز مفتوح الجذر، وهذه بيانات
+/// أولياء أمور وطلاب.
 ///
 /// حتى مع التعمية تبقى كلمة مرور محفوظة أضعف من جلسة قائمة — لذلك الحفظ
 /// اختياري بصندوق لا يُعلَّم افتراضياً، ويُمحى فور إلغائه.
@@ -16,9 +16,12 @@ class SavedCredentials {
   static const _emailKey = 'saved_email';
   static const _passwordKey = 'saved_password';
 
-  // الإعدادات الافتراضية كافية: تعمية Keystore مفعّلة أصلاً، و`resetOnError`
-  // تمسح البيانات التالفة تلقائياً بدل أن تُفشل كل قراءة بعدها.
-  static const _store = FlutterSecureStorage();
+  // الإصدار ١١ من المكتبة يشترط compileSdk 37، وهذا المشروع مثبّت على 36
+  // لأن حزمة الـSDK هنا تُنزّل API 37 في مجلّد "android-37.0" لا يستطيع
+  // Gradle حلّه. فبقينا على الإصدار ٩، ومعه يلزم طلب التعمية صراحةً.
+  static const _store = FlutterSecureStorage(
+    aOptions: AndroidOptions(encryptedSharedPreferences: true),
+  );
 
   /// ما هو محفوظ الآن، أو `null` إن لم يُحفظ شيء.
   ///
