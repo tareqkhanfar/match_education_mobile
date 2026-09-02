@@ -20,17 +20,23 @@ class _GradesScreenState extends State<GradesScreen> {
   late Future<_GradesData> _future;
   String? _loadedFor;
 
-  @override
-  void initState() {
-    super.initState();
-    _future = _load();
-  }
+  /// هل جرى التحميل الأول؟ عَلَمٌ صريح لا مقارنةُ قيم: المعلّم لا طالب
+  /// مختاراً له، فـ `_loadedFor != student` تبقى `null != null` أي false،
+  /// ولا يُهيَّأ `_future` أبداً فينهار البناء على `late`.
+  bool _loaded = false;
+
+  // لا `initState` هنا. التحميل يقرأ نصوص الواجهة عبر `Strings.of(context)`،
+  // وهي تسجّل اعتماداً على `Localizations` — وذلك ممنوع قبل اكتمال
+  // `initState`، فكان يرفع استثناءً عند كل فتح للشاشة. و
+  // `didChangeDependencies` تعمل دائماً بعد `initState` وقبل أول `build`،
+  // فهي المكان الصحيح للتحميل الأول والتحميل عند تبديل الابن معاً.
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final student = context.watch<AppState>().viewedStudent;
-    if (_loadedFor != student) {
+    if (!_loaded || _loadedFor != student) {
+      _loaded = true;
       _loadedFor = student;
       _future = _load();
     }

@@ -17,10 +17,16 @@ class ReportsScreen extends StatefulWidget {
 
 class _ReportsScreenState extends State<ReportsScreen> {
   late Future<_ReportsData> _future;
+  bool _loaded = false;
 
+  // التحميل يقرأ `Strings.of(context)`، وهي تسجّل اعتماداً على
+  // `Localizations` فلا تجوز قبل اكتمال `initState`. و`didChangeDependencies`
+  // تعمل بعدها وقبل أول `build`، فهي موضع التحميل الأول.
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_loaded) return;
+    _loaded = true;
     _future = _load();
   }
 
