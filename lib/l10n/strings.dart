@@ -57,6 +57,11 @@ class Strings {
   String get emailOrId =>
       _('البريد الإلكتروني أو رقم الهوية', 'Email or ID number');
   String get password => _('كلمة المرور', 'Password');
+  String get rememberPassword => _('تذكّر كلمة المرور', 'Remember password');
+  String get rememberPasswordHint => _(
+    'على هذا الجهاز وحده، مُعمّاة',
+    'On this device only, encrypted',
+  );
   String get welcome => _('مرحباً بك في', 'Welcome to');
   String get tagline => _(
     'مدرستك في جيبك — الجدول، العلامات، الحضور والرسوم في مكان واحد.',

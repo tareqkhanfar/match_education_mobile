@@ -406,7 +406,18 @@ class _SecurityData {
       ((sessions['sessions'] as List?) ?? const [])
           .cast<Map<String, dynamic>>();
 
-  String get lastSignIn => (history['lastSignIn'] as String?) ?? '';
+  /// وقت آخر دخول ناجح سابق.
+  ///
+  /// `lastSignIn` يصل **سجلّاً كاملاً** {id, operation, success, ip, at} لا
+  /// نصّاً، وقراءته `as String?` كانت تُسقط الشاشة. ولا تظهر إلا لمن دخل
+  /// بنجاح مرّتين على الأقل — فالحساب الجديد يعيد `null` ويمرّ سليماً، وهو
+  /// سبب عدم ظهور العطل في الفحص الأول.
+  String get lastSignIn {
+    final raw = history['lastSignIn'];
+    if (raw is Map) return '${raw['at'] ?? ''}';
+    if (raw is String) return raw;
+    return '';
+  }
 
   int get failedAttempts => (history['failedAttempts'] as num?)?.toInt() ?? 0;
 }

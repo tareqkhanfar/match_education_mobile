@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import 'server_settings_sheet.dart';
+import '../state/saved_credentials.dart';
 
 /// The sign-in screen, transcribed from the prototype's `isLogin` branch: a
 /// dark sidebar-coloured panel with two blurred colour orbs, the brand mark,
@@ -22,6 +23,27 @@ class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _obscure = true;
+  bool _remember = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _restore();
+  }
+
+  /// تعبئة الحقلين ممّا حُفظ سابقاً.
+  ///
+  /// وجود بيانات محفوظة هو نفسه دليل أن المستخدم طلب التذكّر، فنعلّم الصندوق
+  /// — وإلا بدا غير مُعلَّم فوق حقول ممتلئة، ثم مسح إياها أول تسجيل دخول.
+  Future<void> _restore() async {
+    final saved = await SavedCredentials.read();
+    if (!mounted || saved == null) return;
+    setState(() {
+      _email.text = saved.email;
+      _password.text = saved.password;
+      _remember = true;
+    });
+  }
 
   @override
   void dispose() {
@@ -34,7 +56,17 @@ class _LoginScreenState extends State<LoginScreen> {
     final app = context.read<AppState>();
     if (app.signingIn) return;
     FocusScope.of(context).unfocus();
-    await app.signIn(_email.text.trim(), _password.text);
+    final email = _email.text.trim();
+    final password = _password.text;
+    final ok = await app.signIn(email, password);
+    // لا نحفظ إلا بعد نجاح الدخول: حفظ كلمة مرور خاطئة يعني تعبئة الحقل
+    // بها في كل مرّة، فيظنّ صاحبها أنها صحيحة ويشكو من رفض الخادم.
+    if (!ok) return;
+    if (_remember) {
+      await SavedCredentials.save(email, password);
+    } else {
+      await SavedCredentials.clear();
+    }
   }
 
   @override
@@ -75,6 +107,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         email: _email,
                         password: _password,
                         obscure: _obscure,
+                        remember: _remember,
+                        onToggleRemember: (v) =>
+                            setState(() => _remember = v),
                         onToggleObscure: () =>
                             setState(() => _obscure = !_obscure),
                         onSubmit: _submit,
@@ -223,6 +258,8 @@ class _Form extends StatelessWidget {
     required this.email,
     required this.password,
     required this.obscure,
+    required this.remember,
+    required this.onToggleRemember,
     required this.onToggleObscure,
     required this.onSubmit,
     required this.signingIn,
@@ -232,6 +269,8 @@ class _Form extends StatelessWidget {
   final TextEditingController email;
   final TextEditingController password;
   final bool obscure;
+  final bool remember;
+  final ValueChanged<bool> onToggleRemember;
   final VoidCallback onToggleObscure;
   final Future<void> Function() onSubmit;
   final bool signingIn;
@@ -276,6 +315,11 @@ class _Form extends StatelessWidget {
               color: const Color(0xFFF2EFFB).withValues(alpha: 0.6),
             ),
           ),
+        ),
+        const SizedBox(height: 4),
+        _RememberBox(
+          value: remember,
+          onChanged: onToggleRemember,
         ),
         if (error != null) ...[
           const SizedBox(height: 12),
@@ -416,6 +460,79 @@ class _Field extends StatelessWidget {
           ),
           ?trailing,
         ],
+      ),
+    );
+  }
+}
+
+/// صندوق «تذكّر كلمة المرور» على لوحة الدخول الداكنة.
+class _RememberBox extends StatelessWidget {
+  const _RememberBox({required this.value, required this.onChanged});
+
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Strings.of(context);
+    const ink = Color(0xFFF2EFFB);
+    return InkWell(
+      onTap: () => onChanged(!value),
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+        child: Row(
+          children: [
+            // مربّع مرسوم لا Checkbox: الأخير يأخذ ألوانه من ثيم المادّة
+            // الفاتح، ويكاد يختفي على هذه اللوحة الداكنة.
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 140),
+              width: 21,
+              height: 21,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: value ? ink : Colors.transparent,
+                borderRadius: BorderRadius.circular(7),
+                border: Border.all(
+                  color: ink.withValues(alpha: value ? 1 : 0.45),
+                  width: 1.6,
+                ),
+              ),
+              child: value
+                  ? const Icon(
+                      Icons.check_rounded,
+                      size: 14,
+                      color: Color(0xFF1A224B),
+                    )
+                  : null,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    s.rememberPassword,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: ink.withValues(alpha: 0.92),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    s.rememberPasswordHint,
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      color: ink.withValues(alpha: 0.55),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

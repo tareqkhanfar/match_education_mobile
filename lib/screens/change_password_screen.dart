@@ -7,6 +7,7 @@ import '../state/app_state.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../state/saved_credentials.dart';
 
 /// تغيير كلمة المرور.
 ///
@@ -65,6 +66,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         currentPassword: _current.text,
         newPassword: _next.text,
       );
+      // كلمة المرور المحفوظة صارت قديمة. تحديثها لا تركها: من فعّل التذكّر
+      // كان سيجد الحقل معبّأً بكلمة لم تعد صالحة عند كل دخول، فيرفضه الخادم
+      // ويظنّ العطل في الحساب.
+      await SavedCredentials.updatePasswordIfSaved(_next.text);
       if (!mounted) return;
       context.read<AppState>().clearMustChangePassword();
       if (!widget.forced) Navigator.of(context).maybePop();
