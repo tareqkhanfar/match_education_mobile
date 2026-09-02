@@ -6,6 +6,7 @@ import '../api/api.dart';
 import '../api/client.dart';
 import '../l10n/strings.dart';
 import '../models/models.dart';
+import 'app_lock.dart';
 import 'push.dart';
 
 /// Session, theme and the active-child choice — the mobile counterpart of the
@@ -185,6 +186,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     await api.logout();
     _session = null;
     _activeChild = null;
+    AppLock.instance.reset();
     notifyListeners();
   }
 

@@ -11,6 +11,7 @@ import 'api/logger.dart';
 import 'config.dart';
 import 'l10n/strings.dart';
 import 'screens/change_password_screen.dart';
+import 'screens/lock_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/shell.dart';
 import 'state/app_state.dart';
@@ -18,6 +19,7 @@ import 'state/background_poll.dart';
 import 'state/notifications.dart';
 import 'state/server_settings.dart';
 import 'theme/tokens.dart';
+import 'state/app_lock.dart';
 
 Future<void> main() async {
   // نلتقط كل استثناء غير متوقّع بدل أن يظهر للمستخدم شريط أحمر أو شاشة
@@ -47,6 +49,7 @@ Future<void> main() async {
   // أن يراه أحد، وقناة غير منشأة تعني إشعاراً يُرمى بصمت.
   await Notifications.init();
   await BackgroundPoll.start();
+  await AppLock.instance.load();
 
   final appState = AppState(api: api);
   // ربط انتهاء الجلسة بالحالة: أي 401 أثناء الاستخدام يعيد المستخدم
@@ -101,8 +104,46 @@ class MatchEducationApp extends StatelessWidget {
   }
 }
 
-class _Root extends StatelessWidget {
+/// جذر الواجهة، ويحرس القفل.
+///
+/// `StatefulWidget` لا `Stateless` لأنه يراقب دورة حياة التطبيق: العودة من
+/// الخلفية هي اللحظة التي يجب أن يُعاد فيها القفل، وهي أيضاً اللحظة التي
+/// يناول فيها أحدهم هاتفه لغيره.
+class _Root extends StatefulWidget {
   const _Root();
+
+  @override
+  State<_Root> createState() => _RootState();
+}
+
+class _RootState extends State<_Root> with WidgetsBindingObserver {
+  final _lock = AppLock.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _lock.addListener(_onLock);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _lock.removeListener(_onLock);
+    super.dispose();
+  }
+
+  void _onLock() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // `paused` لا `inactive`: الأخيرة تقع عند كل نافذة نظام عابرة — إشعار
+    // منسدل، مكالمة، حتى نافذة البصمة نفسها — فالقفل عندها يمنع المستخدم
+    // من فتح تطبيقه أبداً.
+    if (state == AppLifecycleState.paused) _lock.relock();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -117,6 +158,9 @@ class _Root extends StatelessWidget {
     if (app.session?.mustChangePassword == true) {
       return const ChangePasswordScreen(forced: true);
     }
+    // القفل يحجب الواجهة ولا يُنهي الجلسة: صاحب الهاتف يفتح ببصمته ويجد
+    // نفسه حيث كان.
+    if (_lock.locked) return const LockScreen();
     return const AppShell();
   }
 }

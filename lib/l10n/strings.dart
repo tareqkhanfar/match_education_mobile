@@ -94,7 +94,49 @@ class Strings {
   String get changePasswordHint => _('حدّثها بانتظام', 'Update it regularly');
   String get serverLog => _('طلبات الشبكة وبياناتها', 'Requests and payloads');
 
+  // -------------------------------------------------- الإعدادات
+  String get settingsAccount => _('الحساب', 'Account');
+  String get settingsAppearance => _('المظهر', 'Appearance');
+  String get settingsNotifications => _('الإشعارات', 'Notifications');
+  String get settingsSecurity => _('الأمان', 'Security');
+  String get settingsAdvanced => _('متقدّم', 'Advanced');
+  String get darkModeHint =>
+      _('ألوان داكنة أريح للعين ليلاً', 'Darker colours, easier at night');
+  String get biometricLock => _('القفل بالبصمة', 'Biometric lock');
+  String get biometricHint => _(
+    'افتح التطبيق ببصمتك أو وجهك',
+    'Unlock the app with your fingerprint or face',
+  );
+  String get biometricUnavailable =>
+      _('جهازك لا يدعم البصمة', 'This device has no biometrics set up');
+  String get biometricPrompt =>
+      _('أكّد هويتك لفتح التطبيق', 'Confirm your identity to open the app');
+  String get biometricFailed =>
+      _('تعذّر التحقق — حاول مرة أخرى', 'Could not verify — try again');
+  String get unlock => _('فتح', 'Unlock');
+  String get locked => _('التطبيق مقفل', 'App locked');
+  String get notificationSettings =>
+      _('إعدادات إشعارات النظام', 'System notification settings');
+  String get notificationSettingsHint => _(
+    'تحكّم بأصوات الإشعارات وقنواتها',
+    'Control notification sounds and channels',
+  );
+  String get accountSecurityHint =>
+      _('الجلسات المفتوحة وسجل الدخول', 'Open sessions and sign-in history');
+  String get menuAllSections => _('كل الأقسام', 'All sections');
+  String get menuExpandAll => _('فتح الكل', 'Expand all');
+  String get menuCollapseAll => _('طيّ الكل', 'Collapse all');
+  String menuItemCount(int n) => _('$n صفحة', '$n page${n == 1 ? '' : 's'}');
+
   // ------------------------------------------------------ الرئيسية
+  String get goodMorning => _('صباح الخير', 'Good morning');
+  String get goodAfternoon => _('طاب يومك', 'Good afternoon');
+  String get goodEvening => _('مساء الخير', 'Good evening');
+  String get nextLesson => _('حصتك القادمة', 'Next lesson');
+  String get nextLessonChild => _('الحصة القادمة', 'Next lesson');
+  String get noMoreLessons => _('انتهت حصص اليوم', 'No more lessons today');
+  String get dayFree => _('لا حصص اليوم', 'Nothing scheduled today');
+  String get quickLinks => _('وصول سريع', 'Quick links');
   String get needsAttention => _('يحتاج انتباهك', 'Needs your attention');
   String get fullTimetable => _('الجدول الكامل', 'Full timetable');
   String get announcements => _('الإعلانات', 'Announcements');

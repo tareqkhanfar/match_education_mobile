@@ -110,6 +110,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 _ChildSwitcher(app: app),
                 const SizedBox(height: 14),
               ],
+              if (role == Role.student || role == Role.parent) ...[
+                _Greeting(
+                  name: app.session?.name ?? '',
+                  role: role,
+                  slots: model.schedule,
+                ),
+                const SizedBox(height: 14),
+              ],
               if (model.kpis.isNotEmpty) ...[
                 GridView.count(
                   crossAxisCount: 2,
@@ -645,36 +653,12 @@ class HomeModel {
     String pct(String key) => '${n(key).round()}%';
 
     final kpis = switch (role) {
-      Role.student || Role.parent => [
-        KpiItem(
-          role == Role.parent ? s.average : s.myAverage,
-          pct('average'),
-          s.currentTerm,
-          Icons.grade_rounded,
-          Tone.primary,
-        ),
-        KpiItem(
-          role == Role.parent ? s.attendanceRate : s.myAttendance,
-          pct('attendance_rate'),
-          s.thisTerm,
-          Icons.how_to_reg_rounded,
-          Tone.success,
-        ),
-        KpiItem(
-          s.dueAssignments,
-          '${n('pending_assignments').round()}',
-          s.awaitingSubmission,
-          Icons.assignment_rounded,
-          Tone.warm,
-        ),
-        KpiItem(
-          s.outstandingFees,
-          money(n('outstanding_fees')),
-          s.currentDue,
-          Icons.payments_rounded,
-          n('outstanding_fees') > 0 ? Tone.danger : Tone.info,
-        ),
-      ],
+      // الطالب وولي الأمر بلا بطاقات أرقام. أربعة أرقام في صدر الشاشة —
+      // المعدل ونسبة الحضور والواجبات المتأخّرة والرسوم المتبقية — تجعل أول
+      // ما يراه الطالب كل صباح حكماً على نفسه، وأول ما يراه وليّ الأمر
+      // مطالبةً مالية. ما يحتاجانه فعلاً هو يومهما: الحصة القادمة، وما
+      // يستحقّ الانتباه، وأخبار المدرسة. والأرقام كلها باقية في شاشاتها.
+      Role.student || Role.parent => const <KpiItem>[],
       Role.teacher => [
         KpiItem(
           s.myClasses,
@@ -843,6 +827,127 @@ class HomeModel {
       schedule: schedule,
       attention: attention,
       announcements: announcements,
+    );
+  }
+}
+
+
+/// ترحيب اليوم: من أنت، وما الذي ينتظرك الآن.
+///
+/// حلّ محلّ أربع بطاقات أرقام. الرقم يقول للطالب "معدلك ٦٢٪" كل صباح؛ هذا
+/// السطر يقول له "حصتك القادمة: الأحياء، ٩:٤٠" — وهو ما يفيده في اللحظة.
+class _Greeting extends StatelessWidget {
+  const _Greeting({required this.name, required this.role, required this.slots});
+
+  final String name;
+  final Role role;
+  final List<ScheduleSlot> slots;
+
+  /// الاسم الأول وحده: "صباح الخير، محمد أحمد كراكرة" تحيّة موظّف رسمي.
+  String get _firstName {
+    final parts = name.trim().split(RegExp(r'\s+'));
+    return parts.isEmpty ? '' : parts.first;
+  }
+
+  /// أول حصة لم تنتهِ بعد. الأوقات تصل "HH:mm:ss" فالمقارنة النصّية صحيحة
+  /// ما دامت الخانات مصفوفة، وهي كذلك دائماً من الخادم.
+  ScheduleSlot? _next() {
+    final now = TimeOfDay.now();
+    final clock =
+        '${now.hour.toString().padLeft(2, '0')}:'
+        '${now.minute.toString().padLeft(2, '0')}';
+    for (final slot in slots) {
+      if (slot.cancelled) continue;
+      final end = slot.toTime.length >= 5 ? slot.toTime.substring(0, 5) : '';
+      if (end.isEmpty || end.compareTo(clock) >= 0) return slot;
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Strings.of(context);
+    final c = context.c;
+    final hour = DateTime.now().hour;
+    final hello = hour < 12
+        ? s.goodMorning
+        : (hour < 17 ? s.goodAfternoon : s.goodEvening);
+
+    final next = _next();
+    final String line;
+    final IconData icon;
+    if (slots.isEmpty) {
+      line = s.dayFree;
+      icon = Icons.weekend_rounded;
+    } else if (next == null) {
+      line = s.noMoreLessons;
+      icon = Icons.check_circle_rounded;
+    } else {
+      final from = next.fromTime.length >= 5
+          ? next.fromTime.substring(0, 5)
+          : next.fromTime;
+      line = '${next.subject} · $from';
+      icon = Icons.schedule_rounded;
+    }
+
+    return AppCard(
+      padding: const EdgeInsets.fromLTRB(17, 16, 17, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            _firstName.isEmpty ? hello : '$hello، $_firstName',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+              color: c.fg,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: c.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Icon(icon, size: 18, color: c.primary),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      next == null
+                          ? s.today
+                          : (role == Role.parent
+                                ? s.nextLessonChild
+                                : s.nextLesson),
+                      style: TextStyle(fontSize: 11.5, color: c.muted),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      line,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: c.fg,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

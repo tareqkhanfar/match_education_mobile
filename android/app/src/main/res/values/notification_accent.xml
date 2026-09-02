@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- اللون الذي يصبغ به أندرويد أيقونة الإشعار — أساسي التطبيق. -->
+    <color name="notification_accent">#FF5162DB</color>
+</resources>

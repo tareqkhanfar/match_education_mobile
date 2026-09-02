@@ -25,6 +25,7 @@ import 'calendar_screen.dart';
 import 'finals_screen.dart';
 import 'library_screen.dart';
 import 'security_screen.dart';
+import 'settings_screen.dart';
 import 'transport_screen.dart';
 import 'appointments_screen.dart';
 import 'class_files_screen.dart';
@@ -272,6 +273,7 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.community => const CommunityScreen(),
     AppScreen.gallery => const GalleryScreen(),
     AppScreen.printRequests => const PrintRequestsScreen(),
+    AppScreen.settings => SettingsScreen(onOpen: widget.onNavigate),
     AppScreen.menu => MenuScreen(onNavigate: widget.onNavigate),
   };
 

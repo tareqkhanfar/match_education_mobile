@@ -43,6 +43,7 @@ enum AppScreen {
   community,
   gallery,
   printRequests,
+  settings,
   menu,
 }
 
@@ -161,610 +162,185 @@ class MenuEntry {
 }
 
 class MenuGroup {
-  const MenuGroup(this.title, this.items);
+  const MenuGroup(this.title, this.icon, this.items);
   final L title;
+
+  /// أيقونة القسم — القائمة تُعرض مطويّة، فرأس القسم هو كل ما يراه المستخدم
+  /// أولاً، وأيقونةٌ تُميّزه أسرع في العين من سطر نصّ.
+  final IconData icon;
   final List<MenuEntry> items;
 }
 
 const menuGroupsByRole = <Role, List<MenuGroup>>{
-  // الطالب: 22 شاشة، مطابقة لـ nav.ts في الويب صفاً بصف.
+  // خمس مجموعات صغيرة لا مجموعتان كبيرتان: قائمةٌ من ثمانٍ وعشرين مدخلاً في
+  // درجين اسمُهما «دراستي» و«خدماتي» لا تدلّ على شيء، والمستخدم يقرأ الثمانية
+  // والعشرين كلها ليجد واحداً. المجموعة هنا موضوعٌ واحد بأربعة إلى ستّة
+  // مداخل، فيكفي رأسُها للاستدلال دون فتحه.
+  //
+  // أمان الحساب وتغيير كلمة المرور واللغة والمظهر انتقلت كلها إلى شاشة
+  // الإعدادات: القائمة لِما يُفتح يومياً، لا لِما يُضبط مرّة.
   Role.student: [
-    MenuGroup(L('دراستي', 'My studies'), [
-      MenuEntry(
-        L('التقييمات', 'Evaluations'),
-        Icons.fact_check_rounded,
-        AppScreen.evaluations,
-      ),
-      MenuEntry(
-        L('دفتر الحصص', 'Lesson log'),
-        Icons.menu_book_rounded,
-        AppScreen.classLog,
-      ),
-      MenuEntry(
-        L('موقعي من صفّي', 'How I compare'),
-        Icons.insights_rounded,
-        AppScreen.comparison,
-      ),
-      MenuEntry(
-        L('ملفات الشعبة', 'Class files'),
-        Icons.folder_rounded,
-        AppScreen.classFiles,
-      ),
-      MenuEntry(
-        L('المواعيد', 'Appointments'),
-        Icons.event_available_rounded,
-        AppScreen.appointments,
-      ),
-      MenuEntry(
-        L('جدولي الدراسي', 'My timetable'),
-        Icons.calendar_month_rounded,
-        AppScreen.schedule,
-      ),
-      MenuEntry(
-        L('حضوري', 'My attendance'),
-        Icons.how_to_reg_rounded,
-        AppScreen.attendance,
-      ),
-      MenuEntry(
-        L('علاماتي', 'My grades'),
-        Icons.grade_rounded,
-        AppScreen.grades,
-      ),
-      MenuEntry(
-        L('العلامات النهائية', 'Final results'),
-        Icons.workspace_premium_rounded,
-        AppScreen.finals,
-      ),
-      MenuEntry(
-        L('واجباتي', 'My homework'),
-        Icons.assignment_rounded,
-        AppScreen.assignments,
-      ),
-      MenuEntry(
-        L('اختباراتي', 'My quizzes'),
-        Icons.quiz_rounded,
-        AppScreen.quizzes,
-      ),
-      MenuEntry(
-        L('جدول امتحاناتي', 'My exam schedule'),
-        Icons.event_note_rounded,
-        AppScreen.exams,
-      ),
-      MenuEntry(
-        L('مصادر دراستي', 'My resources'),
-        Icons.menu_book_rounded,
-        AppScreen.resources,
-      ),
-      MenuEntry(
-        L('سلوكي', 'My behaviour'),
-        Icons.gavel_rounded,
-        AppScreen.wellbeing,
-      ),
+    MenuGroup(L('يومي', 'My day'), Icons.today_rounded, [
+      MenuEntry(L('جدولي الدراسي', 'My timetable'), Icons.calendar_month_rounded, AppScreen.schedule),
+      MenuEntry(L('حضوري', 'My attendance'), Icons.how_to_reg_rounded, AppScreen.attendance),
+      MenuEntry(L('واجباتي', 'My homework'), Icons.assignment_rounded, AppScreen.assignments),
+      MenuEntry(L('دفتر الحصص', 'Lesson log'), Icons.menu_book_rounded, AppScreen.classLog),
     ]),
-    MenuGroup(L('خدماتي', 'My services'), [
-      MenuEntry(
-        L('مجتمع المدرسة', 'School community'),
-        Icons.groups_2_rounded,
-        AppScreen.community,
-      ),
-      MenuEntry(
-        L('معرض الصور', 'Photo gallery'),
-        Icons.photo_library_rounded,
-        AppScreen.gallery,
-      ),
+    MenuGroup(L('علاماتي وتقييمي', 'Marks & assessment'), Icons.grade_rounded, [
+      MenuEntry(L('علاماتي', 'My grades'), Icons.grade_rounded, AppScreen.grades),
+      MenuEntry(L('العلامات النهائية', 'Final results'), Icons.workspace_premium_rounded, AppScreen.finals),
+      MenuEntry(L('موقعي من صفّي', 'How I compare'), Icons.insights_rounded, AppScreen.comparison),
+      MenuEntry(L('التقييمات', 'Evaluations'), Icons.fact_check_rounded, AppScreen.evaluations),
+      MenuEntry(L('اختباراتي', 'My quizzes'), Icons.quiz_rounded, AppScreen.quizzes),
+      MenuEntry(L('جدول امتحاناتي', 'My exam schedule'), Icons.event_note_rounded, AppScreen.exams),
+    ]),
+    MenuGroup(L('التواصل', 'Contact'), Icons.forum_rounded, [
+      MenuEntry(L('المراسلات', 'Mail'), Icons.mail_rounded, AppScreen.mail),
+      MenuEntry(L('الإعلانات والرسائل', 'News & messages'), Icons.campaign_rounded, AppScreen.chat),
+      MenuEntry(L('تنبيهاتي', 'My alerts'), Icons.warning_rounded, AppScreen.alerts),
+      MenuEntry(L('مجتمع المدرسة', 'School community'), Icons.groups_2_rounded, AppScreen.community),
+      MenuEntry(L('المواعيد', 'Appointments'), Icons.event_available_rounded, AppScreen.appointments),
+      MenuEntry(L('الاستبيانات', 'Surveys'), Icons.poll_rounded, AppScreen.surveys),
+    ]),
+    MenuGroup(L('مدرستي', 'School life'), Icons.school_rounded, [
+      MenuEntry(L('مصادر دراستي', 'My resources'), Icons.menu_book_rounded, AppScreen.resources),
+      MenuEntry(L('ملفات الشعبة', 'Class files'), Icons.folder_rounded, AppScreen.classFiles),
+      MenuEntry(L('مكتبتي', 'My library'), Icons.local_library_rounded, AppScreen.library),
+      MenuEntry(L('أنشطتي', 'My activities'), Icons.confirmation_number_rounded, AppScreen.activities),
+      MenuEntry(L('معرض الصور', 'Photo gallery'), Icons.photo_library_rounded, AppScreen.gallery),
+      MenuEntry(L('التقويم الدراسي', 'School calendar'), Icons.event_rounded, AppScreen.calendar),
+    ]),
+    MenuGroup(L('شؤوني', 'Personal'), Icons.badge_rounded, [
       MenuEntry(L('رسومي', 'My fees'), Icons.payments_rounded, AppScreen.fees),
-      MenuEntry(
-        L('ملفي الصحي', 'My health file'),
-        Icons.monitor_heart_rounded,
-        AppScreen.wellbeing,
-      ),
-      MenuEntry(
-        L('شهاداتي', 'My certificates'),
-        Icons.workspace_premium_rounded,
-        AppScreen.certificates,
-      ),
-      MenuEntry(
-        L('أنشطتي', 'My activities'),
-        Icons.confirmation_number_rounded,
-        AppScreen.activities,
-      ),
-      MenuEntry(
-        L('مكتبتي', 'My library'),
-        Icons.local_library_rounded,
-        AppScreen.library,
-      ),
-      MenuEntry(
-        L('نقلي المدرسي', 'My transport'),
-        Icons.directions_bus_rounded,
-        AppScreen.transport,
-      ),
-      MenuEntry(
-        L('المراسلات', 'Mail'),
-        Icons.mail_rounded,
-        AppScreen.mail,
-      ),
-      MenuEntry(
-        L('الإعلانات والرسائل', 'News & messages'),
-        Icons.campaign_rounded,
-        AppScreen.chat,
-      ),
-      MenuEntry(
-        L('تنبيهاتي', 'My alerts'),
-        Icons.warning_rounded,
-        AppScreen.alerts,
-      ),
-      MenuEntry(
-        L('الاستبيانات', 'Surveys'),
-        Icons.poll_rounded,
-        AppScreen.surveys,
-      ),
-      MenuEntry(
-        L('التقويم الدراسي', 'School calendar'),
-        Icons.event_rounded,
-        AppScreen.calendar,
-      ),
-      MenuEntry(
-        L('أمان الحساب', 'Account security'),
-        Icons.shield_rounded,
-        AppScreen.security,
-      ),
+      MenuEntry(L('سلوكي وصحتي', 'Behaviour & health'), Icons.monitor_heart_rounded, AppScreen.wellbeing),
+      MenuEntry(L('شهاداتي', 'My certificates'), Icons.workspace_premium_rounded, AppScreen.certificates),
+      MenuEntry(L('نقلي المدرسي', 'My transport'), Icons.directions_bus_rounded, AppScreen.transport),
     ]),
   ],
-  // ولي الأمر: نفس الـ22 شاشة بتسميات الأبناء.
   Role.parent: [
-    MenuGroup(L('متابعة الأبناء', "Children's progress"), [
-      MenuEntry(
-        L('التقييمات', 'Evaluations'),
-        Icons.fact_check_rounded,
-        AppScreen.evaluations,
-      ),
-      MenuEntry(
-        L('دفتر الحصص', 'Lesson log'),
-        Icons.menu_book_rounded,
-        AppScreen.classLog,
-      ),
-      MenuEntry(
-        L('موقعي من صفّي', 'How I compare'),
-        Icons.insights_rounded,
-        AppScreen.comparison,
-      ),
-      MenuEntry(
-        L('ملفات الشعبة', 'Class files'),
-        Icons.folder_rounded,
-        AppScreen.classFiles,
-      ),
-      MenuEntry(
-        L('المواعيد', 'Appointments'),
-        Icons.event_available_rounded,
-        AppScreen.appointments,
-      ),
-      MenuEntry(
-        L('الجدول الدراسي', 'Timetable'),
-        Icons.calendar_month_rounded,
-        AppScreen.schedule,
-      ),
-      MenuEntry(
-        L('حضور الأبناء', "Children's attendance"),
-        Icons.how_to_reg_rounded,
-        AppScreen.attendance,
-      ),
-      MenuEntry(
-        L('علامات الأبناء', "Children's grades"),
-        Icons.grade_rounded,
-        AppScreen.grades,
-      ),
-      MenuEntry(
-        L('العلامات النهائية', 'Final results'),
-        Icons.workspace_premium_rounded,
-        AppScreen.finals,
-      ),
-      MenuEntry(
-        L('واجبات الأبناء', "Children's homework"),
-        Icons.assignment_rounded,
-        AppScreen.assignments,
-      ),
-      MenuEntry(
-        L('اختبارات الأبناء', "Children's quizzes"),
-        Icons.quiz_rounded,
-        AppScreen.quizzes,
-      ),
-      MenuEntry(
-        L('جدول امتحانات الأبناء', "Children's exams"),
-        Icons.event_note_rounded,
-        AppScreen.exams,
-      ),
-      MenuEntry(
-        L('مصادر الأبناء', "Children's resources"),
-        Icons.menu_book_rounded,
-        AppScreen.resources,
-      ),
-      MenuEntry(
-        L('سلوك الأبناء', "Children's behaviour"),
-        Icons.gavel_rounded,
-        AppScreen.wellbeing,
-      ),
+    MenuGroup(L('يوم الأبناء', "Their day"), Icons.today_rounded, [
+      MenuEntry(L('الجدول الدراسي', 'Timetable'), Icons.calendar_month_rounded, AppScreen.schedule),
+      MenuEntry(L('حضور الأبناء', "Children's attendance"), Icons.how_to_reg_rounded, AppScreen.attendance),
+      MenuEntry(L('واجبات الأبناء', "Children's homework"), Icons.assignment_rounded, AppScreen.assignments),
+      MenuEntry(L('دفتر الحصص', 'Lesson log'), Icons.menu_book_rounded, AppScreen.classLog),
     ]),
-    MenuGroup(L('خدمات الأبناء', "Children's services"), [
-      MenuEntry(
-        L('مجتمع المدرسة', 'School community'),
-        Icons.groups_2_rounded,
-        AppScreen.community,
-      ),
-      MenuEntry(
-        L('معرض الصور', 'Photo gallery'),
-        Icons.photo_library_rounded,
-        AppScreen.gallery,
-      ),
-      MenuEntry(
-        L('رسوم الأبناء', "Children's fees"),
-        Icons.payments_rounded,
-        AppScreen.fees,
-      ),
-      MenuEntry(
-        L('صحة الأبناء', "Children's health"),
-        Icons.monitor_heart_rounded,
-        AppScreen.wellbeing,
-      ),
-      MenuEntry(
-        L('شهادات الأبناء', "Children's certificates"),
-        Icons.workspace_premium_rounded,
-        AppScreen.certificates,
-      ),
-      MenuEntry(
-        L('أنشطة الأبناء', "Children's activities"),
-        Icons.confirmation_number_rounded,
-        AppScreen.activities,
-      ),
-      MenuEntry(
-        L('استعارات الأبناء', "Children's loans"),
-        Icons.local_library_rounded,
-        AppScreen.library,
-      ),
-      MenuEntry(
-        L('نقل الأبناء', "Children's transport"),
-        Icons.directions_bus_rounded,
-        AppScreen.transport,
-      ),
-      MenuEntry(
-        L('المراسلات', 'Mail'),
-        Icons.mail_rounded,
-        AppScreen.mail,
-      ),
-      MenuEntry(
-        L('الإعلانات والرسائل', 'News & messages'),
-        Icons.campaign_rounded,
-        AppScreen.chat,
-      ),
-      MenuEntry(
-        L('تنبيهات الأبناء', "Children's alerts"),
-        Icons.warning_rounded,
-        AppScreen.alerts,
-      ),
-      MenuEntry(
-        L('الاستبيانات', 'Surveys'),
-        Icons.poll_rounded,
-        AppScreen.surveys,
-      ),
-      MenuEntry(
-        L('التقويم الدراسي', 'School calendar'),
-        Icons.event_rounded,
-        AppScreen.calendar,
-      ),
-      MenuEntry(
-        L('أمان الحساب', 'Account security'),
-        Icons.shield_rounded,
-        AppScreen.security,
-      ),
+    MenuGroup(L('العلامات والتقييم', 'Marks & assessment'), Icons.grade_rounded, [
+      MenuEntry(L('علامات الأبناء', "Children's grades"), Icons.grade_rounded, AppScreen.grades),
+      MenuEntry(L('العلامات النهائية', 'Final results'), Icons.workspace_premium_rounded, AppScreen.finals),
+      MenuEntry(L('موقعهم من صفّهم', 'How they compare'), Icons.insights_rounded, AppScreen.comparison),
+      MenuEntry(L('التقييمات', 'Evaluations'), Icons.fact_check_rounded, AppScreen.evaluations),
+      MenuEntry(L('اختبارات الأبناء', "Children's quizzes"), Icons.quiz_rounded, AppScreen.quizzes),
+      MenuEntry(L('جدول امتحانات الأبناء', "Children's exams"), Icons.event_note_rounded, AppScreen.exams),
+    ]),
+    MenuGroup(L('التواصل', 'Contact'), Icons.forum_rounded, [
+      MenuEntry(L('المراسلات', 'Mail'), Icons.mail_rounded, AppScreen.mail),
+      MenuEntry(L('الإعلانات والرسائل', 'News & messages'), Icons.campaign_rounded, AppScreen.chat),
+      MenuEntry(L('تنبيهات الأبناء', "Children's alerts"), Icons.warning_rounded, AppScreen.alerts),
+      MenuEntry(L('مجتمع المدرسة', 'School community'), Icons.groups_2_rounded, AppScreen.community),
+      MenuEntry(L('المواعيد', 'Appointments'), Icons.event_available_rounded, AppScreen.appointments),
+      MenuEntry(L('الاستبيانات', 'Surveys'), Icons.poll_rounded, AppScreen.surveys),
+    ]),
+    MenuGroup(L('حياة المدرسة', 'School life'), Icons.school_rounded, [
+      MenuEntry(L('مصادر الأبناء', "Children's resources"), Icons.menu_book_rounded, AppScreen.resources),
+      MenuEntry(L('ملفات الشعبة', 'Class files'), Icons.folder_rounded, AppScreen.classFiles),
+      MenuEntry(L('استعارات الأبناء', "Children's loans"), Icons.local_library_rounded, AppScreen.library),
+      MenuEntry(L('أنشطة الأبناء', "Children's activities"), Icons.confirmation_number_rounded, AppScreen.activities),
+      MenuEntry(L('معرض الصور', 'Photo gallery'), Icons.photo_library_rounded, AppScreen.gallery),
+      MenuEntry(L('التقويم الدراسي', 'School calendar'), Icons.event_rounded, AppScreen.calendar),
+    ]),
+    MenuGroup(L('شؤون الأبناء', "Their affairs"), Icons.badge_rounded, [
+      MenuEntry(L('رسوم الأبناء', "Children's fees"), Icons.payments_rounded, AppScreen.fees),
+      MenuEntry(L('السلوك والصحة', 'Behaviour & health'), Icons.monitor_heart_rounded, AppScreen.wellbeing),
+      MenuEntry(L('شهادات الأبناء', "Children's certificates"), Icons.workspace_premium_rounded, AppScreen.certificates),
+      MenuEntry(L('نقل الأبناء', "Children's transport"), Icons.directions_bus_rounded, AppScreen.transport),
     ]),
   ],
   Role.teacher: [
-    MenuGroup(L('المتابعة اليومية', 'Daily work'), [
-      MenuEntry(
-        L('دفتر الحصص', 'Lesson log'),
-        Icons.menu_book_rounded,
-        AppScreen.classLog,
-      ),
-      MenuEntry(
-        L('المواعيد', 'Appointments'),
-        Icons.event_available_rounded,
-        AppScreen.appointments,
-      ),
-      MenuEntry(
-        L('تسجيل الحضور', 'Take attendance'),
-        Icons.how_to_reg_rounded,
-        AppScreen.attendance,
-      ),
-      MenuEntry(
-        L('رصد العلامات', 'Enter grades'),
-        Icons.grade_rounded,
-        AppScreen.grades,
-      ),
-      MenuEntry(
-        L('الواجبات', 'Homework'),
-        Icons.assignment_rounded,
-        AppScreen.assignments,
-      ),
-      MenuEntry(
-        L('الاختبارات', 'Quizzes'),
-        Icons.quiz_rounded,
-        AppScreen.quizzes,
-      ),
-      MenuEntry(
-        L('جدول الامتحانات', 'Exam schedule'),
-        Icons.event_note_rounded,
-        AppScreen.exams,
-      ),
-      MenuEntry(
-        L('جدولي', 'My timetable'),
-        Icons.calendar_month_rounded,
-        AppScreen.schedule,
-      ),
-      MenuEntry(
-        L('طلابي', 'My students'),
-        Icons.groups_rounded,
-        AppScreen.people,
-      ),
+    MenuGroup(L('صفوفي اليوم', 'My classes today'), Icons.today_rounded, [
+      MenuEntry(L('جدولي', 'My timetable'), Icons.calendar_month_rounded, AppScreen.schedule),
+      MenuEntry(L('تسجيل الحضور', 'Take attendance'), Icons.how_to_reg_rounded, AppScreen.attendance),
+      MenuEntry(L('دفتر الحصص', 'Lesson log'), Icons.menu_book_rounded, AppScreen.classLog),
+      MenuEntry(L('طلابي', 'My students'), Icons.groups_rounded, AppScreen.people),
     ]),
-    MenuGroup(L('أكاديمي وتواصل', 'Academic & contact'), [
-      MenuEntry(
-        L('مجتمع المدرسة', 'School community'),
-        Icons.groups_2_rounded,
-        AppScreen.community,
-      ),
-      MenuEntry(
-        L('معرض الصور', 'Photo gallery'),
-        Icons.photo_library_rounded,
-        AppScreen.gallery,
-      ),
-      MenuEntry(
-        L('طلبات الطباعة', 'Print requests'),
-        Icons.print_rounded,
-        AppScreen.printRequests,
-      ),
-      MenuEntry(
-        L('خطة التقييم', 'Assessment plan'),
-        Icons.layers_rounded,
-        null,
-      ),
-      MenuEntry(
-        L('ترحيل علاماتي', 'Publish my grades'),
-        Icons.upload_rounded,
-        null,
-      ),
-      MenuEntry(
-        L('تقارير صفوفي', 'Class reports'),
-        Icons.analytics_rounded,
-        AppScreen.reports,
-      ),
-      MenuEntry(L('ملف أدائي', 'My appraisal'), Icons.how_to_reg_rounded, null),
-      MenuEntry(
-        L('المراسلات', 'Mail'),
-        Icons.mail_rounded,
-        AppScreen.mail,
-      ),
-      MenuEntry(
-        L('أمان الحساب', 'Account security'),
-        Icons.shield_rounded,
-        null,
-      ),
-      MenuEntry(
-        L('السلوك والصحة', 'Behaviour & health'),
-        Icons.monitor_heart_rounded,
-        AppScreen.wellbeing,
-      ),
-      MenuEntry(
-        L('المصادر التعليمية', 'Teaching resources'),
-        Icons.menu_book_rounded,
-        AppScreen.resources,
-      ),
-      MenuEntry(
-        L('الأنشطة', 'Activities'),
-        Icons.confirmation_number_rounded,
-        AppScreen.activities,
-      ),
-      MenuEntry(
-        L('الاستبيانات', 'Surveys'),
-        Icons.poll_rounded,
-        AppScreen.surveys,
-      ),
+    MenuGroup(L('التقييم والعلامات', 'Assessment & marks'), Icons.grade_rounded, [
+      MenuEntry(L('رصد العلامات', 'Enter grades'), Icons.grade_rounded, AppScreen.grades),
+      MenuEntry(L('الواجبات', 'Homework'), Icons.assignment_rounded, AppScreen.assignments),
+      MenuEntry(L('الاختبارات', 'Quizzes'), Icons.quiz_rounded, AppScreen.quizzes),
+      MenuEntry(L('جدول الامتحانات', 'Exam schedule'), Icons.event_note_rounded, AppScreen.exams),
+    ]),
+    MenuGroup(L('التواصل', 'Contact'), Icons.forum_rounded, [
+      MenuEntry(L('المراسلات', 'Mail'), Icons.mail_rounded, AppScreen.mail),
+      MenuEntry(L('مجتمع المدرسة', 'School community'), Icons.groups_2_rounded, AppScreen.community),
+      MenuEntry(L('المواعيد', 'Appointments'), Icons.event_available_rounded, AppScreen.appointments),
+      MenuEntry(L('الاستبيانات', 'Surveys'), Icons.poll_rounded, AppScreen.surveys),
+    ]),
+    MenuGroup(L('الموارد والأنشطة', 'Resources & activities'), Icons.menu_book_rounded, [
+      MenuEntry(L('المصادر التعليمية', 'Teaching resources'), Icons.menu_book_rounded, AppScreen.resources),
+      MenuEntry(L('الأنشطة', 'Activities'), Icons.confirmation_number_rounded, AppScreen.activities),
+      MenuEntry(L('معرض الصور', 'Photo gallery'), Icons.photo_library_rounded, AppScreen.gallery),
+      MenuEntry(L('طلبات الطباعة', 'Print requests'), Icons.print_rounded, AppScreen.printRequests),
+    ]),
+    MenuGroup(L('المتابعة', 'Follow-up'), Icons.analytics_rounded, [
+      MenuEntry(L('تقارير صفوفي', 'Class reports'), Icons.analytics_rounded, AppScreen.reports),
+      MenuEntry(L('السلوك والصحة', 'Behaviour & health'), Icons.monitor_heart_rounded, AppScreen.wellbeing),
     ]),
   ],
   Role.admin: [
-    MenuGroup(L('الإدارة الأكاديمية', 'Academic admin'), [
-      MenuEntry(
-        L('دفتر الحصص', 'Lesson log'),
-        Icons.menu_book_rounded,
-        AppScreen.classLog,
-      ),
-      MenuEntry(
-        L('المواعيد', 'Appointments'),
-        Icons.event_available_rounded,
-        AppScreen.appointments,
-      ),
-      MenuEntry(
-        L('الطلاب', 'Students'),
-        Icons.groups_rounded,
-        AppScreen.people,
-      ),
-      MenuEntry(
-        L('المعلمون', 'Teachers'),
-        Icons.school_rounded,
-        AppScreen.people,
-      ),
-      MenuEntry(
-        L('الصفوف والشُعب', 'Classes & sections'),
-        Icons.meeting_room_rounded,
-        AppScreen.classes,
-      ),
-      MenuEntry(
-        L('طلبات الالتحاق', 'Applications'),
-        Icons.person_add_rounded,
-        AppScreen.admissions,
-      ),
-      MenuEntry(
-        L('بناء الجدول', 'Timetable builder'),
-        Icons.edit_calendar_rounded,
-        AppScreen.schedule,
-      ),
-      MenuEntry(
-        L('ترفيع الطلاب', 'Promotion'),
-        Icons.trending_up_rounded,
-        null,
-      ),
-      MenuEntry(
-        L('جدول الامتحانات', 'Exam schedule'),
-        Icons.event_note_rounded,
-        AppScreen.exams,
-      ),
-      MenuEntry(
-        L('التسجيل الدراسي', 'Enrolment'),
-        Icons.how_to_reg_rounded,
-        AppScreen.enrollment,
-      ),
+    MenuGroup(L('الطلاب والشُعب', 'Students & sections'), Icons.groups_rounded, [
+      MenuEntry(L('الطلاب', 'Students'), Icons.groups_rounded, AppScreen.people),
+      MenuEntry(L('المعلمون', 'Teachers'), Icons.school_rounded, AppScreen.people),
+      MenuEntry(L('الصفوف والشُعب', 'Classes & sections'), Icons.meeting_room_rounded, AppScreen.classes),
     ]),
-    MenuGroup(L('المالية والتقارير', 'Finance & reports'), [
-      MenuEntry(
-        L('مجتمع المدرسة', 'School community'),
-        Icons.groups_2_rounded,
-        AppScreen.community,
-      ),
-      MenuEntry(
-        L('معرض الصور', 'Photo gallery'),
-        Icons.photo_library_rounded,
-        AppScreen.gallery,
-      ),
-      MenuEntry(
-        L('طلبات الطباعة', 'Print requests'),
-        Icons.print_rounded,
-        AppScreen.printRequests,
-      ),
-      MenuEntry(
-        L('المراسلات', 'Mail'),
-        Icons.mail_rounded,
-        AppScreen.mail,
-      ),
-      MenuEntry(
-        L('الرسوم المالية', 'Fees'),
-        Icons.payments_rounded,
-        AppScreen.fees,
-      ),
-      MenuEntry(
-        L('التقارير', 'Reports'),
-        Icons.analytics_rounded,
-        AppScreen.reports,
-      ),
-      MenuEntry(
-        L('التنبيهات', 'Alerts'),
-        Icons.warning_rounded,
-        AppScreen.alerts,
-      ),
-      MenuEntry(
-        L('التواصل والإعلانات', 'Communication'),
-        Icons.campaign_rounded,
-        AppScreen.chat,
-      ),
-      MenuEntry(
-        L('التقويم الدراسي', 'School calendar'),
-        Icons.event_rounded,
-        AppScreen.schedule,
-      ),
-      MenuEntry(
-        L('إعدادات المدرسة', 'School settings'),
-        Icons.settings_rounded,
-        null,
-      ),
+    MenuGroup(L('القبول والتسجيل', 'Admissions & enrolment'), Icons.person_add_rounded, [
+      MenuEntry(L('طلبات الالتحاق', 'Applications'), Icons.person_add_rounded, AppScreen.admissions),
+      MenuEntry(L('التسجيل الدراسي', 'Enrolment'), Icons.how_to_reg_rounded, AppScreen.enrollment),
+    ]),
+    MenuGroup(L('الجدول والامتحانات', 'Timetable & exams'), Icons.edit_calendar_rounded, [
+      MenuEntry(L('بناء الجدول', 'Timetable builder'), Icons.edit_calendar_rounded, AppScreen.schedule),
+      MenuEntry(L('جدول الامتحانات', 'Exam schedule'), Icons.event_note_rounded, AppScreen.exams),
+      MenuEntry(L('دفتر الحصص', 'Lesson log'), Icons.menu_book_rounded, AppScreen.classLog),
+      MenuEntry(L('المواعيد', 'Appointments'), Icons.event_available_rounded, AppScreen.appointments),
+    ]),
+    MenuGroup(L('المالية والتقارير', 'Finance & reports'), Icons.payments_rounded, [
+      MenuEntry(L('الرسوم المالية', 'Fees'), Icons.payments_rounded, AppScreen.fees),
+      MenuEntry(L('التقارير', 'Reports'), Icons.analytics_rounded, AppScreen.reports),
+      MenuEntry(L('التنبيهات', 'Alerts'), Icons.warning_rounded, AppScreen.alerts),
+    ]),
+    MenuGroup(L('التواصل', 'Contact'), Icons.forum_rounded, [
+      MenuEntry(L('المراسلات', 'Mail'), Icons.mail_rounded, AppScreen.mail),
+      MenuEntry(L('التواصل والإعلانات', 'Communication'), Icons.campaign_rounded, AppScreen.chat),
+      MenuEntry(L('مجتمع المدرسة', 'School community'), Icons.groups_2_rounded, AppScreen.community),
+      MenuEntry(L('معرض الصور', 'Photo gallery'), Icons.photo_library_rounded, AppScreen.gallery),
+      MenuEntry(L('طلبات الطباعة', 'Print requests'), Icons.print_rounded, AppScreen.printRequests),
     ]),
   ],
   Role.secretary: [
-    MenuGroup(L('شؤون الطلبة', 'Student affairs'), [
-      MenuEntry(
-        L('دفتر الحصص', 'Lesson log'),
-        Icons.menu_book_rounded,
-        AppScreen.classLog,
-      ),
-      MenuEntry(
-        L('المواعيد', 'Appointments'),
-        Icons.event_available_rounded,
-        AppScreen.appointments,
-      ),
-      MenuEntry(
-        L('طلبات الالتحاق', 'Applications'),
-        Icons.person_add_rounded,
-        AppScreen.admissions,
-      ),
-      MenuEntry(
-        L('التسجيل الدراسي', 'Enrolment'),
-        Icons.how_to_reg_rounded,
-        AppScreen.enrollment,
-      ),
-      MenuEntry(
-        L('الطلاب', 'Students'),
-        Icons.groups_rounded,
-        AppScreen.people,
-      ),
-      MenuEntry(
-        L('أولياء الأمور', 'Guardians'),
-        Icons.family_restroom_rounded,
-        AppScreen.people,
-      ),
-      MenuEntry(
-        L('الشهادات والوثائق', 'Certificates & documents'),
-        Icons.description_rounded,
-        AppScreen.certificates,
-      ),
-      MenuEntry(
-        L('النقل المدرسي', 'School transport'),
-        Icons.directions_bus_rounded,
-        null,
-      ),
+    MenuGroup(L('شؤون الطلبة', 'Student affairs'), Icons.groups_rounded, [
+      MenuEntry(L('الطلاب', 'Students'), Icons.groups_rounded, AppScreen.people),
+      MenuEntry(L('أولياء الأمور', 'Guardians'), Icons.family_restroom_rounded, AppScreen.people),
+      MenuEntry(L('طلبات الالتحاق', 'Applications'), Icons.person_add_rounded, AppScreen.admissions),
+      MenuEntry(L('التسجيل الدراسي', 'Enrolment'), Icons.how_to_reg_rounded, AppScreen.enrollment),
     ]),
-    MenuGroup(L('المالية والتواصل', 'Finance & contact'), [
-      MenuEntry(
-        L('مجتمع المدرسة', 'School community'),
-        Icons.groups_2_rounded,
-        AppScreen.community,
-      ),
-      MenuEntry(
-        L('معرض الصور', 'Photo gallery'),
-        Icons.photo_library_rounded,
-        AppScreen.gallery,
-      ),
-      MenuEntry(
-        L('طلبات الطباعة', 'Print requests'),
-        Icons.print_rounded,
-        AppScreen.printRequests,
-      ),
-      MenuEntry(
-        L('المراسلات', 'Mail'),
-        Icons.mail_rounded,
-        AppScreen.mail,
-      ),
-      MenuEntry(
-        L('الرسوم المالية', 'Fees'),
-        Icons.payments_rounded,
-        AppScreen.fees,
-      ),
-      MenuEntry(
-        L('التنبيهات', 'Alerts'),
-        Icons.warning_rounded,
-        AppScreen.alerts,
-      ),
+    MenuGroup(L('الوثائق', 'Documents'), Icons.description_rounded, [
+      MenuEntry(L('الشهادات والوثائق', 'Certificates & documents'), Icons.description_rounded, AppScreen.certificates),
+      MenuEntry(L('طلبات الطباعة', 'Print requests'), Icons.print_rounded, AppScreen.printRequests),
+    ]),
+    MenuGroup(L('المالية', 'Finance'), Icons.payments_rounded, [
+      MenuEntry(L('الرسوم المالية', 'Fees'), Icons.payments_rounded, AppScreen.fees),
+      MenuEntry(L('التقارير', 'Reports'), Icons.analytics_rounded, AppScreen.reports),
+    ]),
+    MenuGroup(L('التواصل', 'Contact'), Icons.forum_rounded, [
+      MenuEntry(L('المراسلات', 'Mail'), Icons.mail_rounded, AppScreen.mail),
       MenuEntry(L('الرسائل', 'Messages'), Icons.chat_rounded, AppScreen.chat),
-      MenuEntry(
-        L('التقارير', 'Reports'),
-        Icons.analytics_rounded,
-        AppScreen.reports,
-      ),
-      MenuEntry(
-        L('التقويم الدراسي', 'School calendar'),
-        Icons.event_rounded,
-        AppScreen.schedule,
-      ),
-      MenuEntry(
-        L('أمان الحساب', 'Account security'),
-        Icons.shield_rounded,
-        null,
-      ),
+      MenuEntry(L('التنبيهات', 'Alerts'), Icons.warning_rounded, AppScreen.alerts),
+      MenuEntry(L('مجتمع المدرسة', 'School community'), Icons.groups_2_rounded, AppScreen.community),
+      MenuEntry(L('معرض الصور', 'Photo gallery'), Icons.photo_library_rounded, AppScreen.gallery),
+    ]),
+    MenuGroup(L('اليوميات', 'Daily'), Icons.today_rounded, [
+      MenuEntry(L('دفتر الحصص', 'Lesson log'), Icons.menu_book_rounded, AppScreen.classLog),
+      MenuEntry(L('المواعيد', 'Appointments'), Icons.event_available_rounded, AppScreen.appointments),
+      MenuEntry(L('التقويم الدراسي', 'School calendar'), Icons.event_rounded, AppScreen.schedule),
+      MenuEntry(L('النقل المدرسي', 'School transport'), Icons.directions_bus_rounded, AppScreen.transport),
     ]),
   ],
 };
@@ -776,6 +352,10 @@ class ScreenMeta {
 }
 
 const screenMeta = <AppScreen, ScreenMeta>{
+  AppScreen.settings: ScreenMeta(
+    L('الإعدادات', 'Settings'),
+    L('الحساب والمظهر والأمان', 'Account, appearance and security'),
+  ),
   AppScreen.schedule: ScreenMeta(
     L('الجدول الدراسي', 'Timetable'),
     L('الأسبوع الحالي', 'This week'),

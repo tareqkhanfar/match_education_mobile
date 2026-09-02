@@ -1,25 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/strings.dart';
 import '../state/app_state.dart';
-import '../state/background_poll.dart';
-import '../state/notifications.dart';
 import '../state/screen_usage.dart';
-import '../state/server_settings.dart';
 import '../theme/nav.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
-import 'api_log_screen.dart';
-import 'change_password_screen.dart';
-import 'server_settings_sheet.dart';
 
-/// القائمة: بطاقة المستخدم، ثم بحث، ثم ما يُستعمل فعلاً، ثم بقية الأقسام.
+/// القائمة: بطاقة المستخدم، بحث، ما يُستعمل فعلاً، ثم أقسام مطويّة.
 ///
-/// ثمانية وعشرون مدخلاً في مجموعتين كانت لفّة طويلة بلا طريقة للوصول: من يعرف
-/// اسم الشاشة يظلّ يمرّرها بعينه. فصار في أعلى القائمة حقل بحث يصفّي فوراً،
-/// وتحته أكثر ست شاشات يفتحها هذا المستخدم — مبنية من استعماله لا من تثبيت
-/// يدوي، لأن أكثر الناس لا يثبّتون شيئاً أبداً.
+/// المشكلة لم تكن عدد الشاشات بل أنها كانت معروضة كلها دفعة واحدة في درجين
+/// كبيرين، فيقرأ المستخدم ستّاً وعشرين سطراً ليجد سطراً. الآن يرى خمسة رؤوس
+/// أقسام في شاشة واحدة بلا تمرير — خريطةً كاملةً للتطبيق — ولا يفتح إلا
+/// القسم الذي يريد. القسم الذي يفتحه يبقى مفتوحاً في المرّات القادمة.
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key, required this.onNavigate});
 
@@ -30,15 +25,29 @@ class MenuScreen extends StatefulWidget {
 }
 
 class _MenuScreenState extends State<MenuScreen> {
+  static const _openKey = 'menu_open_groups';
+
   final TextEditingController _search = TextEditingController();
   String _query = '';
   ScreenUsage? _usage;
+
+  /// عناوين الأقسام المفتوحة — محفوظة بالعنوان لا بالترتيب، فإعادة ترتيب
+  /// القوائم لاحقاً لا تفتح للمستخدم قسماً لم يفتحه.
+  Set<String> _open = {};
+  bool _restored = false;
 
   @override
   void initState() {
     super.initState();
     ScreenUsage.load().then((u) {
       if (mounted) setState(() => _usage = u);
+    });
+    SharedPreferences.getInstance().then((p) {
+      if (!mounted) return;
+      setState(() {
+        _open = (p.getStringList(_openKey) ?? const <String>[]).toSet();
+        _restored = true;
+      });
     });
   }
 
@@ -48,9 +57,17 @@ class _MenuScreenState extends State<MenuScreen> {
     super.dispose();
   }
 
-  void _open(AppScreen? screen) {
+  void _open_(AppScreen? screen) {
     if (screen != null) _usage?.record(screen);
     widget.onNavigate(screen);
+  }
+
+  Future<void> _toggle(String title) async {
+    setState(() {
+      if (!_open.remove(title)) _open.add(title);
+    });
+    final p = await SharedPreferences.getInstance();
+    await p.setStringList(_openKey, _open.toList());
   }
 
   @override
@@ -67,13 +84,9 @@ class _MenuScreenState extends State<MenuScreen> {
         : [
             for (final g in groups)
               for (final e in g.items)
-                if (e.label.of(context).contains(needle) ||
-                    g.title.of(context).contains(needle))
-                  e,
+                if (_hit(context, e, g, needle)) (g, e),
           ];
 
-    // أكثر ما يفتحه، مُسقطاً عليه ما يسمح به دوره — فقد يتغيّر الدور والعدّادات
-    // محفوظة على الجهاز.
     final all = <AppScreen, MenuEntry>{
       for (final g in groups)
         for (final e in g.items)
@@ -83,6 +96,12 @@ class _MenuScreenState extends State<MenuScreen> {
         .map((sc) => all[sc])
         .whereType<MenuEntry>()
         .toList();
+
+    // قبل أن تُقرأ التفضيلات نفتح القسم الأول فقط: البدء بكل شيء مطويّ يجعل
+    // الشاشة تبدو فارغة، والبدء بكل شيء مفتوح يعيد المشكلة نفسها.
+    final openTitles = _restored
+        ? _open
+        : (groups.isEmpty ? <String>{} : {groups.first.title.of(context)});
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
@@ -122,8 +141,10 @@ class _MenuScreenState extends State<MenuScreen> {
                   ],
                 ),
               ),
+              // الإعدادات بدل الخروج: الخروج صار داخلها، وهو فعل نادر لا
+              // يستحقّ زرّاً دائماً بجانب الاسم يُضغط بالخطأ.
               GestureDetector(
-                onTap: () => _confirmSignOut(context, app),
+                onTap: () => _open_(AppScreen.settings),
                 child: Container(
                   width: 38,
                   height: 38,
@@ -132,7 +153,11 @@ class _MenuScreenState extends State<MenuScreen> {
                     borderRadius: BorderRadius.circular(13),
                     border: Border.all(color: c.border),
                   ),
-                  child: Icon(Icons.logout_rounded, size: 19, color: c.danger),
+                  child: Icon(
+                    Icons.settings_rounded,
+                    size: 19,
+                    color: c.muted,
+                  ),
                 ),
               ),
             ],
@@ -140,7 +165,6 @@ class _MenuScreenState extends State<MenuScreen> {
         ),
         const SizedBox(height: 14),
 
-        // البحث أولاً: من يعرف اسم الشاشة لا ينبغي أن يمرّرها بعينه.
         TextField(
           controller: _search,
           onChanged: (v) => setState(() => _query = v),
@@ -189,12 +213,15 @@ class _MenuScreenState extends State<MenuScreen> {
               ),
             )
           else
-            for (final item in matches)
+            // نتيجة البحث تحمل اسم قسمها: نتيجتان بالاسم نفسه في قسمين
+            // مختلفين لا يفرّق بينهما شيء آخر.
+            for (final (group, item) in matches)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: _MenuRow(
                   entry: item,
-                  onTap: () => _open(item.screen),
+                  caption: group.title.of(context),
+                  onTap: () => _open_(item.screen),
                 ),
               ),
         ] else ...[
@@ -205,81 +232,168 @@ class _MenuScreenState extends State<MenuScreen> {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: _MenuRow(
                   entry: item,
-                  onTap: () => _open(item.screen),
+                  onTap: () => _open_(item.screen),
                   highlight: true,
                 ),
               ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 18),
           ],
-        for (final group in groups) ...[
-          Padding(
-            padding: const EdgeInsets.only(right: 2, bottom: 9),
-            child: Text(
-              group.title.of(context),
-              style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.04,
-                color: c.muted,
+          _SectionLabel(text: s.menuAllSections),
+          for (final group in groups)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 9),
+              child: _GroupTile(
+                group: group,
+                expanded: openTitles.contains(group.title.of(context)),
+                onToggle: () => _toggle(group.title.of(context)),
+                onOpen: _open_,
               ),
             ),
-          ),
-          // صفوف لا بلاطات: البلاطة تعرض ستّ مداخل في الشاشة، والصف يعرض
-          // أحد عشر — وحين تكون المداخل ثمانية وعشرين فهذا فرق بين لفّتين
-          // وأربع.
-          for (final item in group.items)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: _MenuRow(entry: item, onTap: () => _open(item.screen)),
-            ),
-          const SizedBox(height: 16),
         ],
-        ],
-        _SettingsCard(app: app),
       ],
     );
   }
 
-  Future<void> _confirmSignOut(BuildContext context, AppState app) async {
-    final s = Strings.of(context);
+  /// البحث يشمل الاسمين العربي والإنجليزي واسم القسم: من يكتب "grades" أو
+  /// "علامات" أو "التقييم" ينبغي أن يصل إلى الشاشة نفسها.
+  bool _hit(BuildContext context, MenuEntry e, MenuGroup g, String needle) {
+    final n = needle.toLowerCase();
+    return e.label.ar.toLowerCase().contains(n) ||
+        e.label.en.toLowerCase().contains(n) ||
+        g.title.ar.toLowerCase().contains(n) ||
+        g.title.en.toLowerCase().contains(n);
+  }
+}
+
+/// رأس قسم قابل للطيّ، ومحتواه.
+class _GroupTile extends StatelessWidget {
+  const _GroupTile({
+    required this.group,
+    required this.expanded,
+    required this.onToggle,
+    required this.onOpen,
+  });
+
+  final MenuGroup group;
+  final bool expanded;
+  final VoidCallback onToggle;
+  final ValueChanged<AppScreen?> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
     final c = context.c;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: c.card,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text(
-          s.signOut,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            color: c.fg,
-          ),
-        ),
-        content: Text(
-          s.signOutQuestion,
-          style: TextStyle(fontSize: 13.5, color: c.muted),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(s.cancel, style: TextStyle(color: c.muted)),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(
-              s.exit,
-              style: TextStyle(color: c.danger, fontWeight: FontWeight.w800),
+    final s = Strings.of(context);
+    return AppCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onToggle,
+              borderRadius: BorderRadius.circular(16),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(13, 13, 13, 13),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: c.primary.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+                      child: Icon(group.icon, size: 19, color: c.primary),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            group.title.of(context),
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w800,
+                              color: c.fg,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            s.menuItemCount(group.items.length),
+                            style: TextStyle(fontSize: 11.5, color: c.muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                    AnimatedRotation(
+                      turns: expanded ? 0.25 : 0,
+                      duration: const Duration(milliseconds: 160),
+                      child: Icon(
+                        Icons.expand_more_rounded,
+                        size: 22,
+                        color: c.muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
+          ),
+          AnimatedCrossFade(
+            firstChild: const SizedBox(width: double.infinity, height: 0),
+            secondChild: Column(
+              children: [
+                Divider(height: 1, thickness: 1, color: c.border),
+                for (final e in group.items)
+                  Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: () => onOpen(e.screen),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(15, 12, 13, 12),
+                        child: Row(
+                          children: [
+                            Icon(e.icon, size: 19, color: c.muted),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                e.label.of(context),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: c.fg,
+                                ),
+                              ),
+                            ),
+                            Icon(
+                              Icons.chevron_left_rounded,
+                              size: 19,
+                              color: c.muted,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            crossFadeState: expanded
+                ? CrossFadeState.showSecond
+                : CrossFadeState.showFirst,
+            duration: const Duration(milliseconds: 170),
+            sizeCurve: Curves.easeOutCubic,
           ),
         ],
       ),
     );
-    if (confirmed == true) await app.signOut();
   }
 }
 
-/// عنوان قسم صغير.
 class _SectionLabel extends StatelessWidget {
   const _SectionLabel({required this.text});
 
@@ -309,6 +423,7 @@ class _MenuRow extends StatelessWidget {
     required this.entry,
     required this.onTap,
     this.highlight = false,
+    this.caption,
   });
 
   final MenuEntry entry;
@@ -316,6 +431,9 @@ class _MenuRow extends StatelessWidget {
 
   /// المستخدمة كثيراً تُميَّز بلون خفيف، لتُرى قبل أن تُقرأ.
   final bool highlight;
+
+  /// اسم القسم — يُعرض في نتائج البحث فقط.
+  final String? caption;
 
   @override
   Widget build(BuildContext context) {
@@ -339,25 +457,39 @@ class _MenuRow extends StatelessWidget {
               Container(
                 width: 34,
                 height: 34,
+                alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: highlight
-                      ? c.primary.withValues(alpha: 0.13)
-                      : c.bg,
+                  color: highlight ? c.primary.withValues(alpha: 0.13) : c.bg,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(entry.icon, size: 18, color: c.primary),
               ),
               const SizedBox(width: 11),
               Expanded(
-                child: Text(
-                  entry.label.of(context),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
-                    color: c.fg,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      entry.label.of(context),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
+                        color: c.fg,
+                      ),
+                    ),
+                    if (caption != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        caption!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 11, color: c.muted),
+                      ),
+                    ],
+                  ],
                 ),
               ),
               Icon(Icons.chevron_left_rounded, size: 20, color: c.muted),
@@ -365,312 +497,6 @@ class _MenuRow extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// App settings. Only the theme is a real switch today; the rest need device
-/// capabilities (push tokens, biometrics, an offline store) that are not part
-/// of this build, so they answer with the prototype's "next phase" message
-/// rather than flipping a switch that does nothing.
-class _SettingsCard extends StatefulWidget {
-  const _SettingsCard({required this.app});
-
-  final AppState app;
-
-  @override
-  State<_SettingsCard> createState() => _SettingsCardState();
-}
-
-class _SettingsCardState extends State<_SettingsCard> {
-  bool _notifs = false;
-
-  @override
-  void initState() {
-    super.initState();
-    Notifications.enabled().then((v) {
-      if (mounted) setState(() => _notifs = v);
-    });
-  }
-
-  /// طلب الإذن من النظام. الرفض ليس خطأً — يُقال للمستخدم أين يغيّره.
-  Future<void> _toggleNotifications(bool wanted) async {
-    if (!wanted) {
-      if (!mounted) return;
-      showAppToast(context, Strings.of(context).pushOffHint);
-      return;
-    }
-    final granted = await Notifications.requestPermission();
-    if (!mounted) return;
-    setState(() => _notifs = granted);
-    if (granted) {
-      await BackgroundPoll.start();
-      if (mounted) showAppToast(context, Strings.of(context).pushOn);
-    } else {
-      showAppToast(context, Strings.of(context).pushDenied);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final app = widget.app;
-    final s = Strings.of(context);
-    final c = context.c;
-    return AppCard(
-      radius: 19,
-      padding: const EdgeInsets.all(15),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            s.settings,
-            style: TextStyle(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w800,
-              color: c.fg,
-            ),
-          ),
-          const SizedBox(height: 13),
-          _SettingRow(
-            icon: Icons.dark_mode_rounded,
-            label: s.darkMode,
-            sub: s.appearance,
-            value: app.themeMode == ThemeMode.dark,
-            onChanged: (_) => app.toggleTheme(),
-          ),
-          const SizedBox(height: 13),
-          _SettingRow(
-            icon: Icons.notifications_rounded,
-            label: s.pushNotifications,
-            sub: s.pushSubtitle,
-            value: _notifs,
-            onChanged: (v) => _toggleNotifications(v),
-          ),
-          const SizedBox(height: 13),
-          _SettingRow(
-            icon: Icons.fingerprint_rounded,
-            label: s.biometricLogin,
-            sub: s.biometricSubtitle,
-            value: false,
-            onChanged: (_) => showAppToast(context, kNextPhaseMessage),
-          ),
-          const SizedBox(height: 13),
-          _SettingRow(
-            icon: Icons.cloud_off_rounded,
-            label: s.offlineMode,
-            sub: s.offlineSubtitle,
-            value: false,
-            onChanged: (_) => showAppToast(context, kNextPhaseMessage),
-          ),
-          const SizedBox(height: 13),
-          // مبدّل اللغة: الاتجاه ينقلب تلقائياً مع اللغة.
-          Row(
-            children: [
-              Icon(Icons.language_rounded, size: 20, color: c.muted),
-              const SizedBox(width: 11),
-              Expanded(
-                child: Text(
-                  s.language2,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: c.fg,
-                  ),
-                ),
-              ),
-              for (final (lang, label) in const [
-                (AppLanguage.ar, 'عربي'),
-                (AppLanguage.en, 'EN'),
-              ]) ...[
-                GestureDetector(
-                  onTap: () => app.setLanguage(lang),
-                  child: Container(
-                    margin: const EdgeInsets.only(left: 7),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 13,
-                      vertical: 7,
-                    ),
-                    decoration: BoxDecoration(
-                      color: app.language == lang ? c.primary : c.secondary,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Text(
-                      label,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: app.language == lang ? Colors.white : c.muted,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: 13),
-          GestureDetector(
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const ChangePasswordScreen()),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.lock_rounded, size: 20, color: c.muted),
-                const SizedBox(width: 11),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        s.changePassword,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: c.fg,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        s.changePasswordHint,
-                        style: TextStyle(fontSize: 11, color: c.muted),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(Icons.chevron_left_rounded, size: 19, color: c.muted),
-              ],
-            ),
-          ),
-          const SizedBox(height: 13),
-          Divider(height: 1, color: c.border),
-          const SizedBox(height: 13),
-          // Diagnostics, reachable once signed in as well as from the login
-          // screen — support usually needs it after someone is already in.
-          GestureDetector(
-            onTap: () => Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => const ApiLogScreen())),
-            child: Row(
-              children: [
-                Icon(Icons.receipt_long_rounded, size: 20, color: c.muted),
-                const SizedBox(width: 11),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        s.apiLog,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: c.fg,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        s.serverLog,
-                        style: TextStyle(fontSize: 11, color: c.muted),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(Icons.chevron_left_rounded, size: 19, color: c.muted),
-              ],
-            ),
-          ),
-          const SizedBox(height: 13),
-          GestureDetector(
-            onTap: () =>
-                showAppSheet<void>(context, child: const ServerSettingsSheet()),
-            child: Row(
-              children: [
-                Icon(Icons.dns_rounded, size: 20, color: c.muted),
-                const SizedBox(width: 11),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        s.serverSettings,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: c.fg,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Directionality(
-                        textDirection: TextDirection.ltr,
-                        child: Text(
-                          Uri.tryParse(
-                                context.watch<ServerSettings>().baseUrl,
-                              )?.host ??
-                              '',
-                          style: TextStyle(fontSize: 11, color: c.muted),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(Icons.chevron_left_rounded, size: 19, color: c.muted),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SettingRow extends StatelessWidget {
-  const _SettingRow({
-    required this.icon,
-    required this.label,
-    required this.sub,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final IconData icon;
-  final String label;
-  final String sub;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.c;
-    return Row(
-      children: [
-        Icon(icon, size: 20, color: c.muted),
-        const SizedBox(width: 11),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: c.fg,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(sub, style: TextStyle(fontSize: 11, color: c.muted)),
-            ],
-          ),
-        ),
-        Switch(
-          value: value,
-          onChanged: onChanged,
-          activeTrackColor: c.success,
-          inactiveTrackColor: c.secondary,
-        ),
-      ],
     );
   }
 }
