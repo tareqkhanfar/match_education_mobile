@@ -150,6 +150,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       _session = await api.login(email, password);
       final prefs = await SharedPreferences.getInstance();
       await _restoreActiveChild(prefs);
+      // وليّ أمر لأكثر من ابن يُسأل عمّن يريد بدل أن يُفتح له الأول صامتاً:
+      // من يقرأ علامات ابن وهو يظنّها لآخر لا شيء في الشاشة يصحّح له ظنّه.
+      // الابن الواحد لا سؤال فيه، فيُفتح مباشرة.
+      if (role == Role.parent && children.length > 1) _activeChild = null;
       // تسجيل الجهاز بعد الدخول لا قبله: التسجيل يربط الرمز بالحساب،
       // ويحتاج جلسة قائمة.
       unawaited(Push.init(api));
@@ -195,6 +199,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final s = _session;
     if (s == null || !s.mustChangePassword) return;
     _session = s.withoutPasswordChange();
+    notifyListeners();
+  }
+
+  /// العودة إلى شاشة اختيار الابن من داخل التطبيق.
+  Future<void> clearActiveChild() async {
+    _activeChild = null;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_activeChildKey);
     notifyListeners();
   }
 

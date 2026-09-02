@@ -53,15 +53,38 @@ class SessionScope {
 }
 
 class ChildRef {
-  ChildRef({required this.id, required this.name});
+  ChildRef({
+    required this.id,
+    required this.name,
+    this.image,
+    this.number,
+    this.className,
+  });
 
   factory ChildRef.fromJson(Map<String, dynamic> json) => ChildRef(
     id: json['id'] as String? ?? '',
     name: json['name'] as String? ?? '',
+    image: json['image'] as String?,
+    number: json['number'] as String?,
+    className: json['class_name'] as String?,
   );
 
   final String id;
   final String name;
+
+  /// مسار الصورة على الخادم، أو null — وأكثر الطلاب بلا صورة، فالبديل
+  /// الحرفان الأولان من الاسم لا مربّع فارغ.
+  final String? image;
+
+  /// الرقم المدرسي، إن سُجّل.
+  final String? number;
+
+  /// اسم الشعبة الفعّالة.
+  final String? className;
+
+  /// الحرفان اللذان يمثّلان الاسم حين لا صورة — بالدالة نفسها التي
+  /// تستعملها الجلسة، فلا يختلف شكل الحرفين بين شاشة وأخرى.
+  String get initials => monogram(name);
 }
 
 class Session {

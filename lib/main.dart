@@ -10,7 +10,9 @@ import 'api/client.dart';
 import 'api/logger.dart';
 import 'config.dart';
 import 'l10n/strings.dart';
+import 'models/models.dart';
 import 'screens/change_password_screen.dart';
+import 'screens/child_picker_screen.dart';
 import 'screens/lock_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/shell.dart';
@@ -161,6 +163,13 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
     // القفل يحجب الواجهة ولا يُنهي الجلسة: صاحب الهاتف يفتح ببصمته ويجد
     // نفسه حيث كان.
     if (_lock.locked) return const LockScreen();
+    // وليّ أمر لم يختر ابناً بعد: لا شاشة في التطبيق تعني شيئاً قبل أن
+    // نعرف عمّن تتحدّث. الابن الواحد يُختار تلقائياً فلا تظهر هذه الشاشة.
+    if (app.role == Role.parent &&
+        app.activeChild == null &&
+        app.children.length > 1) {
+      return const ChildPickerScreen();
+    }
     return const AppShell();
   }
 }

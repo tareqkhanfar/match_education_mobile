@@ -22,6 +22,7 @@ import 'fees_screen.dart';
 import 'grades_screen.dart';
 import 'home_screen.dart';
 import 'calendar_screen.dart';
+import 'child_picker_screen.dart';
 import 'finals_screen.dart';
 import 'library_screen.dart';
 import 'security_screen.dart';
@@ -145,6 +146,9 @@ class _AppShellState extends State<AppShell> {
                 notifCount: _notifCount,
                 onBack: _pop,
                 onNotifications: _openNotifications,
+                onSwitchChild: (role == Role.parent && app.children.length > 1)
+                    ? _switchChild
+                    : null,
               ),
               // الشاشات تبقى حيّة بين التنقّلات: التبديل فوري ولا يُعاد
               // تحميل الشبكة في كل ضغطة تبويب. المفتاح يحمل الابن المختار
@@ -185,6 +189,21 @@ class _AppShellState extends State<AppShell> {
       session.academicYear,
       session.academicTerm,
     ].whereType<String>().where((v) => v.isNotEmpty).join(' · ');
+  }
+
+  /// شاشة اختيار الابن من داخل التطبيق.
+  ///
+  /// تُفتح فوق الغلاف لا محلّه، فالرجوع منها دون اختيار يُبقي وليّ الأمر
+  /// حيث كان بدل أن يجد نفسه خارج التطبيق.
+  Future<void> _switchChild() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ChildPickerScreen(
+          showClose: true,
+          onPicked: () => Navigator.of(context).maybePop(),
+        ),
+      ),
+    );
   }
 
   Future<void> _openNotifications() async {
@@ -298,6 +317,7 @@ class _Header extends StatelessWidget {
     required this.notifCount,
     required this.onBack,
     required this.onNotifications,
+    this.onSwitchChild,
   });
 
   final String title;
@@ -308,6 +328,9 @@ class _Header extends StatelessWidget {
   final int notifCount;
   final VoidCallback onBack;
   final VoidCallback onNotifications;
+
+  /// لوليّ الأمر وحده: العودة إلى شاشة اختيار الابن. `null` لبقية الأدوار.
+  final VoidCallback? onSwitchChild;
 
   @override
   Widget build(BuildContext context) {
@@ -355,6 +378,13 @@ class _Header extends StatelessWidget {
               ],
             ),
           ),
+          if (onSwitchChild != null) ...[
+            const SizedBox(width: 8),
+            _IconButtonBox(
+              icon: Icons.switch_account_rounded,
+              onTap: onSwitchChild!,
+            ),
+          ],
           const SizedBox(width: 8),
           Stack(
             clipBehavior: Clip.none,

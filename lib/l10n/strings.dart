@@ -137,6 +137,21 @@ class Strings {
   String get menuCollapseAll => _('طيّ الكل', 'Collapse all');
   String menuItemCount(int n) => _('$n صفحة', '$n page${n == 1 ? '' : 's'}');
 
+  // ------------------------------------------------ اختيار الابن
+  String get chooseChild => _('اختر الابن', 'Choose a child');
+  String get chooseChildHint => _(
+    'اضغط على الاسم لفتح ملفه',
+    'Tap a name to open their file',
+  );
+  String get switchChild => _('تبديل الابن', 'Switch child');
+  String get noChildrenLinked => _(
+    'لا يوجد أبناء مرتبطون بحسابك',
+    'No children are linked to your account',
+  );
+  String get noChildrenHint => _(
+    'راجع إدارة المدرسة لربط أبنائك بحسابك',
+    'Ask the school office to link your children',
+  );
   // ------------------------------------------------------ الرئيسية
   String get goodMorning => _('صباح الخير', 'Good morning');
   String get goodAfternoon => _('طاب يومك', 'Good afternoon');
