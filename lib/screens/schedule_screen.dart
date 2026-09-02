@@ -8,6 +8,7 @@ import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import 'home_screen.dart' show lessonStatus;
+import 'lesson_plan_sheet.dart';
 
 /// The week's timetable: a row of day chips, then that day's lessons as cards
 /// with a tinted time chip — the prototype's `isSchedule` branch.
@@ -202,7 +203,7 @@ class _SlotCard extends StatelessWidget {
     final status = lessonStatus(slot, Strings.of(context));
     final (bg, fg) = c.tone(status.tone);
 
-    return AppCard(
+    final card = AppCard(
       radius: 18,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       borderColor: status.tone == Tone.primary ? fg : null,
@@ -269,9 +270,44 @@ class _SlotCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Pill(status.label, tone: status.tone),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Pill(status.label, tone: status.tone),
+              // علامة صامتة: الحصة التي لها تحضير منشور تُفتح، وغيرها لا
+              // يُغري المستخدم بضغطة لا تُفضي إلى شيء.
+              if (slot.hasPlan) ...[
+                const SizedBox(height: 6),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (slot.hasHomework) ...[
+                      Icon(
+                        Icons.assignment_rounded,
+                        size: 13,
+                        color: c.warm,
+                      ),
+                      const SizedBox(width: 4),
+                    ],
+                    Icon(Icons.menu_book_rounded, size: 13, color: c.primary),
+                  ],
+                ),
+              ],
+            ],
+          ),
         ],
       ),
+    );
+
+    if (!slot.hasPlan) return card;
+    return InkWell(
+      onTap: () => showAppSheet<void>(
+        context,
+        child: LessonPlanSheet(slot: slot),
+      ),
+      borderRadius: BorderRadius.circular(18),
+      child: card,
     );
   }
 

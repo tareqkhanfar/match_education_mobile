@@ -161,6 +161,41 @@ class Strings {
   String get noMoreLessons => _('انتهت حصص اليوم', 'No more lessons today');
   String get dayFree => _('لا حصص اليوم', 'Nothing scheduled today');
   String get quickLinks => _('وصول سريع', 'Quick links');
+
+  // ------------------------------------------------ تحضير الحصة
+  String get lessonPlan => _('تحضير الحصة', 'Lesson plan');
+  String get lessonObjectives => _('أهداف الحصة', 'Objectives');
+  String get lessonContent => _('ما جرى في الحصة', 'What we covered');
+  String get lessonHomework => _('الواجب', 'Homework');
+  String get lessonResources => _('مصادر', 'Resources');
+  String get noLessonPlan => _('لا يوجد تحضير لهذه الحصة', 'No plan for this lesson');
+  String get noLessonPlanHint => _(
+    'يظهر هنا ما يكتبه المعلّم بعد اعتماده',
+    'It appears here once the teacher publishes it',
+  );
+  String get planLabel => _('تحضير', 'Plan');
+
+  // ------------------------------------------------ الملف الشخصي
+  String get myProfile => _('ملفي الشخصي', 'My profile');
+  String get profileHint => _('بياناتك وحسابك', 'Your details and account');
+  String get personalDetails => _('البيانات الشخصية', 'Personal details');
+  String get fieldEmail => _('البريد', 'Email');
+  String get fieldPhone => _('الهاتف', 'Phone');
+  String get fieldBirthDate => _('تاريخ الميلاد', 'Date of birth');
+  String get fieldGender => _('الجنس', 'Gender');
+  String get fieldBloodGroup => _('فصيلة الدم', 'Blood group');
+  String get fieldProgram => _('الصف', 'Grade');
+  String get fieldBatch => _('الشعبة', 'Section');
+  String get fieldAcademicYear => _('العام الدراسي', 'Academic year');
+  String get fieldDepartment => _('القسم', 'Department');
+  String get fieldGroupsCount => _('عدد الشُعب', 'Sections');
+  String get fieldOccupation => _('المهنة', 'Occupation');
+  String get fieldChildren => _('عدد الأبناء', 'Children');
+  String get fieldNumber => _('الرقم', 'ID');
+  String get studentDetails => _('بيانات الطالب', 'Student details');
+  String get teacherDetails => _('بيانات المعلم', 'Teacher details');
+  String get guardianDetails => _('بيانات ولي الأمر', 'Guardian details');
+  String get lastLogin => _('آخر دخول', 'Last sign-in');
   String get needsAttention => _('يحتاج انتباهك', 'Needs your attention');
   String get fullTimetable => _('الجدول الكامل', 'Full timetable');
   String get announcements => _('الإعلانات', 'Announcements');

@@ -1303,6 +1303,23 @@ class Api {
   Future<void> unregisterDevice({required String token}) =>
       client.post<dynamic>('notifications.unregister_device', {'token': token});
 
+  /// تحضير حصة بعينها — ما أعدّه المعلّم وما جرى فيها.
+  ///
+  /// الطالب وولي الأمر يريان المنشور فقط؛ الخادم يحجب غير المنشور من تلقاء
+  /// نفسه، فالتحضير الجاري إعداده يوم الأربعاء لحصة الأحد ليس إعلاناً.
+  Future<Map<String, dynamic>> lessonPlan(String courseSchedule) =>
+      client.get<Map<String, dynamic>>('lesson_plans.get_lesson_plan', {
+        'course_schedule': courseSchedule,
+      });
+
+  /// ملف المستخدم الحالي — بياناته وما يرتبط به بحسب دوره.
+  Future<Map<String, dynamic>> myProfile() =>
+      client.get<Map<String, dynamic>>('settings.my_profile');
+
+  /// تحديث ما يُسمح للمستخدم بتغييره من بياناته.
+  Future<void> saveMyProfile(Map<String, dynamic> payload) =>
+      client.post<dynamic>('settings.save_my_profile', {'payload': payload});
+
   // ------------------------------------------------------------- quizzes
 
   Future<List<QuizRow>> listQuizzes({String? student, String? status}) async {

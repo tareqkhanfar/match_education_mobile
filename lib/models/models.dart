@@ -172,6 +172,9 @@ class ScheduleSlot {
     this.title,
     this.className,
     this.cancelled = false,
+    this.hasPlan = false,
+    this.hasHomework = false,
+    this.planTitle,
   });
 
   factory ScheduleSlot.fromJson(Map<String, dynamic> json) => ScheduleSlot(
@@ -184,6 +187,9 @@ class ScheduleSlot {
     title: json['title'] as String?,
     className: json['class_name'] as String?,
     cancelled: json['cancelled'] == true,
+    hasPlan: json['has_plan'] == true,
+    hasHomework: json['has_homework'] == true,
+    planTitle: json['plan_title'] as String?,
   );
 
   final String id;
@@ -195,6 +201,15 @@ class ScheduleSlot {
   final String? title;
   final String? className;
   final bool cancelled;
+
+  /// للحصة تحضير منشور يمكن للطالب فتحه.
+  final bool hasPlan;
+
+  /// التحضير يتضمّن واجباً.
+  final bool hasHomework;
+
+  /// عنوان التحضير، يُعرض تحت اسم المادة.
+  final String? planTitle;
 
   /// `HH:MM` for display — the backend sends `HH:MM:SS`.
   String get start =>

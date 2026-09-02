@@ -43,6 +43,7 @@ enum AppScreen {
   community,
   gallery,
   printRequests,
+  profile,
   settings,
   menu,
 }
@@ -352,6 +353,10 @@ class ScreenMeta {
 }
 
 const screenMeta = <AppScreen, ScreenMeta>{
+  AppScreen.profile: ScreenMeta(
+    L('ملفي الشخصي', 'My profile'),
+    L('بياناتك وحسابك', 'Your details and account'),
+  ),
   AppScreen.settings: ScreenMeta(
     L('الإعدادات', 'Settings'),
     L('الحساب والمظهر والأمان', 'Account, appearance and security'),

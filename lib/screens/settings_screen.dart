@@ -129,6 +129,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           title: s.settingsAccount,
           children: [
             _Tap(
+              icon: Icons.person_rounded,
+              label: s.myProfile,
+              sub: s.profileHint,
+              onTap: () => widget.onOpen?.call(AppScreen.profile),
+            ),
+            _Tap(
               icon: Icons.lock_reset_rounded,
               label: s.changePassword,
               sub: s.changePasswordHint,
