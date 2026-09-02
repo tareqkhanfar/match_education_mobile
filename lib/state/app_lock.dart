@@ -21,12 +21,20 @@ class AppLock extends ChangeNotifier {
   bool _unlocked = false;
   bool _available = false;
   bool _ready = false;
+  bool _hasHardware = false;
 
   /// هل فعّل المستخدم القفل؟
   bool get enabled => _enabled;
 
   /// هل يدعم الجهاز البصمة أصلاً وسُجّلت عليه؟
   bool get available => _available;
+
+  /// هل المستشعر موجود لكن لم تُسجَّل عليه بصمة بعد؟
+  ///
+  /// التمييز ضروري: «جهازك لا يدعم البصمة» جوابٌ خاطئ لمن يملك المستشعر ولم
+  /// يسجّل بصمته — يقفل عليه الباب بدل أن يدلّه على مفتاحه. أغلب أجهزة
+  /// الاختبار عندنا كانت في هذه الحالة بالضبط.
+  bool get needsEnrolment => _hasHardware && !_available;
 
   /// هل انتهت تهيئة الحالة؟ قبلها لا نرسم شاشة القفل حتى لا تومض.
   bool get ready => _ready;
@@ -54,12 +62,30 @@ class AppLock extends ChangeNotifier {
 
   Future<bool> _probe() async {
     try {
-      if (!await _auth.isDeviceSupported()) return false;
-      if (!await _auth.canCheckBiometrics) return false;
+      // `canCheckBiometrics` تعني وجود مستشعر، و`getAvailableBiometrics`
+      // تعني وجود بصمة مسجّلة عليه فعلاً — وبينهما الفرق كله.
+      _hasHardware = await _auth.canCheckBiometrics;
+      if (!_hasHardware) {
+        // قد يكون القفل بنمط الشاشة متاحاً دون مستشعر حيوي.
+        _hasHardware = await _auth.isDeviceSupported();
+      }
+      if (!_hasHardware) return false;
       return (await _auth.getAvailableBiometrics()).isNotEmpty;
     } catch (_) {
+      _hasHardware = false;
       return false;
     }
+  }
+
+  /// إعادة فحص الجهاز.
+  ///
+  /// تُستدعى كلّما فُتحت شاشة الإعدادات: من قرأ «لم تُسجّل بصمة» يذهب
+  /// ليسجّلها ويعود، والفحص المرّة الواحدة عند الإقلاع كان سيُبقي الرسالة
+  /// نفسها أمامه حتى يُغلق التطبيق ويفتحه.
+  Future<void> refresh() async {
+    final was = _available;
+    _available = await _probe();
+    if (was != _available) notifyListeners();
   }
 
   /// تفعيل القفل أو إلغاؤه. التفعيل يتطلّب تحقّقاً ناجحاً أولاً — وإلا فعّل

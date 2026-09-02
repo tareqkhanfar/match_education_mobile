@@ -6,7 +6,7 @@ import '../state/app_state.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
-import 'grades_screen.dart' show bandLabel, toneForScore;
+import 'grades_screen.dart' show bandFor, bandLabel, toneForScore;
 
 /// العلامات النهائية: نتيجة كل فصل والمعدل التراكمي، من
 /// `gradebook.academic_record` — نفس ما تعرضه شاشة الويب.
@@ -118,8 +118,7 @@ class _FinalsScreenState extends State<FinalsScreen> {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 8),
                             child: Pill(
-                              (d['cumulative_grade'] as String?) ??
-                                  bandLabel(cumulative, s),
+                              _gradeLabel(d['cumulative_grade'], cumulative, s),
                               tone: toneForScore(cumulative),
                             ),
                           ),
@@ -259,4 +258,23 @@ class _SubjectRow extends StatelessWidget {
       ],
     );
   }
+}
+
+/// تسمية التقدير التراكمي.
+///
+/// `cumulative_grade` يصل غلافاً {grade,label,emoji,percentage} لا نصّاً —
+/// وقراءته كنصّ كانت تُسقط الشاشة كلها بـ `_TypeError` لكل طالب له معدّل
+/// تراكمي، أي لكل من فُتحت له هذه الشاشة أصلاً. الخطأ نفسه كان في شاشة
+/// العلامات وعولج فيها، وبقي هنا.
+String _gradeLabel(Object? wrapped, double percentage, Strings s) {
+  if (wrapped is Map) {
+    return bandFor(
+      s,
+      wrapped['grade'] as String?,
+      wrapped['label'] as String?,
+      percentage,
+    );
+  }
+  if (wrapped is String && wrapped.isNotEmpty) return wrapped;
+  return bandLabel(percentage, s);
 }

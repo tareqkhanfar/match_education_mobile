@@ -35,6 +35,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void initState() {
     super.initState();
     _lock.addListener(_onLock);
+    _lock.refresh();
   }
 
   @override
@@ -57,7 +58,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            _lock.available ? s.biometricFailed : s.biometricUnavailable,
+            _lock.available
+                ? s.biometricFailed
+                : (_lock.needsEnrolment
+                      ? s.biometricNotEnrolled
+                      : s.biometricUnavailable),
           ),
         ),
       );
@@ -141,7 +146,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             _Toggle(
               icon: Icons.fingerprint_rounded,
               label: s.biometricLock,
-              sub: _lock.available ? s.biometricHint : s.biometricUnavailable,
+              sub: _lock.available
+                  ? s.biometricHint
+                  : (_lock.needsEnrolment
+                        ? s.biometricNotEnrolled
+                        : s.biometricUnavailable),
               value: _lock.enabled && _lock.available,
               // جهاز بلا بصمة: نُبقي المفتاح ظاهراً معطّلاً بسبب مكتوب، لا
               // نخفيه — الإخفاء يجعل المستخدم يبحث عن ميزة سمع بها.

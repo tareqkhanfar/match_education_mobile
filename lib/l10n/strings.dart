@@ -108,7 +108,11 @@ class Strings {
     'Unlock the app with your fingerprint or face',
   );
   String get biometricUnavailable =>
-      _('جهازك لا يدعم البصمة', 'This device has no biometrics set up');
+      _('جهازك لا يدعم البصمة', 'This device has no biometric hardware');
+  String get biometricNotEnrolled => _(
+    'لم تُسجّل بصمة على هذا الجهاز — أضفها من إعدادات الهاتف ثم عُد',
+    'No fingerprint or face is enrolled — add one in phone settings, then return',
+  );
   String get biometricPrompt =>
       _('أكّد هويتك لفتح التطبيق', 'Confirm your identity to open the app');
   String get biometricFailed =>
