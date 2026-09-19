@@ -143,4 +143,39 @@ void main() {
       }
     });
   });
+
+  group('ترتيب تبويبات الأسرة', () {
+    test('وليّ الأمر: المتابعة، المجتمع، القائمة، الحضور، المراسلات', () {
+      expect(tabsByRole[Role.parent]!.map((t) => t.screen).toList(), [
+        AppScreen.home,
+        AppScreen.community,
+        AppScreen.menu,
+        AppScreen.attendance,
+        AppScreen.mail,
+      ]);
+    });
+
+    test('الطالب: الرئيسية، المجتمع، القائمة، علاماتي، واجباتي، المراسلات', () {
+      expect(tabsByRole[Role.student]!.map((t) => t.screen).toList(), [
+        AppScreen.home,
+        AppScreen.community,
+        AppScreen.menu,
+        AppScreen.grades,
+        AppScreen.assignments,
+        AppScreen.mail,
+      ]);
+    });
+
+    test('وليّ الأمر والطالب يفتحان على الرئيسية لا المجتمع', () {
+      expect(landingScreenFor(Role.parent), AppScreen.home);
+      expect(landingScreenFor(Role.student), AppScreen.home);
+    });
+
+    test('شاشة الهبوط دائماً تبويب ظاهر في الشريط', () {
+      for (final role in Role.values) {
+        final tabs = tabsByRole[role]!.map((t) => t.screen);
+        expect(tabs, contains(landingScreenFor(role)), reason: '$role');
+      }
+    });
+  });
 }

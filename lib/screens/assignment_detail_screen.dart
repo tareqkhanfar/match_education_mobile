@@ -103,7 +103,7 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
         elevation: 0,
         shape: Border(bottom: BorderSide(color: c.border)),
         leading: IconButton(
-          icon: Icon(Icons.arrow_forward_rounded, color: c.muted),
+          icon: Icon(Icons.arrow_back_rounded, color: c.muted),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(

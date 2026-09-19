@@ -261,7 +261,7 @@ class _ServerSettingsSheetState extends State<ServerSettingsSheet> {
                     ),
                   ),
                 ),
-                Icon(Icons.chevron_left_rounded, size: 19, color: c.muted),
+                Icon(Icons.chevron_right_rounded, size: 19, color: c.muted),
               ],
             ),
           ),

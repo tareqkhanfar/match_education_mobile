@@ -1,0 +1,15 @@
+# انسخ هذا الملف إلى android/key.properties وعبّئ القيم الحقيقية.
+# android/key.properties نفسه مُستثنى من git — لا يدخل الأرشيف أبداً.
+#
+# لإنشاء المفتاح أول مرة:
+#   keytool -genkey -v -keystore match-education-release.jks \
+#     -keyalg RSA -keysize 2048 -validity 10000 -alias match_education
+#
+# احفظ ملف .jks وكلمتي السر في مكان آمن خارج المستودع (مدير كلمات سر
+# الشركة مثلاً). فقدانه يعني عدم القدرة على نشر أي تحديث لهذا التطبيق
+# على Google Play مستقبلاً تحت نفس القائمة — لا طريقة لاستعادته.
+
+storeFile=/absolute/path/to/match-education-release.jks
+storePassword=CHANGE_ME
+keyAlias=match_education
+keyPassword=CHANGE_ME

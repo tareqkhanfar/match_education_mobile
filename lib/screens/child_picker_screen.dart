@@ -198,7 +198,7 @@ class _ChildCard extends StatelessWidget {
               Icon(
                 selected
                     ? Icons.check_circle_rounded
-                    : Icons.chevron_left_rounded,
+                    : Icons.chevron_right_rounded,
                 size: selected ? 22 : 22,
                 color: selected ? c.primary : c.muted,
               ),

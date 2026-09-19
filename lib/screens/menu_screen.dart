@@ -376,7 +376,7 @@ class _GroupTile extends StatelessWidget {
                               ),
                             ),
                             Icon(
-                              Icons.chevron_left_rounded,
+                              Icons.chevron_right_rounded,
                               size: 19,
                               color: c.muted,
                             ),
@@ -497,7 +497,7 @@ class _MenuRow extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_left_rounded, size: 20, color: c.muted),
+              Icon(Icons.chevron_right_rounded, size: 20, color: c.muted),
             ],
           ),
         ),

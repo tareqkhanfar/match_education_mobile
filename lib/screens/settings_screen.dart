@@ -362,7 +362,7 @@ class _Tap extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.chevron_left_rounded, size: 20, color: c.muted),
+            Icon(Icons.chevron_right_rounded, size: 20, color: c.muted),
           ],
         ),
       ),

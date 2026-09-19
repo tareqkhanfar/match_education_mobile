@@ -249,8 +249,8 @@ class AttentionRow extends StatelessWidget {
                   ],
                 ),
               ),
-              // RTL: the chevron points left, towards the content.
-              Icon(Icons.chevron_left_rounded, size: 18, color: c.muted),
+              // يرسم «>» في الإنجليزية و«<» في العربية: الأيقونة تنعكس مع اتجاه النص.
+              Icon(Icons.chevron_right_rounded, size: 18, color: c.muted),
             ],
           ),
         ),

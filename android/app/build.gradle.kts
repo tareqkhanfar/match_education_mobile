@@ -1,8 +1,21 @@
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
     id("com.google.gms.google-services")
+}
+
+// مفتاح توقيع الإصدار: يُقرأ من android/key.properties، وهو ملف محلي لا
+// يدخل الأرشيف (مُستثنى في .gitignore). بلا هذا الملف يبني المشروع بمفتاح
+// التصحيح كما كان — يبقى قابلاً للبناء محلياً، لكن الناتج غير صالح لغوغل بلاي.
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+val hasReleaseSigning = keystorePropertiesFile.exists()
+if (hasReleaseSigning) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
 android {
@@ -32,11 +45,27 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO للنشر: استبدل مفتاح التصحيح بمفتاح إصدار حقيقي
-            // (keystore) قبل الرفع إلى Google Play.
-            signingConfig = signingConfigs.getByName("debug")
+            // يوقَّع بمفتاح الإصدار الحقيقي إن وُجد android/key.properties،
+            // وإلا يبقى بمفتاح التصحيح — صالح للتجربة المحلية فقط، ومرفوض
+            // من Google Play.
+            signingConfig = if (hasReleaseSigning) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
 
             // تصغير الحزمة وتشويش الأسماء: يقلّل الحجم ويصعّب الهندسة
             // العكسية على من يفكّ الـ APK.

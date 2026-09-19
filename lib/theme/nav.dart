@@ -88,26 +88,27 @@ class TabItem {
 const tabsByRole = <Role, List<TabItem>>{
   // الطالب: 22 شاشة، مطابقة لـ nav.ts في الويب صفاً بصف.
   Role.student: [
-    TabItem(AppScreen.community, L('المجتمع', 'Community'), Icons.groups_2_rounded),
     TabItem(AppScreen.home, L('الرئيسية', 'Home'), Icons.home_rounded),
+    TabItem(AppScreen.community, L('المجتمع', 'Community'), Icons.groups_2_rounded),
+    TabItem(AppScreen.menu, L('القائمة', 'Menu'), Icons.apps_rounded),
+    TabItem(AppScreen.grades, L('علاماتي', 'Grades'), Icons.grade_rounded),
     TabItem(
       AppScreen.assignments,
       L('واجباتي', 'Homework'),
       Icons.assignment_rounded,
     ),
-    TabItem(AppScreen.grades, L('علاماتي', 'Grades'), Icons.grade_rounded),
-    TabItem(AppScreen.menu, L('القائمة', 'Menu'), Icons.apps_rounded),
+    TabItem(AppScreen.mail, L('المراسلات', 'Mail'), Icons.mail_rounded),
   ],
   Role.parent: [
-    TabItem(AppScreen.community, L('المجتمع', 'Community'), Icons.groups_2_rounded),
     TabItem(AppScreen.home, L('المتابعة', 'Overview'), Icons.home_rounded),
+    TabItem(AppScreen.community, L('المجتمع', 'Community'), Icons.groups_2_rounded),
+    TabItem(AppScreen.menu, L('القائمة', 'Menu'), Icons.apps_rounded),
     TabItem(
       AppScreen.attendance,
       L('الحضور', 'Attendance'),
       Icons.how_to_reg_rounded,
     ),
     TabItem(AppScreen.mail, L('المراسلات', 'Mail'), Icons.mail_rounded),
-    TabItem(AppScreen.menu, L('القائمة', 'Menu'), Icons.apps_rounded),
   ],
   Role.teacher: [
     TabItem(AppScreen.community, L('المجتمع', 'Community'), Icons.groups_2_rounded),
@@ -520,6 +521,13 @@ L timelineTitle(Role role) => isStaff(role)
 ///  • فتح شاشة موجودة في السجل ينقلها للأعلى بدل تكرارها، حتى لا
 ///    يحتاج المستخدم ضغطتَي رجوع للخروج من شاشة واحدة.
 ///  • الرجوع من الجذر يعيد false ليخرج النظام من التطبيق.
+/// أول شاشة تفتح بعد الدخول: أول تبويب في شريط الدور.
+///
+/// مشتقّة من ترتيب التبويبات لا مكتوبة بجانبه، حتى لا يفتح التطبيق على
+/// شاشة غير مُعلَّمة في الشريط إن تغيّر الترتيب لاحقاً.
+AppScreen landingScreenFor(Role role) =>
+    tabsByRole[role]?.first.screen ?? AppScreen.home;
+
 class NavStack {
   NavStack([AppScreen root = AppScreen.home]) : _stack = [root];
 

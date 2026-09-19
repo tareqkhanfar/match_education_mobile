@@ -135,7 +135,7 @@ class _LogTile extends StatelessWidget {
               ],
             ),
           ),
-          Icon(Icons.chevron_left_rounded, size: 19, color: c.muted),
+          Icon(Icons.chevron_right_rounded, size: 19, color: c.muted),
         ],
       ),
     );

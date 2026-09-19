@@ -62,10 +62,11 @@ class _AppShellState extends State<AppShell> {
   /// التبويبات لا تُكدّس: الضغط على تبويب يبدأ مساراً جديداً، بينما فتح
   /// شاشة من القائمة أو من "يحتاج انتباهك" يُضاف فوق الحالي — وهذا ما
   /// يجعل زر الرجوع (وزر أندرويد الخلفي) يعود للمكان الصحيح.
-  // المجتمع هو شاشة الهبوط: أول ما يُفتح التطبيق تظهر أخبار المدرسة وصفوفها،
-  // كما تفتح شبكات التواصل على ما استجدّ لا على قائمة أدوات. القائمة على بعد
-  // ضغطة، والرجوع من أي شاشة ينتهي هنا.
-  final NavStack _nav = NavStack(AppScreen.community);
+  // شاشة الهبوط أول تبويب في شريط الدور — لوليّ الأمر «المتابعة» وللطالب
+  // «الرئيسية». الرجوع من أي شاشة ينتهي هنا، ومنها يخرج من التطبيق.
+  late final NavStack _nav = NavStack(
+    landingScreenFor(context.read<AppState>().role),
+  );
   int _notifCount = 0;
 
   AppScreen get _screen => _nav.current;
@@ -348,8 +349,8 @@ class _Header extends StatelessWidget {
         children: [
           if (showBack) ...[
             _IconButtonBox(
-              // RTL: "back" points forward, towards the start of the line.
-              icon: Icons.arrow_forward_rounded,
+              // سهم «رجوع» ينعكس مع اتجاه النص: ← في الإنجليزية و→ في العربية.
+              icon: Icons.arrow_back_rounded,
               onTap: onBack,
             ),
             const SizedBox(width: 11),

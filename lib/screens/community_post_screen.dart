@@ -118,7 +118,7 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
           elevation: 0,
           shape: Border(bottom: BorderSide(color: c.border)),
           leading: IconButton(
-            icon: Icon(Icons.arrow_forward_rounded, color: c.muted),
+            icon: Icon(Icons.arrow_back_rounded, color: c.muted),
             onPressed: () => Navigator.of(context).pop(_dirty),
           ),
           title: Text(
