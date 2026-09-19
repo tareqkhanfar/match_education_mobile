@@ -1,0 +1,65 @@
+# بناء نسخة iOS ورفعها إلى App Store Connect (TestFlight).
+#
+# قبل أول تشغيل، يلزم في Codemagic (مرة واحدة):
+#   1. Integrations → Developer Portal: مفتاح App Store Connect API باسم
+#      match_asc_key بالضبط.
+#   2. Code signing identities: شهادة Apple Distribution + ملف App Store
+#      provisioning profile للمعرّف com.matchsystems.matchEducation.
+#   3. Environment variables: مجموعة firebase_ios فيها متغيّر
+#      GOOGLE_SERVICE_INFO_PLIST (محتوى الملف بترميز base64، Secure).
+#      الملف نفسه مستثنى من git عمداً، كما ملف أندرويد المقابل.
+#
+# التشغيل يدوي فقط (لا triggering): كل بناء iOS يستهلك دقائق مدفوعة.
+
+workflows:
+  ios-app-store:
+    name: iOS → App Store Connect
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: match_asc_key
+    environment:
+      groups:
+        - firebase_ios
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.matchsystems.matchEducation
+      # نفس نسخة جهاز التطوير: الكود يستعمل صياغة Dart لا تعرفها نسخ أقدم.
+      flutter: 3.44.4
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Write GoogleService-Info.plist
+        script: |
+          if [ -z "$GOOGLE_SERVICE_INFO_PLIST" ]; then
+            echo "GOOGLE_SERVICE_INFO_PLIST is missing — add it to the firebase_ios group."
+            exit 1
+          fi
+          echo "$GOOGLE_SERVICE_INFO_PLIST" | base64 --decode > "$CM_BUILD_DIR/ios/Runner/GoogleService-Info.plist"
+          grep -q "com.matchsystems.matchEducation" "$CM_BUILD_DIR/ios/Runner/GoogleService-Info.plist" \
+            || { echo "GoogleService-Info.plist does not belong to this bundle id"; exit 1; }
+      - name: Get packages
+        script: flutter pub get
+      - name: Apply code signing profiles
+        script: xcode-project use-profiles
+      - name: Build ipa
+        # رقم البناء يزيد تلقائياً مع كل تشغيل؛ رقم الإصدار (1.0.0) من pubspec.
+        script: |
+          flutter build ipa --release \
+            --build-number=$BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      email:
+        recipients:
+          - tareqkhanfar29@gmail.com
+        notify:
+          success: true
+          failure: true
+      app_store_connect:
+        auth: integration
+        # يصل البناء إلى TestFlight؛ الإرسال للمراجعة يدوي من App Store Connect.
+        submit_to_testflight: true
+        submit_to_app_store: false

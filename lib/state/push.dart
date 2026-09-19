@@ -67,7 +67,10 @@ class Push {
 
   static Future<void> _register(Api api, String token) async {
     try {
-      await api.registerDevice(token: token, platform: 'android');
+      await api.registerDevice(
+        token: token,
+        platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+      );
     } catch (e) {
       // تسجيل فاشل يعني إشعارات دفع لا تصل، لا تطبيقاً معطّلاً.
       debugPrint('Push.register: $e');

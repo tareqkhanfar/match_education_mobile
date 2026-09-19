@@ -70,5 +70,14 @@
 	<string>لتصوير الواجبات وإرفاقها بالتسليم</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>لإرفاق صور الواجبات من معرض الصور</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>لفتح التطبيق ببصمة الوجه وحماية بيانات حسابك</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ar</string>
+		<string>en</string>
+	</array>
 </dict>
 </plist>

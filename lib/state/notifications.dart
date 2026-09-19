@@ -46,8 +46,22 @@ class Notifications {
   static Future<void> init() async {
     if (_ready) return;
     const android = AndroidInitializationSettings('@drawable/ic_notification');
-    const settings = InitializationSettings(android: android);
-    await _plugin.initialize(settings: settings);
+    // بلا إعدادات iOS ترمي المكتبة استثناءً صريحاً، و`init` تُستدعى في
+    // `main` قبل رسم أي شاشة — فيعلق التطبيق على شاشة البداية. الإذن نفسه
+    // لا يُطلب هنا: يطلبه `Push.init` بعد الدخول، لا عند أول تشغيل.
+    const darwin = DarwinInitializationSettings(
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
+    );
+    const settings = InitializationSettings(android: android, iOS: darwin);
+    try {
+      await _plugin.initialize(settings: settings);
+    } catch (e) {
+      // إشعارات معطّلة أهون من تطبيق لا يفتح.
+      debugPrint('Notifications.init: $e');
+      return;
+    }
 
     final android_ = _plugin
         .resolvePlatformSpecificImplementation<
@@ -115,6 +129,12 @@ class Notifications {
           channelDescription: spec.description,
           importance: Importance.high,
           priority: Priority.high,
+        ),
+        // الإشعار يظهر شريطاً حتى والتطبيق مفتوح، كما على أندرويد.
+        iOS: const DarwinNotificationDetails(
+          presentAlert: true,
+          presentBanner: true,
+          presentSound: true,
         ),
       ),
       payload: id,
