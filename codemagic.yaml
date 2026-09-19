@@ -1,8 +1,11 @@
 # بناء نسخة iOS ورفعها إلى App Store Connect (TestFlight).
 #
 # قبل أول تشغيل، يلزم في Codemagic (مرة واحدة):
-#   1. Integrations → Developer Portal: مفتاح App Store Connect API باسم
-#      match_asc_key بالضبط.
+#   1. المفتاح الموجود أصلاً بالحساب باسم "match erp mobile" (GNFQTZPA33)
+#      يُعاد استخدامه هنا — بشرط أن يخصّ نفس فريق Apple Developer الذي
+#      يملك com.matchsystems.matchEducation، وأن يكون دوره App Manager
+#      أو Admin (يُتحقّق من App Store Connect → Users and Access →
+#      Integrations). غير ذلك، يلزم مفتاح جديد بصلاحية أعلى.
 #   2. Code signing identities: شهادة Apple Distribution + ملف App Store
 #      provisioning profile للمعرّف com.matchsystems.matchEducation.
 #   3. Environment variables: مجموعة firebase_ios فيها متغيّر
@@ -17,7 +20,7 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: match_asc_key
+      app_store_connect: "match erp mobile"   # المفتاح الموجود أصلاً بحسابك
     environment:
       groups:
         - firebase_ios
@@ -60,6 +63,7 @@ workflows:
           failure: true
       app_store_connect:
         auth: integration
+        integration: "match erp mobile"
         # يصل البناء إلى TestFlight؛ الإرسال للمراجعة يدوي من App Store Connect.
         submit_to_testflight: true
         submit_to_app_store: false
