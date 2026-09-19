@@ -62,8 +62,7 @@ workflows:
           success: true
           failure: true
       app_store_connect:
-        auth: integration
-        integration: "match erp mobile"
+        auth: integration   # يستخدم نفس مفتاح "match erp mobile" المعرّف فوق بـ integrations
         # يصل البناء إلى TestFlight؛ الإرسال للمراجعة يدوي من App Store Connect.
         submit_to_testflight: true
         submit_to_app_store: false
