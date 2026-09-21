@@ -55,7 +55,9 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
       _body.text = d.plainBody;
       _attachments.addAll(d.attachments);
     } else if (r != null) {
-      _subject.text = (r.subject?.isNotEmpty ?? false) ? 'رد: ${r.subject}' : '';
+      _subject.text = (r.subject?.isNotEmpty ?? false)
+          ? 'رد: ${r.subject}'
+          : '';
       // الرد يذهب للمُرسِل وحده، لا لجمهور الرسالة الأصلية.
       _to.add(ContactRef(user: r.sender, name: r.senderName));
     }
@@ -170,10 +172,16 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
         children: [
           // الرد يبقى موجّهاً للمرسل؛ لا نعرض اختيار الجمهور.
           if (widget.replyTo == null) ...[
-            Text(s.pickAudience, style: TextStyle(fontSize: 12.5, color: c.muted)),
+            Text(
+              s.pickAudience,
+              style: TextStyle(fontSize: 12.5, color: c.muted),
+            ),
             const SizedBox(height: 9),
             FutureBuilder<
-              ({List<MailAudience> audiences, List<Map<String, dynamic>> groups})
+              ({
+                List<MailAudience> audiences,
+                List<Map<String, dynamic>> groups,
+              })
             >(
               future: _audiences,
               builder: (context, snapshot) {
@@ -204,9 +212,7 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
                             vertical: 10,
                           ),
                           decoration: BoxDecoration(
-                            color: _audience?.key == a.key
-                                ? c.primary
-                                : c.card,
+                            color: _audience?.key == a.key ? c.primary : c.card,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
                               color: _audience?.key == a.key
@@ -272,10 +278,7 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
           if (_audience == null) ...[
             Text(s.to, style: TextStyle(fontSize: 12.5, color: c.muted)),
             const SizedBox(height: 9),
-            _RecipientPicker(
-              selected: _to,
-              onChanged: () => setState(() {}),
-            ),
+            _RecipientPicker(selected: _to, onChanged: () => setState(() {})),
             const SizedBox(height: 16),
           ],
           _Input(controller: _subject, hint: s.subject),
@@ -372,11 +375,7 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({
-    required this.label,
-    required this.active,
-    required this.onTap,
-  });
+  const _Chip({required this.label, required this.active, required this.onTap});
 
   final String label;
   final bool active;

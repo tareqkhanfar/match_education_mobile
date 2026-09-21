@@ -298,15 +298,17 @@ class Api {
       client.post<dynamic>('appointments.book', {'payload': payload});
 
   Future<({List<Appointment> appointments, Map<String, dynamic> counts})>
-  listAppointments({String scope = 'all', String? status, bool? upcoming}) async {
-    final d = await client.get<Map<String, dynamic>>(
-      'appointments.list_appointments',
-      {
-        'scope': scope,
-        'status': ?status,
-        if (upcoming != null) 'upcoming': upcoming ? 1 : 0,
-      },
-    );
+  listAppointments({
+    String scope = 'all',
+    String? status,
+    bool? upcoming,
+  }) async {
+    final d = await client
+        .get<Map<String, dynamic>>('appointments.list_appointments', {
+          'scope': scope,
+          'status': ?status,
+          if (upcoming != null) 'upcoming': upcoming ? 1 : 0,
+        });
     return (
       appointments: ((d['appointments'] as List?) ?? const [])
           .map((e) => Appointment.fromJson(e as Map<String, dynamic>))
@@ -767,7 +769,9 @@ class Api {
     final data = await client.get<dynamic>('academics.class_students', {
       'student_group': studentGroup,
     });
-    final items = data is Map ? (data['students'] ?? data['items']) as List? : data as List?;
+    final items = data is Map
+        ? (data['students'] ?? data['items']) as List?
+        : data as List?;
     return items
             ?.map((e) => RosterStudent.fromJson(e as Map<String, dynamic>))
             .toList() ??
@@ -1063,8 +1067,7 @@ class Api {
     if (isDeleted != null) 'is_deleted': isDeleted ? 1 : 0,
   });
 
-  Future<void> markAllMailRead() =>
-      client.post<dynamic>('mail.mark_all_read');
+  Future<void> markAllMailRead() => client.post<dynamic>('mail.mark_all_read');
 
   Future<void> deleteDraft(String message) =>
       client.post<dynamic>('mail.delete_draft', {'message': message});
@@ -1075,8 +1078,12 @@ class Api {
       'q': q,
       'limit': limit,
     });
-    final items = d is Map ? (d['recipients'] ?? d['items']) as List? : d as List?;
-    return items?.map((e) => ContactRef.fromJson(e as Map<String, dynamic>)).toList() ??
+    final items = d is Map
+        ? (d['recipients'] ?? d['items']) as List?
+        : d as List?;
+    return items
+            ?.map((e) => ContactRef.fromJson(e as Map<String, dynamic>))
+            .toList() ??
         const [];
   }
 
@@ -1153,16 +1160,13 @@ class Api {
         'notes': ?notes,
       });
 
-  Future<void> deletePrintRequest(String request) =>
-      client.post<dynamic>('print_requests.delete_request', {
-        'request': request,
-      });
+  Future<void> deletePrintRequest(String request) => client.post<dynamic>(
+    'print_requests.delete_request',
+    {'request': request},
+  );
 
-  Future<Map<String, dynamic>> uploadPrintAttachment(String path) =>
-      client.upload<Map<String, dynamic>>(
-        'print_requests.upload_attachment',
-        path,
-      );
+  Future<Map<String, dynamic>> uploadPrintAttachment(String path) => client
+      .upload<Map<String, dynamic>>('print_requests.upload_attachment', path);
 
   // ========================================================== المجتمع
 
@@ -1199,10 +1203,8 @@ class Api {
   Future<Map<String, dynamic>> getPost(String post) =>
       client.get<Map<String, dynamic>>('community.get_post', {'post': post});
 
-  Future<Map<String, dynamic>> savePost(Map<String, dynamic> payload) =>
-      client.post<Map<String, dynamic>>('community.save_post', {
-        'payload': payload,
-      });
+  Future<Map<String, dynamic>> savePost(Map<String, dynamic> payload) => client
+      .post<Map<String, dynamic>>('community.save_post', {'payload': payload});
 
   Future<void> deletePost(String post) =>
       client.post<dynamic>('community.delete_post', {'post': post});
@@ -1220,12 +1222,52 @@ class Api {
   Future<void> deleteComment(String comment) =>
       client.post<dynamic>('community.delete_comment', {'comment': comment});
 
-  Future<void> hideComment(String comment, {String? reason, bool hidden = true}) =>
-      client.post<dynamic>('community.hide_comment', {
-        'comment': comment,
-        'reason': ?reason,
-        'hidden': hidden ? 1 : 0,
-      });
+  Future<void> hideComment(
+    String comment, {
+    String? reason,
+    bool hidden = true,
+  }) => client.post<dynamic>('community.hide_comment', {
+    'comment': comment,
+    'reason': ?reason,
+    'hidden': hidden ? 1 : 0,
+  });
+
+  // ================================================ الإبلاغ والحظر
+
+  /// بلاغ إلى إدارة المدرسة عن تعليق أو منشور أو رسالة.
+  ///
+  /// `contentType` من `comment` / `post` / `message`، و`reason` من المفاتيح
+  /// التي يعرفها الخادم. الردّ يحمل `already` حين يكون المستخدم قد أبلغ عن
+  /// المحتوى نفسه سابقاً — الشاشة تقول له ذلك بدل أن تدّعي بلاغاً جديداً.
+  Future<Map<String, dynamic>> reportContent({
+    required String contentType,
+    required String reference,
+    required String reason,
+    String? details,
+  }) => client.post<Map<String, dynamic>>('moderation.report_content', {
+    'content_type': contentType,
+    'reference': reference,
+    'reason': reason,
+    'details': ?details,
+  });
+
+  Future<void> blockUser(String user, {String? reason}) => client.post<dynamic>(
+    'moderation.block_user',
+    {'user': user, 'reason': ?reason},
+  );
+
+  Future<void> unblockUser(String user) =>
+      client.post<dynamic>('moderation.unblock_user', {'user': user});
+
+  Future<List<BlockedUser>> myBlocks() async {
+    final d = await client.get<Map<String, dynamic>>(
+      'moderation.my_blocks',
+      const {},
+    );
+    return ((d['blocks'] as List?) ?? const [])
+        .map((e) => BlockedUser.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
 
   Future<Map<String, dynamic>> uploadPostPhoto(String path) =>
       client.upload<Map<String, dynamic>>('community.upload_photo', path);
@@ -1253,10 +1295,8 @@ class Api {
   Future<Map<String, dynamic>> getAlbum(String album) =>
       client.get<Map<String, dynamic>>('gallery.get_album', {'album': album});
 
-  Future<Map<String, dynamic>> saveAlbum(Map<String, dynamic> payload) =>
-      client.post<Map<String, dynamic>>('gallery.save_album', {
-        'payload': payload,
-      });
+  Future<Map<String, dynamic>> saveAlbum(Map<String, dynamic> payload) => client
+      .post<Map<String, dynamic>>('gallery.save_album', {'payload': payload});
 
   Future<void> deleteAlbum(String album) =>
       client.post<dynamic>('gallery.delete_album', {'album': album});

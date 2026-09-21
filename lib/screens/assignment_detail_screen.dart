@@ -69,10 +69,7 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
   void _reload() => setState(() => _future = _load());
 
   Future<void> _ask() async {
-    final text = await showAppSheet<String>(
-      context,
-      child: const _AskSheet(),
-    );
+    final text = await showAppSheet<String>(context, child: const _AskSheet());
     if (text == null || text.trim().isEmpty || !mounted) return;
     final s = Strings.of(context);
     try {
@@ -155,8 +152,7 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
                 spacing: 7,
                 runSpacing: 7,
                 children: [
-                  if (a.subject.isNotEmpty)
-                    Pill(a.subject, tone: Tone.info),
+                  if (a.subject.isNotEmpty) Pill(a.subject, tone: Tone.info),
                   if (a.due.isNotEmpty) Pill(s.dueOn(a.due), tone: Tone.muted),
                   if (a.max != null)
                     Pill('${a.max!.round()} ${s.markUnit}', tone: Tone.muted),
@@ -164,7 +160,10 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
                 ],
               ),
               // النصوص القادمة من محرّر الخادم HTML — تُنقّى قبل العرض.
-              _Html(label: s.requirements, html: detail['description'] as String?),
+              _Html(
+                label: s.requirements,
+                html: detail['description'] as String?,
+              ),
               _Html(label: s.objectives, html: detail['objectives'] as String?),
               _Files(
                 label: s.attachedLinks,
@@ -305,11 +304,7 @@ class _Files extends StatelessWidget {
                 },
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.attach_file_rounded,
-                      size: 17,
-                      color: c.primary,
-                    ),
+                    Icon(Icons.attach_file_rounded, size: 17, color: c.primary),
                     const SizedBox(width: 9),
                     Expanded(
                       child: Text(
@@ -437,11 +432,7 @@ class _SubmissionCard extends StatelessWidget {
                 ),
                 child: Text(
                   '${s.teacherRemark}: ${mine!.feedback}',
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.7,
-                    color: c.muted,
-                  ),
+                  style: TextStyle(fontSize: 12, height: 1.7, color: c.muted),
                 ),
               ),
             ],
@@ -550,10 +541,7 @@ class _Questions extends StatelessWidget {
         ),
         const SizedBox(height: 11),
         if (questions.isEmpty)
-          Text(
-            s.noQuestions,
-            style: TextStyle(fontSize: 12.5, color: c.muted),
-          ),
+          Text(s.noQuestions, style: TextStyle(fontSize: 12.5, color: c.muted)),
         for (final q in questions)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -571,11 +559,7 @@ class _Questions extends StatelessWidget {
                     ),
                   Text(
                     q.body,
-                    style: TextStyle(
-                      fontSize: 13,
-                      height: 1.7,
-                      color: c.fg,
-                    ),
+                    style: TextStyle(fontSize: 13, height: 1.7, color: c.fg),
                   ),
                   const SizedBox(height: 9),
                   if (q.answered)

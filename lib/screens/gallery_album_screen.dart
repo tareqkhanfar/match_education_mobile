@@ -87,8 +87,7 @@ class _GalleryAlbumScreenState extends State<GalleryAlbumScreen> {
                           if ((a.className ?? '').isNotEmpty)
                             Pill(a.className!, tone: Tone.info),
                           // السنة والفصل: ألبوم من عام مضى يجب أن يُقرأ كذلك.
-                          if (a.term.isNotEmpty)
-                            Pill(a.term, tone: Tone.muted),
+                          if (a.term.isNotEmpty) Pill(a.term, tone: Tone.muted),
                           if (!a.isPublished) Pill(s.draft, tone: Tone.warm),
                         ],
                       ),
@@ -141,8 +140,7 @@ class _GalleryAlbumScreenState extends State<GalleryAlbumScreen> {
                       (context, i) => GestureDetector(
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute(
-                            builder: (_) =>
-                                PhotoViewer(urls: urls, initial: i),
+                            builder: (_) => PhotoViewer(urls: urls, initial: i),
                           ),
                         ),
                         child: ClipRRect(

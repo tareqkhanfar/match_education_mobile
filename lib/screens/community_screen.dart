@@ -6,7 +6,9 @@ import '../api/client.dart';
 import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
+import '../state/app_state.dart';
 import '../widgets/kit.dart';
+import '../widgets/moderation.dart';
 import 'community_compose_screen.dart';
 import 'community_post_screen.dart';
 
@@ -38,6 +40,14 @@ class _CommunityScreenState extends State<CommunityScreen> {
   void initState() {
     super.initState();
     _loadChannels();
+    // قواعد المشاركة قبل أول قراءة لما كتبه الناس، لا بعدها.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      CommunityRulesGate.ensure(
+        context,
+        context.read<AppState>().session?.user ?? '',
+      );
+    });
   }
 
   /// القنوات تُجلب مرة واحدة وتُخزَّن.
@@ -111,36 +121,37 @@ class _CommunityScreenState extends State<CommunityScreen> {
                   ),
                 Expanded(
                   child: RefreshIndicator(
-              onRefresh: () async {
-                await _loadChannels();
-                _reload();
-              },
-              child: d.posts.isEmpty
-                  ? ListView(
-                      children: [
-                        const SizedBox(height: 70),
-                        EmptyState(
-                          icon: Icons.groups_2_rounded,
-                          title: s.noPosts,
-                          subtitle: s.noPostsHint,
-                        ),
-                      ],
-                    )
-                  : ListView.separated(
-                      padding: EdgeInsets.fromLTRB(
-                        18,
-                        2,
-                        18,
-                        d.canPost ? 92 : 24,
-                      ),
-                      itemCount: d.posts.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 12),
-                      itemBuilder: (context, i) => _PostCard(
-                        post: d.posts[i],
-                        onTap: () => _open(d.posts[i]),
-                        onLike: () => _like(d.posts[i]),
-                      ),
-                    ),
+                    onRefresh: () async {
+                      await _loadChannels();
+                      _reload();
+                    },
+                    child: d.posts.isEmpty
+                        ? ListView(
+                            children: [
+                              const SizedBox(height: 70),
+                              EmptyState(
+                                icon: Icons.groups_2_rounded,
+                                title: s.noPosts,
+                                subtitle: s.noPostsHint,
+                              ),
+                            ],
+                          )
+                        : ListView.separated(
+                            padding: EdgeInsets.fromLTRB(
+                              18,
+                              2,
+                              18,
+                              d.canPost ? 92 : 24,
+                            ),
+                            itemCount: d.posts.length,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 12),
+                            itemBuilder: (context, i) => _PostCard(
+                              post: d.posts[i],
+                              onTap: () => _open(d.posts[i]),
+                              onLike: () => _like(d.posts[i]),
+                            ),
+                          ),
                   ),
                 ),
               ],

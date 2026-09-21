@@ -1048,7 +1048,8 @@ class RosterStudent {
   factory RosterStudent.fromJson(Map<String, dynamic> json) => RosterStudent(
     id: (json['id'] ?? json['student'] ?? json['name']) as String? ?? '',
     name:
-        (json['name'] ?? json['student_name'] ?? json['label']) as String? ?? '',
+        (json['name'] ?? json['student_name'] ?? json['label']) as String? ??
+        '',
     rollNumber: (json['roll_number'] as num?)?.toInt(),
   );
 
@@ -1816,7 +1817,8 @@ class CommunityPost {
     courseName: json['course_name'] as String?,
     authorName: json['author_name'] as String? ?? '',
     postedOn: json['posted_on'] as String? ?? '',
-    photos: ((json['photos'] as List?) ?? const []).cast<Map<String, dynamic>>(),
+    photos: ((json['photos'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>(),
     likes: (json['like_count'] as num?)?.toInt() ?? 0,
     comments: (json['comment_count'] as num?)?.toInt() ?? 0,
     likedByMe: json['liked_by_me'] == true,
@@ -1899,7 +1901,8 @@ class GalleryAlbum {
     photoCount:
         (json['photo_count'] as num?)?.toInt() ??
         ((json['photos'] as List?)?.length ?? 0),
-    photos: ((json['photos'] as List?) ?? const []).cast<Map<String, dynamic>>(),
+    photos: ((json['photos'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>(),
     academicYear: json['academic_year'] as String?,
     academicTerm: json['academic_term'] as String?,
     canManage: json['can_manage'] == true,
@@ -1931,10 +1934,8 @@ class GalleryAlbum {
       .where((u) => u.isNotEmpty)
       .toList();
 
-  String get term => [
-    ?academicYear,
-    ?academicTerm,
-  ].where((x) => x.isNotEmpty).join(' — ');
+  String get term =>
+      [?academicYear, ?academicTerm].where((x) => x.isNotEmpty).join(' — ');
 }
 
 // ===================================================== تسليم الواجب
@@ -2309,8 +2310,8 @@ class Appointment {
     statusLabel: (json['status_label'] ?? '') as String,
     statusTone: (json['status_tone'] ?? 'muted') as String,
     staffName: (json['staff_name'] ?? json['staff']) as String?,
-    requesterName: (json['requested_by_name'] ?? json['requester_name'])
-        as String?,
+    requesterName:
+        (json['requested_by_name'] ?? json['requester_name']) as String?,
     date: (json['date'] ?? '') as String,
     fromTime: json['from_time'] as String?,
     toTime: json['to_time'] as String?,
@@ -2431,4 +2432,26 @@ class FeedChannel {
 
   /// `all` أو `general` أو `course`.
   final String kind;
+}
+
+/// شخص اختار هذا المستخدم ألّا يرى ما يكتبه.
+class BlockedUser {
+  const BlockedUser({
+    required this.user,
+    required this.name,
+    this.blockedOn = '',
+    this.reason,
+  });
+
+  factory BlockedUser.fromJson(Map<String, dynamic> json) => BlockedUser(
+    user: json['user'] as String? ?? '',
+    name: json['name'] as String? ?? '',
+    blockedOn: json['blocked_on'] as String? ?? '',
+    reason: json['reason'] as String?,
+  );
+
+  final String user;
+  final String name;
+  final String blockedOn;
+  final String? reason;
 }

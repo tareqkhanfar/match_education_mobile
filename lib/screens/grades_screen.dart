@@ -170,11 +170,7 @@ class _GradesScreenState extends State<GradesScreen> {
                   padding: const EdgeInsets.only(bottom: 11, right: 2, left: 2),
                   child: Row(
                     children: [
-                      Icon(
-                        Icons.touch_app_rounded,
-                        size: 15,
-                        color: c.muted,
-                      ),
+                      Icon(Icons.touch_app_rounded, size: 15, color: c.muted),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
@@ -892,11 +888,10 @@ class _GradesData {
           row['label'] as String?,
           percentage,
         ),
-        components:
-            ((row['components'] as List?) ?? const [])
-                .cast<Map<String, dynamic>>()
-                .map(_Component.fromJson)
-                .toList(),
+        components: ((row['components'] as List?) ?? const [])
+            .cast<Map<String, dynamic>>()
+            .map(_Component.fromJson)
+            .toList(),
         teacher: row['teacher'] as String?,
         sectionAverage: (row['section_average'] as num?)?.toDouble(),
         gradeAverage: (row['grade_average'] as num?)?.toDouble(),
@@ -927,10 +922,8 @@ class _GradesData {
   }
 
   /// «2025-2026 · الفصل الأول» — السياق الزمني للعلامات المعروضة.
-  String get periodLabel => [
-    ?academicYear,
-    ?academicTerm,
-  ].where((v) => v.isNotEmpty).join(' · ');
+  String get periodLabel =>
+      [?academicYear, ?academicTerm].where((v) => v.isNotEmpty).join(' · ');
 
   String get termLabel {
     final term = grades['academic_term'] as String?;

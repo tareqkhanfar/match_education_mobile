@@ -251,10 +251,7 @@ class _CommunityComposeScreenState extends State<CommunityComposeScreen> {
             _Label(s.pickStudent),
             AppCard(
               radius: 14,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 13,
-                vertical: 13,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 13),
               onTap: _pickStudent,
               child: Row(
                 children: [
@@ -492,11 +489,7 @@ class _Options extends StatelessWidget {
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({
-    required this.label,
-    required this.active,
-    required this.onTap,
-  });
+  const _Chip({required this.label, required this.active, required this.onTap});
 
   final String label;
   final bool active;

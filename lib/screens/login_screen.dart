@@ -108,8 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         password: _password,
                         obscure: _obscure,
                         remember: _remember,
-                        onToggleRemember: (v) =>
-                            setState(() => _remember = v),
+                        onToggleRemember: (v) => setState(() => _remember = v),
                         onToggleObscure: () =>
                             setState(() => _obscure = !_obscure),
                         onSubmit: _submit,
@@ -317,10 +316,7 @@ class _Form extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        _RememberBox(
-          value: remember,
-          onChanged: onToggleRemember,
-        ),
+        _RememberBox(value: remember, onChanged: onToggleRemember),
         if (error != null) ...[
           const SizedBox(height: 12),
           Container(

@@ -8,6 +8,7 @@ import '../state/server_settings.dart';
 import '../theme/nav.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import 'blocked_users_screen.dart';
 import 'change_password_screen.dart';
 import 'server_settings_sheet.dart';
 
@@ -192,10 +193,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
               sub:
                   Uri.tryParse(context.watch<ServerSettings>().baseUrl)?.host ??
                   '',
-              onTap: () =>
-                  showAppSheet<void>(context, child: const ServerSettingsSheet()),
+              onTap: () => showAppSheet<void>(
+                context,
+                child: const ServerSettingsSheet(),
+              ),
             ),
-                      ],
+            _Tap(
+              icon: Icons.block_rounded,
+              label: s.blockedUsers,
+              sub: s.blockedUsersSub,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const BlockedUsersScreen()),
+              ),
+            ),
+          ],
         ),
 
         const SizedBox(height: 8),
@@ -236,7 +247,12 @@ class _Group extends StatelessWidget {
               children: [
                 for (var i = 0; i < children.length; i++) ...[
                   if (i > 0)
-                    Divider(height: 1, thickness: 1, color: c.border, indent: 48),
+                    Divider(
+                      height: 1,
+                      thickness: 1,
+                      color: c.border,
+                      indent: 48,
+                    ),
                   children[i],
                 ],
               ],

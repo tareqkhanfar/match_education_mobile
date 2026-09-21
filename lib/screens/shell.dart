@@ -116,8 +116,7 @@ class _AppShellState extends State<AppShell> {
     final tabs = tabsByRole[role]!;
     // القائمة هي شاشة الهبوط، والرئيسية تبويب داخلها. كلتاهما تُصدَّران
     // بترويسة شخصية: الاسم والصورة والفصل الحالي، لا عنوان شاشة جافّ.
-    final personal =
-        _screen == AppScreen.home || _screen == AppScreen.menu;
+    final personal = _screen == AppScreen.home || _screen == AppScreen.menu;
     final meta = screenMeta[_screen];
 
     // التسميات ثنائية اللغة: تُحلّ وفق لغة الشاشة الحالية.

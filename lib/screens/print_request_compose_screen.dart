@@ -230,11 +230,7 @@ class _PrintRequestComposeScreenState extends State<PrintRequestComposeScreen> {
                       onTap: _pickDate,
                       child: Row(
                         children: [
-                          Icon(
-                            Icons.event_rounded,
-                            size: 17,
-                            color: c.muted,
-                          ),
+                          Icon(Icons.event_rounded, size: 17, color: c.muted),
                           const SizedBox(width: 8),
                           Expanded(
                             child: _neededBy == null
@@ -246,9 +242,10 @@ class _PrintRequestComposeScreenState extends State<PrintRequestComposeScreen> {
                                     ),
                                   )
                                 : Num(
-                                    _neededBy!
-                                        .toIso8601String()
-                                        .substring(0, 10),
+                                    _neededBy!.toIso8601String().substring(
+                                      0,
+                                      10,
+                                    ),
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700,
@@ -312,11 +309,7 @@ class _PrintRequestComposeScreenState extends State<PrintRequestComposeScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.description_rounded,
-                      size: 18,
-                      color: c.success,
-                    ),
+                    Icon(Icons.description_rounded, size: 18, color: c.success),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -393,11 +386,7 @@ class _Label extends StatelessWidget {
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({
-    required this.label,
-    required this.active,
-    required this.onTap,
-  });
+  const _Chip({required this.label, required this.active, required this.onTap});
 
   final String label;
   final bool active;

@@ -69,7 +69,9 @@ class Push {
     try {
       await api.registerDevice(
         token: token,
-        platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+        platform: defaultTargetPlatform == TargetPlatform.iOS
+            ? 'ios'
+            : 'android',
       );
     } catch (e) {
       // تسجيل فاشل يعني إشعارات دفع لا تصل، لا تطبيقاً معطّلاً.

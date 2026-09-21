@@ -32,8 +32,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _future = context.read<Api>().myProfile();
   }
 
-  void _reload() =>
-      setState(() => _future = context.read<Api>().myProfile());
+  void _reload() => setState(() => _future = context.read<Api>().myProfile());
 
   @override
   Widget build(BuildContext context) {
@@ -59,11 +58,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             return ListView(
               padding: const EdgeInsets.fromLTRB(18, 30, 18, 22),
               children: [
-                ErrorView(
-                  error: e,
-                  title: s.cannotLoadPage,
-                  onRetry: _reload,
-                ),
+                ErrorView(error: e, title: s.cannotLoadPage, onRetry: _reload),
               ],
             );
           }
@@ -168,10 +163,7 @@ class _Head extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Pill(
-            (profile['persona_label'] as String?) ?? '',
-            tone: Tone.primary,
-          ),
+          Pill((profile['persona_label'] as String?) ?? '', tone: Tone.primary),
         ],
       ),
     );

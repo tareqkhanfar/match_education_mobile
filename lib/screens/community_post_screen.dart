@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/moderation.dart';
 import 'community_compose_screen.dart';
 
 /// منشور واحد بتعليقاته.
@@ -212,7 +213,10 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
                                 }
                               },
                               itemBuilder: (_) => [
-                                PopupMenuItem(value: 'edit', child: Text(s.edit)),
+                                PopupMenuItem(
+                                  value: 'edit',
+                                  child: Text(s.edit),
+                                ),
                                 PopupMenuItem(
                                   value: 'delete',
                                   child: Text(
@@ -370,12 +374,15 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
                               hidden: cm['is_hidden'] != true,
                             ),
                           ),
+                          onRefresh: _reload,
                         ),
                         for (final r in comments.where(
                           (x) => x['parent_comment'] == cm['id'],
                         ))
                           Padding(
-                            padding: const EdgeInsetsDirectional.only(start: 34),
+                            padding: const EdgeInsetsDirectional.only(
+                              start: 34,
+                            ),
                             child: _Comment(
                               comment: r,
                               onReply: null,
@@ -390,6 +397,7 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
                                   hidden: r['is_hidden'] != true,
                                 ),
                               ),
+                              onRefresh: _reload,
                             ),
                           ),
                       ],
@@ -433,12 +441,16 @@ class _Comment extends StatelessWidget {
     required this.onReply,
     required this.onDelete,
     required this.onHide,
+    required this.onRefresh,
   });
 
   final Map<String, dynamic> comment;
   final VoidCallback? onReply;
   final VoidCallback onDelete;
   final VoidCallback onHide;
+
+  /// يُعاد تحميل المنشور بعد حظر كاتب تعليق، فيختفي ما كتبه من الشاشة فوراً.
+  final VoidCallback onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -511,6 +523,34 @@ class _Comment extends StatelessWidget {
                           label: s.delete,
                           onTap: onDelete,
                           color: c.danger,
+                        ),
+                      ],
+                      // الإبلاغ والحظر لما كتبه غيرك — يرسل الخادم العلَمين
+                      // لكل تعليق على حدة ولا يُستنتجان من الدور.
+                      if (comment['can_report'] == true) ...[
+                        const SizedBox(width: 14),
+                        _Link(
+                          label: s.report,
+                          onTap: () => showReportSheet(
+                            context,
+                            contentType: 'comment',
+                            reference: comment['id'] as String,
+                          ),
+                        ),
+                      ],
+                      if (comment['can_block'] == true) ...[
+                        const SizedBox(width: 14),
+                        _Link(
+                          label: s.blockUser,
+                          color: c.danger,
+                          onTap: () async {
+                            final done = await confirmBlock(
+                              context,
+                              user: comment['author'] as String? ?? '',
+                              name: name,
+                            );
+                            if (done) onRefresh();
+                          },
                         ),
                       ],
                     ],

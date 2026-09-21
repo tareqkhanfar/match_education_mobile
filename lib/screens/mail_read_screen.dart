@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/moderation.dart';
 import 'mail_compose_screen.dart';
 
 /// شاشة قراءة كاملة — لا نافذة منبثقة، كما يفعل عميل البريد.
@@ -145,6 +146,55 @@ class _MailReadScreenState extends State<MailReadScreen> {
                               ],
                             ),
                           ),
+                          // البلاغ والحظر على رسالة كتبها غيرك؛ رسالتك أنت
+                          // لا شيء فيها يُبلَّغ عنه.
+                          if (!m.outgoing)
+                            PopupMenuButton<String>(
+                              icon: Icon(
+                                Icons.more_vert_rounded,
+                                color: c.muted,
+                              ),
+                              tooltip: s.more,
+                              onSelected: (v) async {
+                                if (v == 'report') {
+                                  await showReportSheet(
+                                    context,
+                                    contentType: 'message',
+                                    reference: m.id,
+                                  );
+                                } else if (v == 'block') {
+                                  final done = await confirmBlock(
+                                    context,
+                                    user: m.sender,
+                                    name: m.senderName,
+                                  );
+                                  // الرسالة نفسها لم تعد تُعرض بعد الحظر،
+                                  // فالعودة أصدق من شاشة لمحتوى محجوب.
+                                  if (done && context.mounted) {
+                                    Navigator.of(context).pop(true);
+                                  }
+                                }
+                              },
+                              itemBuilder: (context) => [
+                                PopupMenuItem(
+                                  value: 'report',
+                                  child: Text(
+                                    s.reportMessage,
+                                    style: const TextStyle(fontSize: 13),
+                                  ),
+                                ),
+                                PopupMenuItem(
+                                  value: 'block',
+                                  child: Text(
+                                    s.blockUserNamed(m.senderName),
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      color: c.danger,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                         ],
                       ),
                       // مجدولة: لم تُرسل بعد، ولا يراها إلا المرسِل.
@@ -243,8 +293,7 @@ class _MailReadScreenState extends State<MailReadScreen> {
                         const SizedBox(height: 22),
                         Divider(color: c.border),
                         const SizedBox(height: 12),
-                        for (final t in m.threadMessages)
-                          _ThreadItem(item: t),
+                        for (final t in m.threadMessages) _ThreadItem(item: t),
                       ],
                     ],
                   ),

@@ -752,7 +752,9 @@ class PhotoViewer extends StatefulWidget {
 }
 
 class _PhotoViewerState extends State<PhotoViewer> {
-  late final PageController _pages = PageController(initialPage: widget.initial);
+  late final PageController _pages = PageController(
+    initialPage: widget.initial,
+  );
   late int _index = widget.initial;
 
   @override

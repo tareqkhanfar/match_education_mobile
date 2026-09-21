@@ -29,9 +29,8 @@ class _EvaluationsScreenState extends State<EvaluationsScreen> {
   late Future<List<StudentEvaluation>> _future = _load();
   String? _loadedFor;
 
-  Future<List<StudentEvaluation>> _load() => context
-      .read<Api>()
-      .studentEvaluations(
+  Future<List<StudentEvaluation>> _load() =>
+      context.read<Api>().studentEvaluations(
         student: context.read<AppState>().viewedStudent,
         formType: widget.formType,
       );
@@ -205,9 +204,7 @@ class _EvaluationCardState extends State<EvaluationCard> {
                 ),
                 const Spacer(),
                 Icon(
-                  _open
-                      ? Icons.expand_less_rounded
-                      : Icons.expand_more_rounded,
+                  _open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
                   size: 18,
                   color: c.primary,
                 ),
@@ -235,10 +232,7 @@ class _EvaluationCardState extends State<EvaluationCard> {
           if ((e.notes ?? '').isNotEmpty) ...[
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 10,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
                 color: c.secondary,
                 borderRadius: BorderRadius.circular(12),
@@ -257,11 +251,7 @@ class _EvaluationCardState extends State<EvaluationCard> {
                   const SizedBox(height: 5),
                   Text(
                     e.notes!,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      height: 1.7,
-                      color: c.fg,
-                    ),
+                    style: TextStyle(fontSize: 12.5, height: 1.7, color: c.fg),
                   ),
                 ],
               ),
@@ -295,11 +285,7 @@ class _AnswerRow extends StatelessWidget {
               Expanded(
                 child: Text(
                   answer.item,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    height: 1.6,
-                    color: c.fg,
-                  ),
+                  style: TextStyle(fontSize: 12.5, height: 1.6, color: c.fg),
                 ),
               ),
               const SizedBox(width: 9),

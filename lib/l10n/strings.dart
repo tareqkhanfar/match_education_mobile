@@ -58,10 +58,8 @@ class Strings {
       _('البريد الإلكتروني أو رقم الهوية', 'Email or ID number');
   String get password => _('كلمة المرور', 'Password');
   String get rememberPassword => _('تذكّر كلمة المرور', 'Remember password');
-  String get rememberPasswordHint => _(
-    'على هذا الجهاز وحده، مُعمّاة',
-    'On this device only, encrypted',
-  );
+  String get rememberPasswordHint =>
+      _('على هذا الجهاز وحده، مُعمّاة', 'On this device only, encrypted');
   String get welcome => _('مرحباً بك في', 'Welcome to');
   String get tagline => _(
     'مدرستك في جيبك — الجدول، العلامات، الحضور والرسوم في مكان واحد.',
@@ -138,10 +136,8 @@ class Strings {
 
   // ------------------------------------------------ اختيار الابن
   String get chooseChild => _('اختر الابن', 'Choose a child');
-  String get chooseChildHint => _(
-    'اضغط على الاسم لفتح ملفه',
-    'Tap a name to open their file',
-  );
+  String get chooseChildHint =>
+      _('اضغط على الاسم لفتح ملفه', 'Tap a name to open their file');
   String get switchChild => _('تبديل الابن', 'Switch child');
   String get noChildrenLinked => _(
     'لا يوجد أبناء مرتبطون بحسابك',
@@ -167,7 +163,8 @@ class Strings {
   String get lessonContent => _('ما جرى في الحصة', 'What we covered');
   String get lessonHomework => _('الواجب', 'Homework');
   String get lessonResources => _('مصادر', 'Resources');
-  String get noLessonPlan => _('لا يوجد تحضير لهذه الحصة', 'No plan for this lesson');
+  String get noLessonPlan =>
+      _('لا يوجد تحضير لهذه الحصة', 'No plan for this lesson');
   String get noLessonPlanHint => _(
     'يظهر هنا ما يكتبه المعلّم بعد اعتماده',
     'It appears here once the teacher publishes it',
@@ -629,8 +626,10 @@ class Strings {
   String get addAttachment => _('إرفاق ملف', 'Attach a file');
   String get narrowToSections =>
       _('تضييق على شعب محددة', 'Narrow to specific sections');
-  String get recipientsRequired =>
-      _('اختر جمهوراً أو مستلماً واحداً على الأقل', 'Choose an audience or at least one recipient');
+  String get recipientsRequired => _(
+    'اختر جمهوراً أو مستلماً واحداً على الأقل',
+    'Choose an audience or at least one recipient',
+  );
   String get bodyRequired => _('اكتب نص الرسالة', 'Write the message body');
   String get deleteDraftAction => _('حذف المسودة', 'Delete draft');
   String get draftDeleted => _('تم حذف المسودة', 'Draft deleted');
@@ -698,9 +697,67 @@ class Strings {
   String get noClasses => _('لا شعب مسندة إليك', 'No classes assigned to you');
   String get hideComment => _('إخفاء التعليق', 'Hide comment');
   String get deletePostAction => _('حذف المنشور', 'Delete post');
-  String get confirmDeletePost =>
-      _('سيُحذف المنشور وتعليقاته نهائياً.', 'The post and its comments will be permanently deleted.');
+  String get confirmDeletePost => _(
+    'سيُحذف المنشور وتعليقاته نهائياً.',
+    'The post and its comments will be permanently deleted.',
+  );
   String get addPhoto => _('إضافة صورة', 'Add a photo');
+
+  // ------------------------------------------- الإبلاغ والحظر
+
+  String get more => _('المزيد', 'More');
+  String get report => _('إبلاغ', 'Report');
+  String get reportContent => _('الإبلاغ عن محتوى', 'Report content');
+  String get reportComment =>
+      _('الإبلاغ عن هذا التعليق', 'Report this comment');
+  String get reportMessage =>
+      _('الإبلاغ عن هذه الرسالة', 'Report this message');
+  String get reportWhy => _('ما سبب البلاغ؟', 'Why are you reporting this?');
+  String get reportDetails =>
+      _('تفاصيل إضافية (اختياري)', 'More details (optional)');
+  String get sendReport => _('إرسال البلاغ', 'Send report');
+  String get reportSent => _(
+    'تم استلام البلاغ. تراجع إدارة المدرسة البلاغات خلال ٢٤ ساعة.',
+    'Report received. The school reviews reports within 24 hours.',
+  );
+  String get reportAlready =>
+      _('سبق أن أبلغت عن هذا المحتوى.', 'You have already reported this.');
+  String get reasonAbuse => _('إساءة أو لغة مسيئة', 'Abusive language');
+  String get reasonHarassment => _('تحرّش أو تنمّر', 'Harassment or bullying');
+  String get reasonSpam => _('رسائل مزعجة أو دعائية', 'Spam');
+  String get reasonInappropriate =>
+      _('محتوى غير لائق', 'Inappropriate content');
+  String get reasonPrivacy => _('انتهاك خصوصية', 'Privacy violation');
+  String get reasonOther => _('سبب آخر', 'Something else');
+
+  String get blockUser => _('حظر هذا المستخدم', 'Block this user');
+  String blockUserNamed(String name) => isArabic ? 'حظر $name' : 'Block $name';
+  String get blockExplain => _(
+    'لن تظهر لك تعليقاته ولا رسائله، ولن تصلك إشعاراته. يمكنك رفع الحظر متى شئت من الإعدادات.',
+    'You will no longer see their comments or messages, and they will not be able to reach you. You can undo this any time from Settings.',
+  );
+  String get blocked => _('تم الحظر', 'Blocked');
+  String get unblock => _('رفع الحظر', 'Unblock');
+  String get unblocked => _('تم رفع الحظر', 'Unblocked');
+  String get blockedUsers => _('المستخدمون المحظورون', 'Blocked users');
+  String get blockedUsersSub =>
+      _('من حظرتهم ولا ترى ما يكتبون', 'People you have blocked');
+  String get noBlockedUsers =>
+      _('لم تحظر أحداً', 'You have not blocked anyone');
+
+  String get communityRules => _('قواعد المشاركة', 'Community rules');
+  String get communityRulesBody => _(
+    'المجتمع مساحة للمدرسة وأسرها. لا نتسامح مع أي محتوى مسيء أو تنمّر أو '
+        'انتهاك لخصوصية طالب. أي بلاغ تراجعه إدارة المدرسة خلال ٢٤ ساعة، '
+        'وقد يُحذف المحتوى ويُوقَف حساب صاحبه. وبإمكانك حظر أي مستخدم فلا '
+        'يصلك ما يكتبه.',
+    'The community is a space for the school and its families. Abusive '
+        'content, bullying, and anything that exposes a pupil\'s privacy are '
+        'not tolerated. Reports are reviewed by the school within 24 hours, '
+        'and content may be removed and its author suspended. You can also '
+        'block any user so that nothing they write reaches you.',
+  );
+  String get communityRulesAgree => _('أوافق وأتابع', 'I agree, continue');
 
   // ------------------------------------------------ طلبات الطباعة
   String get printRequests => _('طلبات الطباعة', 'Print requests');
@@ -755,8 +812,10 @@ class Strings {
   String get lateSubmission => _('سُلّم متأخراً', 'Handed in late');
   String get lateAllowed =>
       _('التسليم المتأخر مسموح', 'Late submission is allowed');
-  String get seenNotHandedIn =>
-      _('فتحتَ الواجب ولم تُسلّمه بعد', 'You opened it but have not handed it in');
+  String get seenNotHandedIn => _(
+    'فتحتَ الواجب ولم تُسلّمه بعد',
+    'You opened it but have not handed it in',
+  );
   String get lateNotAllowed =>
       _('التسليم المتأخر غير مسموح', 'Late submission is not allowed');
 
@@ -772,7 +831,8 @@ class Strings {
   String get appointments => _('المواعيد', 'Appointments');
   String get bookAppointment => _('حجز موعد', 'Book an appointment');
   String get noAppointments => _('لا مواعيد', 'No appointments');
-  String get pickStaff => _('مع من تريد الموعد؟', 'Who would you like to meet?');
+  String get pickStaff =>
+      _('مع من تريد الموعد؟', 'Who would you like to meet?');
   String get noOfficeHours =>
       _('لم يحدّد ساعات استقبال', 'Has not set office hours');
   String get noFreeSlots =>
@@ -801,8 +861,10 @@ class Strings {
 
   // ------------------------------------------- علامات الفصل التفصيلية
   String get termMarks => _('علامات الفصل', 'Marks this term');
-  String get noTermMarks =>
-      _('لم تُرصد علامات لهذه المادة بعد', 'No marks recorded for this subject yet');
+  String get noTermMarks => _(
+    'لم تُرصد علامات لهذه المادة بعد',
+    'No marks recorded for this subject yet',
+  );
   String get classAverage => _('متوسط الشعبة', 'Class average');
   String get sectionAverage => _('متوسط الشعبة', 'Section average');
   String get gradeAverage => _('متوسط الصف', 'Year-group average');
@@ -812,12 +874,20 @@ class Strings {
   String get aboveClass => _('أعلى من الشعبة', 'Above the class');
   String get belowClass => _('أقل من الشعبة', 'Below the class');
   String get sameAsClass => _('مثل الشعبة', 'Same as the class');
-  String get overallHidden =>
-      _('معدّل الفصل يظهر بعد اعتماد النتائج', 'The term average appears once results are approved');
-  String get tapForDetails =>
-      _('اضغط على المادة لعرض تفاصيل العلامات', 'Tap a subject to see its marks');
+  String get overallHidden => _(
+    'معدّل الفصل يظهر بعد اعتماد النتائج',
+    'The term average appears once results are approved',
+  );
+  String get tapForDetails => _(
+    'اضغط على المادة لعرض تفاصيل العلامات',
+    'Tap a subject to see its marks',
+  );
   String marksCount(int n) => isArabic
-      ? (n == 1 ? 'علامة واحدة' : n == 2 ? 'علامتان' : '$n علامات')
+      ? (n == 1
+            ? 'علامة واحدة'
+            : n == 2
+            ? 'علامتان'
+            : '$n علامات')
       : '$n ${n == 1 ? 'mark' : 'marks'}';
 
   // ------------------------------------------------ كلمة المرور

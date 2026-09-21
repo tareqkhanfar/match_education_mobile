@@ -255,8 +255,7 @@ class _AppointmentBookScreenState extends State<AppointmentBookScreen> {
                           for (final slot in day.slots)
                             _Chip(
                               label: slot.label,
-                              active:
-                                  _date == day.date && _from == slot.from,
+                              active: _date == day.date && _from == slot.from,
                               onTap: () => setState(() {
                                 _date = day.date;
                                 _from = slot.from;
@@ -287,20 +286,19 @@ class _AppointmentBookScreenState extends State<AppointmentBookScreen> {
                     children: [
                       for (final st in list)
                         _Chip(
-                          label: (st['name'] ?? st['student_name'] ?? '')
-                              as String,
+                          label:
+                              (st['name'] ?? st['student_name'] ?? '')
+                                  as String,
                           active: _student == (st['id'] ?? st['student']),
                           onTap: () => setState(() {
-                            final id =
-                                (st['id'] ?? st['student']) as String?;
+                            final id = (st['id'] ?? st['student']) as String?;
                             if (_student == id) {
                               _student = null;
                               _studentName = null;
                             } else {
                               _student = id;
                               _studentName =
-                                  (st['name'] ?? st['student_name'])
-                                      as String?;
+                                  (st['name'] ?? st['student_name']) as String?;
                             }
                           }),
                         ),
@@ -357,11 +355,7 @@ class _Label extends StatelessWidget {
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({
-    required this.label,
-    required this.active,
-    required this.onTap,
-  });
+  const _Chip({required this.label, required this.active, required this.onTap});
 
   final String label;
   final bool active;

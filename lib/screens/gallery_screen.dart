@@ -129,8 +129,11 @@ class _AlbumTile extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   RemoteImage(
-                    url: album.coverImage ??
-                        (album.photoUrls.isEmpty ? null : album.photoUrls.first),
+                    url:
+                        album.coverImage ??
+                        (album.photoUrls.isEmpty
+                            ? null
+                            : album.photoUrls.first),
                   ),
                   if (!album.isPublished)
                     PositionedDirectional(

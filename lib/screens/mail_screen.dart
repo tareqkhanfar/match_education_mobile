@@ -209,7 +209,9 @@ class _SearchBar extends StatelessWidget {
                       decoration: InputDecoration(
                         border: InputBorder.none,
                         isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 12,
+                        ),
                         hintText: s.searchConversations,
                         hintStyle: TextStyle(fontSize: 13, color: c.muted),
                       ),
@@ -438,8 +440,7 @@ class _MailRow extends StatelessWidget {
                         const SizedBox(height: 5),
                         Row(
                           children: [
-                            if (message.isDraft)
-                              Pill(s.draft, tone: Tone.warm),
+                            if (message.isDraft) Pill(s.draft, tone: Tone.warm),
                             if (message.toAudience) ...[
                               if (message.isDraft) const SizedBox(width: 6),
                               Icon(
@@ -450,7 +451,10 @@ class _MailRow extends StatelessWidget {
                               const SizedBox(width: 4),
                               Num(
                                 '${message.audienceCount}',
-                                style: TextStyle(fontSize: 10.5, color: c.muted),
+                                style: TextStyle(
+                                  fontSize: 10.5,
+                                  color: c.muted,
+                                ),
                               ),
                             ],
                             if (message.attachments.isNotEmpty) ...[

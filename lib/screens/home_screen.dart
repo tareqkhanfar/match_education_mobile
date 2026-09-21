@@ -93,7 +93,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 EmptyState(
                   icon: Icons.cloud_off_rounded,
                   title: s.cannotLoadPage,
-                  subtitle: error is ApiError ? error.displayIn(context.isArabic) : s.checkServer,
+                  subtitle: error is ApiError
+                      ? error.displayIn(context.isArabic)
+                      : s.checkServer,
                   onRetry: _refresh,
                 ),
               ],
@@ -831,13 +833,16 @@ class HomeModel {
   }
 }
 
-
 /// ترحيب اليوم: من أنت، وما الذي ينتظرك الآن.
 ///
 /// حلّ محلّ أربع بطاقات أرقام. الرقم يقول للطالب "معدلك ٦٢٪" كل صباح؛ هذا
 /// السطر يقول له "حصتك القادمة: الأحياء، ٩:٤٠" — وهو ما يفيده في اللحظة.
 class _Greeting extends StatelessWidget {
-  const _Greeting({required this.name, required this.role, required this.slots});
+  const _Greeting({
+    required this.name,
+    required this.role,
+    required this.slots,
+  });
 
   final String name;
   final Role role;

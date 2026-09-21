@@ -17,10 +17,7 @@ class AppointmentsScreen extends StatefulWidget {
   State<AppointmentsScreen> createState() => _AppointmentsScreenState();
 }
 
-typedef _Data = ({
-  List<Appointment> appointments,
-  Map<String, dynamic> counts,
-});
+typedef _Data = ({List<Appointment> appointments, Map<String, dynamic> counts});
 
 class _AppointmentsScreenState extends State<AppointmentsScreen> {
   late Future<_Data> _future = _load();
@@ -275,10 +272,7 @@ class _AppointmentCard extends StatelessWidget {
             const SizedBox(height: 8),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 11,
-                vertical: 9,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
               decoration: BoxDecoration(
                 color: c.secondary,
                 borderRadius: BorderRadius.circular(11),

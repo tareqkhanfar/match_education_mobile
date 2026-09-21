@@ -283,11 +283,7 @@ class _SlotCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (slot.hasHomework) ...[
-                      Icon(
-                        Icons.assignment_rounded,
-                        size: 13,
-                        color: c.warm,
-                      ),
+                      Icon(Icons.assignment_rounded, size: 13, color: c.warm),
                       const SizedBox(width: 4),
                     ],
                     Icon(Icons.menu_book_rounded, size: 13, color: c.primary),
@@ -302,10 +298,8 @@ class _SlotCard extends StatelessWidget {
 
     if (!slot.hasPlan) return card;
     return InkWell(
-      onTap: () => showAppSheet<void>(
-        context,
-        child: LessonPlanSheet(slot: slot),
-      ),
+      onTap: () =>
+          showAppSheet<void>(context, child: LessonPlanSheet(slot: slot)),
       borderRadius: BorderRadius.circular(18),
       child: card,
     );

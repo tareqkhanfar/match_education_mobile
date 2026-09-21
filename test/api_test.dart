@@ -314,6 +314,112 @@ void main() {
     });
   });
 
+  group('الإبلاغ والحظر', () {
+    ApiClient clientWith(MockClient mock) => ApiClient(
+      baseUrl: 'https://school.test',
+      logger: ApiLogger(),
+      inner: mock,
+      store: MemoryTokenStore(),
+    );
+
+    test('البلاغ يرسل النوع والمرجع والسبب كما يعرفها الخادم', () async {
+      late Map<String, dynamic> sent;
+      final api = Api(
+        clientWith(
+          MockClient((request) async {
+            expect(
+              request.url.path,
+              '/api/method/match_schools.api.moderation.report_content',
+            );
+            sent = jsonDecode(request.body) as Map<String, dynamic>;
+            return json(
+              envelope(const {'report': 'R-1', 'already': false}),
+              200,
+            );
+          }),
+        ),
+      );
+
+      final res = await api.reportContent(
+        contentType: 'comment',
+        reference: 'CMT-1',
+        reason: 'Harassment',
+        details: 'تفاصيل',
+      );
+
+      expect(sent['content_type'], 'comment');
+      expect(sent['reference'], 'CMT-1');
+      expect(sent['reason'], 'Harassment');
+      expect(sent['details'], 'تفاصيل');
+      expect(res['already'], false);
+    });
+
+    test('بلاغ بلا تفاصيل لا يرسل الحقل فارغاً', () async {
+      late Map<String, dynamic> sent;
+      final api = Api(
+        clientWith(
+          MockClient((request) async {
+            sent = jsonDecode(request.body) as Map<String, dynamic>;
+            return json(envelope(const {'report': 'R-2'}), 200);
+          }),
+        ),
+      );
+
+      await api.reportContent(
+        contentType: 'message',
+        reference: 'MSG-1',
+        reason: 'Spam',
+      );
+
+      expect(sent.containsKey('details'), isFalse);
+    });
+
+    test('الحظر ورفعه نقطتان منفصلتان', () async {
+      final paths = <String>[];
+      final api = Api(
+        clientWith(
+          MockClient((request) async {
+            paths.add(request.url.path.split('.').last);
+            return json(envelope(const {}), 200);
+          }),
+        ),
+      );
+
+      await api.blockUser('parent@school.test', reason: 'إساءة');
+      await api.unblockUser('parent@school.test');
+
+      expect(paths, ['block_user', 'unblock_user']);
+    });
+
+    test('قائمة المحظورين تُقرأ بأسمائها', () async {
+      final api = Api(
+        clientWith(
+          MockClient(
+            (request) async => json(
+              envelope(const {
+                'blocks': [
+                  {
+                    'user': 'st1@school.test',
+                    'name': 'طالب تجريبي',
+                    'blocked_on': '2026-09-21 10:00:00',
+                    'reason': 'تنمّر',
+                  },
+                ],
+              }),
+              200,
+            ),
+          ),
+        ),
+      );
+
+      final rows = await api.myBlocks();
+      expect(rows, hasLength(1));
+      expect(rows.first.user, 'st1@school.test');
+      expect(rows.first.name, 'طالب تجريبي');
+      expect(rows.first.reason, 'تنمّر');
+    });
+  });
+
   group('ApiLogEntry.pretty', () {
     test('indents a JSON string', () {
       expect(ApiLogEntry.pretty('{"a":1}'), '{\n  "a": 1\n}');

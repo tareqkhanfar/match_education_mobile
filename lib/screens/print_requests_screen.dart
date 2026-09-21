@@ -36,7 +36,10 @@ class _PrintRequestsScreenState extends State<PrintRequestsScreen> {
 
   void _reload() => setState(() => _future = _load());
 
-  Future<void> _compose({PrintRequest? request, List<Map<String, dynamic>> types = const []}) async {
+  Future<void> _compose({
+    PrintRequest? request,
+    List<Map<String, dynamic>> types = const [],
+  }) async {
     final saved = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         builder: (_) =>
@@ -350,10 +353,7 @@ class _RequestCard extends StatelessWidget {
             const SizedBox(height: 9),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 11,
-                vertical: 9,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
               decoration: BoxDecoration(
                 color: c.secondary,
                 borderRadius: BorderRadius.circular(11),
@@ -419,10 +419,7 @@ class _StatusSheet extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 8),
             child: AppCard(
               radius: 14,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 13,
-                vertical: 13,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 13),
               onTap: () => Navigator.of(context).pop(st['value'] as String?),
               child: Row(
                 children: [

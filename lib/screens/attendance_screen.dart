@@ -205,7 +205,9 @@ class _StaffRegisterState extends State<_StaffRegister> {
           return EmptyState(
             icon: Icons.cloud_off_rounded,
             title: s.cannotLoadRegister,
-            subtitle: error is ApiError ? error.displayIn(context.isArabic) : null,
+            subtitle: error is ApiError
+                ? error.displayIn(context.isArabic)
+                : null,
             onRetry: () => setState(
               () => _sheet = context.read<Api>().groupSheet(_group!.name),
             ),

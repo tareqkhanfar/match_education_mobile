@@ -300,11 +300,7 @@ class _Bars extends StatelessWidget {
         ),
         if (subject.classHigh != null) ...[
           const SizedBox(height: 7),
-          _Bar(
-            label: s.classHigh,
-            value: subject.classHigh!,
-            color: c.success,
-          ),
+          _Bar(label: s.classHigh, value: subject.classHigh!, color: c.success),
         ],
       ],
     );
@@ -312,11 +308,7 @@ class _Bars extends StatelessWidget {
 }
 
 class _Bar extends StatelessWidget {
-  const _Bar({
-    required this.label,
-    required this.value,
-    required this.color,
-  });
+  const _Bar({required this.label, required this.value, required this.color});
 
   final String label;
   final double value;
@@ -336,7 +328,9 @@ class _Bar extends StatelessWidget {
             style: TextStyle(fontSize: 10.5, color: c.muted),
           ),
         ),
-        Expanded(child: Meter(value: value / 100, color: color, height: 7)),
+        Expanded(
+          child: Meter(value: value / 100, color: color, height: 7),
+        ),
         const SizedBox(width: 8),
         SizedBox(
           width: 34,

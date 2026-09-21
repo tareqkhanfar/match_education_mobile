@@ -158,11 +158,7 @@ class _MenuScreenState extends State<MenuScreen> {
                     borderRadius: BorderRadius.circular(13),
                     border: Border.all(color: c.border),
                   ),
-                  child: Icon(
-                    Icons.settings_rounded,
-                    size: 19,
-                    color: c.muted,
-                  ),
+                  child: Icon(Icons.settings_rounded, size: 19, color: c.muted),
                 ),
               ),
             ],

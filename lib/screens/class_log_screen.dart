@@ -24,8 +24,7 @@ class ClassLogScreen extends StatefulWidget {
 class _ClassLogScreenState extends State<ClassLogScreen> {
   late Future<List<ClassLogEntry>> _future = context.read<Api>().classLogs();
 
-  void _reload() =>
-      setState(() => _future = context.read<Api>().classLogs());
+  void _reload() => setState(() => _future = context.read<Api>().classLogs());
 
   @override
   Widget build(BuildContext context) {
@@ -53,10 +52,7 @@ class _ClassLogScreenState extends State<ClassLogScreen> {
           return ListView(
             children: [
               const SizedBox(height: 60),
-              EmptyState(
-                icon: Icons.menu_book_outlined,
-                title: s.noClassLogs,
-              ),
+              EmptyState(icon: Icons.menu_book_outlined, title: s.noClassLogs),
             ],
           );
         }
@@ -167,10 +163,7 @@ class _LogCard extends StatelessWidget {
               if ((log.course ?? '').isNotEmpty && log.topic.isNotEmpty)
                 Pill(log.course!, tone: Tone.info),
               if ((log.groupName ?? log.studentGroup ?? '').isNotEmpty)
-                Pill(
-                  (log.groupName ?? log.studentGroup)!,
-                  tone: Tone.muted,
-                ),
+                Pill((log.groupName ?? log.studentGroup)!, tone: Tone.muted),
               if (log.periodOrder != null)
                 Pill('${s.period} ${log.periodOrder}', tone: Tone.muted),
             ],
@@ -196,10 +189,7 @@ class _LogCard extends StatelessWidget {
             const SizedBox(height: 12),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 11,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
               decoration: BoxDecoration(
                 color: c.warmSoft,
                 borderRadius: BorderRadius.circular(13),
@@ -209,11 +199,7 @@ class _LogCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Icon(
-                        Icons.assignment_rounded,
-                        size: 15,
-                        color: c.warmFg,
-                      ),
+                      Icon(Icons.assignment_rounded, size: 15, color: c.warmFg),
                       const SizedBox(width: 6),
                       Text(
                         s.homeworkSet,
@@ -228,11 +214,7 @@ class _LogCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     log.homeworkText,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      height: 1.8,
-                      color: c.fg,
-                    ),
+                    style: TextStyle(fontSize: 12.5, height: 1.8, color: c.fg),
                   ),
                 ],
               ),
