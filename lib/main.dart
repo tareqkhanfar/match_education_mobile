@@ -91,6 +91,14 @@ class MatchEducationApp extends StatelessWidget {
       theme: AppTheme.build(Brightness.light),
       darkTheme: AppTheme.build(Brightness.dark),
       themeMode: app.themeMode,
+      // ضغطة على أي فراغ تُخفي الكيبورد. على iOS لا يوجد زر «رجوع» يُغلقه،
+      // فبدون هذا يبقى الحقل مركَّزاً والكيبورد مفتوحاً يحجب نصف الشاشة.
+      // `translucent` تُبقي الأزرار والحقول تستقبل ضغطاتها كالمعتاد.
+      builder: (context, child) => GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: child ?? const SizedBox.shrink(),
+      ),
       locale: app.locale,
       supportedLocales: Strings.supportedLocales,
       localizationsDelegates: const [

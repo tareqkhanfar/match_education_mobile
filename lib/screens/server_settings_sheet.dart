@@ -7,7 +7,6 @@ import '../state/server_settings.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
-import 'api_log_screen.dart';
 
 /// Server settings, opened from the gear on the login screen.
 ///
@@ -230,41 +229,6 @@ class _ServerSettingsSheetState extends State<ServerSettingsSheet> {
               child: PrimaryButton(label: s.save, onPressed: _save),
             ),
           ],
-        ),
-        const SizedBox(height: 12),
-        // The log lives here too: when a connection misbehaves this is where
-        // someone will already be looking.
-        GestureDetector(
-          onTap: () {
-            Navigator.of(context).pop();
-            Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => const ApiLogScreen()));
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: c.border),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.receipt_long_rounded, size: 19, color: c.muted),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    s.apiLogEntry,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: c.fg,
-                    ),
-                  ),
-                ),
-                Icon(Icons.chevron_right_rounded, size: 19, color: c.muted),
-              ],
-            ),
-          ),
         ),
       ],
     );

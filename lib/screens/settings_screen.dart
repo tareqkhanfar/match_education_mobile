@@ -8,7 +8,6 @@ import '../state/server_settings.dart';
 import '../theme/nav.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
-import 'api_log_screen.dart';
 import 'change_password_screen.dart';
 import 'server_settings_sheet.dart';
 
@@ -196,15 +195,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               onTap: () =>
                   showAppSheet<void>(context, child: const ServerSettingsSheet()),
             ),
-            _Tap(
-              icon: Icons.receipt_long_rounded,
-              label: s.apiLog,
-              sub: s.serverLog,
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const ApiLogScreen())),
-            ),
-          ],
+                      ],
         ),
 
         const SizedBox(height: 8),

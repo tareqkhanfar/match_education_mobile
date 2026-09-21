@@ -94,7 +94,6 @@ class Strings {
   String get languageLabel => _('اللغة', 'Language');
   String get changePassword => _('تغيير كلمة المرور', 'Change password');
   String get serverSettings => _('إعدادات الخادم', 'Server settings');
-  String get apiLog => _('سجل الاتصالات', 'Network log');
   String get language2 => _('اللغة / Language', 'اللغة / Language');
   String get changePasswordHint => _('حدّثها بانتظام', 'Update it regularly');
   String get serverLog => _('طلبات الشبكة وبياناتها', 'Requests and payloads');
@@ -966,7 +965,6 @@ class Strings {
   );
   String get serverUnreachable =>
       _('تعذّر الوصول إلى الخادم', 'Could not reach the server');
-  String get apiLogEntry => _('سجل الاتصالات (API Log)', 'Network log (API)');
   String get enterServerAddress =>
       _('أدخل عنوان الخادم', 'Enter the server address');
   String get invalidAddress => _('عنوان غير صالح', 'Invalid address');
