@@ -10,3 +10,8 @@ const String kApiBase = String.fromEnvironment(
   'API_BASE',
   defaultValue: 'https://test3.matchprosys.com',
 );
+
+/// سياسة الخصوصية المنشورة. الرابط نفسه المسجَّل في المتجرين، ومن الإعدادات
+/// يُفتح في المتصفّح: مراجع المتجر يبحث عنه داخل التطبيق لا في القائمة فقط.
+const String kPrivacyPolicyUrl =
+    'https://matchprosys.com/privacy-match-education.html';

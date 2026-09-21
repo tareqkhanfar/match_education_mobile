@@ -758,6 +758,15 @@ class Strings {
         'block any user so that nothing they write reaches you.',
   );
   String get communityRulesAgree => _('أوافق وأتابع', 'I agree, continue');
+  String get closeAction => _('إغلاق', 'Close');
+  String get privacyPolicy => _('سياسة الخصوصية', 'Privacy policy');
+  String get privacyPolicySub =>
+      _('ما نجمعه ولماذا', 'What we collect, and why');
+  String get communityRulesSub => _(
+    'ما لا نتسامح معه، وكيف تُبلغ عنه',
+    'What is not tolerated, and how to report it',
+  );
+  String get cannotOpenLink => _('تعذّر فتح الرابط', 'Could not open the link');
 
   // ------------------------------------------------ طلبات الطباعة
   String get printRequests => _('طلبات الطباعة', 'Print requests');

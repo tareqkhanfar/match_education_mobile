@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../config.dart';
 import '../l10n/strings.dart';
 import '../state/app_lock.dart';
 import '../state/app_state.dart';
@@ -205,6 +207,53 @@ class _SettingsScreenState extends State<SettingsScreen> {
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const BlockedUsersScreen()),
               ),
+            ),
+          ],
+        ),
+
+        _Group(
+          title: s.communityRules,
+          children: [
+            _Tap(
+              icon: Icons.gavel_rounded,
+              label: s.communityRules,
+              sub: s.communityRulesSub,
+              onTap: () => showDialog<void>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: Text(
+                    s.communityRules,
+                    style: const TextStyle(fontSize: 16),
+                  ),
+                  content: SingleChildScrollView(
+                    child: Text(
+                      s.communityRulesBody,
+                      style: const TextStyle(fontSize: 13, height: 1.8),
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      child: Text(s.closeAction),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            _Tap(
+              icon: Icons.privacy_tip_outlined,
+              label: s.privacyPolicy,
+              sub: s.privacyPolicySub,
+              onTap: () async {
+                final uri = Uri.parse(kPrivacyPolicyUrl);
+                if (!await launchUrl(
+                      uri,
+                      mode: LaunchMode.externalApplication,
+                    ) &&
+                    context.mounted) {
+                  showAppToast(context, s.cannotOpenLink);
+                }
+              },
             ),
           ],
         ),
