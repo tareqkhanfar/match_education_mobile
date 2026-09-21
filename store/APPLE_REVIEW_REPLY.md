@@ -79,7 +79,35 @@ The app does not allow account creation, so Guideline 5.1.1(v) account
 deletion does not apply. Accounts belong to the school's enrollment records
 and are removed by the school administration.
 
-**8. Screen recording**
+**8. User-generated content, reporting and blocking (Guideline 1.2)**
+
+The app carries two kinds of content written by its users: comments on school
+community posts, and private messages between a family and school staff. Both
+are moderated, and the reader has the tools in their own hands:
+
+- **Report** — every comment and every received message has a Report action.
+  It opens a form with the reason (abusive language, harassment, spam,
+  inappropriate content, privacy violation, other) and an optional note, and
+  files the report with the school administration, which reviews reports
+  within 24 hours and can remove the content and suspend its author.
+- **Block** — every comment and every received message has a Block action for
+  its author. Blocking takes effect immediately and works in both directions:
+  the blocked person's comments and messages no longer reach the reader, and
+  the blocked person cannot send them anything further. Blocks are listed in
+  Settings → Blocked users, where they can be undone.
+- **Rules acceptance** — the first time a user opens the community section,
+  the app shows the community rules, which state that abusive content,
+  bullying, and anything exposing a pupil's privacy are not tolerated, and
+  requires an explicit agreement before continuing.
+- School staff can additionally hide a comment from everyone, which the
+  administration does on receipt of a report.
+
+To see these in the review: sign in with the parent account, open المجتمع
+(Community) → any post → the actions under a comment are رد / إبلاغ / حظر
+(Reply / Report / Block); and open المراسلات (Mail) → any received message →
+the ⋮ menu in the top corner.
+
+**9. Screen recording**
 
 A screen recording of the full app on a physical iPhone is attached.
 
