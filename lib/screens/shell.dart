@@ -40,6 +40,8 @@ import 'mail_screen.dart';
 import 'menu_screen.dart';
 import 'people_screen.dart';
 import 'print_requests_screen.dart';
+import 'statement_screen.dart';
+import 'family_finance_screen.dart';
 import 'quizzes_screen.dart';
 import 'reports_screen.dart';
 import 'resources_screen.dart';
@@ -294,6 +296,10 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.community => const CommunityScreen(),
     AppScreen.gallery => const GalleryScreen(),
     AppScreen.printRequests => const PrintRequestsScreen(),
+    AppScreen.statement => const StatementScreen(),
+    AppScreen.familyFinance => FamilyFinanceScreen(
+      onNavigate: widget.onNavigate,
+    ),
     AppScreen.profile => const ProfileScreen(),
     AppScreen.settings => SettingsScreen(onOpen: widget.onNavigate),
     AppScreen.menu => MenuScreen(onNavigate: widget.onNavigate),

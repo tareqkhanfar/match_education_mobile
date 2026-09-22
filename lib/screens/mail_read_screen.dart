@@ -7,14 +7,22 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/mail_actions.dart';
 import '../widgets/moderation.dart';
 import 'mail_compose_screen.dart';
 
 /// شاشة قراءة كاملة — لا نافذة منبثقة، كما يفعل عميل البريد.
 class MailReadScreen extends StatefulWidget {
-  const MailReadScreen({super.key, required this.messageId});
+  const MailReadScreen({
+    super.key,
+    required this.messageId,
+    this.folder = 'inbox',
+  });
 
   final String messageId;
+
+  /// المجلد الذي فُتحت منه؛ يحدد إن كانت الأرشفة «أرشفة» أم «إرجاع».
+  final String folder;
 
   @override
   State<MailReadScreen> createState() => _MailReadScreenState();
@@ -37,25 +45,29 @@ class _MailReadScreenState extends State<MailReadScreen> {
     return m;
   }
 
-  Future<void> _flag({bool? starred, bool? archived, bool? deleted}) async {
-    try {
-      await context.read<Api>().setMailFlags(
-        widget.messageId,
-        isStarred: starred,
-        isArchived: archived,
-        isDeleted: deleted,
-      );
-      _dirty = true;
-      if (!mounted) return;
-      if (archived == true || deleted == true) {
+  /// إجراء على الرسالة المفتوحة — الإجراءات نفسها التي في القائمة.
+  ///
+  /// ما يُخرج الرسالة من مجلدها (أرشفة، إرجاع، حذف، استعادة) يُغلق القارئ
+  /// ويعود إلى القائمة محدَّثة؛ وما سواه يبقى ويُحدّث الرسالة في مكانها.
+  Future<void> _act(MailMessage m, MailAction a) async {
+    final changed = await runMailAction(context, m, a);
+    if (!changed || !mounted) return;
+    _dirty = true;
+    if (mailActionLeavesView(a)) {
+      Navigator.of(context).pop(true);
+    } else {
+      // «غير مقروءة» تُحفظ ثم نغادر: البقاء فيها يعيد تعليمها مقروءة فوراً.
+      if (a == MailAction.markUnread) {
         Navigator.of(context).pop(true);
-      } else {
-        setState(() => _future = _load());
+        return;
       }
-    } catch (e) {
-      if (mounted) showAppToast(context, context.str.errGeneric);
+      setState(() => _future = _reloadWithoutMarking());
     }
   }
+
+  /// إعادة التحميل بعد إجراء لا تُعلِّم الرسالة مقروءة من جديد.
+  Future<MailMessage> _reloadWithoutMarking() =>
+      context.read<Api>().getMessage(widget.messageId);
 
   @override
   Widget build(BuildContext context) {
@@ -311,9 +323,8 @@ class _MailReadScreenState extends State<MailReadScreen> {
                       setState(() => _future = _load());
                     }
                   },
-                  onStar: () => _flag(starred: !m.isStarred),
-                  onArchive: () => _flag(archived: true),
-                  onDelete: () => _flag(deleted: true),
+                  actions: mailActionsFor(m, widget.folder),
+                  onAction: (a) => _act(m, a),
                 ),
               ],
             );
@@ -421,16 +432,14 @@ class _ActionBar extends StatelessWidget {
   const _ActionBar({
     required this.message,
     required this.onReply,
-    required this.onStar,
-    required this.onArchive,
-    required this.onDelete,
+    required this.actions,
+    required this.onAction,
   });
 
   final MailMessage message;
   final VoidCallback onReply;
-  final VoidCallback onStar;
-  final VoidCallback onArchive;
-  final VoidCallback onDelete;
+  final List<MailAction> actions;
+  final ValueChanged<MailAction> onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -464,25 +473,21 @@ class _ActionBar extends StatelessWidget {
                     style: TextStyle(fontSize: 11.5, color: c.muted),
                   ),
                 ),
-              _IconAction(
-                icon: message.isStarred
-                    ? Icons.star_rounded
-                    : Icons.star_outline_rounded,
-                color: message.isStarred ? c.warm : c.muted,
-                onTap: onStar,
-              ),
-              const SizedBox(width: 7),
-              _IconAction(
-                icon: Icons.archive_outlined,
-                color: c.muted,
-                onTap: onArchive,
-              ),
-              const SizedBox(width: 7),
-              _IconAction(
-                icon: Icons.delete_outline_rounded,
-                color: c.danger,
-                onTap: onDelete,
-              ),
+              // الإجراءات تتبع حالة الرسالة: المؤرشفة تُرجَع، والمحذوفة تُستعاد.
+              for (final a in actions) ...[
+                const SizedBox(width: 7),
+                _IconAction(
+                  icon: mailActionIcon(a),
+                  tooltip: mailActionLabel(s, a),
+                  color: switch (a) {
+                    MailAction.unstar => c.warm,
+                    MailAction.trash || MailAction.deleteDraft => c.danger,
+                    MailAction.restore || MailAction.unarchive => c.primary,
+                    _ => c.muted,
+                  },
+                  onTap: () => onAction(a),
+                ),
+              ],
             ],
           ),
         ),
@@ -496,26 +501,31 @@ class _IconAction extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.onTap,
+    required this.tooltip,
   });
 
   final IconData icon;
   final Color color;
   final VoidCallback onTap;
+  final String tooltip;
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 46,
-        height: 46,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: c.border),
+    return Tooltip(
+      message: tooltip,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 46,
+          height: 46,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: c.border),
+          ),
+          child: Icon(icon, size: 20, color: color),
         ),
-        child: Icon(icon, size: 20, color: color),
       ),
     );
   }

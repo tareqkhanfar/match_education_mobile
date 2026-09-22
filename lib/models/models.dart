@@ -1573,6 +1573,7 @@ class MailMessage {
     this.isRead = false,
     this.isStarred = false,
     this.isArchived = false,
+    this.isDeleted = false,
     this.threadMessages = const [],
     this.noReply = false,
     this.copyGuardians = false,
@@ -1604,6 +1605,7 @@ class MailMessage {
     isRead: json['is_read'] == true,
     isStarred: json['is_starred'] == true,
     isArchived: json['is_archived'] == true,
+    isDeleted: json['is_deleted'] == true,
     threadMessages: ((json['thread_messages'] as List?) ?? const [])
         .cast<Map<String, dynamic>>(),
     noReply: json['no_reply'] == true,
@@ -1637,6 +1639,9 @@ class MailMessage {
   final bool isRead;
   final bool isStarred;
   final bool isArchived;
+
+  /// في المحذوفات — عند المستلم أو في نسخة المُرسِل.
+  final bool isDeleted;
   final List<Map<String, dynamic>> threadMessages;
 
   /// رسالة لا تُردّ عليها. الخادم يرفض الرد أيضاً، فإخفاء الزر راحةٌ لا حاجز.
@@ -2454,4 +2459,143 @@ class BlockedUser {
   final String name;
   final String blockedOn;
   final String? reason;
+}
+
+/// المبلغ كما هو، بكسوره إن وُجدت — لكشف الحساب.
+///
+/// `money` يقرّب إلى الشيكل، وهذا يكفي للبطاقات؛ أما كشف الحساب فرصيده
+/// الجاري يجب أن يطابق الإيصالات حتى الأغورة.
+String moneyExact(num? value) {
+  final v = (value ?? 0).toDouble();
+  final cents = (v.abs() * 100).round();
+  final whole = cents ~/ 100;
+  final frac = cents % 100;
+  final digits = whole.toString();
+  final buffer = StringBuffer();
+  for (var i = 0; i < digits.length; i++) {
+    if (i > 0 && (digits.length - i) % 3 == 0) buffer.write(',');
+    buffer.write(digits[i]);
+  }
+  if (frac != 0) buffer.write('.${frac.toString().padLeft(2, '0')}');
+  return '${v < -0.004 ? '-' : ''}$buffer ₪';
+}
+
+/// موقف ابن واحد المالي — أو مجموع الأبناء حين يكون `student` فارغاً.
+class ChildFinance {
+  ChildFinance({
+    required this.student,
+    required this.studentName,
+    required this.billed,
+    required this.credited,
+    required this.paid,
+    required this.outstanding,
+    required this.overdue,
+    required this.invoices,
+    this.lastPayment,
+  });
+
+  factory ChildFinance.fromJson(Map<String, dynamic> json) => ChildFinance(
+    student: json['student'] as String? ?? '',
+    studentName: json['student_name'] as String? ?? '',
+    billed: (json['billed'] as num?)?.toDouble() ?? 0,
+    credited: (json['credited'] as num?)?.toDouble() ?? 0,
+    paid: (json['paid'] as num?)?.toDouble() ?? 0,
+    outstanding: (json['outstanding'] as num?)?.toDouble() ?? 0,
+    overdue: (json['overdue'] as num?)?.toDouble() ?? 0,
+    invoices: (json['invoices'] as num?)?.toInt() ?? 0,
+    lastPayment: (json['last_payment'] as String?)?.isEmpty ?? true
+        ? null
+        : json['last_payment'] as String,
+  );
+
+  final String student;
+  final String studentName;
+  final double billed;
+  final double credited;
+  final double paid;
+  final double outstanding;
+  final double overdue;
+  final int invoices;
+  final String? lastPayment;
+
+  /// نسبة ما سُدّد مما يُستحق، بين ٠ و١.
+  double get paidShare {
+    final due = billed - credited;
+    if (due <= 0) return outstanding <= 0 ? 1 : 0;
+    return (paid / due).clamp(0, 1).toDouble();
+  }
+}
+
+/// سطر في كشف الحساب: فاتورة تُضاف، أو دفعة وإشعار دائن يُخصمان.
+class LedgerRow {
+  LedgerRow({
+    required this.date,
+    required this.kind,
+    required this.reference,
+    required this.description,
+    required this.period,
+    required this.dueDate,
+    required this.debit,
+    required this.credit,
+    required this.balance,
+  });
+
+  factory LedgerRow.fromJson(Map<String, dynamic> json) => LedgerRow(
+    date: json['date'] as String? ?? '',
+    kind: json['kind'] as String? ?? '',
+    reference: json['reference'] as String? ?? '',
+    description: json['description'] as String? ?? '',
+    period: json['period'] as String? ?? '',
+    dueDate: json['due_date'] as String? ?? '',
+    debit: (json['debit'] as num?)?.toDouble() ?? 0,
+    credit: (json['credit'] as num?)?.toDouble() ?? 0,
+    balance: (json['balance'] as num?)?.toDouble() ?? 0,
+  );
+
+  final String date;
+
+  /// `invoice` · `payment` · `credit` · `adjustment`
+  final String kind;
+  final String reference;
+  final String description;
+  final String period;
+  final String dueDate;
+  final double debit;
+  final double credit;
+  final double balance;
+}
+
+/// كشف حساب العائلة: موقف كل ابن، ومجموعهم، وحركات الابن المختار.
+class FamilyStatement {
+  FamilyStatement({
+    required this.children,
+    required this.overall,
+    required this.ledger,
+    required this.closingBalance,
+    this.student,
+    this.studentName,
+  });
+
+  factory FamilyStatement.fromJson(Map<String, dynamic> json) =>
+      FamilyStatement(
+        children: ((json['children'] as List?) ?? const [])
+            .map((e) => ChildFinance.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        overall: ChildFinance.fromJson(
+          (json['overall'] as Map<String, dynamic>?) ?? const {},
+        ),
+        ledger: ((json['ledger'] as List?) ?? const [])
+            .map((e) => LedgerRow.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        closingBalance: (json['closing_balance'] as num?)?.toDouble() ?? 0,
+        student: json['student'] as String?,
+        studentName: json['student_name'] as String?,
+      );
+
+  final List<ChildFinance> children;
+  final ChildFinance overall;
+  final List<LedgerRow> ledger;
+  final double closingBalance;
+  final String? student;
+  final String? studentName;
 }

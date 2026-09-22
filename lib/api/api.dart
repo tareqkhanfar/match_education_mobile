@@ -13,16 +13,22 @@ class Api {
 
   // ---------------------------------------------------------------- auth
 
+  /// آخر ما أعاده الخادم عن الجلسة — `login` أو `me` — كما هو، ليُحفظ
+  /// على الجهاز فيفتح التطبيق على حساب صاحبه حتى دون اتصال.
+  Map<String, dynamic>? lastSessionJson;
+
   Future<Session> login(String email, String password) async {
     final data = await client.post<Map<String, dynamic>>('auth.login', {
       'email': email,
       'password': password,
     });
+    lastSessionJson = data;
     return Session.fromJson(data);
   }
 
   Future<Session> me() async {
     final data = await client.get<Map<String, dynamic>>('auth.me');
+    lastSessionJson = data;
     return Session.fromJson(data);
   }
 
@@ -1066,6 +1072,14 @@ class Api {
     if (isArchived != null) 'is_archived': isArchived ? 1 : 0,
     if (isDeleted != null) 'is_deleted': isDeleted ? 1 : 0,
   });
+
+  /// كشف الحساب: موقف كل الأبناء، وحركات الابن المختار إن حُدّد.
+  Future<FamilyStatement> familyStatement({String? student}) async {
+    final d = await client.get<Map<String, dynamic>>('fees.statement', {
+      'student': ?student,
+    });
+    return FamilyStatement.fromJson(d);
+  }
 
   Future<void> markAllMailRead() => client.post<dynamic>('mail.mark_all_read');
 

@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/api.dart';
@@ -8,6 +11,7 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import 'app_lock.dart';
 import 'push.dart';
+import 'saved_credentials.dart';
 
 /// Session, theme and the active-child choice — the mobile counterpart of the
 /// web app's `AppProvider` (`src/lib/app-context.tsx`).
@@ -21,6 +25,17 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   static const _themeKey = 'match-edu-theme';
   static const _langKey = 'match-edu-language';
   static const _activeChildKey = 'match-edu-active-child';
+
+  /// خرج المستخدم بنفسه من زر «تسجيل الخروج». عندها لا نُدخله تلقائياً
+  /// بكلمته المحفوظة: من ضغط «خروج» أراد أن يخرج، والكلمة تبقى لتعبئة
+  /// الحقول فقط.
+  static const _signedOutKey = 'match-edu-signed-out';
+
+  /// آخر جلسة معروفة، ليفتح التطبيق على صاحبه حين لا يصل إلى الخادم.
+  static const _sessionCacheKey = 'match_edu_session_cache';
+  static const _secure = FlutterSecureStorage(
+    aOptions: AndroidOptions(encryptedSharedPreferences: true),
+  );
 
   Session? _session;
   bool _ready = false;
@@ -96,11 +111,16 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _lastCheck = DateTime.now();
     try {
       _session = await api.me();
+      await _cacheSession();
+      _lastVerified = DateTime.now();
       notifyListeners();
     } on ApiError catch (e) {
-      // الجلسة منتهية فعلاً ⇒ نُخرج المستخدم. أي خطأ آخر (شبكة مثلاً)
-      // يُترك كما هو حتى لا نُخرجه لمجرد انقطاع مؤقّت.
-      if (e.isUnauthorised) await handleExpiredSession();
+      // الجلسة منتهية فعلاً ⇒ نحاول الدخول بالمحفوظ، ولا نُخرجه إلا إن
+      // تعذّر. أي خطأ آخر (شبكة مثلاً) يُترك كما هو.
+      if (e.isUnauthorised) {
+        _lastVerified = DateTime.fromMillisecondsSinceEpoch(0);
+        await handleExpiredSession();
+      }
     } catch (_) {
       // انقطاع شبكة عابر: لا شيء نفعله هنا.
     }
@@ -113,20 +133,84 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     if (prefs.getString(_langKey) == 'en') _language = AppLanguage.en;
 
     await api.client.restore();
+    Session? session;
     if (api.client.hasSession) {
       try {
-        _session = await api.me();
-        await _restoreActiveChild(prefs);
-        unawaited(Push.init(api));
-      } on ApiError {
-        // A stale cookie: drop it and show the login screen.
-        await api.client.clearSession();
-        _session = null;
+        session = await api.me();
+        await _cacheSession();
+      } on ApiError catch (e) {
+        if (e.isUnauthorised) {
+          // الجلسة انتهت على الخادم: نُسقطها، ونحاول الدخول بالمحفوظ أدناه.
+          await api.client.clearSession();
+        } else {
+          // لا اتصال أو الخادم متعطّل: الجلسة لم تُرفض، فلا نُخرج صاحبها.
+          // نفتح على آخر حساب معروف، وتُعيد الشاشات المحاولة حين يعود الاتصال.
+          // كان أي خطأ هنا يمسح الجلسة، ففتح التطبيق بشبكة ضعيفة يعني
+          // شاشة الدخول من جديد.
+          session = await _cachedSession();
+        }
+      } catch (_) {
+        session = await _cachedSession();
       }
+    }
+    // «تذكّر كلمة المرور»: جلسة انتهت أو لا جلسة أصلاً، وصاحب الحساب طلب
+    // أن يُتذكَّر — نُدخله بهدوء بدل أن نعرض عليه شاشة الدخول.
+    session ??= await _silentSignIn();
+
+    _session = session;
+    if (session != null) {
+      await _restoreActiveChild(prefs);
+      unawaited(Push.init(api));
     }
     _lastCheck = DateTime.now();
     _ready = true;
     notifyListeners();
+  }
+
+  /// الدخول بكلمة المرور المحفوظة، دون أي أثر على الشاشة.
+  ///
+  /// لا يعمل إلا إن طلب المستخدم «تذكّر كلمة المرور» ولم يخرج بنفسه. كلمة
+  /// مرور رُفضت تُمسح فوراً: تكرار المحاولة بها يقفل الحساب على الخادم بعد
+  /// بضع محاولات فاشلة.
+  Future<Session?> _silentSignIn() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_signedOutKey) ?? false) return null;
+    final saved = await SavedCredentials.read();
+    if (saved == null) return null;
+    try {
+      final session = await api.login(saved.email, saved.password);
+      await _cacheSession();
+      return session;
+    } on ApiError catch (e) {
+      if (e.isUnauthorised) await SavedCredentials.clear();
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _cacheSession() async {
+    final raw = api.lastSessionJson;
+    if (raw == null) return;
+    try {
+      await _secure.write(key: _sessionCacheKey, value: jsonEncode(raw));
+    } catch (_) {}
+  }
+
+  Future<Session?> _cachedSession() async {
+    try {
+      final raw = await _secure.read(key: _sessionCacheKey);
+      if (raw == null || raw.isEmpty) return null;
+      return Session.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _forgetSession() async {
+    try {
+      await _secure.delete(key: _sessionCacheKey);
+    } catch (_) {}
   }
 
   Future<void> _restoreActiveChild(SharedPreferences prefs) async {
@@ -148,7 +232,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
     try {
       _session = await api.login(email, password);
+      await _cacheSession();
       final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_signedOutKey, false);
       await _restoreActiveChild(prefs);
       // وليّ أمر لأكثر من ابن يُسأل عمّن يريد بدل أن يُفتح له الأول صامتاً:
       // من يقرأ علامات ابن وهو يظنّها لآخر لا شيء في الشاشة يصحّح له ظنّه.
@@ -170,13 +256,55 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
-  /// تُستدعى حين يرفض الخادم الجلسة أثناء الاستخدام.
+  Future<void>? _recovery;
+  DateTime _lastVerified = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// تُستدعى حين يرفض الخادم طلباً أثناء الاستخدام (401/403).
   ///
-  /// نُخرج المستخدم بهدوء إلى شاشة الدخول بدل ترك الشاشات تعرض أخطاء
-  /// متكرّرة لا يستطيع فعل شيء حيالها.
-  Future<void> handleExpiredSession() async {
-    if (_session == null) return;
+  /// الرفض لا يعني دائماً أن الجلسة انتهت: 403 تعني أيضاً «هذا الدور لا يرى
+  /// هذه الشاشة». كان أي 403 يُخرج المستخدم إلى شاشة الدخول. الآن نتحقّق
+  /// أولاً: إن كانت الجلسة سليمة يبقى كما هو، وإن انتهت فعلاً نُدخله
+  /// بكلمته المحفوظة إن طلب التذكّر، ولا نُظهر شاشة الدخول إلا حين لا
+  /// يبقى طريق آخر.
+  ///
+  /// طلبات كثيرة قد تُرفض معاً؛ تُعالَج مرة واحدة ويشترك الباقي في نتيجتها.
+  Future<void> handleExpiredSession() {
+    if (_session == null) return Future.value();
+    return _recovery ??= _recover().whenComplete(() => _recovery = null);
+  }
+
+  Future<void> _recover() async {
+    // تحقّق حديث نجح: الرفض كان صلاحية لا جلسة.
+    if (DateTime.now().difference(_lastVerified) <
+        const Duration(seconds: 30)) {
+      return;
+    }
+    try {
+      _session = await api.me();
+      await _cacheSession();
+      _lastVerified = DateTime.now();
+      _lastCheck = _lastVerified;
+      notifyListeners();
+      return;
+    } on ApiError catch (e) {
+      // خلل شبكة عابر لا يُخرج أحداً.
+      if (!e.isUnauthorised) return;
+    } catch (_) {
+      return;
+    }
+
+    // انتهت فعلاً.
     await api.client.clearSession();
+    final session = await _silentSignIn();
+    if (session != null) {
+      _session = session;
+      _lastVerified = DateTime.now();
+      _lastCheck = _lastVerified;
+      notifyListeners();
+      return;
+    }
+
+    await _forgetSession();
     _session = null;
     _activeChild = null;
     _signInError = Strings(_language).errAuth;
@@ -188,6 +316,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     // الجهاز مرتبطاً بالحساب السابق فتصل إشعاراته إلى من يدخل بعده.
     await Push.unregister(api);
     await api.logout();
+    // خروج مقصود: لا دخول تلقائي بعده. الكلمة المحفوظة تبقى لتعبئة الحقول.
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_signedOutKey, true);
+    await _forgetSession();
     _session = null;
     _activeChild = null;
     AppLock.instance.reset();

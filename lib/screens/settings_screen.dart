@@ -9,6 +9,7 @@ import '../state/app_state.dart';
 import '../state/server_settings.dart';
 import '../theme/nav.dart';
 import '../theme/tokens.dart';
+import '../widgets/developer_credit.dart';
 import '../widgets/kit.dart';
 import 'blocked_users_screen.dart';
 import 'change_password_screen.dart';
@@ -254,6 +255,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   showAppToast(context, s.cannotOpenLink);
                 }
               },
+            ),
+          ],
+        ),
+
+        _Group(
+          title: s.aboutApp,
+          children: const [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+              child: DeveloperCredit(),
             ),
           ],
         ),

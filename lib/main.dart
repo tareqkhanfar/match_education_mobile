@@ -203,7 +203,7 @@ class _Splash extends StatelessWidget {
                 borderRadius: BorderRadius.circular(22),
               ),
               child: Image.asset(
-                'assets/brand/match-systems-logo.png',
+                'assets/brand/app-logo.png',
                 fit: BoxFit.contain,
               ),
             ),

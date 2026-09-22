@@ -311,6 +311,50 @@ class Strings {
   String get payNow => _('دفع الآن', 'Pay now');
   String get noInvoices => _('لا توجد فواتير', 'No invoices');
   String get cannotLoadFees => _('تعذّر تحميل الرسوم', 'Could not load fees');
+
+  // ------------------------------------------------ المالية
+  String get statementTitle => _('كشف الحساب', 'Statement of account');
+  String get cannotLoadStatement =>
+      _('تعذّر تحميل كشف الحساب', 'Could not load the statement');
+  String get balanceDue => _('الرصيد المستحق', 'Balance due');
+  String get billedLabel => _('المطلوب', 'Billed');
+  String get paidLabel => _('المدفوع', 'Paid');
+  String get overdueLabel => _('متأخر السداد', 'Overdue');
+  String get creditedLabel => _('الخصومات', 'Credits');
+  String get lastPaymentOn => _('آخر دفعة', 'Last payment');
+  String get noPaymentsYet => _('لا دفعات بعد', 'No payments yet');
+  String get noTransactions => _(
+    'لا توجد حركات مالية على هذا الحساب',
+    'No transactions on this account',
+  );
+  String get transactions => _('الحركات', 'Transactions');
+  String get runningBalance => _('الرصيد', 'Balance');
+  String get kindInvoice => _('فاتورة', 'Invoice');
+  String get kindPayment => _('دفعة', 'Payment');
+  String get kindCredit => _('إشعار دائن', 'Credit note');
+  String get kindAdjustment => _('تسوية', 'Adjustment');
+  String invoiceDueOn(String date) =>
+      isArabic ? 'الاستحقاق $date' : 'Due $date';
+  String get allChildrenFinance =>
+      _('التقرير المالي لكل الأبناء', 'All children — financial report');
+  String get familyTotal => _('مجموع العائلة', 'Family total');
+  String get perChild => _('لكل ابن', 'Per child');
+  String get openStatement => _('عرض كشف الحساب', 'Open statement');
+  String paidPercent(int p) => isArabic ? 'سُدّد $p٪' : '$p% paid';
+
+  /// عدد الفواتير بصيغة عربية سليمة: «فاتورتان» لا «2 فاتورة».
+  String invoicesCount(int n) {
+    if (!isArabic) return n == 1 ? '1 invoice' : '$n invoices';
+    if (n == 0) return 'لا فواتير';
+    if (n == 1) return 'فاتورة واحدة';
+    if (n == 2) return 'فاتورتان';
+    if (n <= 10) return '$n فواتير';
+    return '$n فاتورة';
+  }
+
+  String get nothingBilled =>
+      _('لم تصدر عليه فواتير بعد', 'Nothing billed yet');
+  String get settled => _('مسدَّد بالكامل', 'Fully paid');
   String get paid => _('مدفوع', 'Paid');
   String get late => _('متأخر', 'Overdue');
 
@@ -615,6 +659,40 @@ class Strings {
   String get mail => _('المراسلات', 'Mail');
   String get compose => _('رسالة جديدة', 'New message');
   String get replyAction => _('رد', 'Reply');
+  String get mailActions => _('إجراءات الرسالة', 'Message actions');
+  String get developedBy => _('برمجة وتطوير:', 'Developed by:');
+  String get developerName => _(
+    'شركة ماتش سيستمز لحلول الأنظمة التكنولوجية',
+    'Match Systems for Technology Systems Solutions',
+  );
+  String get aboutApp => _('حول التطبيق', 'About the app');
+  String get starAction => _('إضافة للمميّزة', 'Star');
+  String get unstarAction => _('إزالة من المميّزة', 'Unstar');
+  String get archiveAction => _('أرشفة', 'Archive');
+  String get unarchiveAction => _('إرجاع من الأرشيف', 'Move out of archive');
+  String get markReadAction => _('تعليم كمقروءة', 'Mark as read');
+  String get markUnreadAction => _('تعليم كغير مقروءة', 'Mark as unread');
+  String get moveToTrash => _('نقل إلى المحذوفات', 'Move to trash');
+  String get restoreAction => _('استعادة', 'Restore');
+  String get confirmDeleteDraft => _(
+    'حذف هذه المسودة نهائياً؟ لا يمكن التراجع.',
+    'Delete this draft for good? This cannot be undone.',
+  );
+  String get starredDone => _('أُضيفت إلى المميّزة', 'Starred');
+  String get unstarredDone => _('أُزيلت من المميّزة', 'Unstarred');
+  String get archivedDone => _('نُقلت إلى الأرشيف', 'Archived');
+  String get unarchivedDone => _('أُعيدت من الأرشيف', 'Moved out of archive');
+  String get trashedDone => _('نُقلت إلى المحذوفات', 'Moved to trash');
+  String get restoredDone => _('تمت الاستعادة', 'Restored');
+  String get readDone => _('عُلّمت كمقروءة', 'Marked as read');
+  String get unreadDone => _('عُلّمت كغير مقروءة', 'Marked as unread');
+  String get draftDeletedDone => _('حُذفت المسودة', 'Draft deleted');
+  String get allMailReadDone =>
+      _('عُلّمت كل الرسائل كمقروءة', 'All messages marked as read');
+  String get mailSwipeHint => _(
+    'اضغط مطوّلاً على أي رسالة لكل الإجراءات',
+    'Press and hold a message for every action',
+  );
   String get subject => _('الموضوع', 'Subject');
   String get to => _('إلى', 'To');
   String get audience => _('الجمهور', 'Audience');

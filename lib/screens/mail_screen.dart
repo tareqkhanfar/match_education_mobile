@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/mail_actions.dart';
 import 'mail_compose_screen.dart';
 import 'mail_read_screen.dart';
 
@@ -54,7 +55,7 @@ class _MailScreenState extends State<MailScreen> {
       MaterialPageRoute(
         builder: (_) => m.isDraft
             ? MailComposeScreen(draft: m)
-            : MailReadScreen(messageId: m.id),
+            : MailReadScreen(messageId: m.id, folder: _folder),
       ),
     );
     if (changed == true && mounted) _reload();
@@ -67,20 +68,22 @@ class _MailScreenState extends State<MailScreen> {
     if (sent == true && mounted) _reload();
   }
 
-  Future<void> _flag(
-    MailMessage m, {
-    bool? starred,
-    bool? archived,
-    bool? deleted,
-  }) async {
+  Future<void> _act(MailMessage m, MailAction a) async {
+    final changed = await runMailAction(context, m, a);
+    if (changed && mounted) _reload();
+  }
+
+  Future<void> _menu(MailMessage m) async {
+    final a = await showMailActionSheet(context, m, _folder);
+    if (a != null && mounted) await _act(m, a);
+  }
+
+  Future<void> _markAllRead() async {
     try {
-      await context.read<Api>().setMailFlags(
-        m.id,
-        isStarred: starred,
-        isArchived: archived,
-        isDeleted: deleted,
-      );
-      if (mounted) _reload();
+      await context.read<Api>().markAllMailRead();
+      if (!mounted) return;
+      showAppToast(context, context.str.allMailReadDone);
+      _reload();
     } on ApiError catch (e) {
       if (mounted) showAppToast(context, e.displayIn(context.isArabic));
     }
@@ -128,7 +131,13 @@ class _MailScreenState extends State<MailScreen> {
                     current: _folder,
                     onPick: _pickFolder,
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
+                  _ListHint(
+                    unread: _folder == 'inbox' ? d.unread : 0,
+                    onMarkAllRead: _markAllRead,
+                    showHint: d.messages.isNotEmpty,
+                  ),
+                  const SizedBox(height: 6),
                   Expanded(
                     child: d.messages.isEmpty
                         ? ListView(
@@ -153,14 +162,8 @@ class _MailScreenState extends State<MailScreen> {
                                 message: d.messages[i],
                                 folder: _folder,
                                 onTap: () => _open(d.messages[i]),
-                                onStar: () => _flag(
-                                  d.messages[i],
-                                  starred: !d.messages[i].isStarred,
-                                ),
-                                onArchive: () =>
-                                    _flag(d.messages[i], archived: true),
-                                onDelete: () =>
-                                    _flag(d.messages[i], deleted: true),
+                                onLongPress: () => _menu(d.messages[i]),
+                                onAction: (a) => _act(d.messages[i], a),
                               ),
                             ),
                           ),
@@ -317,17 +320,15 @@ class _MailRow extends StatelessWidget {
     required this.message,
     required this.folder,
     required this.onTap,
-    required this.onStar,
-    required this.onArchive,
-    required this.onDelete,
+    required this.onLongPress,
+    required this.onAction,
   });
 
   final MailMessage message;
   final String folder;
   final VoidCallback onTap;
-  final VoidCallback onStar;
-  final VoidCallback onArchive;
-  final VoidCallback onDelete;
+  final VoidCallback onLongPress;
+  final ValueChanged<MailAction> onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -335,157 +336,250 @@ class _MailRow extends StatelessWidget {
     final s = Strings.of(context);
     final unread = !message.isRead && !message.outgoing;
 
+    // ما يفعله كل اتجاه سحب يتبع حالة الرسالة: في الأرشيف يُرجعها، وفي
+    // المحذوفات يستعيدها. كان السحب يؤرشف المؤرشف ويحذف المحذوف فلا يحدث
+    // شيء، فبدا كأن الزر معطّل.
+    final actions = mailActionsFor(message, folder);
+    MailAction? pick(List<MailAction> order) {
+      for (final a in order) {
+        if (actions.contains(a)) return a;
+      }
+      return null;
+    }
+
+    final forward = pick(const [MailAction.star, MailAction.unstar]);
+    final backward = pick(const [
+      MailAction.restore,
+      MailAction.unarchive,
+      MailAction.archive,
+      MailAction.deleteDraft,
+    ]);
+
+    final row = Material(
+      color: unread ? c.primarySoft.withValues(alpha: 0.35) : c.bg,
+      child: InkWell(
+        onTap: onTap,
+        onLongPress: actions.isEmpty ? null : onLongPress,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // نقطة «غير مقروء» بدل تغميق الصف كاملاً.
+              Container(
+                width: 8,
+                height: 8,
+                margin: const EdgeInsets.only(top: 6),
+                decoration: BoxDecoration(
+                  color: unread ? c.primary : Colors.transparent,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            message.outgoing && message.toAudience
+                                ? message.audienceLabel!
+                                : message.senderName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: unread
+                                  ? FontWeight.w800
+                                  : FontWeight.w600,
+                              color: c.fg,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Num(
+                          _shortDate(message.sentOn),
+                          style: TextStyle(fontSize: 10.5, color: c.muted),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      message.titleLine,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
+                        color: c.fg,
+                      ),
+                    ),
+                    if (message.preview.isNotEmpty &&
+                        message.preview != message.titleLine) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        message.preview,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 11.5, color: c.muted),
+                      ),
+                    ],
+                    if (message.isDraft ||
+                        message.attachments.isNotEmpty ||
+                        message.toAudience) ...[
+                      const SizedBox(height: 5),
+                      Row(
+                        children: [
+                          if (message.isDraft) Pill(s.draft, tone: Tone.warm),
+                          if (message.toAudience) ...[
+                            if (message.isDraft) const SizedBox(width: 6),
+                            Icon(
+                              Icons.groups_rounded,
+                              size: 13,
+                              color: c.muted,
+                            ),
+                            const SizedBox(width: 4),
+                            Num(
+                              '${message.audienceCount}',
+                              style: TextStyle(fontSize: 10.5, color: c.muted),
+                            ),
+                          ],
+                          if (message.attachments.isNotEmpty) ...[
+                            const SizedBox(width: 8),
+                            Icon(
+                              Icons.attach_file_rounded,
+                              size: 13,
+                              color: c.muted,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              if (message.isStarred) ...[
+                const SizedBox(width: 8),
+                Icon(Icons.star_rounded, size: 16, color: c.warm),
+              ],
+              if (actions.isNotEmpty) ...[
+                const SizedBox(width: 4),
+                // زر ظاهر للإجراءات، لمن لا يعرف الضغطة المطوّلة ولا السحب.
+                InkWell(
+                  onTap: onLongPress,
+                  borderRadius: BorderRadius.circular(10),
+                  child: Padding(
+                    padding: const EdgeInsets.all(2),
+                    child: Icon(
+                      Icons.more_vert_rounded,
+                      size: 19,
+                      color: c.muted,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (forward == null && backward == null) return row;
+
     return Dismissible(
-      key: ValueKey(message.id),
+      key: ValueKey('${message.id}-$folder'),
+      direction: forward != null && backward != null
+          ? DismissDirection.horizontal
+          : (forward != null
+                ? DismissDirection.startToEnd
+                : DismissDirection.endToStart),
       // السحب لا يحذف مباشرة: نُنفّذ الإجراء ثم نُعيد التحميل، فالقائمة
       // تُبنى من الخادم لا من حالة محلية قد تتباعد.
       confirmDismiss: (dir) async {
-        if (dir == DismissDirection.startToEnd) {
-          onStar();
-        } else {
-          folder == 'trash' ? onDelete() : onArchive();
-        }
+        final a = dir == DismissDirection.startToEnd ? forward : backward;
+        if (a != null) onAction(a);
         return false;
       },
       background: _SwipeBg(
-        icon: message.isStarred
-            ? Icons.star_rounded
-            : Icons.star_outline_rounded,
+        icon: forward == null
+            ? Icons.star_outline_rounded
+            : mailActionIcon(forward),
         color: c.warm,
         alignEnd: false,
       ),
       secondaryBackground: _SwipeBg(
-        icon: folder == 'trash'
-            ? Icons.delete_forever_rounded
-            : Icons.archive_rounded,
-        color: folder == 'trash' ? c.danger : c.muted,
+        icon: backward == null
+            ? Icons.archive_rounded
+            : mailActionIcon(backward),
+        color: backward == MailAction.deleteDraft ? c.danger : c.muted,
         alignEnd: true,
       ),
-      child: Material(
-        color: unread ? c.primarySoft.withValues(alpha: 0.35) : c.bg,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // نقطة «غير مقروء» بدل تغميق الصف كاملاً.
-                Container(
-                  width: 8,
-                  height: 8,
-                  margin: const EdgeInsets.only(top: 6),
-                  decoration: BoxDecoration(
-                    color: unread ? c.primary : Colors.transparent,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              message.outgoing && message.toAudience
-                                  ? message.audienceLabel!
-                                  : message.senderName,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: unread
-                                    ? FontWeight.w800
-                                    : FontWeight.w600,
-                                color: c.fg,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Num(
-                            _shortDate(message.sentOn),
-                            style: TextStyle(fontSize: 10.5, color: c.muted),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        message.titleLine,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: unread
-                              ? FontWeight.w700
-                              : FontWeight.w500,
-                          color: c.fg,
-                        ),
-                      ),
-                      if (message.preview.isNotEmpty &&
-                          message.preview != message.titleLine) ...[
-                        const SizedBox(height: 2),
-                        Text(
-                          message.preview,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 11.5, color: c.muted),
-                        ),
-                      ],
-                      if (message.isDraft ||
-                          message.attachments.isNotEmpty ||
-                          message.toAudience) ...[
-                        const SizedBox(height: 5),
-                        Row(
-                          children: [
-                            if (message.isDraft) Pill(s.draft, tone: Tone.warm),
-                            if (message.toAudience) ...[
-                              if (message.isDraft) const SizedBox(width: 6),
-                              Icon(
-                                Icons.groups_rounded,
-                                size: 13,
-                                color: c.muted,
-                              ),
-                              const SizedBox(width: 4),
-                              Num(
-                                '${message.audienceCount}',
-                                style: TextStyle(
-                                  fontSize: 10.5,
-                                  color: c.muted,
-                                ),
-                              ),
-                            ],
-                            if (message.attachments.isNotEmpty) ...[
-                              const SizedBox(width: 8),
-                              Icon(
-                                Icons.attach_file_rounded,
-                                size: 13,
-                                color: c.muted,
-                              ),
-                            ],
-                          ],
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                if (message.isStarred) ...[
-                  const SizedBox(width: 8),
-                  Icon(Icons.star_rounded, size: 16, color: c.warm),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ),
+      child: row,
     );
   }
 
   /// `2026-08-05 23:58:57` ⟵ نعرض التاريخ فقط.
   static String _shortDate(String raw) =>
       raw.length >= 10 ? raw.substring(0, 10) : raw;
+}
+
+/// سطر صغير فوق القائمة: عدد غير المقروء وزر تعليمها كلها، وتلميح بأن
+/// للرسالة إجراءات بالضغطة المطوّلة.
+class _ListHint extends StatelessWidget {
+  const _ListHint({
+    required this.unread,
+    required this.onMarkAllRead,
+    required this.showHint,
+  });
+
+  final int unread;
+  final VoidCallback onMarkAllRead;
+  final bool showHint;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final s = Strings.of(context);
+    if (unread <= 0 && !showHint) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 18),
+      child: Row(
+        children: [
+          Expanded(
+            child: showHint
+                ? Text(
+                    s.mailSwipeHint,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11, color: c.muted),
+                  )
+                : const SizedBox.shrink(),
+          ),
+          if (unread > 0)
+            TextButton.icon(
+              onPressed: onMarkAllRead,
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                minimumSize: const Size(0, 30),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              icon: Icon(Icons.done_all_rounded, size: 16, color: c.primary),
+              label: Text(
+                s.markAllRead,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: c.primary,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 class _SwipeBg extends StatelessWidget {

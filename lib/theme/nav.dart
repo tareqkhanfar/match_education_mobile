@@ -43,6 +43,8 @@ enum AppScreen {
   community,
   gallery,
   printRequests,
+  statement,
+  familyFinance,
   profile,
   settings,
   menu,
@@ -73,6 +75,8 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'community' => AppScreen.community,
   'gallery' => AppScreen.gallery,
   'print-requests' => AppScreen.printRequests,
+  'statement' => AppScreen.statement,
+  'family-finance' => AppScreen.familyFinance,
   'menu' => AppScreen.menu,
   _ => null,
 };
@@ -446,12 +450,26 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         AppScreen.calendar,
       ),
     ]),
-    MenuGroup(L('شؤون الأبناء', "Their affairs"), Icons.badge_rounded, [
+    // المالية قسم وحده: الرسوم وكشف الحساب والتقرير لكل الأبناء في مكان
+    // واحد، لا مدفونة بين السلوك والشهادات.
+    MenuGroup(L('المالية', 'Finance'), Icons.account_balance_wallet_rounded, [
+      MenuEntry(
+        L('كشف حساب الابن', "Child's statement"),
+        Icons.receipt_long_rounded,
+        AppScreen.statement,
+      ),
+      MenuEntry(
+        L('التقرير المالي لكل الأبناء', 'All children — financial report'),
+        Icons.family_restroom_rounded,
+        AppScreen.familyFinance,
+      ),
       MenuEntry(
         L('رسوم الأبناء', "Children's fees"),
         Icons.payments_rounded,
         AppScreen.fees,
       ),
+    ]),
+    MenuGroup(L('شؤون الأبناء', "Their affairs"), Icons.badge_rounded, [
       MenuEntry(
         L('السلوك والصحة', 'Behaviour & health'),
         Icons.monitor_heart_rounded,
@@ -921,6 +939,14 @@ const screenMeta = <AppScreen, ScreenMeta>{
   AppScreen.printRequests: ScreenMeta(
     L('طلبات الطباعة', 'Print requests'),
     L('طابور الطباعة', 'The print queue'),
+  ),
+  AppScreen.statement: ScreenMeta(
+    L('كشف الحساب', 'Statement of account'),
+    L('حركات الابن المختار', "The selected child's transactions"),
+  ),
+  AppScreen.familyFinance: ScreenMeta(
+    L('التقرير المالي للأبناء', "Children's financial report"),
+    L('موقف كل الأبناء معاً', 'Every child at a glance'),
   ),
   AppScreen.menu: ScreenMeta(
     L('القائمة', 'Menu'),

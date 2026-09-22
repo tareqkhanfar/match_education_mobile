@@ -488,15 +488,24 @@ Future<T?> showAppSheet<T>(BuildContext context, {required Widget child}) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
     ),
-    builder: (context) => Padding(
-      padding: EdgeInsets.only(
-        left: 18,
-        right: 18,
-        top: 20,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 26,
-      ),
-      child: child,
-    ),
+    builder: (context) {
+      final media = MediaQuery.of(context);
+      // أسفل الورقة فوق شريط أزرار النظام، لا تحته: على هاتف بأزرار تنقّل
+      // كان آخر سطر في كل ورقة يختفي خلفها. ومع لوحة المفاتيح تكفي مساحتها،
+      // فالأكبر من الاثنين لا مجموعهما.
+      final bottom = media.viewInsets.bottom > media.viewPadding.bottom
+          ? media.viewInsets.bottom
+          : media.viewPadding.bottom;
+      return Padding(
+        padding: EdgeInsets.only(
+          left: 18,
+          right: 18,
+          top: 20,
+          bottom: bottom + 26,
+        ),
+        child: child,
+      );
+    },
   );
 }
 

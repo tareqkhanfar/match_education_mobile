@@ -5,6 +5,7 @@ import '../state/app_state.dart';
 import '../state/server_settings.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
+import '../widgets/developer_credit.dart';
 import '../widgets/kit.dart';
 import 'server_settings_sheet.dart';
 import '../state/saved_credentials.dart';
@@ -115,6 +116,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         signingIn: app.signingIn,
                         error: app.signInError,
                       ),
+                      const SizedBox(height: 26),
+                      const Center(child: DeveloperCredit(onDark: true)),
                     ],
                   ),
                 ),
@@ -215,18 +218,18 @@ class _Intro extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         const SizedBox(height: 34),
+        // شعار التطبيق نفسه — الأيقونة التي يراها المستخدم على شاشة هاتفه
+        // وفي المتجر — لا شعار الشركة المطوّرة، فالشاشة الأولى تُعرّف
+        // بالتطبيق الذي فتحه.
         Container(
-          width: 64,
-          height: 64,
-          padding: const EdgeInsets.all(10),
+          width: 72,
+          height: 72,
+          padding: const EdgeInsets.all(9),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.95),
-            borderRadius: BorderRadius.circular(20),
+            color: Colors.white.withValues(alpha: 0.97),
+            borderRadius: BorderRadius.circular(22),
           ),
-          child: Image.asset(
-            'assets/brand/match-systems-logo.png',
-            fit: BoxFit.contain,
-          ),
+          child: Image.asset('assets/brand/app-logo.png', fit: BoxFit.contain),
         ),
         const SizedBox(height: 14),
         Text(
