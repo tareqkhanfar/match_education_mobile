@@ -165,7 +165,9 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                 return ErrorView(
                   error: error,
                   title: s.cannotLoadTimetable,
-                  onRetry: () => setState(() => _future = _load()),
+                  onRetry: () => setState(() {
+                    _future = _load();
+                  }),
                 );
               }
 

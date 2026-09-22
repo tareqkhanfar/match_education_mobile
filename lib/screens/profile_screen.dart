@@ -32,7 +32,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _future = context.read<Api>().myProfile();
   }
 
-  void _reload() => setState(() => _future = context.read<Api>().myProfile());
+  void _reload() => setState(() {
+    _future = context.read<Api>().myProfile();
+  });
 
   @override
   Widget build(BuildContext context) {

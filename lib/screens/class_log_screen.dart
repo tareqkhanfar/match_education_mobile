@@ -24,7 +24,9 @@ class ClassLogScreen extends StatefulWidget {
 class _ClassLogScreenState extends State<ClassLogScreen> {
   late Future<List<ClassLogEntry>> _future = context.read<Api>().classLogs();
 
-  void _reload() => setState(() => _future = context.read<Api>().classLogs());
+  void _reload() => setState(() {
+    _future = context.read<Api>().classLogs();
+  });
 
   @override
   Widget build(BuildContext context) {

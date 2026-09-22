@@ -355,6 +355,63 @@ class Strings {
   String get nothingBilled =>
       _('لم تصدر عليه فواتير بعد', 'Nothing billed yet');
   String get settled => _('مسدَّد بالكامل', 'Fully paid');
+  String get tabTransactions => _('الحركات', 'Transactions');
+  String get tabTerms => _('حسب الفصل', 'By term');
+  String get tabInstallments => _('الأقساط', 'Installments');
+  String get tabPayments => _('الدفعات', 'Payments');
+  String get discountsLabel => _('الخصومات', 'Discounts');
+  String get returnsLabel => _('المرتجعات', 'Returns');
+  String get creditBalance => _('رصيد دائن لكم', 'Credit in your favour');
+  String advancesNote(String amount) => isArabic
+      ? 'يشمل $amount دفعات لم تُخصَّص لفواتير بعد'
+      : 'Includes $amount paid but not yet set against an invoice';
+  String get kindReturn => _('مرتجع', 'Return');
+  String get kindRefund => _('مبلغ مُعاد', 'Refund');
+  String get kindOpening => _('رصيد افتتاحي', 'Opening balance');
+  String get kindJournal => _('قيد', 'Journal');
+  String get colItem => _('الصنف', 'Item');
+  String get colQty => _('الكمية', 'Qty');
+  String get colPrice => _('السعر', 'Price');
+  String get colAmount => _('المبلغ', 'Amount');
+  String get grossLabel => _('الإجمالي قبل الخصم', 'Gross');
+  String get itemDiscountLabel => _('خصم الأصناف', 'Item discounts');
+  String invoiceDiscountLabel(String pct) =>
+      isArabic ? 'خصم على الفاتورة$pct' : 'Invoice discount$pct';
+  String get roundingLabel => _('تقريب', 'Rounding');
+  String get invoiceTotal => _('إجمالي الفاتورة', 'Invoice total');
+  String get paidAtSaleLabel => _('مدفوع عند الشراء', 'Paid at purchase');
+  String get remainingOnInvoice =>
+      _('المتبقي من الفاتورة', 'Left on this invoice');
+  String get discountTag => _('خصم', 'Discount');
+  String get paymentMode => _('طريقة الدفع', 'Method');
+  String get referenceNo => _('رقم المرجع', 'Reference');
+  String get allocatedTo => _('خُصّصت لـ', 'Set against');
+  String get unallocatedLabel => _('رصيد دائن غير مخصّص', 'Not yet allocated');
+  String get installmentPaid => _('مسدَّد', 'Paid');
+  String get installmentPartly => _('مسدَّد جزئياً', 'Part paid');
+  String get installmentDue => _('مستحق', 'Due');
+  String get installmentOverdue => _('متأخر', 'Overdue');
+  String installmentOf(int n, int of) =>
+      isArabic ? 'القسط $n من $of' : 'Installment $n of $of';
+  String get noInstallments => _('لا توجد أقساط', 'No installments');
+  String get noPayments => _('لا توجد دفعات', 'No payments');
+  String get noTerms => _('لا توجد فواتير لأي فصل', 'No term invoices');
+  String get adjustmentsLabel => _('تسويات', 'Adjustments');
+  String get termOutstanding => _('المتبقي للفصل', 'Left for the term');
+  String get elsewhereTitle => _(
+    'فواتير باسم الطالب على حساب آخر',
+    "Invoices for this student on another account",
+  );
+  String elsewhereLine(String customer) => isArabic
+      ? 'على حساب: $customer — خارج هذا الرصيد'
+      : 'On the account of $customer — not in this balance';
+  String get dueNow => _('مستحق الآن', 'Due now');
+  String get dueOnLabel => _('الاستحقاق', 'Due');
+  String get returnTotal => _('إجمالي المرتجع', 'Return total');
+  String get againstInvoice => _('على الفاتورة', 'Against invoice');
+  String get singlePayment => _('دفعة واحدة', 'Single payment');
+  String get termCredit => _('رصيد دائن للفصل', 'Credit for the term');
+
   String get paid => _('مدفوع', 'Paid');
   String get late => _('متأخر', 'Overdue');
 

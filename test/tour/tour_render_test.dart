@@ -272,7 +272,7 @@ void main() {
     await _shoot(tester, '2b-family-finance-scrolled');
   });
 
-  testWidgets('statement: ledger with running balance', (tester) async {
+  testWidgets('statement: ledger, details and every tab', (tester) async {
     phone(tester);
     final (api, app) = await signedIn();
     await tester.pumpWidget(
@@ -286,8 +286,40 @@ void main() {
     );
     await tester.pumpAndSettle();
     final one = FamilyStatement.fromJson(_live['one'] as Map<String, dynamic>);
-    expect(find.text(moneyExact(one.closingBalance)), findsWidgets);
-    await _shoot(tester, '3-statement');
+    expect(one.summary!.balance, 3000);
+    expect(find.text(moneyExact(3000)), findsWidgets);
+    await _shoot(tester, '3a-statement');
+
+    // Open the newest movement (the split payment) and an invoice.
+    await tester.tap(find.text('ACC-PAY-2026-00049').first);
+    await tester.pumpAndSettle();
+    expect(find.text('رصيد دائن غير مخصّص'), findsOneWidget);
+    await _shoot(tester, '3b-payment-open');
+    await tester.tap(find.text('ACC-PAY-2026-00049').first);
+    await tester.pumpAndSettle();
+
+    final inv = find.textContaining('ACC-SINV-2026-00052');
+    await tester.dragUntilVisible(
+      inv.first,
+      find.byType(Scrollable).first,
+      const Offset(0, -250),
+    );
+    await tester.tap(inv.first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('إجمالي'), findsWidgets);
+    await _shoot(tester, '3c-invoice-open');
+
+    for (final (tab, name) in [
+      ('حسب الفصل', '3d-terms'),
+      ('الأقساط', '3e-installments'),
+      ('الدفعات', '3f-payments'),
+    ]) {
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(tab));
+      await tester.pumpAndSettle();
+      await _shoot(tester, name);
+    }
   });
 
   testWidgets('mail: list, hint and the action sheet above the nav bar', (

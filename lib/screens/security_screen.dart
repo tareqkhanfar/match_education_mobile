@@ -77,7 +77,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
       await context.read<Api>().revokeOtherSessions();
       if (!mounted) return;
       showAppToast(context, s.otherSessionsEnded);
-      setState(() => _future = _load());
+      setState(() {
+        _future = _load();
+      });
     } on ApiError catch (e) {
       if (mounted) showAppToast(context, e.displayIn(context.isArabic));
     } finally {
@@ -90,7 +92,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
     final s = Strings.of(context);
     final c = context.c;
     return RefreshIndicator(
-      onRefresh: () async => setState(() => _future = _load()),
+      onRefresh: () async => setState(() {
+        _future = _load();
+      }),
       child: FutureBuilder<_SecurityData>(
         future: _future,
         builder: (context, snapshot) {
@@ -106,7 +110,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
             return ErrorView(
               error: snapshot.error,
               title: s.cannotLoadSecurity,
-              onRetry: () => setState(() => _future = _load()),
+              onRetry: () => setState(() {
+                _future = _load();
+              }),
             );
           }
 

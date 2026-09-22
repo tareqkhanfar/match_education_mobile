@@ -61,7 +61,9 @@ class _MailReadScreenState extends State<MailReadScreen> {
         Navigator.of(context).pop(true);
         return;
       }
-      setState(() => _future = _reloadWithoutMarking());
+      setState(() {
+        _future = _reloadWithoutMarking();
+      });
     }
   }
 
@@ -108,7 +110,9 @@ class _MailReadScreenState extends State<MailReadScreen> {
               return ErrorView(
                 error: snapshot.error,
                 title: s.cannotLoadMessage,
-                onRetry: () => setState(() => _future = _load()),
+                onRetry: () => setState(() {
+                  _future = _load();
+                }),
               );
             }
             final m = snapshot.data!;
@@ -320,7 +324,9 @@ class _MailReadScreenState extends State<MailReadScreen> {
                     );
                     if (sent == true && mounted) {
                       _dirty = true;
-                      setState(() => _future = _load());
+                      setState(() {
+                        _future = _load();
+                      });
                     }
                   },
                   actions: mailActionsFor(m, widget.folder),

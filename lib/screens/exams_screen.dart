@@ -23,8 +23,9 @@ class _ExamsScreenState extends State<ExamsScreen> {
       .examSchedule();
   int _tab = 0;
 
-  void _reload() =>
-      setState(() => _future = context.read<Api>().examSchedule());
+  void _reload() => setState(() {
+    _future = context.read<Api>().examSchedule();
+  });
 
   @override
   Widget build(BuildContext context) {

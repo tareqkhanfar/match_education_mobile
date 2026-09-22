@@ -48,7 +48,9 @@ class _ComparisonScreenState extends State<ComparisonScreen> {
     }
   }
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   @override
   Widget build(BuildContext context) {

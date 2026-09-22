@@ -34,7 +34,9 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
   Future<Map<String, dynamic>> _load() =>
       context.read<Api>().getPost(widget.postId);
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   @override
   void dispose() {

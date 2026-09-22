@@ -28,7 +28,9 @@ class _ClassFilesScreenState extends State<ClassFilesScreen> {
     return context.read<Api>().classFiles();
   }
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   @override
   Widget build(BuildContext context) {

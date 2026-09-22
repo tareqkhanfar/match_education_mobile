@@ -66,7 +66,9 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
     );
   }
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   Future<void> _ask() async {
     final text = await showAppSheet<String>(context, child: const _AskSheet());

@@ -117,7 +117,11 @@ class _BehaviourListState extends State<BehaviourList> {
       context,
       child: const RecordBehaviourSheet(),
     );
-    if (saved == true && mounted) setState(() => _future = _load());
+    if (saved == true && mounted) {
+      setState(() {
+        _future = _load();
+      });
+    }
   }
 
   /// نداء واحد يكفي: `list_behaviour` يحمل الصفوف والملخّص معاً.
@@ -130,7 +134,9 @@ class _BehaviourListState extends State<BehaviourList> {
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     return RefreshIndicator(
-      onRefresh: () async => setState(() => _future = _load()),
+      onRefresh: () async => setState(() {
+        _future = _load();
+      }),
       child: FutureBuilder<BehaviourPage>(
         future: _future,
         builder: (context, snapshot) {
@@ -147,7 +153,9 @@ class _BehaviourListState extends State<BehaviourList> {
             return ErrorView(
               error: error,
               title: s.cannotLoadBehaviour,
-              onRetry: () => setState(() => _future = _load()),
+              onRetry: () => setState(() {
+                _future = _load();
+              }),
             );
           }
 
@@ -447,7 +455,9 @@ class _HealthViewState extends State<HealthView> {
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     return RefreshIndicator(
-      onRefresh: () async => setState(() => _future = _load()),
+      onRefresh: () async => setState(() {
+        _future = _load();
+      }),
       child: FutureBuilder<dynamic>(
         future: _future,
         builder: (context, snapshot) {
@@ -464,7 +474,9 @@ class _HealthViewState extends State<HealthView> {
             return ErrorView(
               error: error,
               title: s.cannotLoadHealth,
-              onRetry: () => setState(() => _future = _load()),
+              onRetry: () => setState(() {
+                _future = _load();
+              }),
             );
           }
 

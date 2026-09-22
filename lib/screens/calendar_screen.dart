@@ -36,7 +36,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final s = Strings.of(context);
     final c = context.c;
     return RefreshIndicator(
-      onRefresh: () async => setState(() => _future = _load()),
+      onRefresh: () async => setState(() {
+        _future = _load();
+      }),
       child: FutureBuilder<_CalendarData>(
         future: _future,
         builder: (context, snapshot) {
@@ -52,7 +54,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
             return ErrorView(
               error: snapshot.error,
               title: s.cannotLoadCalendar,
-              onRetry: () => setState(() => _future = _load()),
+              onRetry: () => setState(() {
+                _future = _load();
+              }),
             );
           }
 

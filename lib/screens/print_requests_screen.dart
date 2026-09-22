@@ -34,7 +34,9 @@ class _PrintRequestsScreenState extends State<PrintRequestsScreen> {
   Future<_Queue> _load() =>
       context.read<Api>().listPrintRequests(status: _status);
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   Future<void> _compose({
     PrintRequest? request,

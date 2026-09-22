@@ -29,7 +29,11 @@ class _ChatScreenState extends State<ChatScreen> {
       context,
       child: const _ComposeSheet(),
     );
-    if (sent == true && mounted) setState(() => _future = _load());
+    if (sent == true && mounted) {
+      setState(() {
+        _future = _load();
+      });
+    }
   }
 
   @override
@@ -90,7 +94,9 @@ class _ChatScreenState extends State<ChatScreen> {
           return ErrorView(
             error: error,
             title: s.cannotLoadMessages,
-            onRetry: () => setState(() => _future = _load()),
+            onRetry: () => setState(() {
+              _future = _load();
+            }),
           );
         }
 

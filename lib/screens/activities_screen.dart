@@ -51,7 +51,9 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
       await context.read<Api>().withdrawActivity(enrolment);
       if (!mounted) return;
       showAppToast(context, s.registrationCancelled);
-      setState(() => _future = _load());
+      setState(() {
+        _future = _load();
+      });
     } on ApiError catch (e) {
       if (mounted) showAppToast(context, e.displayIn(context.isArabic));
     } finally {
@@ -69,7 +71,9 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
       await context.read<Api>().giveConsent(enrolment);
       if (!mounted) return;
       showAppToast(context, s.consentRecorded);
-      setState(() => _future = _load());
+      setState(() {
+        _future = _load();
+      });
     } on ApiError catch (e) {
       if (mounted) showAppToast(context, e.displayIn(context.isArabic));
     } finally {
@@ -94,7 +98,9 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
       );
       if (!mounted) return;
       showAppToast(context, s.registeredIn(a.title));
-      setState(() => _future = _load());
+      setState(() {
+        _future = _load();
+      });
     } on ApiError catch (e) {
       if (mounted) showAppToast(context, e.displayIn(context.isArabic));
     } finally {
@@ -110,7 +116,9 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
     final staff = isStaff(role);
 
     return RefreshIndicator(
-      onRefresh: () async => setState(() => _future = _load()),
+      onRefresh: () async => setState(() {
+        _future = _load();
+      }),
       child: FutureBuilder<List<ActivityRow>>(
         future: _future,
         builder: (context, snapshot) {
@@ -127,7 +135,9 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
             return ErrorView(
               error: error,
               title: s.cannotLoadActivities,
-              onRetry: () => setState(() => _future = _load()),
+              onRetry: () => setState(() {
+                _future = _load();
+              }),
             );
           }
 

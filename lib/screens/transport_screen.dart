@@ -61,7 +61,9 @@ class _TransportScreenState extends State<TransportScreen> {
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     return RefreshIndicator(
-      onRefresh: () async => setState(() => _future = _load()),
+      onRefresh: () async => setState(() {
+        _future = _load();
+      }),
       child: FutureBuilder<_TransportData>(
         future: _future,
         builder: (context, snapshot) {
@@ -77,7 +79,9 @@ class _TransportScreenState extends State<TransportScreen> {
             return ErrorView(
               error: snapshot.error,
               title: s.cannotLoadTransport,
-              onRetry: () => setState(() => _future = _load()),
+              onRetry: () => setState(() {
+                _future = _load();
+              }),
             );
           }
 

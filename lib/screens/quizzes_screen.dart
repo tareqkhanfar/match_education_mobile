@@ -62,7 +62,9 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
           return ErrorView(
             error: error,
             title: s.cannotLoadQuizzes,
-            onRetry: () => setState(() => _future = _load()),
+            onRetry: () => setState(() {
+              _future = _load();
+            }),
           );
         }
 

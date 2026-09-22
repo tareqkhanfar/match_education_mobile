@@ -25,7 +25,9 @@ class _GalleryScreenState extends State<GalleryScreen> {
   Future<({List<GalleryAlbum> albums, bool canManage})> _load() =>
       context.read<Api>().listAlbums();
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   @override
   Widget build(BuildContext context) {

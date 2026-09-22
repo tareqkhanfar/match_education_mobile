@@ -97,7 +97,11 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
         ),
       ),
     );
-    if (mounted) setState(() => _future = _load());
+    if (mounted) {
+      setState(() {
+        _future = _load();
+      });
+    }
   }
 
   Future<void> _openSubmitSheet(AssignmentRow assignment) async {
@@ -176,7 +180,9 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
                 return ErrorView(
                   error: error,
                   title: s.cannotLoadAssignments,
-                  onRetry: () => setState(() => _future = _load()),
+                  onRetry: () => setState(() {
+                    _future = _load();
+                  }),
                 );
               }
 

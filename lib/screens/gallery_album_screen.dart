@@ -57,7 +57,9 @@ class _GalleryAlbumScreenState extends State<GalleryAlbumScreen> {
             return ErrorView(
               error: snapshot.error,
               title: s.errGeneric,
-              onRetry: () => setState(() => _future = _load()),
+              onRetry: () => setState(() {
+                _future = _load();
+              }),
             );
           }
           final a = snapshot.data!;

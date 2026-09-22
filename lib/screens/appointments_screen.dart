@@ -24,7 +24,9 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
 
   Future<_Data> _load() => context.read<Api>().listAppointments();
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   Future<void> _book() async {
     final booked = await Navigator.of(context).push<bool>(

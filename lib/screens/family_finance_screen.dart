@@ -30,7 +30,9 @@ class _FamilyFinanceScreenState extends State<FamilyFinanceScreen> {
 
   Future<void> _refresh() async {
     final next = _load();
-    setState(() => _future = next);
+    setState(() {
+      _future = next;
+    });
     await next;
   }
 
@@ -62,7 +64,9 @@ class _FamilyFinanceScreenState extends State<FamilyFinanceScreen> {
           return ErrorView(
             error: snapshot.error,
             title: s.cannotLoadStatement,
-            onRetry: () => setState(() => _future = _load()),
+            onRetry: () => setState(() {
+              _future = _load();
+            }),
           );
         }
 

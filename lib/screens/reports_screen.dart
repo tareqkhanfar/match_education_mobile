@@ -86,7 +86,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
           return ErrorView(
             error: error,
             title: s.cannotLoadReports,
-            onRetry: () => setState(() => _future = _load()),
+            onRetry: () => setState(() {
+              _future = _load();
+            }),
           );
         }
 

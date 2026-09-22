@@ -585,7 +585,9 @@ class _NotificationsSheetState extends State<_NotificationsSheet> {
                   await widget.api.markAllRead();
                   widget.onAllRead();
                   if (!mounted) return;
-                  setState(() => _future = widget.api.notifications());
+                  setState(() {
+                    _future = widget.api.notifications();
+                  });
                 } catch (_) {
                   if (!mounted) return;
                   showAppToast(this.context, s.cannotUpdateNotifications);

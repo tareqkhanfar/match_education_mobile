@@ -22,7 +22,9 @@ class BlockedUsersScreen extends StatefulWidget {
 class _BlockedUsersScreenState extends State<BlockedUsersScreen> {
   late Future<List<BlockedUser>> _future = context.read<Api>().myBlocks();
 
-  void _reload() => setState(() => _future = context.read<Api>().myBlocks());
+  void _reload() => setState(() {
+    _future = context.read<Api>().myBlocks();
+  });
 
   Future<void> _unblock(BlockedUser b) async {
     final s = Strings.of(context);

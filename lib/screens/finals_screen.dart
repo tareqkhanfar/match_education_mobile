@@ -47,7 +47,9 @@ class _FinalsScreenState extends State<FinalsScreen> {
     final s = Strings.of(context);
     final c = context.c;
     return RefreshIndicator(
-      onRefresh: () async => setState(() => _future = _load()),
+      onRefresh: () async => setState(() {
+        _future = _load();
+      }),
       child: FutureBuilder<Map<String, dynamic>>(
         future: _future,
         builder: (context, snapshot) {
@@ -65,7 +67,9 @@ class _FinalsScreenState extends State<FinalsScreen> {
             return ErrorView(
               error: snapshot.error,
               title: s.cannotLoadFinals,
-              onRetry: () => setState(() => _future = _load()),
+              onRetry: () => setState(() {
+                _future = _load();
+              }),
             );
           }
 

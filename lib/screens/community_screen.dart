@@ -34,7 +34,9 @@ class _CommunityScreenState extends State<CommunityScreen> {
       .read<Api>()
       .communityFeed(course: _channel.isEmpty ? null : _channel);
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   @override
   void initState() {

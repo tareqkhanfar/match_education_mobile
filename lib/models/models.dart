@@ -2481,52 +2481,235 @@ String moneyExact(num? value) {
 }
 
 /// موقف ابن واحد المالي — أو مجموع الأبناء حين يكون `student` فارغاً.
+///
+/// الأرقام من دفتر الأستاذ لحساب زبون الطالب: `balance` هو رصيده في
+/// الدفاتر حرفياً، بما فيه الدفعات غير المخصّصة والمرتجعات والقيود.
 class ChildFinance {
   ChildFinance({
     required this.student,
     required this.studentName,
     required this.billed,
-    required this.credited,
+    required this.discounts,
+    required this.returns,
     required this.paid,
-    required this.outstanding,
+    required this.refunds,
+    required this.advances,
+    required this.balance,
     required this.overdue,
     required this.invoices,
+    required this.paymentsCount,
+    required this.creditNotesOpen,
     this.lastPayment,
   });
 
-  factory ChildFinance.fromJson(Map<String, dynamic> json) => ChildFinance(
-    student: json['student'] as String? ?? '',
-    studentName: json['student_name'] as String? ?? '',
-    billed: (json['billed'] as num?)?.toDouble() ?? 0,
-    credited: (json['credited'] as num?)?.toDouble() ?? 0,
-    paid: (json['paid'] as num?)?.toDouble() ?? 0,
-    outstanding: (json['outstanding'] as num?)?.toDouble() ?? 0,
-    overdue: (json['overdue'] as num?)?.toDouble() ?? 0,
-    invoices: (json['invoices'] as num?)?.toInt() ?? 0,
-    lastPayment: (json['last_payment'] as String?)?.isEmpty ?? true
-        ? null
-        : json['last_payment'] as String,
-  );
+  factory ChildFinance.fromJson(Map<String, dynamic> json) {
+    double d(String k, [String? alt]) =>
+        ((json[k] ?? (alt == null ? null : json[alt])) as num?)?.toDouble() ??
+        0;
+    final last = json['last_payment'] as String?;
+    return ChildFinance(
+      student: json['student'] as String? ?? '',
+      studentName: json['student_name'] as String? ?? '',
+      billed: d('billed') + d('opening'),
+      discounts: d('discounts'),
+      returns: d('returns', 'credited'),
+      paid: d('paid'),
+      refunds: d('refunds'),
+      advances: d('advances'),
+      balance: d('balance', 'outstanding'),
+      overdue: d('overdue'),
+      invoices: (json['invoices'] as num?)?.toInt() ?? 0,
+      paymentsCount: (json['payments_count'] as num?)?.toInt() ?? 0,
+      creditNotesOpen: d('credit_notes_open'),
+      lastPayment: (last == null || last.isEmpty) ? null : last,
+    );
+  }
 
   final String student;
   final String studentName;
   final double billed;
-  final double credited;
+  final double discounts;
+  final double returns;
   final double paid;
-  final double outstanding;
+  final double refunds;
+  final double advances;
+  final double balance;
   final double overdue;
   final int invoices;
+  final int paymentsCount;
+  final double creditNotesOpen;
   final String? lastPayment;
 
-  /// نسبة ما سُدّد مما يُستحق، بين ٠ و١.
+  /// الاسم الذي تقرؤه الشاشات: المتبقّي على الحساب.
+  double get outstanding => balance;
+
+  /// نسبة ما سُدّد مما طُلب فعلاً (بعد المرتجعات)، بين ٠ و١.
   double get paidShare {
-    final due = billed - credited;
-    if (due <= 0) return outstanding <= 0 ? 1 : 0;
-    return (paid / due).clamp(0, 1).toDouble();
+    final due = billed - returns;
+    if (due <= 0.004) return balance <= 0.004 ? 1 : 0;
+    return ((due - balance.clamp(0, due)) / due).clamp(0, 1).toDouble();
   }
 }
 
-/// سطر في كشف الحساب: فاتورة تُضاف، أو دفعة وإشعار دائن يُخصمان.
+/// صنف في فاتورة: الكمية والسعر والخصم والمبلغ.
+class InvoiceLine {
+  InvoiceLine.fromJson(Map<String, dynamic> j)
+    : name = j['name'] as String? ?? '',
+      qty = (j['qty'] as num?)?.toDouble() ?? 0,
+      uom = j['uom'] as String?,
+      listRate = (j['list_rate'] as num?)?.toDouble() ?? 0,
+      discountPercent = (j['discount_percent'] as num?)?.toDouble() ?? 0,
+      discount = (j['discount'] as num?)?.toDouble() ?? 0,
+      rate = (j['rate'] as num?)?.toDouble() ?? 0,
+      amount = (j['amount'] as num?)?.toDouble() ?? 0,
+      isDiscount = j['is_discount'] == true;
+
+  final String name;
+  final double qty;
+  final String? uom;
+  final double listRate;
+  final double discountPercent;
+  final double discount;
+  final double rate;
+  final double amount;
+
+  /// سطر خصم مكتوب كصنف سالب («خصم إخوة»).
+  final bool isDiscount;
+}
+
+/// قسط من أقساط فاتورة.
+class Installment {
+  Installment.fromJson(Map<String, dynamic> j)
+    : number = (j['number'] as num?)?.toInt() ?? 1,
+      of = (j['of'] as num?)?.toInt() ?? 1,
+      dueDate = j['due_date'] as String? ?? '',
+      amount = (j['amount'] as num?)?.toDouble() ?? 0,
+      paid = (j['paid'] as num?)?.toDouble() ?? 0,
+      outstanding = (j['outstanding'] as num?)?.toDouble() ?? 0,
+      status = j['status'] as String? ?? 'due',
+      invoice = j['invoice'] as String?,
+      period = j['period'] as String?,
+      description = j['description'] as String?;
+
+  final int number;
+  final int of;
+  final String dueDate;
+  final double amount;
+  final double paid;
+  final double outstanding;
+
+  /// `paid` · `partly` · `due` · `overdue`
+  final String status;
+  final String? invoice;
+  final String? period;
+  final String? description;
+}
+
+/// فاتورة (أو مرتجع) بكل تفاصيلها.
+class InvoiceDetail {
+  InvoiceDetail.fromJson(Map<String, dynamic> j)
+    : name = j['name'] as String? ?? '',
+      date = j['date'] as String? ?? '',
+      dueDate = j['due_date'] as String? ?? '',
+      isReturn = j['is_return'] == true,
+      returnAgainst = j['return_against'] as String?,
+      isOpening = j['is_opening'] == true,
+      year = j['year'] as String?,
+      term = j['term'] as String?,
+      items = ((j['items'] as List?) ?? const [])
+          .map((e) => InvoiceLine.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      gross = (j['gross'] as num?)?.toDouble() ?? 0,
+      itemDiscount = (j['item_discount'] as num?)?.toDouble() ?? 0,
+      invoiceDiscount = (j['invoice_discount'] as num?)?.toDouble() ?? 0,
+      invoiceDiscountPercent =
+          (j['invoice_discount_percent'] as num?)?.toDouble() ?? 0,
+      taxes = ((j['taxes'] as List?) ?? const [])
+          .map(
+            (e) => (
+              description: (e as Map)['description'] as String? ?? '',
+              amount: (e['amount'] as num?)?.toDouble() ?? 0,
+            ),
+          )
+          .toList(),
+      rounding = (j['rounding'] as num?)?.toDouble() ?? 0,
+      total = (j['total'] as num?)?.toDouble() ?? 0,
+      outstanding = (j['outstanding'] as num?)?.toDouble() ?? 0,
+      paidAtSale = (j['paid_at_sale'] as num?)?.toDouble() ?? 0,
+      installments = ((j['installments'] as List?) ?? const [])
+          .map((e) => Installment.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      remarks = j['remarks'] as String? ?? '';
+
+  final String name;
+  final String date;
+  final String dueDate;
+  final bool isReturn;
+  final String? returnAgainst;
+  final bool isOpening;
+  final String? year;
+  final String? term;
+  final List<InvoiceLine> items;
+  final double gross;
+  final double itemDiscount;
+  final double invoiceDiscount;
+  final double invoiceDiscountPercent;
+  final List<({String description, double amount})> taxes;
+  final double rounding;
+  final double total;
+  final double outstanding;
+  final double paidAtSale;
+  final List<Installment> installments;
+  final String remarks;
+
+  double get totalDiscount => itemDiscount + invoiceDiscount;
+}
+
+/// ما خُصّص من دفعة لفاتورة.
+class Allocation {
+  Allocation.fromJson(Map<String, dynamic> j)
+    : invoice = j['invoice'] as String? ?? '',
+      amount = (j['amount'] as num?)?.toDouble() ?? 0,
+      period = j['period'] as String? ?? '';
+
+  final String invoice;
+  final double amount;
+  final String period;
+}
+
+/// دفعة: كيف ومتى وبأي مرجع، وأين ذهب كل شيكل منها.
+class PaymentDetail {
+  PaymentDetail.fromJson(Map<String, dynamic> j)
+    : name = j['name'] as String? ?? '',
+      date = j['date'] as String? ?? '',
+      type = j['type'] as String? ?? 'Receive',
+      mode = j['mode'] as String?,
+      referenceNo = j['reference_no'] as String?,
+      referenceDate = j['reference_date'] as String? ?? '',
+      amount = (j['amount'] as num?)?.toDouble() ?? 0,
+      unallocated = (j['unallocated'] as num?)?.toDouble() ?? 0,
+      atSale = j['at_sale'] == true,
+      allocations = ((j['allocations'] as List?) ?? const [])
+          .map((e) => Allocation.fromJson(e as Map<String, dynamic>))
+          .toList();
+
+  final String name;
+  final String date;
+  final String type;
+  final String? mode;
+  final String? referenceNo;
+  final String referenceDate;
+  final double amount;
+
+  /// ما بقي من الدفعة رصيداً دائناً لم يُخصَّص لفاتورة بعد.
+  final double unallocated;
+
+  /// دُفعت عند الشراء (فاتورة نقطة بيع).
+  final bool atSale;
+  final List<Allocation> allocations;
+}
+
+/// سطر في كشف الحساب.
 class LedgerRow {
   LedgerRow({
     required this.date,
@@ -2538,23 +2721,34 @@ class LedgerRow {
     required this.debit,
     required this.credit,
     required this.balance,
+    this.invoice,
+    this.payment,
+    this.journalRemark,
   });
 
-  factory LedgerRow.fromJson(Map<String, dynamic> json) => LedgerRow(
-    date: json['date'] as String? ?? '',
-    kind: json['kind'] as String? ?? '',
-    reference: json['reference'] as String? ?? '',
-    description: json['description'] as String? ?? '',
-    period: json['period'] as String? ?? '',
-    dueDate: json['due_date'] as String? ?? '',
-    debit: (json['debit'] as num?)?.toDouble() ?? 0,
-    credit: (json['credit'] as num?)?.toDouble() ?? 0,
-    balance: (json['balance'] as num?)?.toDouble() ?? 0,
-  );
+  factory LedgerRow.fromJson(Map<String, dynamic> json) {
+    final inv = json['invoice'];
+    final pay = json['payment'];
+    final je = json['journal'];
+    return LedgerRow(
+      date: json['date'] as String? ?? '',
+      kind: json['kind'] as String? ?? '',
+      reference: json['reference'] as String? ?? '',
+      description: json['description'] as String? ?? '',
+      period: json['period'] as String? ?? '',
+      dueDate: json['due_date'] as String? ?? '',
+      debit: (json['debit'] as num?)?.toDouble() ?? 0,
+      credit: (json['credit'] as num?)?.toDouble() ?? 0,
+      balance: (json['balance'] as num?)?.toDouble() ?? 0,
+      invoice: inv is Map<String, dynamic> ? InvoiceDetail.fromJson(inv) : null,
+      payment: pay is Map<String, dynamic> ? PaymentDetail.fromJson(pay) : null,
+      journalRemark: je is Map ? je['remark'] as String? : null,
+    );
+  }
 
   final String date;
 
-  /// `invoice` · `payment` · `credit` · `adjustment`
+  /// `invoice` · `opening` · `return` · `payment` · `refund` · `journal` · `other`
   final String kind;
   final String reference;
   final String description;
@@ -2563,39 +2757,112 @@ class LedgerRow {
   final double debit;
   final double credit;
   final double balance;
+  final InvoiceDetail? invoice;
+  final PaymentDetail? payment;
+  final String? journalRemark;
 }
 
-/// كشف حساب العائلة: موقف كل ابن، ومجموعهم، وحركات الابن المختار.
+/// موقف فصل دراسي: ما طُلب وما خُصم وما رُدّ وما دُفع وما بقي.
+class PeriodFinance {
+  PeriodFinance.fromJson(Map<String, dynamic> j)
+    : key = j['key'] as String? ?? '',
+      label = j['label'] as String? ?? '',
+      billed = (j['billed'] as num?)?.toDouble() ?? 0,
+      discounts = (j['discounts'] as num?)?.toDouble() ?? 0,
+      returns = (j['returns'] as num?)?.toDouble() ?? 0,
+      paid = (j['paid'] as num?)?.toDouble() ?? 0,
+      adjustments = (j['adjustments'] as num?)?.toDouble() ?? 0,
+      outstanding = (j['outstanding'] as num?)?.toDouble() ?? 0,
+      overdue = (j['overdue'] as num?)?.toDouble() ?? 0,
+      invoices = ((j['invoices'] as List?) ?? const []).cast<String>();
+
+  final String key;
+  final String label;
+  final double billed;
+  final double discounts;
+  final double returns;
+  final double paid;
+  final double adjustments;
+  final double outstanding;
+  final double overdue;
+  final List<String> invoices;
+}
+
+/// فاتورة باسم الطالب لكنها على حساب زبون آخر — للعلم، خارج هذا الرصيد.
+class ElsewhereInvoice {
+  ElsewhereInvoice.fromJson(Map<String, dynamic> j)
+    : invoice = j['invoice'] as String? ?? '',
+      customer = j['customer'] as String? ?? '',
+      date = j['date'] as String? ?? '',
+      total = (j['total'] as num?)?.toDouble() ?? 0,
+      outstanding = (j['outstanding'] as num?)?.toDouble() ?? 0;
+
+  final String invoice;
+  final String customer;
+  final String date;
+  final double total;
+  final double outstanding;
+}
+
+/// كشف حساب العائلة: موقف كل ابن، ومجموعهم، وتفصيل الابن المختار كاملاً.
 class FamilyStatement {
   FamilyStatement({
     required this.children,
     required this.overall,
     required this.ledger,
     required this.closingBalance,
+    this.summary,
+    this.periods = const [],
+    this.installments = const [],
+    this.payments = const [],
+    this.elsewhere = const [],
+    this.notice,
     this.student,
     this.studentName,
   });
 
-  factory FamilyStatement.fromJson(Map<String, dynamic> json) =>
-      FamilyStatement(
-        children: ((json['children'] as List?) ?? const [])
-            .map((e) => ChildFinance.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        overall: ChildFinance.fromJson(
-          (json['overall'] as Map<String, dynamic>?) ?? const {},
-        ),
-        ledger: ((json['ledger'] as List?) ?? const [])
-            .map((e) => LedgerRow.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        closingBalance: (json['closing_balance'] as num?)?.toDouble() ?? 0,
-        student: json['student'] as String?,
-        studentName: json['student_name'] as String?,
-      );
+  factory FamilyStatement.fromJson(Map<String, dynamic> json) {
+    List<T> list<T>(String k, T Function(Map<String, dynamic>) f) =>
+        ((json[k] as List?) ?? const [])
+            .map((e) => f(e as Map<String, dynamic>))
+            .toList();
+    final summary = json['summary'];
+    return FamilyStatement(
+      children: list('children', ChildFinance.fromJson),
+      overall: ChildFinance.fromJson(
+        (json['overall'] as Map<String, dynamic>?) ?? const {},
+      ),
+      ledger: list('ledger', LedgerRow.fromJson),
+      closingBalance: (json['closing_balance'] as num?)?.toDouble() ?? 0,
+      summary: summary is Map<String, dynamic>
+          ? ChildFinance.fromJson({
+              ...summary,
+              'student': json['student'],
+              'student_name': json['student_name'],
+            })
+          : null,
+      periods: list('periods', PeriodFinance.fromJson),
+      installments: list('installments', Installment.fromJson),
+      payments: list('payments', PaymentDetail.fromJson),
+      elsewhere: list('elsewhere', ElsewhereInvoice.fromJson),
+      notice: json['notice'] as String?,
+      student: json['student'] as String?,
+      studentName: json['student_name'] as String?,
+    );
+  }
 
   final List<ChildFinance> children;
   final ChildFinance overall;
   final List<LedgerRow> ledger;
   final double closingBalance;
+
+  /// أرقام الابن المختار (من الخادم نفسه، لا مجموعاً في الهاتف).
+  final ChildFinance? summary;
+  final List<PeriodFinance> periods;
+  final List<Installment> installments;
+  final List<PaymentDetail> payments;
+  final List<ElsewhereInvoice> elsewhere;
+  final String? notice;
   final String? student;
   final String? studentName;
 }

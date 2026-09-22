@@ -536,7 +536,9 @@ class _FamilyRecordState extends State<_FamilyRecord> {
           return ErrorView(
             error: error,
             title: s.cannotLoadAttendance,
-            onRetry: () => setState(() => _future = _load()),
+            onRetry: () => setState(() {
+              _future = _load();
+            }),
           );
         }
 

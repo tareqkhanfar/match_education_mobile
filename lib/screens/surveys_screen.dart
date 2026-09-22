@@ -33,14 +33,20 @@ class _SurveysScreenState extends State<SurveysScreen> {
       context,
       child: _SurveySheet(survey: s),
     );
-    if (done == true && mounted) setState(() => _future = _load());
+    if (done == true && mounted) {
+      setState(() {
+        _future = _load();
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     return RefreshIndicator(
-      onRefresh: () async => setState(() => _future = _load()),
+      onRefresh: () async => setState(() {
+        _future = _load();
+      }),
       child: FutureBuilder<List<SurveyRow>>(
         future: _future,
         builder: (context, snapshot) {
@@ -57,7 +63,9 @@ class _SurveysScreenState extends State<SurveysScreen> {
             return ErrorView(
               error: e,
               title: s.cannotLoadSurveys,
-              onRetry: () => setState(() => _future = _load()),
+              onRetry: () => setState(() {
+                _future = _load();
+              }),
             );
           }
           final rows = snapshot.data ?? const <SurveyRow>[];

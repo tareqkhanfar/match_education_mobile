@@ -65,7 +65,9 @@ class _FeesScreenState extends State<FeesScreen> {
           return ErrorView(
             error: error,
             title: s.cannotLoadFees,
-            onRetry: () => setState(() => _future = _load()),
+            onRetry: () => setState(() {
+              _future = _load();
+            }),
           );
         }
 

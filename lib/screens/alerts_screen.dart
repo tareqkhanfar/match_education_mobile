@@ -53,7 +53,9 @@ class _AlertsScreenState extends State<AlertsScreen> {
       await context.read<Api>().acknowledgeAlert(alert.id);
       if (!mounted) return;
       showAppToast(context, s.alertAcknowledged);
-      setState(() => _future = _load());
+      setState(() {
+        _future = _load();
+      });
     } on ApiError catch (error) {
       if (mounted) showAppToast(context, error.displayIn(context.isArabic));
     }
@@ -78,7 +80,9 @@ class _AlertsScreenState extends State<AlertsScreen> {
           return ErrorView(
             error: error,
             title: s.cannotLoadAlerts,
-            onRetry: () => setState(() => _future = _load()),
+            onRetry: () => setState(() {
+              _future = _load();
+            }),
           );
         }
 

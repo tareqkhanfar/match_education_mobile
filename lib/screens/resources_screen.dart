@@ -49,7 +49,9 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
     );
   }
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   /// يسجّل الفتح لدى الباك اند ثم يفتح الرابط.
   Future<void> _open(ResourceRow r) async {

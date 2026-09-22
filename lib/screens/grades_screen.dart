@@ -85,7 +85,9 @@ class _GradesScreenState extends State<GradesScreen> {
           return ErrorView(
             error: error,
             title: s.cannotLoadGrades,
-            onRetry: () => setState(() => _future = _load()),
+            onRetry: () => setState(() {
+              _future = _load();
+            }),
           );
         }
 
