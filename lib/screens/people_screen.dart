@@ -282,14 +282,17 @@ class _StudentSheetState extends State<_StudentSheet> {
                   tone: Tone.primary,
                 ),
               ),
-              const SizedBox(width: 9),
-              Expanded(
-                child: _Stat(
-                  label: t.remaining,
-                  value: money(s.feeOutstanding),
-                  tone: s.feeOutstanding > 0 ? Tone.danger : Tone.success,
+              // الرسوم شأن الإدارة والأسرة؛ المعلّم يفتح الطالب ليدرّسه.
+              if (context.read<AppState>().role != Role.teacher) ...[
+                const SizedBox(width: 9),
+                Expanded(
+                  child: _Stat(
+                    label: t.remaining,
+                    value: money(s.feeOutstanding),
+                    tone: s.feeOutstanding > 0 ? Tone.danger : Tone.success,
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
           const SizedBox(height: 14),

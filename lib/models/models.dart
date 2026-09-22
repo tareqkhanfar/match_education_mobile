@@ -666,7 +666,12 @@ class QuizRow {
 }
 
 class GroupRef {
-  GroupRef({required this.name, required this.label, this.students = 0});
+  GroupRef({
+    required this.name,
+    required this.label,
+    this.students = 0,
+    this.program,
+  });
 
   factory GroupRef.fromJson(Map<String, dynamic> json) => GroupRef(
     name: (json['name'] ?? json['id']) as String? ?? '',
@@ -675,11 +680,15 @@ class GroupRef {
             as String? ??
         '',
     students: (json['students'] as num?)?.toInt() ?? 0,
+    program: json['program'] as String?,
   );
 
   final String name;
   final String label;
   final int students;
+
+  /// الصف (البرنامج) الذي تتبع له الشعبة.
+  final String? program;
 }
 
 /// Currency formatting used across the finance screens (web app's `money()`).
@@ -1793,6 +1802,8 @@ class CommunityPost {
     this.studentGroup,
     this.className,
     this.studentName,
+    this.program,
+    this.audienceStudents = const [],
     this.course,
     this.courseName,
     this.authorName = '',
@@ -1818,6 +1829,15 @@ class CommunityPost {
     studentGroup: json['student_group'] as String?,
     className: json['class_name'] as String?,
     studentName: json['student_name'] as String?,
+    program: json['program'] as String?,
+    audienceStudents: ((json['audience_students'] as List?) ?? const [])
+        .map(
+          (e) => (
+            id: (e as Map)['student'] as String? ?? '',
+            name: (e['student_name'] ?? e['student'] ?? '') as String,
+          ),
+        )
+        .toList(),
     course: json['course'] as String?,
     courseName: json['course_name'] as String?,
     authorName: json['author_name'] as String? ?? '',
@@ -1843,6 +1863,12 @@ class CommunityPost {
   final String? studentGroup;
   final String? className;
   final String? studentName;
+
+  /// الصف المستهدف في منشور «صف كامل».
+  final String? program;
+
+  /// الطلاب المستهدفون في منشور «طلاب محدّدون».
+  final List<({String id, String name})> audienceStudents;
 
   /// المادة التي يخصّها المنشور، إن كان يخصّ واحدة.
   ///

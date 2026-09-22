@@ -355,6 +355,43 @@ class Strings {
   String get nothingBilled =>
       _('لم تصدر عليه فواتير بعد', 'Nothing billed yet');
   String get settled => _('مسدَّد بالكامل', 'Fully paid');
+  String get pickGrade => _('اختر الصف', 'Choose a grade');
+  String get pickStudents => _('اختر الطلاب', 'Choose students');
+  String get pickAtLeastOneStudent =>
+      _('اختر طالباً واحداً على الأقل', 'Choose at least one student');
+  String get gradeAudienceNote => _(
+    'يظهر لكل طلاب هذا الصف وأولياء أمورهم في جميع شعبه.',
+    'Shown to every student of this grade and their families.',
+  );
+  String get teachersAudienceNote => _(
+    'يظهر للمعلمين والإدارة فقط، ولا يراه الطلاب ولا أولياء الأمور.',
+    'Shown to teachers and the office only — not students or families.',
+  );
+  String studentsChosen(int n) =>
+      isArabic ? 'اختيار الطلاب ($n)' : 'Choose students ($n)';
+  String get done => _('تم', 'Done');
+  String get newActivity => _('نشاط جديد', 'New activity');
+  String get activityTitleLabel => _('عنوان النشاط', 'Activity title');
+  String get activityKind => _('نوع النشاط', 'Type');
+  String get activityDate => _('التاريخ', 'Date');
+  String get activityFrom => _('من', 'From');
+  String get activityTo => _('إلى', 'To');
+  String get activityPlace => _('المكان', 'Place');
+  String get activityOpenTo => _('مفتوح لـ', 'Open to');
+  String get activityWholeSchool => _('المدرسة كاملة', 'The whole school');
+  String get activityOneGrade => _('صف محدّد', 'One grade');
+  String get activityOneSection => _('شعبة محدّدة', 'One section');
+  String get activityCapacity =>
+      _('العدد الأقصى (0 = مفتوح)', 'Capacity (0 = open)');
+  String get activityDetails => _('التفاصيل', 'Details');
+  String get activityPublishNow =>
+      _('فتح التسجيل الآن', 'Open registration now');
+  String get activitySaved => _('تم حفظ النشاط', 'Activity saved');
+  String get activityNeedsTitle =>
+      _('عنوان النشاط مطلوب', 'A title is required');
+  String get activityNeedsDate => _('اختر التاريخ', 'Choose a date');
+  String get activityNeedsTarget =>
+      _('اختر الشعبة أو الصف', 'Choose the section or grade');
   String get tabTransactions => _('الحركات', 'Transactions');
   String get tabTerms => _('حسب الفصل', 'By term');
   String get tabInstallments => _('الأقساط', 'Installments');
@@ -1381,6 +1418,9 @@ const communityPostTypes = <String, L>{
 const communityAudiences = <String, L>{
   'School': L('المدرسة كاملة', 'Whole school'),
   'Class': L('شعبة محدّدة', 'A class'),
+  'Grade': L('صف كامل', 'A whole grade'),
+  'Students': L('طلاب محدّدون', 'Chosen students'),
+  'Teachers': L('المعلمون فقط', 'Teachers only'),
   'Student': L('طالب محدّد', 'A student'),
 };
 

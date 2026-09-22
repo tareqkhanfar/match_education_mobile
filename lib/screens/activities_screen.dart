@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
+import '../widgets/activity_form.dart';
 import '../widgets/kit.dart';
 
 /// الأنشطة والرحلات المدرسية.
@@ -81,6 +82,16 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
     }
   }
 
+  /// نشاط جديد — للمعلّم والإدارة. المعلّم يفتحه لشعبه وصفوفه.
+  Future<void> _create() async {
+    final saved = await showActivityForm(context);
+    if (saved == true && mounted) {
+      setState(() {
+        _future = _load();
+      });
+    }
+  }
+
   Future<void> _participants(ActivityRow a) async {
     await showAppSheet<void>(context, child: _ParticipantsSheet(activity: a));
   }
@@ -142,29 +153,50 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
           }
 
           final rows = snapshot.data ?? const <ActivityRow>[];
+          final newButton = staff
+              ? PrimaryButton(
+                  label: s.newActivity,
+                  icon: Icons.add_rounded,
+                  onPressed: _create,
+                )
+              : null;
           if (rows.isEmpty) {
-            return EmptyState(
-              icon: Icons.confirmation_number_rounded,
-              title: s.noActivities,
-              subtitle: s.activitiesAppearHere,
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
+              children: [
+                if (newButton != null) ...[
+                  newButton,
+                  const SizedBox(height: 20),
+                ],
+                EmptyState(
+                  icon: Icons.confirmation_number_rounded,
+                  title: s.noActivities,
+                  subtitle: s.activitiesAppearHere,
+                ),
+              ],
             );
           }
 
+          final offset = newButton == null ? 0 : 1;
           return ListView.separated(
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
-            itemCount: rows.length,
+            itemCount: rows.length + offset,
             separatorBuilder: (_, _) => const SizedBox(height: 13),
-            itemBuilder: (context, i) => _ActivityCard(
-              activity: rows[i],
-              canRegister: canRegister,
-              isParent: role == Role.parent,
-              staff: staff,
-              busy: _busyId == rows[i].id,
-              onRegister: () => _register(rows[i]),
-              onWithdraw: () => _withdraw(rows[i]),
-              onConsent: () => _consent(rows[i]),
-              onParticipants: () => _participants(rows[i]),
-            ),
+            itemBuilder: (context, index) {
+              if (index < offset) return newButton!;
+              final i = index - offset;
+              return _ActivityCard(
+                activity: rows[i],
+                canRegister: canRegister,
+                isParent: role == Role.parent,
+                staff: staff,
+                busy: _busyId == rows[i].id,
+                onRegister: () => _register(rows[i]),
+                onWithdraw: () => _withdraw(rows[i]),
+                onConsent: () => _consent(rows[i]),
+                onParticipants: () => _participants(rows[i]),
+              );
+            },
           );
         },
       ),

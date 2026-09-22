@@ -614,6 +614,17 @@ class Api {
   });
 
   /// المشاركون في نشاط — للكادر.
+  /// قوائم نموذج النشاط: الأنواع، والشعب والصفوف المتاحة لهذا المستخدم،
+  /// ولمن يحقّ له فتح النشاط.
+  Future<Map<String, dynamic>> activityFormOptions() =>
+      client.get<Map<String, dynamic>>('activities.form_options');
+
+  /// إنشاء نشاط أو تعديله.
+  Future<Map<String, dynamic>> saveActivity(Map<String, dynamic> payload) =>
+      client.post<Map<String, dynamic>>('activities.save_activity', {
+        'payload': payload,
+      });
+
   Future<Map<String, dynamic>> activityParticipants(String activity) =>
       client.get<Map<String, dynamic>>('activities.participants', {
         'activity': activity,

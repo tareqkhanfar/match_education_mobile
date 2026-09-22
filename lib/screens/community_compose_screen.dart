@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../api/api.dart';
 import '../api/client.dart';
 import '../l10n/strings.dart';
+import '../state/app_state.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
@@ -35,6 +36,12 @@ class _CommunityComposeScreenState extends State<CommunityComposeScreen> {
   String? _group;
   String? _student;
   String? _studentName;
+
+  /// «صف كامل»: الصف المستهدف.
+  String? _program;
+
+  /// «طلاب محدّدون»: الطلاب المختارون بالاسم.
+  final List<RosterStudent> _students = [];
   bool _publish = true;
   bool _allowComments = true;
   bool _pinned = false;
@@ -56,6 +63,10 @@ class _CommunityComposeScreenState extends State<CommunityComposeScreen> {
       _audience = p.audience.isEmpty ? _audience : p.audience;
       _group = (p.studentGroup?.isEmpty ?? true) ? null : p.studentGroup;
       _studentName = p.studentName;
+      _program = p.program;
+      _students.addAll(
+        p.audienceStudents.map((a) => RosterStudent(id: a.id, name: a.name)),
+      );
       _publish = p.isPublished;
       _allowComments = p.allowComments;
       _pinned = p.pinned;
@@ -111,6 +122,39 @@ class _CommunityComposeScreenState extends State<CommunityComposeScreen> {
     }
   }
 
+  /// الجمهور المتاح: المدرسة كاملة للإدارة وحدها (الخادم يرفضها من المعلّم
+  /// أصلاً)، و«طالب محدّد» يبقى فقط لتعديل منشور قديم كُتب به.
+  Map<String, L> _audienceChoices(BuildContext context) {
+    final role = context.read<AppState>().role;
+    return {
+      for (final e in communityAudiences.entries)
+        if (!(e.key == 'School' && role == Role.teacher) &&
+            !(e.key == 'Student' && _audience != 'Student'))
+          e.key: e.value,
+    };
+  }
+
+  /// اختيار عدة طلاب: شعبة ثم طلابها بمربّعات اختيار.
+  Future<void> _pickStudents() async {
+    final groups = await _groups;
+    if (!mounted) return;
+    if (groups.isEmpty) {
+      showAppToast(context, Strings.of(context).noClasses);
+      return;
+    }
+    final picked = await showAppSheet<List<RosterStudent>>(
+      context,
+      child: _MultiStudentSheet(groups: groups, initial: List.of(_students)),
+    );
+    if (picked != null && mounted) {
+      setState(() {
+        _students
+          ..clear()
+          ..addAll(picked);
+      });
+    }
+  }
+
   Future<void> _save() async {
     final s = Strings.of(context);
     if (_title.text.trim().isEmpty) {
@@ -125,6 +169,14 @@ class _CommunityComposeScreenState extends State<CommunityComposeScreen> {
       showAppToast(context, s.pickStudent);
       return;
     }
+    if (_audience == 'Grade' && (_program == null || _program!.isEmpty)) {
+      showAppToast(context, s.pickGrade);
+      return;
+    }
+    if (_audience == 'Students' && _students.isEmpty) {
+      showAppToast(context, s.pickAtLeastOneStudent);
+      return;
+    }
     if (_saving) return;
     setState(() => _saving = true);
     try {
@@ -136,8 +188,14 @@ class _CommunityComposeScreenState extends State<CommunityComposeScreen> {
         'audience': _audience,
         // الحقول غير المتعلقة بالجمهور المختار تُمسح صراحة، وإلا بقي
         // ربطٌ قديم من تعديل سابق.
-        'student_group': _audience == 'School' ? '' : (_group ?? ''),
+        'student_group': (_audience == 'Class' || _audience == 'Student')
+            ? (_group ?? '')
+            : '',
         'student': _audience == 'Student' ? (_student ?? '') : '',
+        'program': _audience == 'Grade' ? (_program ?? '') : '',
+        'students': _audience == 'Students'
+            ? [for (final st in _students) st.id]
+            : <String>[],
         'is_published': _publish ? 1 : 0,
         'allow_comments': _allowComments ? 1 : 0,
         'pinned': _pinned ? 1 : 0,
@@ -196,22 +254,83 @@ class _CommunityComposeScreenState extends State<CommunityComposeScreen> {
           const SizedBox(height: 16),
           _Label(s.audience),
           _Options(
-            values: communityAudiences,
+            values: _audienceChoices(context),
             current: _audience,
             onPick: (v) => setState(() {
               _audience = v;
-              if (v == 'School') {
-                _group = null;
-                _student = null;
-                _studentName = null;
-              }
+              if (v != 'Class' && v != 'Student') _group = null;
               if (v != 'Student') {
                 _student = null;
                 _studentName = null;
               }
             }),
           ),
-          if (_audience != 'School') ...[
+          if (_audience == 'Grade') ...[
+            const SizedBox(height: 15),
+            _Label(s.pickGrade),
+            FutureBuilder<List<GroupRef>>(
+              future: _groups,
+              builder: (context, snapshot) {
+                final grades = {
+                  for (final g in snapshot.data ?? const <GroupRef>[])
+                    if ((g.program ?? '').isNotEmpty) g.program!,
+                }.toList()..sort();
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Skeleton(height: 44, radius: 13);
+                }
+                return Wrap(
+                  spacing: 7,
+                  runSpacing: 7,
+                  children: [
+                    for (final g in grades)
+                      _Chip(
+                        label: g,
+                        active: _program == g,
+                        onTap: () => setState(() => _program = g),
+                      ),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 6),
+            Text(
+              s.gradeAudienceNote,
+              style: TextStyle(fontSize: 11.5, color: c.muted),
+            ),
+          ],
+          if (_audience == 'Teachers') ...[
+            const SizedBox(height: 10),
+            Text(
+              s.teachersAudienceNote,
+              style: TextStyle(fontSize: 11.5, color: c.muted),
+            ),
+          ],
+          if (_audience == 'Students') ...[
+            const SizedBox(height: 15),
+            _Label(s.pickStudents),
+            if (_students.isNotEmpty)
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final st in _students)
+                    InputChip(
+                      label: Text(
+                        st.name,
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                      onDeleted: () => setState(() => _students.remove(st)),
+                    ),
+                ],
+              ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: _pickStudents,
+              icon: const Icon(Icons.group_add_rounded, size: 18),
+              label: Text(s.studentsChosen(_students.length)),
+            ),
+          ],
+          if (_audience == 'Class' || _audience == 'Student') ...[
             const SizedBox(height: 15),
             _Label(s.pickClass),
             FutureBuilder<List<GroupRef>>(
@@ -355,6 +474,124 @@ class _CommunityComposeScreenState extends State<CommunityComposeScreen> {
             icon: Icons.check_rounded,
             loading: _saving,
             onPressed: _save,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// اختيار عدة طلاب من شعب المعلّم.
+class _MultiStudentSheet extends StatefulWidget {
+  const _MultiStudentSheet({required this.groups, required this.initial});
+
+  final List<GroupRef> groups;
+  final List<RosterStudent> initial;
+
+  @override
+  State<_MultiStudentSheet> createState() => _MultiStudentSheetState();
+}
+
+class _MultiStudentSheetState extends State<_MultiStudentSheet> {
+  late String _group = widget.groups.first.name;
+  late final List<RosterStudent> _chosen = List.of(widget.initial);
+  late Future<List<RosterStudent>> _roster = _load();
+
+  Future<List<RosterStudent>> _load() =>
+      context.read<Api>().classStudents(_group);
+
+  bool _isChosen(RosterStudent st) => _chosen.any((c) => c.id == st.id);
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Strings.of(context);
+    final c = context.c;
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.of(context).size.height * 0.8,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SheetHeader(title: s.pickStudents),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 36,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: widget.groups.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 7),
+              itemBuilder: (context, i) {
+                final g = widget.groups[i];
+                return _Chip(
+                  label: g.label,
+                  active: g.name == _group,
+                  onTap: () => setState(() {
+                    _group = g.name;
+                    _roster = _load();
+                  }),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+          Flexible(
+            child: FutureBuilder<List<RosterStudent>>(
+              future: _roster,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 30),
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+                if (snapshot.hasError) {
+                  return ErrorView(
+                    error: snapshot.error,
+                    title: s.cannotLoadRoster,
+                  );
+                }
+                final rows = snapshot.data ?? const <RosterStudent>[];
+                if (rows.isEmpty) {
+                  return EmptyState(
+                    icon: Icons.person_off_rounded,
+                    title: s.noStudentsInSection,
+                  );
+                }
+                return ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: rows.length,
+                  itemBuilder: (context, i) {
+                    final st = rows[i];
+                    final on = _isChosen(st);
+                    return CheckboxListTile(
+                      value: on,
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      title: Text(
+                        st.name,
+                        style: TextStyle(fontSize: 13, color: c.fg),
+                      ),
+                      onChanged: (_) => setState(() {
+                        if (on) {
+                          _chosen.removeWhere((x) => x.id == st.id);
+                        } else {
+                          _chosen.add(st);
+                        }
+                      }),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+          PrimaryButton(
+            label: '${s.done} (${_chosen.length})',
+            icon: Icons.check_rounded,
+            onPressed: () => Navigator.of(context).pop(_chosen),
           ),
         ],
       ),
