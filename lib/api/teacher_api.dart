@@ -373,4 +373,48 @@ extension TeacherApi on Api {
 
   Future<void> deleteExam(String exam) =>
       _post('exams.delete_exam', {'exam': exam});
+
+  // ------------------------------------------------------------ دفتر الحصص
+
+  /// حصص يوم واحد (للمعلّم: حصصه) وأيّها وُثّق: `{date, day, slots, logged}`.
+  Future<Map<String, dynamic>> daySlots({String? studentGroup, String? date}) =>
+      _getMap('class_log.day_slots', {
+        'student_group': studentGroup,
+        'date': date,
+      });
+
+  /// سجلات الحصص كما يعيدها الخادم للطاقم (مع الملاحظات الداخلية وحالة النشر).
+  Future<List<Map<String, dynamic>>> staffClassLogs({
+    String? studentGroup,
+    String? fromDate,
+    String? toDate,
+  }) => _getList('class_log.list_logs', {
+    'student_group': studentGroup,
+    'from_date': fromDate,
+    'to_date': toDate,
+  }, 'logs');
+
+  Future<Map<String, dynamic>> staffClassLog(String log) =>
+      _getMap('class_log.get_log', {'log': log});
+
+  /// توثيق حصة أو تعديل توثيقها (`log` للتعديل، `timetable_slot` من جدول اليوم).
+  Future<Map<String, dynamic>> saveClassLog(Map<String, dynamic> payload) =>
+      _post('class_log.save_log', {'payload': payload});
+
+  Future<void> deleteClassLog(String log) =>
+      _post('class_log.delete_log', {'log': log});
+
+  Future<Map<String, dynamic>> uploadClassLogFile(String path) async =>
+      asMap(await client.upload<dynamic>('class_log.upload_attachment', path));
+
+  // ------------------------------------------------------------ تحضير الدروس
+
+  /// `{course_schedule, title, objectives, content, homework, resources, notes, is_published}`.
+  Future<Map<String, dynamic>> saveLessonPlan(Map<String, dynamic> payload) =>
+      _post('lesson_plans.save_lesson_plan', {'payload': payload});
+
+  Future<void> deleteLessonPlan(String courseSchedule) => _post(
+    'lesson_plans.delete_lesson_plan',
+    {'course_schedule': courseSchedule},
+  );
 }

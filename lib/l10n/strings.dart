@@ -160,7 +160,7 @@ class Strings {
   // ------------------------------------------------ تحضير الحصة
   String get lessonPlan => _('تحضير الحصة', 'Lesson plan');
   String get lessonObjectives => _('أهداف الحصة', 'Objectives');
-  String get lessonContent => _('ما جرى في الحصة', 'What we covered');
+  String get lessonContent => _('محتوى الحصة', 'Lesson content');
   String get lessonHomework => _('الواجب', 'Homework');
   String get lessonResources => _('مصادر', 'Resources');
   String get noLessonPlan =>

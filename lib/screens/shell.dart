@@ -50,6 +50,7 @@ import 'schedule_screen.dart';
 import 'surveys_screen.dart';
 import 'wellbeing_screen.dart';
 import 'teacher/assignments_screen.dart';
+import 'teacher/class_log_screen.dart';
 import 'teacher/marks_screen.dart';
 import 'teacher/quizzes_screen.dart';
 
@@ -308,7 +309,8 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.security => const SecurityScreen(),
     AppScreen.mail => const MailScreen(),
     AppScreen.evaluations => const EvaluationsScreen(),
-    AppScreen.classLog => const ClassLogScreen(),
+    AppScreen.classLog =>
+      _staff ? const TeacherClassLogScreen() : const ClassLogScreen(),
     AppScreen.appointments => const AppointmentsScreen(),
     AppScreen.comparison => const ComparisonScreen(),
     AppScreen.classFiles => const ClassFilesScreen(),
@@ -323,6 +325,10 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.settings => SettingsScreen(onOpen: widget.onNavigate),
     AppScreen.menu => MenuScreen(onNavigate: widget.onNavigate),
   };
+
+  /// الطاقم يكتب (المعلّم والإدارة والسكرتاريا)، والأسرة تقرأ.
+  bool get _staff =>
+      const {Role.teacher, Role.admin, Role.secretary}.contains(widget.role);
 
   @override
   Widget build(BuildContext context) {

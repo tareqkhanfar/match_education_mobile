@@ -638,6 +638,113 @@ void main() {
     });
   });
 
+  group('lesson log and plans', () {
+    test('record a lesson from the day, attach, edit, delete', () async {
+      // The last school day with her lessons on it.
+      var day = DateTime.now();
+      Map<String, dynamic> slots = const {};
+      for (var i = 0; i < 10; i++) {
+        slots = await ok(api.daySlots(date: _iso(day)));
+        if (slots.objs('slots').isNotEmpty) break;
+        day = day.subtract(const Duration(days: 1));
+      }
+      final slot = slots.objs('slots').first;
+      expect(slot.str('course'), course);
+
+      final dir = await Directory.systemTemp.createTemp('mlog');
+      final file = File('${dir.path}/notes.txt')..writeAsStringSync('اختبار');
+      final up = await ok(api.uploadClassLogFile(file.path));
+      expect(up.str('file_url'), isNotEmpty);
+
+      final saved = await ok(
+        api.saveClassLog({
+          'timetable_slot': slot.str('slot'),
+          'student_group': slot.str('student_group'),
+          'course': slot.str('course'),
+          'date': _iso(day),
+          'topic': 'اختبار التطبيق — حصة',
+          'what_was_done': '<p>تجربة</p>',
+          'homework': '',
+          'notes': 'داخلي',
+          'is_published': 0,
+          'attachments': [up],
+        }),
+      );
+      final id = saved.str('id');
+      try {
+        final logs = await ok(
+          api.staffClassLogs(studentGroup: slot.str('student_group')),
+        );
+        final log = logs.firstWhere((l) => l.str('id') == id);
+        expect(log.str('from_time'), slot.str('from_time'));
+        expect(log.flag('is_published'), isFalse);
+        expect(log.str('notes'), 'داخلي');
+        expect(log.objs('attachments'), hasLength(1));
+        final after = await ok(api.daySlots(date: _iso(day)));
+        expect(
+          after
+              .objs('slots')
+              .firstWhere((s) => s.str('slot') == slot.str('slot'))
+              .str('log'),
+          id,
+        );
+
+        await ok(
+          api.saveClassLog({
+            ...log,
+            'log': id,
+            'topic': 'اختبار التطبيق — معدّل',
+            'attachments': <Object>[],
+          }),
+        );
+        final edited = await ok(api.staffClassLog(id));
+        expect(edited.str('topic'), 'اختبار التطبيق — معدّل');
+        expect(edited.objs('attachments'), isEmpty);
+
+        // Tomorrow is a plan, not a record.
+        await expectLater(
+          api.saveClassLog({
+            'student_group': section,
+            'date': _iso(DateTime.now().add(const Duration(days: 1))),
+          }),
+          throwsA(isA<ApiError>()),
+        );
+      } finally {
+        await ok(api.deleteClassLog(id));
+      }
+    });
+
+    test('prepare a lesson, read it back, delete it', () async {
+      final week = await ok(api.weekTimetable());
+      final lesson = week.values
+          .expand((s) => s)
+          .firstWhere((s) => !s.cancelled && !s.hasPlan);
+      final before = await ok(api.lessonPlan(lesson.id));
+      expect(before.flag('can_edit'), isTrue);
+      await ok(
+        api.saveLessonPlan({
+          'course_schedule': lesson.id,
+          'title': 'اختبار التطبيق — تحضير',
+          'objectives': '<p>هدف</p>',
+          'content': '',
+          'homework': '<p>واجب</p>',
+          'resources': '',
+          'notes': 'خاص',
+          'is_published': 0,
+        }),
+      );
+      try {
+        final plan = (await ok(api.lessonPlan(lesson.id))).obj('plan');
+        expect(plan.str('title'), 'اختبار التطبيق — تحضير');
+        expect(plan.flag('is_published'), isFalse);
+        expect(plan.str('notes'), 'خاص');
+      } finally {
+        await ok(api.deleteLessonPlan(lesson.id));
+      }
+      expect((await ok(api.lessonPlan(lesson.id)))['plan'], isNull);
+    });
+  });
+
   group('exams permissions', () {
     test("another teacher's subject in her section is refused", () async {
       Map<String, dynamic>? made;

@@ -1700,5 +1700,466 @@
   "exams": 1,
   "overlapping": 0,
   "holiday": null
+ },
+ "class_log.day_slots?date=2026-09-20": {
+  "date": "2026-09-20",
+  "day": "Sunday",
+  "slots": [
+   {
+    "slot": "p1ejunmo33",
+    "student_group": "توجيهي - أ",
+    "group_name": "توجيهي - أ",
+    "course": "رياضيات /12",
+    "from_time": "08:50",
+    "to_time": "09:35",
+    "period_order": 2,
+    "room": "HTL-ROOM-2026-00001",
+    "log": null,
+    "logged": false
+   },
+   {
+    "slot": "8shspbn8d0",
+    "student_group": "توجيهي - ب",
+    "group_name": "توجيهي - ب",
+    "course": "رياضيات /12",
+    "from_time": "11:35",
+    "to_time": "12:20",
+    "period_order": 6,
+    "room": "HTL-ROOM-2026-00002",
+    "log": null,
+    "logged": false
+   },
+   {
+    "slot": "p1ft3o7rqg",
+    "student_group": "توجيهي - أ",
+    "group_name": "توجيهي - أ",
+    "course": "رياضيات /12",
+    "from_time": "12:25",
+    "to_time": "13:10",
+    "period_order": 7,
+    "room": "HTL-ROOM-2026-00001",
+    "log": null,
+    "logged": false
+   }
+  ],
+  "logged": 0
+ },
+ "class_log.list_logs": {
+  "logs": [],
+  "total": 0
+ },
+ "lesson_plans.get_lesson_plan?course_schedule=EDU-CSH-2026-00999": {
+  "course_schedule": "EDU-CSH-2026-00999",
+  "student_group": "توجيهي - أ",
+  "class_name": "توجيهي - أ",
+  "program": "توجيهي علمي",
+  "batch": "أ",
+  "course": "رياضيات /12",
+  "teacher": "معلم تجريبي",
+  "date": "2026-09-27",
+  "can_edit": true,
+  "plan": null
+ },
+ "academics.timetable?week_start=2026-09-27": {
+  "week_start": "2026-09-27",
+  "week_end": "2026-10-03",
+  "days": {
+   "الأحد": [
+    {
+     "id": "EDU-CSH-2026-00999",
+     "date": "2026-09-27",
+     "from_time": "08:50",
+     "to_time": "09:35",
+     "period_order": 2,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-02602",
+     "date": "2026-09-27",
+     "from_time": "11:35",
+     "to_time": "12:20",
+     "period_order": 6,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - ب",
+     "class_name": "توجيهي - ب",
+     "program": "توجيهي علمي",
+     "batch": "ب",
+     "room": "HTL-ROOM-2026-00002",
+     "title": "رياضيات /12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00995",
+     "date": "2026-09-27",
+     "from_time": "12:25",
+     "to_time": "13:10",
+     "period_order": 7,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    }
+   ],
+   "الاثنين": [
+    {
+     "id": "EDU-CSH-2026-02611",
+     "date": "2026-09-28",
+     "from_time": "08:50",
+     "to_time": "09:35",
+     "period_order": 2,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - ب",
+     "class_name": "توجيهي - ب",
+     "program": "توجيهي علمي",
+     "batch": "ب",
+     "room": "HTL-ROOM-2026-00002",
+     "title": "رياضيات /12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-01005",
+     "date": "2026-09-28",
+     "from_time": "09:40",
+     "to_time": "10:25",
+     "period_order": 3,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-01002",
+     "date": "2026-09-28",
+     "from_time": "12:25",
+     "to_time": "13:10",
+     "period_order": 7,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00002",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    }
+   ],
+   "الثلاثاء": [
+    {
+     "id": "EDU-CSH-2026-02617",
+     "date": "2026-09-29",
+     "from_time": "08:50",
+     "to_time": "09:35",
+     "period_order": 2,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - ب",
+     "class_name": "توجيهي - ب",
+     "program": "توجيهي علمي",
+     "batch": "ب",
+     "room": "HTL-ROOM-2026-00003",
+     "title": "رياضيات /12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-01012",
+     "date": "2026-09-29",
+     "from_time": "09:40",
+     "to_time": "10:25",
+     "period_order": 3,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00002",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-01008",
+     "date": "2026-09-29",
+     "from_time": "13:15",
+     "to_time": "14:00",
+     "period_order": 8,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00003",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    }
+   ],
+   "الأربعاء": [
+    {
+     "id": "EDU-CSH-2026-02621",
+     "date": "2026-09-30",
+     "from_time": "10:45",
+     "to_time": "11:30",
+     "period_order": 5,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - ب",
+     "class_name": "توجيهي - ب",
+     "program": "توجيهي علمي",
+     "batch": "ب",
+     "room": "HTL-ROOM-2026-00002",
+     "title": "رياضيات /12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-01017",
+     "date": "2026-09-30",
+     "from_time": "11:35",
+     "to_time": "12:20",
+     "period_order": 6,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    }
+   ],
+   "الخميس": [
+    {
+     "id": "EDU-CSH-2026-01027",
+     "date": "2026-10-01",
+     "from_time": "08:00",
+     "to_time": "08:45",
+     "period_order": 1,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-02626",
+     "date": "2026-10-01",
+     "from_time": "11:35",
+     "to_time": "12:20",
+     "period_order": 6,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - ب",
+     "class_name": "توجيهي - ب",
+     "program": "توجيهي علمي",
+     "batch": "ب",
+     "room": "HTL-ROOM-2026-00002",
+     "title": "رياضيات /12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    }
+   ]
+  },
+  "periods": [
+   {
+    "order": 1,
+    "from": "08:00",
+    "to": "08:45",
+    "varies": false,
+    "times": [
+     {
+      "from": "08:00",
+      "to": "08:45",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 2,
+    "from": "08:50",
+    "to": "09:35",
+    "varies": false,
+    "times": [
+     {
+      "from": "08:50",
+      "to": "09:35",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 3,
+    "from": "09:40",
+    "to": "10:25",
+    "varies": false,
+    "times": [
+     {
+      "from": "09:40",
+      "to": "10:25",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 5,
+    "from": "10:45",
+    "to": "11:30",
+    "varies": false,
+    "times": [
+     {
+      "from": "10:45",
+      "to": "11:30",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 6,
+    "from": "11:35",
+    "to": "12:20",
+    "varies": false,
+    "times": [
+     {
+      "from": "11:35",
+      "to": "12:20",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 7,
+    "from": "12:25",
+    "to": "13:10",
+    "varies": false,
+    "times": [
+     {
+      "from": "12:25",
+      "to": "13:10",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 8,
+    "from": "13:15",
+    "to": "14:00",
+    "varies": false,
+    "times": [
+     {
+      "from": "13:15",
+      "to": "14:00",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   }
+  ]
  }
 }

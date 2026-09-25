@@ -298,7 +298,13 @@ class _SlotCard extends StatelessWidget {
       ),
     );
 
-    if (!slot.hasPlan) return card;
+    // الطاقم يفتح كل حصة ليحضّرها أو يوثّقها؛ الأسرة لا تفتح إلا ما له تحضير.
+    final staff = const {
+      Role.teacher,
+      Role.admin,
+      Role.secretary,
+    }.contains(context.read<AppState>().role);
+    if (!slot.hasPlan && (!staff || slot.cancelled)) return card;
     return InkWell(
       onTap: () =>
           showAppSheet<void>(context, child: LessonPlanSheet(slot: slot)),
