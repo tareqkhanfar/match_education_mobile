@@ -927,5 +927,180 @@
   "unassigned": [],
   "orphans": [],
   "canEdit": true
+ },
+ "assignments.list_assignments": [
+  {
+   "id": "MS-ASG-2026-00010",
+   "title": "حل تمارين الاشتقاق — الوحدة الأولى",
+   "subject": "رياضيات /12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - أ",
+   "due": "2026-09-17",
+   "assigned_on": "2026-09-13",
+   "max": 20.0,
+   "submitted": 1,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": "أ. سارة درويش",
+   "description": "<p>حلّ التمارين 1–12 من صفحة 34 في كتاب الرياضيات، مع كتابة خطوات الحل كاملة.</p>"
+  },
+  {
+   "id": "MS-ASG-2026-00012",
+   "title": "حل تمارين الاشتقاق — الوحدة الأولى",
+   "subject": "رياضيات /12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - ب",
+   "due": "2026-09-17",
+   "assigned_on": "2026-09-13",
+   "max": 20.0,
+   "submitted": 1,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": "أ. سارة درويش",
+   "description": "<p>حلّ التمارين 1–12 من صفحة 34 في كتاب الرياضيات، مع كتابة خطوات الحل كاملة.</p>"
+  }
+ ],
+ "assignments.grading_sheet?assignment=MS-ASG-2026-00010": {
+  "assignment": {
+   "id": "MS-ASG-2026-00010",
+   "title": "حل تمارين الاشتقاق — الوحدة الأولى",
+   "course": "رياضيات /12",
+   "student_group": "توجيهي - أ",
+   "groups": [
+    "توجيهي - أ"
+   ],
+   "due_date": "2026-09-17",
+   "assigned_on": "2026-09-13",
+   "maximum_score": 20.0,
+   "status": "Open",
+   "description": "<p>حلّ التمارين 1–12 من صفحة 34 في كتاب الرياضيات، مع كتابة خطوات الحل كاملة.</p>",
+   "objectives": null,
+   "requirements": null,
+   "submission_type": "نص مكتوب",
+   "allow_late": true,
+   "allow_questions": true,
+   "is_draft": false,
+   "is_published": true,
+   "publish_at": "",
+   "solution_published": false,
+   "links": [],
+   "files": []
+  },
+  "groups": [
+   {
+    "id": "توجيهي - أ",
+    "name": "توجيهي - أ"
+   }
+  ],
+  "students": [
+   {
+    "student": "EDU-STU-2026-00351",
+    "name": "يوسف سامر النجار",
+    "roll": 1,
+    "student_group": "توجيهي - أ",
+    "group_name": "توجيهي - أ",
+    "submission": "MS-SUB-2026-00012",
+    "status": "مُصحّح",
+    "submitted_on": "2026-09-23 12:36:49.346784",
+    "viewed_on": "",
+    "guardian_viewed_on": "",
+    "is_late": false,
+    "score": 18.0,
+    "max_score": 20.0,
+    "feedback": "عمل ممتاز وخطوات واضحة. انتبه لإشارة المشتقة في السؤال 9.",
+    "teacher_note": null,
+    "content": "<p>تم حل جميع التمارين مع توضيح خطوات الحل. أرفقت الحلول في الصفحة التالية.</p>",
+    "graded_on": "2026-09-23 12:36:49.451414",
+    "files": []
+   }
+  ],
+  "summary": {
+   "total": 1,
+   "submitted": 1,
+   "missing": 0,
+   "graded": 1,
+   "late": 0,
+   "seen": 0
+  }
+ },
+ "assignments.questions?assignment=MS-ASG-2026-00010": {
+  "questions": [],
+  "unanswered": 0
+ },
+ "assignments.solution?assignment=MS-ASG-2026-00010": {
+  "published": false,
+  "published_on": "",
+  "body": null,
+  "files": []
+ },
+ "gradebook.plan_components?course=رياضيات /12&student_group=توجيهي - أ": {
+  "scheme": "خطة رياضيات /12",
+  "components": [
+   {
+    "component_name": "اختبار قصير (1)",
+    "component_type": "Quiz",
+    "category": "الاختبارات القصيرة",
+    "max_score": 20.0,
+    "weight": 0.0,
+    "quarter": "الربع الأول",
+    "marked": 1
+   },
+   {
+    "component_name": "اختبار قصير (2)",
+    "component_type": "Quiz",
+    "category": "الاختبارات القصيرة",
+    "max_score": 20.0,
+    "weight": 0.0,
+    "quarter": "الربع الأول",
+    "marked": 1
+   },
+   {
+    "component_name": "الواجبات",
+    "component_type": "Homework",
+    "category": "الواجبات والمشاركة",
+    "max_score": 10.0,
+    "weight": 0.0,
+    "quarter": "الربع الأول",
+    "marked": 1
+   },
+   {
+    "component_name": "امتحان الشهر الأول",
+    "component_type": "Exam",
+    "category": "امتحان الشهر",
+    "max_score": 50.0,
+    "weight": 0.0,
+    "quarter": "الربع الأول",
+    "marked": 1
+   },
+   {
+    "component_name": "اختبار قصير (3)",
+    "component_type": "Quiz",
+    "category": "اختبارات الربع الثاني",
+    "max_score": 20.0,
+    "weight": 0.0,
+    "quarter": "الربع الثاني",
+    "marked": 0
+   },
+   {
+    "component_name": "مشروع الوحدة",
+    "component_type": "Project",
+    "category": "المشروع",
+    "max_score": 20.0,
+    "weight": 0.0,
+    "quarter": "الربع الثاني",
+    "marked": 0
+   },
+   {
+    "component_name": "ورقة الامتحان النهائي",
+    "component_type": "Exam",
+    "category": "الامتحان النهائي",
+    "max_score": 100.0,
+    "weight": 0.0,
+    "quarter": "الربع الثاني",
+    "marked": 0
+   }
+  ]
  }
 }

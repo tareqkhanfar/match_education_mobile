@@ -238,4 +238,82 @@ extension TeacherApi on Api {
     'component_name': componentName,
     'weight': weight,
   });
+
+  // ------------------------------------------------------------- الواجبات
+
+  /// واجبات المعلّم (التي وضعها هو) مع تقدّم التسليم.
+  Future<List<Map<String, dynamic>>> teacherAssignments({
+    String? studentGroup,
+    String? course,
+  }) => _getList('assignments.list_assignments', {
+    'student_group': studentGroup,
+    'course': course,
+  }, 'items');
+
+  /// إنشاء واجب أو تعديله (`id` للتعديل). الحمولة كما يرسلها الويب.
+  Future<Map<String, dynamic>> saveAssignment(Map<String, dynamic> payload) =>
+      _post('assignments.save_assignment', {'payload': payload});
+
+  /// رفع مرفق لواجب أو لحلّه؛ يعيد `{file_url, file_name, file_size}`.
+  Future<Map<String, dynamic>> uploadAssignmentFile(String path) async =>
+      asMap(await client.upload<dynamic>('assignments.upload_file', path));
+
+  /// ورقة التصحيح: كل طالب وُضع له الواجب، سلّم أم لم يسلّم.
+  Future<Map<String, dynamic>> gradingSheet(
+    String assignment, {
+    String? studentGroup,
+  }) => _getMap('assignments.grading_sheet', {
+    'assignment': assignment,
+    'student_group': studentGroup,
+  });
+
+  /// `rows`: `{student: {score, teacher_note, feedback}}`.
+  Future<Map<String, dynamic>> saveGrades(
+    String assignment,
+    Map<String, Map<String, dynamic>> rows,
+  ) => _post('assignments.save_grades', {
+    'payload': {'assignment': assignment, 'rows': rows},
+  });
+
+  Future<Map<String, dynamic>> publishSolution(
+    String assignment, {
+    required bool published,
+  }) => _post('assignments.publish_solution', {
+    'assignment': assignment,
+    'published': published ? 1 : 0,
+  });
+
+  Future<Map<String, dynamic>> assignmentQuestionsFor(String assignment) =>
+      _getMap('assignments.questions', {'assignment': assignment});
+
+  Future<Map<String, dynamic>> answerAssignmentQuestion({
+    required String question,
+    required String answer,
+    bool public = true,
+  }) => _post('assignments.answer_question', {
+    'question': question,
+    'answer': answer,
+    'is_public': public ? 1 : 0,
+  });
+
+  /// امتحانات خطة التقييم التي يمكن ترحيل علامات واجب إليها.
+  Future<Map<String, dynamic>> planComponents(
+    String studentGroup,
+    String course,
+  ) => _getMap('gradebook.plan_components', {
+    'student_group': studentGroup,
+    'course': course,
+  });
+
+  Future<Map<String, dynamic>> transferAssignmentMarks({
+    required String assignment,
+    required String componentName,
+  }) => _post('gradebook.transfer_assignment_marks', {
+    'assignment': assignment,
+    'component_name': componentName,
+  });
+
+  /// حلّ الواجب كما حفظه المعلّم (للطاقم يُعاد وإن لم يُنشر بعد).
+  Future<Map<String, dynamic>> solutionForEdit(String assignment) =>
+      _getMap('assignments.solution', {'assignment': assignment});
 }

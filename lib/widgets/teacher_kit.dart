@@ -307,3 +307,137 @@ class ToolButton extends StatelessWidget {
     );
   }
 }
+
+/// نص عادي كتبه المعلّم إلى HTML يحفظه الخادم: فقرة لكل سطر، مع تهريب
+/// الرموز حتى لا يُقرأ «<» في كلامه وسماً.
+String textToHtml(String text) {
+  String esc(String v) => v
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;');
+  return text
+      .trim()
+      .split('\n')
+      .where((l) => l.trim().isNotEmpty)
+      .map((l) => '<p>${esc(l.trim())}</p>')
+      .join();
+}
+
+/// تاريخ بصيغة الخادم `YYYY-MM-DD`.
+String isoDate(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// وقت بصيغة الخادم `HH:MM:SS`.
+String isoTime(TimeOfDay t) =>
+    '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}:00';
+
+/// خانة تُفتح منها أداة اختيار (تاريخ، وقت…).
+class PickerBox extends StatelessWidget {
+  const PickerBox({
+    super.key,
+    required this.icon,
+    required this.text,
+    required this.onTap,
+    this.placeholder = false,
+  });
+
+  final IconData icon;
+  final String text;
+  final VoidCallback? onTap;
+  final bool placeholder;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        decoration: BoxDecoration(
+          color: c.card,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: c.border),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 17, color: c.muted),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: placeholder ? c.muted : c.fg,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// عنوان حقل صغير فوقه.
+class FieldLabel extends StatelessWidget {
+  const FieldLabel(this.text, {super.key, this.required = false});
+
+  final String text;
+  final bool required;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(2, 12, 2, 6),
+      child: Text(
+        required ? '$text *' : text,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w800,
+          color: c.muted,
+        ),
+      ),
+    );
+  }
+}
+
+/// مفتاح تشغيل بعنوان ووصف.
+class SwitchRow extends StatelessWidget {
+  const SwitchRow({
+    super.key,
+    required this.title,
+    this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String title;
+  final String? subtitle;
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return SwitchListTile(
+      contentPadding: EdgeInsets.zero,
+      value: value,
+      onChanged: onChanged,
+      title: Text(
+        title,
+        style: TextStyle(
+          fontSize: 13.5,
+          fontWeight: FontWeight.w700,
+          color: c.fg,
+        ),
+      ),
+      subtitle: subtitle == null
+          ? null
+          : Text(subtitle!, style: TextStyle(fontSize: 11.5, color: c.muted)),
+    );
+  }
+}

@@ -49,6 +49,7 @@ import 'resources_screen.dart';
 import 'schedule_screen.dart';
 import 'surveys_screen.dart';
 import 'wellbeing_screen.dart';
+import 'teacher/assignments_screen.dart';
 import 'teacher/marks_screen.dart';
 
 /// The signed-in shell: header, scrolling body and the five-tab bar, matching
@@ -273,10 +274,14 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.schedule => const ScheduleScreen(),
     AppScreen.attendance => const AttendanceScreen(),
     // المعلّم يرصد العلامات؛ الطالب ووليّ الأمر يقرآنها.
-    AppScreen.grades => widget.role == Role.teacher
-        ? const TeacherMarksScreen()
-        : const GradesScreen(),
-    AppScreen.assignments => const AssignmentsScreen(),
+    AppScreen.grades =>
+      widget.role == Role.teacher
+          ? const TeacherMarksScreen()
+          : const GradesScreen(),
+    AppScreen.assignments =>
+      widget.role == Role.teacher
+          ? const TeacherAssignmentsScreen()
+          : const AssignmentsScreen(),
     AppScreen.fees => const FeesScreen(),
     AppScreen.chat => const ChatScreen(),
     AppScreen.alerts => const AlertsScreen(),
@@ -410,7 +415,11 @@ class _Header extends StatelessWidget {
                           ),
                         ),
                         if (onPeriod != null)
-                          Icon(Icons.expand_more_rounded, size: 16, color: c.muted),
+                          Icon(
+                            Icons.expand_more_rounded,
+                            size: 16,
+                            color: c.muted,
+                          ),
                       ],
                     ),
                   ),

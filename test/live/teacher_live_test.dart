@@ -9,6 +9,8 @@
 @Tags(['live'])
 library;
 
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:match_education/api/api.dart';
 import 'package:match_education/api/client.dart';
@@ -26,6 +28,7 @@ const course = 'رياضيات /12';
 const student = 'EDU-STU-2026-00351';
 
 late Api api;
+final liveCreated = <String>[];
 
 Future<T> ok<T>(Future<T> call) async {
   try {
@@ -308,5 +311,147 @@ void main() {
         );
       }
     });
+  });
+
+  group('homework', () {
+    const asg = 'MS-ASG-2026-00010';
+    test('list, upload, draft create and edit', () async {
+      final list = await ok(api.teacherAssignments());
+      expect(list.map((a) => a.str('id')), contains(asg));
+
+      final dir = await Directory.systemTemp.createTemp('live');
+      final file = File('${dir.path}/worksheet.txt')
+        ..writeAsStringSync('ورقة عمل تجريبية');
+      final uploaded = await ok(api.uploadAssignmentFile(file.path));
+      expect(uploaded.str('file_url'), startsWith('/private/files/'));
+
+      final created = await ok(
+        api.saveAssignment({
+          'title': 'اختبار التطبيق — مسودة (تُحذف)',
+          'course': course,
+          'student_group': section,
+          'student_groups': [section],
+          'due_date': '2026-12-31',
+          'maximum_score': 10,
+          'description': '<p>مسودة من اختبار التطبيق</p>',
+          'submission_type': 'رفع ملف',
+          'allow_late': 1,
+          'allow_questions': 1,
+          'notify_guardians': 0,
+          'links': [
+            {'title': 'رابط', 'url': 'https://example.com', 'kind': 'رابط'},
+          ],
+          'files': [
+            {
+              'file_url': uploaded.str('file_url'),
+              'file_name': uploaded.str('file_name'),
+            },
+          ],
+          'solution_body': '<p>الحل</p>',
+          'solution_files': <Map<String, dynamic>>[],
+          'solution_published': 0,
+          'is_draft': 1,
+        }),
+      );
+      final id = created.str('id');
+      expect(id, isNotEmpty);
+      liveCreated.add('MS Assignment $id');
+
+      final sheet = await ok(api.gradingSheet(id));
+      expect(sheet.obj('assignment').flag('is_draft'), isTrue);
+      expect(sheet.obj('assignment').objs('files'), hasLength(1));
+      await ok(
+        api.saveAssignment({
+          ...sheet.obj('assignment'),
+          'id': id,
+          'title': 'اختبار التطبيق — مسودة معدّلة (تُحذف)',
+          'is_draft': 1,
+          'student_groups': [section],
+          'course': course,
+          'due_date': '2026-12-31',
+        }),
+      );
+      final solution = await ok(api.solutionForEdit(id));
+      expect(solution.str('body'), contains('الحل'));
+    });
+
+    test('grading, questions, solution and transfer, restored', () async {
+      final sheet = await ok(api.gradingSheet(asg));
+      final row = sheet
+          .objs('students')
+          .firstWhere((r) => r.str('student') == student);
+      final before = row.dblOr('score');
+      final beforeNote = row.strOr('teacher_note');
+
+      await ok(
+        api.saveGrades(asg, {
+          student: {'score': 19.0, 'teacher_note': 'ملاحظة اختبار'},
+        }),
+      );
+      final after = (await ok(
+        api.gradingSheet(asg),
+      )).objs('students').firstWhere((r) => r.str('student') == student);
+      expect(after.dbl('score'), 19.0);
+      expect(after.str('teacher_note'), 'ملاحظة اختبار');
+      await ok(
+        api.saveGrades(asg, {
+          student: {'score': before, 'teacher_note': beforeNote ?? ''},
+        }),
+      );
+
+      final q = await ok(api.assignmentQuestionsFor(asg));
+      expect(q.containsKey('questions'), isTrue);
+
+      final published = sheet.obj('assignment').flag('solution_published');
+      await ok(api.publishSolution(asg, published: !published));
+      await ok(api.publishSolution(asg, published: published));
+
+      final plan = await ok(api.planComponents(section, course));
+      expect(plan.objs('components'), isNotEmpty);
+
+      // Transfer into the homework column, then put the column back.
+      final marks = await ok(api.entrySheet(section, course));
+      final hw = marks
+          .objs('rows')
+          .firstWhere((r) => r.str('student') == student)
+          .objs('entries')
+          .where((e) => e.str('component_name') == 'الواجبات')
+          .map((e) => e.dbl('score'))
+          .firstOrNull;
+      final res = await ok(
+        api.transferAssignmentMarks(assignment: asg, componentName: 'الواجبات'),
+      );
+      expect(res.integer('count'), greaterThan(0));
+      if (hw != null) {
+        await ok(
+          api.saveMarksGrid(
+            studentGroup: section,
+            course: course,
+            academicTerm: marks.strOr('academic_term'),
+            columns: [
+              {
+                'component_name': 'الواجبات',
+                'component_type': 'Homework',
+                'max_score': 10.0,
+                'weight': 0.0,
+                'marks': [
+                  {'student': student, 'score': hw},
+                ],
+              },
+            ],
+          ),
+        );
+      }
+    });
+  });
+
+  tearDownAll(() {
+    if (liveCreated.isNotEmpty) {
+      // Records the tests could not remove through the app (no delete call
+      // exists for them): listed for the server-side clean-up.
+      File(
+        'build/live_created.txt',
+      ).writeAsStringSync('${liveCreated.join('\n')}\n', mode: FileMode.append);
+    }
   });
 }
