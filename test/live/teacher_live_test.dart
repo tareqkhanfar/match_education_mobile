@@ -325,8 +325,13 @@ void main() {
       final uploaded = await ok(api.uploadAssignmentFile(file.path));
       expect(uploaded.str('file_url'), startsWith('/private/files/'));
 
+      final existing = list
+          .where((x) => x.str('title').startsWith('اختبار التطبيق'))
+          .map((x) => x.str('id'))
+          .firstOrNull;
       final created = await ok(
         api.saveAssignment({
+          'id': ?existing,
           'title': 'اختبار التطبيق — مسودة (تُحذف)',
           'course': course,
           'student_group': section,
@@ -355,7 +360,7 @@ void main() {
       );
       final id = created.str('id');
       expect(id, isNotEmpty);
-      liveCreated.add('MS Assignment $id');
+      if (existing == null) liveCreated.add('MS Assignment $id');
 
       final sheet = await ok(api.gradingSheet(id));
       expect(sheet.obj('assignment').flag('is_draft'), isTrue);
@@ -441,6 +446,101 @@ void main() {
             ],
           ),
         );
+      }
+    });
+  });
+
+  group('quizzes', () {
+    test('draft create, edit, results and review', () async {
+      final list = await ok(api.teacherQuizzes());
+      final real = list.firstWhere(
+        (q) => q.str('student_group') == section && q.str('course') == course,
+      );
+      final existingQuiz = list
+          .where((x) => x.str('title').startsWith('اختبار التطبيق'))
+          .map((x) => x.str('id'))
+          .firstOrNull;
+      final created = await ok(
+        api.saveQuiz({
+          'id': ?existingQuiz,
+          'title': 'اختبار التطبيق — مسودة (تُحذف)',
+          'course': course,
+          'student_group': section,
+          'time_limit_minutes': 10,
+          'attempts_allowed': 1,
+          'pass_mark': 50,
+          'opens_on': '',
+          'closes_on': '',
+          'show_answers_after': 'Immediately',
+          'shuffle_questions': 0,
+          'status': 'Draft',
+          'instructions': '<p>تجربة</p>',
+          'questions': [
+            {
+              'question_text': 'س١',
+              'question_type': 'Multiple Choice',
+              'marks': 2,
+              'option_a': 'أ',
+              'option_b': 'ب',
+              'option_c': '',
+              'option_d': '',
+              'correct_answer': 'B',
+              'explanation': '',
+            },
+            {
+              'question_text': 'س٢',
+              'question_type': 'True/False',
+              'marks': 1,
+              'option_a': 'صح',
+              'option_b': 'خطأ',
+              'option_c': '',
+              'option_d': '',
+              'correct_answer': 'A',
+              'explanation': '',
+            },
+            {
+              'question_text': 'س٣',
+              'question_type': 'Short Answer',
+              'marks': 1,
+              'option_a': '',
+              'option_b': '',
+              'option_c': '',
+              'option_d': '',
+              'correct_answer': 'نعم',
+              'explanation': '',
+            },
+          ],
+        }),
+      );
+      final id = created.str('id');
+      expect(id, isNotEmpty);
+      if (existingQuiz == null) liveCreated.add('MS Quiz $id');
+      final detail = await ok(api.quizDetail(id));
+      expect(detail.objs('questions'), hasLength(3));
+      expect(detail.str('status'), 'Draft');
+      await ok(
+        api.saveQuiz({
+          ...detail,
+          'id': id,
+          'title': 'اختبار التطبيق — مسودة معدّلة (تُحذف)',
+          'time_limit_minutes': 12,
+          'status': 'Draft',
+        }),
+      );
+
+      final results = await ok(api.quizResults(real.str('id')));
+      final attempt = results.objs('attempts').firstOrNull;
+      if (attempt != null) {
+        final detailA = await ok(api.quizAttempt(attempt.str('id')));
+        final first = detailA.objs('answers').first;
+        // Re-save the mark it already has: exercises the call, changes nothing.
+        await ok(
+          api.reviewAttempt(attempt.str('id'), [
+            {'idx': first.integer('idx'), 'marks_awarded': first.dbl('marks')},
+          ]),
+        );
+        final again = await ok(api.quizAttempt(attempt.str('id')));
+        expect(again.dbl('score'), detailA.dbl('score'));
       }
     });
   });

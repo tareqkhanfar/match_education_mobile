@@ -197,3 +197,30 @@ Future<(Api, AppState)> teacher(FakeServer server) async {
   await app.loadPeriod();
   return (api, app);
 }
+
+/// A text field by its hint, scrolled into view.
+Future<Finder> fieldByHint(WidgetTester tester, String hint, {int index = 0}) async {
+  final f = find.byWidgetPredicate(
+    (w) => w is TextField && w.decoration?.hintText == hint,
+  );
+  await _scrollTo(tester, f, index);
+  return f.at(index);
+}
+
+/// Scrolls the page down until [f] has more than [index] matches, then brings
+/// that one into view.
+Future<void> _scrollTo(WidgetTester tester, Finder f, int index) async {
+  for (var i = 0; i < 30 && f.evaluate().length <= index; i++) {
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -250));
+    await tester.pumpAndSettle();
+  }
+  await tester.ensureVisible(f.at(index));
+  await tester.pumpAndSettle();
+}
+
+/// Taps a widget after scrolling it into view.
+Future<void> tapVisible(WidgetTester tester, Finder f, {int index = 0}) async {
+  await _scrollTo(tester, f, index);
+  await tester.tap(f.at(index));
+  await tester.pumpAndSettle();
+}

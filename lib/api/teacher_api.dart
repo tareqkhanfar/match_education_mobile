@@ -316,4 +316,29 @@ extension TeacherApi on Api {
   /// حلّ الواجب كما حفظه المعلّم (للطاقم يُعاد وإن لم يُنشر بعد).
   Future<Map<String, dynamic>> solutionForEdit(String assignment) =>
       _getMap('assignments.solution', {'assignment': assignment});
+
+  // ------------------------------------------------------------ الاختبارات
+
+  Future<List<Map<String, dynamic>>> teacherQuizzes() =>
+      _getList('quizzes.list_quizzes', {'page_size': 100}, 'items');
+
+  Future<Map<String, dynamic>> quizDetail(String quiz) =>
+      _getMap('quizzes.get_quiz', {'quiz': quiz});
+
+  /// إنشاء اختبار أو تعديله (`id` للتعديل). الأسئلة:
+  /// `[{question_text, question_type, marks, option_a..d, correct_answer, explanation}]`.
+  Future<Map<String, dynamic>> saveQuiz(Map<String, dynamic> payload) =>
+      _post('quizzes.save_quiz', {'payload': payload});
+
+  Future<Map<String, dynamic>> quizResults(String quiz) =>
+      _getMap('quizzes.quiz_results', {'quiz': quiz});
+
+  Future<Map<String, dynamic>> quizAttempt(String attempt) =>
+      _getMap('quizzes.get_attempt', {'attempt': attempt});
+
+  /// تصحيح يدوي لأسئلة الإجابة القصيرة: `[{idx, marks_awarded}]`.
+  Future<Map<String, dynamic>> reviewAttempt(
+    String attempt,
+    List<Map<String, dynamic>> marks,
+  ) => _post('quizzes.review_attempt', {'attempt': attempt, 'marks': marks});
 }

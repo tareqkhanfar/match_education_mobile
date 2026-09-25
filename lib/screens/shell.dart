@@ -51,6 +51,7 @@ import 'surveys_screen.dart';
 import 'wellbeing_screen.dart';
 import 'teacher/assignments_screen.dart';
 import 'teacher/marks_screen.dart';
+import 'teacher/quizzes_screen.dart';
 
 /// The signed-in shell: header, scrolling body and the five-tab bar, matching
 /// the prototype's `inApp` branch.
@@ -285,7 +286,10 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.fees => const FeesScreen(),
     AppScreen.chat => const ChatScreen(),
     AppScreen.alerts => const AlertsScreen(),
-    AppScreen.quizzes => const QuizzesScreen(),
+    AppScreen.quizzes =>
+      widget.role == Role.teacher
+          ? const TeacherQuizzesScreen()
+          : const QuizzesScreen(),
     AppScreen.reports => const ReportsScreen(),
     AppScreen.wellbeing => const WellbeingScreen(),
     AppScreen.activities => const ActivitiesScreen(),

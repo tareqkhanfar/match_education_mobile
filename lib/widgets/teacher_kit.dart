@@ -441,3 +441,73 @@ class SwitchRow extends StatelessWidget {
     );
   }
 }
+
+/// رقم وعنوانه في مربع صغير — لثلاثة أو أربعة أرقام في صف على الهاتف.
+class StatTile extends StatelessWidget {
+  const StatTile({
+    super.key,
+    required this.value,
+    required this.label,
+    this.tone = Tone.primary,
+  });
+
+  final String value;
+  final String label;
+  final Tone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final (bg, fg) = c.tone(tone);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: Column(
+        children: [
+          FittedBox(
+            child: Num(
+              value,
+              style: TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w900,
+                color: fg,
+              ),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              color: fg,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// صفّ من [StatTile] بعرض متساوٍ.
+class StatRow extends StatelessWidget {
+  const StatRow({super.key, required this.tiles});
+
+  final List<StatTile> tiles;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      for (final (i, t) in tiles.indexed) ...[
+        if (i > 0) const SizedBox(width: 8),
+        Expanded(child: t),
+      ],
+    ],
+  );
+}

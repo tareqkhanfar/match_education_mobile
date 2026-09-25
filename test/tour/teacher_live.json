@@ -1102,5 +1102,247 @@
     "marked": 0
    }
   ]
+ },
+ "quizzes.list_quizzes?page_size=100": {
+  "items": [
+   {
+    "id": "MS-QZ-2026-00006",
+    "title": "اختبار قصير: المشتقات",
+    "course": "رياضيات /12",
+    "student_group": "توجيهي - ب",
+    "status": "Published",
+    "status_label": "منشور",
+    "opens_on": "2026-09-20 12:35:51",
+    "closes_on": "2026-10-05 12:35:51",
+    "time_limit": 15,
+    "attempts_allowed": 1,
+    "total_marks": 6.0,
+    "pass_mark": 50.0,
+    "questions": 4,
+    "instructor": "أ. سارة درويش",
+    "open": true,
+    "submissions": 1,
+    "my_attempts": [],
+    "attempts_left": 1,
+    "best": null
+   },
+   {
+    "id": "MS-QZ-2026-00004",
+    "title": "اختبار قصير: المشتقات",
+    "course": "رياضيات /12",
+    "student_group": "توجيهي - أ",
+    "status": "Published",
+    "status_label": "منشور",
+    "opens_on": "2026-09-20 12:35:50",
+    "closes_on": "2026-10-05 12:35:50",
+    "time_limit": 15,
+    "attempts_allowed": 1,
+    "total_marks": 6.0,
+    "pass_mark": 50.0,
+    "questions": 4,
+    "instructor": "أ. سارة درويش",
+    "open": true,
+    "submissions": 1,
+    "my_attempts": [],
+    "attempts_left": 1,
+    "best": null
+   }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 100
+ },
+ "quizzes.get_quiz?quiz=MS-QZ-2026-00004": {
+  "id": "MS-QZ-2026-00004",
+  "title": "اختبار قصير: المشتقات",
+  "course": "رياضيات /12",
+  "student_group": "توجيهي - أ",
+  "status": "Published",
+  "status_label": "منشور",
+  "opens_on": "2026-09-20 12:35:50",
+  "closes_on": "2026-10-05 12:35:50",
+  "time_limit": 15,
+  "attempts_allowed": 1,
+  "shuffle": false,
+  "total_marks": 6.0,
+  "pass_mark": 50.0,
+  "show_answers_after": "Immediately",
+  "instructions": "<p>اقرأ كل سؤال بعناية. لديك 15 دقيقة.</p>",
+  "questions": [
+   {
+    "idx": 1,
+    "question_text": "ما مشتقة الاقتران ق(س) = س²؟",
+    "question_type": "Multiple Choice",
+    "type_label": "اختيار من متعدد",
+    "marks": 2.0,
+    "option_a": "2س",
+    "option_b": "س",
+    "option_c": "س³",
+    "option_d": "2",
+    "correct_answer": "A",
+    "explanation": null
+   },
+   {
+    "idx": 2,
+    "question_text": "مشتقة الثابت تساوي صفراً.",
+    "question_type": "True/False",
+    "type_label": "صح أو خطأ",
+    "marks": 1.0,
+    "option_a": null,
+    "option_b": null,
+    "option_c": null,
+    "option_d": null,
+    "correct_answer": "True",
+    "explanation": null
+   },
+   {
+    "idx": 3,
+    "question_text": "ما مشتقة جا(س)؟",
+    "question_type": "Multiple Choice",
+    "type_label": "اختيار من متعدد",
+    "marks": 2.0,
+    "option_a": "–جا(س)",
+    "option_b": "جتا(س)",
+    "option_c": "–جتا(س)",
+    "option_d": "ظا(س)",
+    "correct_answer": "B",
+    "explanation": null
+   },
+   {
+    "idx": 4,
+    "question_text": "ميل المماس لمنحنى ق(س) = 3س + 1 يساوي 3 عند أي نقطة.",
+    "question_type": "True/False",
+    "type_label": "صح أو خطأ",
+    "marks": 1.0,
+    "option_a": null,
+    "option_b": null,
+    "option_c": null,
+    "option_d": null,
+    "correct_answer": "True",
+    "explanation": null
+   }
+  ]
+ },
+ "quizzes.quiz_results?quiz=MS-QZ-2026-00004": {
+  "quiz": {
+   "id": "MS-QZ-2026-00004",
+   "title": "اختبار قصير: المشتقات",
+   "course": "رياضيات /12",
+   "student_group": "توجيهي - أ",
+   "total_marks": 6.0,
+   "pass_mark": 50.0,
+   "status": "Published"
+  },
+  "summary": {
+   "roster": 1,
+   "sat": 1,
+   "not_sat": 0,
+   "average": 83.3,
+   "passed": 1,
+   "needs_review": 0
+  },
+  "attempts": [
+   {
+    "id": "MS-QAT-2026-00005",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "attempt": 1,
+    "status": "Graded",
+    "status_label": "مُصحّح",
+    "score": 5.0,
+    "total": 6.0,
+    "percentage": 83.3,
+    "passed": true,
+    "needs_review": false,
+    "submitted_on": "2026-09-23 12:35:51.214818",
+    "minutes": 0.0
+   }
+  ],
+  "not_sat": [],
+  "questions": [
+   {
+    "idx": 1,
+    "text": "ما مشتقة الاقتران ق(س) = س²؟",
+    "correct": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   {
+    "idx": 2,
+    "text": "مشتقة الثابت تساوي صفراً.",
+    "correct": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   {
+    "idx": 3,
+    "text": "ما مشتقة جا(س)؟",
+    "correct": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   {
+    "idx": 4,
+    "text": "ميل المماس لمنحنى ق(س) = 3س + 1 يساوي 3 عند أي نقطة.",
+    "correct": 0,
+    "total": 1,
+    "percent": 0.0
+   }
+  ]
+ },
+ "quizzes.get_attempt?attempt=MS-QAT-2026-00005": {
+  "id": "MS-QAT-2026-00005",
+  "quiz": "MS-QZ-2026-00004",
+  "quiz_title": "اختبار قصير: المشتقات",
+  "student": "EDU-STU-2026-00351",
+  "student_name": "يوسف سامر النجار",
+  "status": "Graded",
+  "status_label": "مُصحّح",
+  "score": 5.0,
+  "total": 6.0,
+  "percentage": 83.3,
+  "passed": true,
+  "needs_review": false,
+  "submitted_on": "2026-09-23 12:35:51.214818",
+  "minutes": 0.0,
+  "answers_revealed": true,
+  "answers": [
+   {
+    "idx": 1,
+    "question": "ما مشتقة الاقتران ق(س) = س²؟",
+    "given": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "marks": 2.0,
+    "possible": 2.0
+   },
+   {
+    "idx": 2,
+    "question": "مشتقة الثابت تساوي صفراً.",
+    "given": "True",
+    "correct_answer": "True",
+    "is_correct": true,
+    "marks": 1.0,
+    "possible": 1.0
+   },
+   {
+    "idx": 3,
+    "question": "ما مشتقة جا(س)؟",
+    "given": "B",
+    "correct_answer": "B",
+    "is_correct": true,
+    "marks": 2.0,
+    "possible": 2.0
+   },
+   {
+    "idx": 4,
+    "question": "ميل المماس لمنحنى ق(س) = 3س + 1 يساوي 3 عند أي نقطة.",
+    "given": "False",
+    "correct_answer": "True",
+    "is_correct": false,
+    "marks": 0.0,
+    "possible": 1.0
+   }
+  ]
  }
 }
