@@ -639,35 +639,28 @@ void main() {
   });
 
   group('exams permissions', () {
-    test(
-      "another teacher's subject in her section is refused",
-      () async {
-        Map<String, dynamic>? made;
-        try {
-          made = await api.saveExam({
-            'title': 'اختبار التطبيق — صلاحية',
-            'student_group': section,
-            'course': 'الفيزياء - 12',
-            'exam_type': 'Oral',
-            'schedule_date': _iso(DateTime.now().add(const Duration(days: 22))),
-            'from_time': '17:00:00',
-            'to_time': '17:30:00',
-            'max': 10,
-            'acknowledge_conflicts': 1,
-          });
-        } on ApiError catch (e) {
-          expect(e.status, anyOf(403, 417, 200), reason: e.message);
-          return;
-        } finally {
-          if (made != null) await api.deleteExam(made.str('id'));
-        }
-        fail('the server scheduled a physics exam for the maths teacher');
-      },
-      // exams._assert_may_schedule checks the subject with the loose
-      // `assert_teacher_owns_course` (any subject of a section she is listed
-      // on); the strict `assert_teacher_teaches` is needed server-side.
-      skip: 'backend gap: exams.save_exam does not check subject-in-section',
-    );
+    test("another teacher's subject in her section is refused", () async {
+      Map<String, dynamic>? made;
+      try {
+        made = await api.saveExam({
+          'title': 'اختبار التطبيق — صلاحية',
+          'student_group': section,
+          'course': 'الفيزياء - 12',
+          'exam_type': 'Oral',
+          'schedule_date': _iso(DateTime.now().add(const Duration(days: 22))),
+          'from_time': '17:00:00',
+          'to_time': '17:30:00',
+          'max': 10,
+          'acknowledge_conflicts': 1,
+        });
+      } on ApiError catch (e) {
+        expect(e.kind, ApiFailure.auth, reason: '${e.status} ${e.message}');
+        return;
+      } finally {
+        if (made != null) await api.deleteExam(made.str('id'));
+      }
+      fail('the server scheduled a physics exam for the maths teacher');
+    });
   });
 
   tearDownAll(() {
