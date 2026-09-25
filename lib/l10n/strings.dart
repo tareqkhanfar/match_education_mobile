@@ -1502,3 +1502,75 @@ const printTypeLabels = <String, L>{
   'Handout': L('نشرة', 'Handout'),
   'Other': L('أخرى', 'Other'),
 };
+
+/// رموز يرسلها الخادم بالإنجليزية كما هي في خيارات الحقول (فئة السلوك، نوع
+/// زيارة العيادة ونتيجتها، حالة الإعارة والتسجيل في النشاط، صلة القرابة…).
+/// يُعرض مقابلها بلغة الشاشة، والرمز نفسه إن لم يكن معروفاً.
+const serverCodeLabels = <String, L>{
+  // السلوك
+  'Positive': L('إيجابي', 'Positive'),
+  'Negative': L('سلبي', 'Negative'),
+  'Participation': L('مشاركة', 'Participation'),
+  'Helpfulness': L('تعاون', 'Helpfulness'),
+  'Academic Excellence': L('تميّز أكاديمي', 'Academic excellence'),
+  'Late Arrival': L('تأخّر', 'Late arrival'),
+  'Disruption': L('إزعاج', 'Disruption'),
+  'Uniform': L('الزيّ المدرسي', 'Uniform'),
+  'Homework': L('الواجبات', 'Homework'),
+  'Quiz': L('اختبار قصير', 'Quiz'),
+  'Exam': L('امتحان', 'Exam'),
+  'Other': L('أخرى', 'Other'),
+  // العيادة
+  'Illness': L('مرض', 'Illness'),
+  'Injury': L('إصابة', 'Injury'),
+  'Medication': L('دواء', 'Medication'),
+  'Checkup': L('فحص', 'Check-up'),
+  'Returned to Class': L('عاد إلى الصف', 'Returned to class'),
+  'Sent Home': L('أُرسل إلى البيت', 'Sent home'),
+  'Referred to Hospital': L('حُوّل إلى المستشفى', 'Referred to hospital'),
+  'Rest in Clinic': L('استراحة في العيادة', 'Rested in the clinic'),
+  // المكتبة
+  'Issued': L('مُعار', 'On loan'),
+  'Returned': L('مُرجَع', 'Returned'),
+  'Overdue': L('متأخر', 'Overdue'),
+  'Lost': L('مفقود', 'Lost'),
+  // الأنشطة
+  'Registered': L('مسجّل', 'Registered'),
+  'Waitlisted': L('قائمة انتظار', 'Waitlisted'),
+  'Confirmed': L('مؤكّد', 'Confirmed'),
+  'Withdrawn': L('منسحب', 'Withdrawn'),
+  'Not Required': L('غير مطلوبة', 'Not required'),
+  'Pending': L('بانتظار الموافقة', 'Pending'),
+  'Granted': L('موافَق', 'Granted'),
+  'Declined': L('مرفوضة', 'Declined'),
+  // القرابة
+  'Father': L('الأب', 'Father'),
+  'Mother': L('الأم', 'Mother'),
+  'Guardian': L('وليّ الأمر', 'Guardian'),
+  'Brother': L('الأخ', 'Brother'),
+  'Sister': L('الأخت', 'Sister'),
+  'Grandfather': L('الجد', 'Grandfather'),
+  'Grandmother': L('الجدة', 'Grandmother'),
+  'Uncle': L('العم/الخال', 'Uncle'),
+  'Aunt': L('العمة/الخالة', 'Aunt'),
+  // الحالة
+  'Graded': L('مُصحّح', 'Graded'),
+  'Submitted': L('مُسلَّم', 'Submitted'),
+  'Late': L('متأخر', 'Late'),
+  'In Progress': L('جارٍ', 'In progress'),
+  'Present': L('حاضر', 'Present'),
+  'Absent': L('غائب', 'Absent'),
+  'Excused': L('غائب بعذر', 'Excused'),
+  'Leave': L('غائب بعذر', 'Excused'),
+  'Male': L('ذكر', 'Male'),
+  'Female': L('أنثى', 'Female'),
+  // بعض الحقول يرسلها الخادم بالعربية أصلاً.
+  'ذكر': L('ذكر', 'Male'),
+  'أنثى': L('أنثى', 'Female'),
+};
+
+/// الرمز بلغة الشاشة؛ والنص العربي أو المجهول يُعاد كما هو.
+String codeLabel(BuildContext context, String? code) {
+  if (code == null || code.isEmpty) return '';
+  return serverCodeLabels[code]?.of(context) ?? code;
+}

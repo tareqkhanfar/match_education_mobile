@@ -2658,5 +2658,2388 @@
   "today": "2026-09-25",
   "todayIsHoliday": true,
   "todayReason": "Friday"
+ },
+ "dossier.student_dossier?student=EDU-STU-2026-00351": {
+  "profile": {
+   "id": "EDU-STU-2026-00351",
+   "name": "يوسف سامر النجار",
+   "gender": "ذكر",
+   "image": "/files/EDU-STU-2026-00351-Capture.PNG",
+   "birthDate": "",
+   "age": null,
+   "email": "st1270351@match-edu.ps",
+   "phone": "05958702281",
+   "joined": "2026-09-02",
+   "address": "رام الله - الارسال",
+   "city": null,
+   "nationality": null,
+   "bloodGroup": "",
+   "active": true,
+   "hasLogin": true,
+   "grade": "توجيهي علمي",
+   "section": "أ",
+   "academicYear": "2026-2027"
+  },
+  "enrollments": [
+   {
+    "id": "EDU-ENR-2026-00351",
+    "program": "توجيهي علمي",
+    "academicYear": "2026-2027",
+    "academicTerm": "2026-2027 (الفصل الاول)",
+    "batch": "أ",
+    "date": "2026-09-02",
+    "submitted": true
+   }
+  ],
+  "guardians": [
+   {
+    "id": "EDU-GRD-2026-00009",
+    "name": "سامر خليل النجار",
+    "relation": "Father",
+    "phone": "0595870228",
+    "email": "",
+    "occupation": "",
+    "hasLogin": true
+   }
+  ],
+  "attendance": {
+   "present": 14,
+   "absent": 0,
+   "late": 0,
+   "excused": 2,
+   "total": 14,
+   "rate": 100.0,
+   "recent": [
+    {
+     "id": "EDU-ATT-2026-00714",
+     "date": "2026-09-22",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00699",
+     "date": "2026-09-21",
+     "status": "Excused",
+     "status_label": "غائب بعذر",
+     "reason": "test",
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00713",
+     "date": "2026-09-20",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00712",
+     "date": "2026-09-17",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00711",
+     "date": "2026-09-16",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00710",
+     "date": "2026-09-15",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00709",
+     "date": "2026-09-14",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00715",
+     "date": "2026-09-13",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00708",
+     "date": "2026-09-10",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00707",
+     "date": "2026-09-09",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00706",
+     "date": "2026-09-08",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00705",
+     "date": "2026-09-07",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00704",
+     "date": "2026-09-06",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00703",
+     "date": "2026-09-03",
+     "status": "Excused",
+     "status_label": "غائب بعذر",
+     "reason": "مراجعة طبية",
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00702",
+     "date": "2026-09-02",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    },
+    {
+     "id": "EDU-ATT-2026-00701",
+     "date": "2026-09-01",
+     "status": "Present",
+     "status_label": "حاضر",
+     "reason": null,
+     "group": "توجيهي - أ",
+     "lesson": null
+    }
+   ]
+  },
+  "grades": {
+   "average": null,
+   "results": [],
+   "gradebook": [
+    {
+     "id": "MS-GRD-2026-00276",
+     "course": "رياضيات /12",
+     "component": "الواجبات",
+     "type": "Homework",
+     "score": 8.5,
+     "maxScore": 10.0,
+     "percentage": 85.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00296",
+     "course": "رياضيات /12",
+     "component": "اختبار قصير (2)",
+     "type": "Quiz",
+     "score": 17.5,
+     "maxScore": 20.0,
+     "percentage": 87.5,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00280",
+     "course": "عربي /12",
+     "component": "امتحان الشهر الأول",
+     "type": "Exam",
+     "score": 42.0,
+     "maxScore": 50.0,
+     "percentage": 84.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00279",
+     "course": "عربي /12",
+     "component": "الواجبات",
+     "type": "Homework",
+     "score": 9.5,
+     "maxScore": 10.0,
+     "percentage": 95.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00278",
+     "course": "عربي /12",
+     "component": "اختبار قصير (1)",
+     "type": "Quiz",
+     "score": 18.0,
+     "maxScore": 20.0,
+     "percentage": 90.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00277",
+     "course": "رياضيات /12",
+     "component": "امتحان الشهر الأول",
+     "type": "Exam",
+     "score": 41.5,
+     "maxScore": 50.0,
+     "percentage": 83.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00275",
+     "course": "رياضيات /12",
+     "component": "اختبار قصير (1)",
+     "type": "Quiz",
+     "score": 18.0,
+     "maxScore": 20.0,
+     "percentage": 90.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00274",
+     "course": "كيماء / 12",
+     "component": "امتحان الشهر الأول",
+     "type": "Exam",
+     "score": 41.5,
+     "maxScore": 50.0,
+     "percentage": 83.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00273",
+     "course": "كيماء / 12",
+     "component": "الواجبات",
+     "type": "Homework",
+     "score": 9.0,
+     "maxScore": 10.0,
+     "percentage": 90.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00272",
+     "course": "كيماء / 12",
+     "component": "اختبار قصير (1)",
+     "type": "Quiz",
+     "score": 16.5,
+     "maxScore": 20.0,
+     "percentage": 82.5,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00271",
+     "course": "تربية الاسلامية /12",
+     "component": "امتحان الشهر الأول",
+     "type": "Exam",
+     "score": 44.0,
+     "maxScore": 50.0,
+     "percentage": 88.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00270",
+     "course": "تربية الاسلامية /12",
+     "component": "الواجبات",
+     "type": "Homework",
+     "score": 9.0,
+     "maxScore": 10.0,
+     "percentage": 90.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00269",
+     "course": "تربية الاسلامية /12",
+     "component": "اختبار قصير (1)",
+     "type": "Quiz",
+     "score": 16.5,
+     "maxScore": 20.0,
+     "percentage": 82.5,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00268",
+     "course": "الفيزياء - 12",
+     "component": "امتحان الشهر الأول",
+     "type": "Exam",
+     "score": 46.0,
+     "maxScore": 50.0,
+     "percentage": 92.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00267",
+     "course": "الفيزياء - 12",
+     "component": "الواجبات",
+     "type": "Homework",
+     "score": 8.5,
+     "maxScore": 10.0,
+     "percentage": 85.0,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    },
+    {
+     "id": "MS-GRD-2026-00266",
+     "course": "الفيزياء - 12",
+     "component": "اختبار قصير (1)",
+     "type": "Quiz",
+     "score": 17.5,
+     "maxScore": 20.0,
+     "percentage": 87.5,
+     "academicTerm": "2026-2027 (الفصل الاول)"
+    }
+   ]
+  },
+  "courses": [
+   {
+    "id": "EDU-CE-2026-02886",
+    "course": "الأحياء",
+    "program": "توجيهي علمي",
+    "enrollment": "EDU-ENR-2026-00351",
+    "date": "2026-09-02"
+   },
+   {
+    "id": "EDU-CE-2026-02887",
+    "course": "التربية الإسلامية",
+    "program": "توجيهي علمي",
+    "enrollment": "EDU-ENR-2026-00351",
+    "date": "2026-09-02"
+   }
+  ],
+  "behaviour": {
+   "positivePoints": 13,
+   "negativePoints": -1,
+   "net": 12,
+   "records": [
+    {
+     "id": "MS-BHV-2026-00076",
+     "date": "2026-09-20",
+     "type": "Negative",
+     "points": -1,
+     "category": "Late Arrival",
+     "description": "تأخر عن الحصة الأولى 10 دقائق",
+     "action": null,
+     "parentNotified": true,
+     "reportedBy": "أ. أحمد العبد الله"
+    },
+    {
+     "id": "MS-BHV-2026-00075",
+     "date": "2026-09-17",
+     "type": "Positive",
+     "points": 5,
+     "category": "Academic Excellence",
+     "description": "علامة كاملة في الاختبار القصير",
+     "action": null,
+     "parentNotified": true,
+     "reportedBy": null
+    },
+    {
+     "id": "MS-BHV-2026-00074",
+     "date": "2026-09-12",
+     "type": "Positive",
+     "points": 3,
+     "category": "Helpfulness",
+     "description": "ساعد زملاءه في تجهيز مختبر الكيمياء",
+     "action": null,
+     "parentNotified": true,
+     "reportedBy": "أ. أنس شاهين"
+    },
+    {
+     "id": "MS-BHV-2026-00073",
+     "date": "2026-09-08",
+     "type": "Positive",
+     "points": 5,
+     "category": "Participation",
+     "description": "مشاركة فاعلة في نقاش الحصة",
+     "action": null,
+     "parentNotified": true,
+     "reportedBy": "أ. أحمد العبد الله"
+    }
+   ]
+  },
+  "health": {
+   "record": {
+    "id": "MS-HLT-2026-00043",
+    "bloodGroup": "O+",
+    "heightCm": 174.0,
+    "weightKg": 66.0,
+    "conditions": "لا يوجد",
+    "allergies": "لا يوجد",
+    "medications": null,
+    "specialNeeds": null,
+    "immunisations": "مكتملة حسب جدول وزارة الصحة",
+    "lastCheckup": "2026-09-03",
+    "emergencyContact": "سامر خليل النجار",
+    "emergencyPhone": "0599000000",
+    "physician": null,
+    "physicianPhone": null,
+    "notes": "بصحة جيدة."
+   },
+   "visits": [
+    {
+     "id": "MS-VST-2026-00034",
+     "date": "2026-09-15 10:15:00",
+     "type": "Illness",
+     "complaint": "صداع خفيف",
+     "treatment": "راحة في العيادة لمدة 20 دقيقة وشرب الماء",
+     "outcome": "Returned to Class",
+     "parentNotified": true
+    }
+   ]
+  },
+  "assignments": {
+   "submitted": 2,
+   "opened_not_submitted": 0,
+   "graded": 2,
+   "averagePercent": 70.0,
+   "items": [
+    {
+     "id": "MS-SUB-2026-00012",
+     "assignment": "MS-ASG-2026-00010",
+     "title": "حل تمارين الاشتقاق — الوحدة الأولى",
+     "status": "مُصحّح",
+     "handedIn": true,
+     "submittedOn": "2026-09-23 12:36:49.346784",
+     "score": 18.0,
+     "maxScore": 20.0,
+     "feedback": "عمل ممتاز وخطوات واضحة. انتبه لإشارة المشتقة في السؤال 9."
+    },
+    {
+     "id": "MS-SUB-2026-00011",
+     "assignment": "MS-ASG-2026-00009",
+     "title": "واجب الدرس الاول",
+     "status": "مُصحّح",
+     "handedIn": true,
+     "submittedOn": "2026-09-03 01:41:58.272081",
+     "score": 50.0,
+     "maxScore": 100.0,
+     "feedback": null
+    }
+   ]
+  },
+  "quizzes": [
+   {
+    "id": "MS-QAT-2026-00005",
+    "quiz": "MS-QZ-2026-00004",
+    "title": "اختبار قصير: المشتقات",
+    "attempt": 1,
+    "status": "Graded",
+    "submittedOn": "2026-09-23 12:35:51.214818",
+    "score": 5.0,
+    "total": 6.0,
+    "percentage": 83.3,
+    "passed": true
+   }
+  ],
+  "billing": null,
+  "services": {
+   "library": [
+    {
+     "id": "MS-LON-2026-00028",
+     "book": "tareq kha",
+     "status": "Issued",
+     "issued": "2026-09-18",
+     "due": "2026-10-02",
+     "returned": "",
+     "overdue": false
+    },
+    {
+     "id": "MS-LON-2026-00027",
+     "book": "مقدمة في الرياضيات",
+     "status": "Returned",
+     "issued": "2026-08-29",
+     "due": "2026-09-12",
+     "returned": "2026-09-23",
+     "overdue": false
+    }
+   ],
+   "transport": [
+    {
+     "id": "MS-TRA-2026-00037",
+     "route": "K12-RTE-2026-00006",
+     "stop": "دوار المنارة",
+     "active": true,
+     "from": "2026-09-01",
+     "to": ""
+    }
+   ],
+   "activities": [
+    {
+     "id": "MS-AEN-2026-00004",
+     "activity": "رحلة علمية إلى متحف العلوم",
+     "status": "Confirmed",
+     "consent": "Granted",
+     "enrolledOn": "2026-09-23 12:36:52.748216",
+     "attended": false
+    }
+   ]
+  },
+  "alerts": [],
+  "timetable": [
+   {
+    "id": "EDU-CSH-2026-01748",
+    "course": "الفيزياء - 12",
+    "date": "2027-02-28",
+    "from": "08:00",
+    "to": "08:45",
+    "instructor": "أ. أحمد العبد الله",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01747",
+    "course": "رياضيات /12",
+    "date": "2027-02-28",
+    "from": "08:50",
+    "to": "09:35",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01746",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-28",
+    "from": "09:40",
+    "to": "10:25",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01745",
+    "course": "كيماء / 12",
+    "date": "2027-02-28",
+    "from": "10:45",
+    "to": "11:30",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01744",
+    "course": "عربي /12",
+    "date": "2027-02-28",
+    "from": "11:35",
+    "to": "12:20",
+    "instructor": "أ. خالد المصري",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01743",
+    "course": "رياضيات /12",
+    "date": "2027-02-28",
+    "from": "12:25",
+    "to": "13:10",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01742",
+    "course": "الفيزياء - 12",
+    "date": "2027-02-28",
+    "from": "13:15",
+    "to": "14:00",
+    "instructor": "أ. أحمد العبد الله",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01741",
+    "course": "رياضيات /12",
+    "date": "2027-02-25",
+    "from": "08:00",
+    "to": "08:45",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01740",
+    "course": "كيماء / 12",
+    "date": "2027-02-25",
+    "from": "08:50",
+    "to": "09:35",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01739",
+    "course": "الفيزياء - 12",
+    "date": "2027-02-25",
+    "from": "09:40",
+    "to": "10:25",
+    "instructor": "أ. أحمد العبد الله",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01738",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-25",
+    "from": "10:45",
+    "to": "11:30",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01737",
+    "course": "عربي /12",
+    "date": "2027-02-25",
+    "from": "11:35",
+    "to": "12:20",
+    "instructor": "أ. خالد المصري",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01736",
+    "course": "كيماء / 12",
+    "date": "2027-02-25",
+    "from": "12:25",
+    "to": "13:10",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01735",
+    "course": "عربي /12",
+    "date": "2027-02-24",
+    "from": "08:00",
+    "to": "08:45",
+    "instructor": "أ. خالد المصري",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01734",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-24",
+    "from": "08:50",
+    "to": "09:35",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01733",
+    "course": "كيماء / 12",
+    "date": "2027-02-24",
+    "from": "09:40",
+    "to": "10:25",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01732",
+    "course": "الفيزياء - 12",
+    "date": "2027-02-24",
+    "from": "10:45",
+    "to": "11:30",
+    "instructor": "أ. أحمد العبد الله",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01731",
+    "course": "رياضيات /12",
+    "date": "2027-02-24",
+    "from": "11:35",
+    "to": "12:20",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01730",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-24",
+    "from": "12:25",
+    "to": "13:10",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00004",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01729",
+    "course": "كيماء / 12",
+    "date": "2027-02-24",
+    "from": "13:15",
+    "to": "14:00",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00004",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01728",
+    "course": "كيماء / 12",
+    "date": "2027-02-23",
+    "from": "08:00",
+    "to": "08:45",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01727",
+    "course": "عربي /12",
+    "date": "2027-02-23",
+    "from": "08:50",
+    "to": "09:35",
+    "instructor": "أ. خالد المصري",
+    "room": "HTL-ROOM-2026-00002",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01726",
+    "course": "رياضيات /12",
+    "date": "2027-02-23",
+    "from": "09:40",
+    "to": "10:25",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00002",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01725",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-23",
+    "from": "10:45",
+    "to": "11:30",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01724",
+    "course": "الفيزياء - 12",
+    "date": "2027-02-23",
+    "from": "11:35",
+    "to": "12:20",
+    "instructor": "أ. أحمد العبد الله",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01723",
+    "course": "عربي /12",
+    "date": "2027-02-23",
+    "from": "12:25",
+    "to": "13:10",
+    "instructor": "أ. خالد المصري",
+    "room": "HTL-ROOM-2026-00003",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01722",
+    "course": "رياضيات /12",
+    "date": "2027-02-23",
+    "from": "13:15",
+    "to": "14:00",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00003",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01721",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-22",
+    "from": "08:00",
+    "to": "08:45",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01720",
+    "course": "الفيزياء - 12",
+    "date": "2027-02-22",
+    "from": "08:50",
+    "to": "09:35",
+    "instructor": "أ. أحمد العبد الله",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01719",
+    "course": "رياضيات /12",
+    "date": "2027-02-22",
+    "from": "09:40",
+    "to": "10:25",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01718",
+    "course": "عربي /12",
+    "date": "2027-02-22",
+    "from": "10:45",
+    "to": "11:30",
+    "instructor": "أ. خالد المصري",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01717",
+    "course": "كيماء / 12",
+    "date": "2027-02-22",
+    "from": "11:35",
+    "to": "12:20",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01716",
+    "course": "رياضيات /12",
+    "date": "2027-02-22",
+    "from": "12:25",
+    "to": "13:10",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00002",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01715",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-22",
+    "from": "13:15",
+    "to": "14:00",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00002",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01714",
+    "course": "الفيزياء - 12",
+    "date": "2027-02-21",
+    "from": "08:00",
+    "to": "08:45",
+    "instructor": "أ. أحمد العبد الله",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01713",
+    "course": "رياضيات /12",
+    "date": "2027-02-21",
+    "from": "08:50",
+    "to": "09:35",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01712",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-21",
+    "from": "09:40",
+    "to": "10:25",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01711",
+    "course": "كيماء / 12",
+    "date": "2027-02-21",
+    "from": "10:45",
+    "to": "11:30",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01710",
+    "course": "عربي /12",
+    "date": "2027-02-21",
+    "from": "11:35",
+    "to": "12:20",
+    "instructor": "أ. خالد المصري",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01709",
+    "course": "رياضيات /12",
+    "date": "2027-02-21",
+    "from": "12:25",
+    "to": "13:10",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01708",
+    "course": "الفيزياء - 12",
+    "date": "2027-02-21",
+    "from": "13:15",
+    "to": "14:00",
+    "instructor": "أ. أحمد العبد الله",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01707",
+    "course": "رياضيات /12",
+    "date": "2027-02-18",
+    "from": "08:00",
+    "to": "08:45",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01706",
+    "course": "كيماء / 12",
+    "date": "2027-02-18",
+    "from": "08:50",
+    "to": "09:35",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01705",
+    "course": "الفيزياء - 12",
+    "date": "2027-02-18",
+    "from": "09:40",
+    "to": "10:25",
+    "instructor": "أ. أحمد العبد الله",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01704",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-18",
+    "from": "10:45",
+    "to": "11:30",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01703",
+    "course": "عربي /12",
+    "date": "2027-02-18",
+    "from": "11:35",
+    "to": "12:20",
+    "instructor": "أ. خالد المصري",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01702",
+    "course": "كيماء / 12",
+    "date": "2027-02-18",
+    "from": "12:25",
+    "to": "13:10",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01701",
+    "course": "عربي /12",
+    "date": "2027-02-17",
+    "from": "08:00",
+    "to": "08:45",
+    "instructor": "أ. خالد المصري",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01700",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-17",
+    "from": "08:50",
+    "to": "09:35",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01699",
+    "course": "كيماء / 12",
+    "date": "2027-02-17",
+    "from": "09:40",
+    "to": "10:25",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01698",
+    "course": "الفيزياء - 12",
+    "date": "2027-02-17",
+    "from": "10:45",
+    "to": "11:30",
+    "instructor": "أ. أحمد العبد الله",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01697",
+    "course": "رياضيات /12",
+    "date": "2027-02-17",
+    "from": "11:35",
+    "to": "12:20",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01696",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-17",
+    "from": "12:25",
+    "to": "13:10",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00004",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01695",
+    "course": "كيماء / 12",
+    "date": "2027-02-17",
+    "from": "13:15",
+    "to": "14:00",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00004",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01694",
+    "course": "كيماء / 12",
+    "date": "2027-02-16",
+    "from": "08:00",
+    "to": "08:45",
+    "instructor": "أ. رانيا سمير",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01693",
+    "course": "عربي /12",
+    "date": "2027-02-16",
+    "from": "08:50",
+    "to": "09:35",
+    "instructor": "أ. خالد المصري",
+    "room": "HTL-ROOM-2026-00002",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01692",
+    "course": "رياضيات /12",
+    "date": "2027-02-16",
+    "from": "09:40",
+    "to": "10:25",
+    "instructor": "معلم تجريبي",
+    "room": "HTL-ROOM-2026-00002",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01691",
+    "course": "تربية الاسلامية /12",
+    "date": "2027-02-16",
+    "from": "10:45",
+    "to": "11:30",
+    "instructor": "أ. أنس شاهين",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01690",
+    "course": "الفيزياء - 12",
+    "date": "2027-02-16",
+    "from": "11:35",
+    "to": "12:20",
+    "instructor": "أ. أحمد العبد الله",
+    "room": "HTL-ROOM-2026-00001",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   },
+   {
+    "id": "EDU-CSH-2026-01689",
+    "course": "عربي /12",
+    "date": "2027-02-16",
+    "from": "12:25",
+    "to": "13:10",
+    "instructor": "أ. خالد المصري",
+    "room": "HTL-ROOM-2026-00003",
+    "group": "توجيهي - أ",
+    "cancelled": false
+   }
+  ],
+  "timetableGrid": {
+   "days": [
+    {
+     "value": "Sunday",
+     "label": "الأحد"
+    },
+    {
+     "value": "Monday",
+     "label": "الاثنين"
+    },
+    {
+     "value": "Tuesday",
+     "label": "الثلاثاء"
+    },
+    {
+     "value": "Wednesday",
+     "label": "الأربعاء"
+    },
+    {
+     "value": "Thursday",
+     "label": "الخميس"
+    }
+   ],
+   "periods": [
+    "08:00",
+    "08:50",
+    "09:40",
+    "10:45",
+    "11:35",
+    "12:25",
+    "13:15"
+   ],
+   "periodRows": [
+    {
+     "order": 1,
+     "from": "08:00",
+     "to": "08:45"
+    },
+    {
+     "order": 2,
+     "from": "08:50",
+     "to": "09:35"
+    },
+    {
+     "order": 3,
+     "from": "09:40",
+     "to": "10:25"
+    },
+    {
+     "order": 5,
+     "from": "10:45",
+     "to": "11:30"
+    },
+    {
+     "order": 6,
+     "from": "11:35",
+     "to": "12:20"
+    },
+    {
+     "order": 7,
+     "from": "12:25",
+     "to": "13:10"
+    },
+    {
+     "order": 8,
+     "from": "13:15",
+     "to": "14:00"
+    }
+   ],
+   "cells": [
+    {
+     "day": "Sunday",
+     "from": "08:00",
+     "to": "08:45",
+     "course": "الفيزياء - 12",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Sunday",
+     "from": "08:50",
+     "to": "09:35",
+     "course": "رياضيات /12",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Sunday",
+     "from": "09:40",
+     "to": "10:25",
+     "course": "تربية الاسلامية /12",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Sunday",
+     "from": "10:45",
+     "to": "11:30",
+     "course": "كيماء / 12",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Sunday",
+     "from": "11:35",
+     "to": "12:20",
+     "course": "عربي /12",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Sunday",
+     "from": "12:25",
+     "to": "13:10",
+     "course": "رياضيات /12",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Sunday",
+     "from": "13:15",
+     "to": "14:00",
+     "course": "الفيزياء - 12",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Thursday",
+     "from": "08:00",
+     "to": "08:45",
+     "course": "رياضيات /12",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Thursday",
+     "from": "08:50",
+     "to": "09:35",
+     "course": "كيماء / 12",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Thursday",
+     "from": "09:40",
+     "to": "10:25",
+     "course": "الفيزياء - 12",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Thursday",
+     "from": "10:45",
+     "to": "11:30",
+     "course": "تربية الاسلامية /12",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Thursday",
+     "from": "11:35",
+     "to": "12:20",
+     "course": "عربي /12",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Thursday",
+     "from": "12:25",
+     "to": "13:10",
+     "course": "كيماء / 12",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Wednesday",
+     "from": "08:00",
+     "to": "08:45",
+     "course": "عربي /12",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Wednesday",
+     "from": "08:50",
+     "to": "09:35",
+     "course": "تربية الاسلامية /12",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Wednesday",
+     "from": "09:40",
+     "to": "10:25",
+     "course": "كيماء / 12",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Wednesday",
+     "from": "10:45",
+     "to": "11:30",
+     "course": "الفيزياء - 12",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Wednesday",
+     "from": "11:35",
+     "to": "12:20",
+     "course": "رياضيات /12",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Wednesday",
+     "from": "12:25",
+     "to": "13:10",
+     "course": "تربية الاسلامية /12",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00004",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Wednesday",
+     "from": "13:15",
+     "to": "14:00",
+     "course": "كيماء / 12",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00004",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Tuesday",
+     "from": "08:00",
+     "to": "08:45",
+     "course": "كيماء / 12",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Tuesday",
+     "from": "08:50",
+     "to": "09:35",
+     "course": "عربي /12",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00002",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Tuesday",
+     "from": "09:40",
+     "to": "10:25",
+     "course": "رياضيات /12",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00002",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Tuesday",
+     "from": "10:45",
+     "to": "11:30",
+     "course": "تربية الاسلامية /12",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Tuesday",
+     "from": "11:35",
+     "to": "12:20",
+     "course": "الفيزياء - 12",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Tuesday",
+     "from": "12:25",
+     "to": "13:10",
+     "course": "عربي /12",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00003",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Tuesday",
+     "from": "13:15",
+     "to": "14:00",
+     "course": "رياضيات /12",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00003",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Monday",
+     "from": "08:00",
+     "to": "08:45",
+     "course": "تربية الاسلامية /12",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Monday",
+     "from": "08:50",
+     "to": "09:35",
+     "course": "الفيزياء - 12",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Monday",
+     "from": "09:40",
+     "to": "10:25",
+     "course": "رياضيات /12",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Monday",
+     "from": "10:45",
+     "to": "11:30",
+     "course": "عربي /12",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Monday",
+     "from": "11:35",
+     "to": "12:20",
+     "course": "كيماء / 12",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Monday",
+     "from": "12:25",
+     "to": "13:10",
+     "course": "رياضيات /12",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00002",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "day": "Monday",
+     "from": "13:15",
+     "to": "14:00",
+     "course": "تربية الاسلامية /12",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00002",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    }
+   ],
+   "lessons": [
+    {
+     "id": "EDU-CSH-2026-01748",
+     "course": "الفيزياء - 12",
+     "date": "2027-02-28",
+     "from": "08:00",
+     "to": "08:45",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01747",
+     "course": "رياضيات /12",
+     "date": "2027-02-28",
+     "from": "08:50",
+     "to": "09:35",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01746",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-28",
+     "from": "09:40",
+     "to": "10:25",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01745",
+     "course": "كيماء / 12",
+     "date": "2027-02-28",
+     "from": "10:45",
+     "to": "11:30",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01744",
+     "course": "عربي /12",
+     "date": "2027-02-28",
+     "from": "11:35",
+     "to": "12:20",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01743",
+     "course": "رياضيات /12",
+     "date": "2027-02-28",
+     "from": "12:25",
+     "to": "13:10",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01742",
+     "course": "الفيزياء - 12",
+     "date": "2027-02-28",
+     "from": "13:15",
+     "to": "14:00",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01741",
+     "course": "رياضيات /12",
+     "date": "2027-02-25",
+     "from": "08:00",
+     "to": "08:45",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01740",
+     "course": "كيماء / 12",
+     "date": "2027-02-25",
+     "from": "08:50",
+     "to": "09:35",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01739",
+     "course": "الفيزياء - 12",
+     "date": "2027-02-25",
+     "from": "09:40",
+     "to": "10:25",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01738",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-25",
+     "from": "10:45",
+     "to": "11:30",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01737",
+     "course": "عربي /12",
+     "date": "2027-02-25",
+     "from": "11:35",
+     "to": "12:20",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01736",
+     "course": "كيماء / 12",
+     "date": "2027-02-25",
+     "from": "12:25",
+     "to": "13:10",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01735",
+     "course": "عربي /12",
+     "date": "2027-02-24",
+     "from": "08:00",
+     "to": "08:45",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01734",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-24",
+     "from": "08:50",
+     "to": "09:35",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01733",
+     "course": "كيماء / 12",
+     "date": "2027-02-24",
+     "from": "09:40",
+     "to": "10:25",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01732",
+     "course": "الفيزياء - 12",
+     "date": "2027-02-24",
+     "from": "10:45",
+     "to": "11:30",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01731",
+     "course": "رياضيات /12",
+     "date": "2027-02-24",
+     "from": "11:35",
+     "to": "12:20",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01730",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-24",
+     "from": "12:25",
+     "to": "13:10",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00004",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01729",
+     "course": "كيماء / 12",
+     "date": "2027-02-24",
+     "from": "13:15",
+     "to": "14:00",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00004",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01728",
+     "course": "كيماء / 12",
+     "date": "2027-02-23",
+     "from": "08:00",
+     "to": "08:45",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01727",
+     "course": "عربي /12",
+     "date": "2027-02-23",
+     "from": "08:50",
+     "to": "09:35",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00002",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01726",
+     "course": "رياضيات /12",
+     "date": "2027-02-23",
+     "from": "09:40",
+     "to": "10:25",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00002",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01725",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-23",
+     "from": "10:45",
+     "to": "11:30",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01724",
+     "course": "الفيزياء - 12",
+     "date": "2027-02-23",
+     "from": "11:35",
+     "to": "12:20",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01723",
+     "course": "عربي /12",
+     "date": "2027-02-23",
+     "from": "12:25",
+     "to": "13:10",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00003",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01722",
+     "course": "رياضيات /12",
+     "date": "2027-02-23",
+     "from": "13:15",
+     "to": "14:00",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00003",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01721",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-22",
+     "from": "08:00",
+     "to": "08:45",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01720",
+     "course": "الفيزياء - 12",
+     "date": "2027-02-22",
+     "from": "08:50",
+     "to": "09:35",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01719",
+     "course": "رياضيات /12",
+     "date": "2027-02-22",
+     "from": "09:40",
+     "to": "10:25",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01718",
+     "course": "عربي /12",
+     "date": "2027-02-22",
+     "from": "10:45",
+     "to": "11:30",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01717",
+     "course": "كيماء / 12",
+     "date": "2027-02-22",
+     "from": "11:35",
+     "to": "12:20",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01716",
+     "course": "رياضيات /12",
+     "date": "2027-02-22",
+     "from": "12:25",
+     "to": "13:10",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00002",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01715",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-22",
+     "from": "13:15",
+     "to": "14:00",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00002",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01714",
+     "course": "الفيزياء - 12",
+     "date": "2027-02-21",
+     "from": "08:00",
+     "to": "08:45",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01713",
+     "course": "رياضيات /12",
+     "date": "2027-02-21",
+     "from": "08:50",
+     "to": "09:35",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01712",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-21",
+     "from": "09:40",
+     "to": "10:25",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01711",
+     "course": "كيماء / 12",
+     "date": "2027-02-21",
+     "from": "10:45",
+     "to": "11:30",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01710",
+     "course": "عربي /12",
+     "date": "2027-02-21",
+     "from": "11:35",
+     "to": "12:20",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01709",
+     "course": "رياضيات /12",
+     "date": "2027-02-21",
+     "from": "12:25",
+     "to": "13:10",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01708",
+     "course": "الفيزياء - 12",
+     "date": "2027-02-21",
+     "from": "13:15",
+     "to": "14:00",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01707",
+     "course": "رياضيات /12",
+     "date": "2027-02-18",
+     "from": "08:00",
+     "to": "08:45",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01706",
+     "course": "كيماء / 12",
+     "date": "2027-02-18",
+     "from": "08:50",
+     "to": "09:35",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01705",
+     "course": "الفيزياء - 12",
+     "date": "2027-02-18",
+     "from": "09:40",
+     "to": "10:25",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01704",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-18",
+     "from": "10:45",
+     "to": "11:30",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01703",
+     "course": "عربي /12",
+     "date": "2027-02-18",
+     "from": "11:35",
+     "to": "12:20",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01702",
+     "course": "كيماء / 12",
+     "date": "2027-02-18",
+     "from": "12:25",
+     "to": "13:10",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01701",
+     "course": "عربي /12",
+     "date": "2027-02-17",
+     "from": "08:00",
+     "to": "08:45",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01700",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-17",
+     "from": "08:50",
+     "to": "09:35",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01699",
+     "course": "كيماء / 12",
+     "date": "2027-02-17",
+     "from": "09:40",
+     "to": "10:25",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01698",
+     "course": "الفيزياء - 12",
+     "date": "2027-02-17",
+     "from": "10:45",
+     "to": "11:30",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01697",
+     "course": "رياضيات /12",
+     "date": "2027-02-17",
+     "from": "11:35",
+     "to": "12:20",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01696",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-17",
+     "from": "12:25",
+     "to": "13:10",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00004",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01695",
+     "course": "كيماء / 12",
+     "date": "2027-02-17",
+     "from": "13:15",
+     "to": "14:00",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00004",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01694",
+     "course": "كيماء / 12",
+     "date": "2027-02-16",
+     "from": "08:00",
+     "to": "08:45",
+     "instructor": "أ. رانيا سمير",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01693",
+     "course": "عربي /12",
+     "date": "2027-02-16",
+     "from": "08:50",
+     "to": "09:35",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00002",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01692",
+     "course": "رياضيات /12",
+     "date": "2027-02-16",
+     "from": "09:40",
+     "to": "10:25",
+     "instructor": "معلم تجريبي",
+     "room": "HTL-ROOM-2026-00002",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01691",
+     "course": "تربية الاسلامية /12",
+     "date": "2027-02-16",
+     "from": "10:45",
+     "to": "11:30",
+     "instructor": "أ. أنس شاهين",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01690",
+     "course": "الفيزياء - 12",
+     "date": "2027-02-16",
+     "from": "11:35",
+     "to": "12:20",
+     "instructor": "أ. أحمد العبد الله",
+     "room": "HTL-ROOM-2026-00001",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    },
+    {
+     "id": "EDU-CSH-2026-01689",
+     "course": "عربي /12",
+     "date": "2027-02-16",
+     "from": "12:25",
+     "to": "13:10",
+     "instructor": "أ. خالد المصري",
+     "room": "HTL-ROOM-2026-00003",
+     "group": "توجيهي - أ",
+     "cancelled": false
+    }
+   ]
+  }
+ },
+ "attachments.list_attachments?doctype=Student&name=EDU-STU-2026-00351": {
+  "doctype": "Student",
+  "name": "EDU-STU-2026-00351",
+  "label": "الطالب",
+  "canWrite": false,
+  "attachments": [],
+  "total": 0,
+  "maxBytes": 15728640,
+  "allowed": [
+   "bmp",
+   "csv",
+   "doc",
+   "docx",
+   "gif",
+   "heic",
+   "heif",
+   "jpeg",
+   "jpg",
+   "odt",
+   "pdf",
+   "png",
+   "ppt",
+   "pptx",
+   "rtf",
+   "tif",
+   "tiff",
+   "txt",
+   "webp",
+   "xls",
+   "xlsx",
+   "zip"
+  ]
+ },
+ "students.list_students?page=1": {
+  "items": [
+   {
+    "id": "EDU-STU-2026-00352",
+    "name": "آدم سامر النجار",
+    "gender": "ذكر",
+    "image": null,
+    "email": "st1270352@match-edu.ps",
+    "phone": "64851230",
+    "birthDate": "",
+    "address": "",
+    "enrolled": "2026-09-02",
+    "grade": "توجيهي علمي",
+    "section": "ب",
+    "guardian": "سامر خليل النجار",
+    "guardianPhone": "0595870228",
+    "attendanceRate": 93.8,
+    "average": 0.0,
+    "feeTotal": null,
+    "feePaid": null,
+    "status": null,
+    "active": true,
+    "enrolmentStatus": "active",
+    "leftOn": "",
+    "leftReason": ""
+   },
+   {
+    "id": "EDU-STU-2026-00351",
+    "name": "يوسف سامر النجار",
+    "gender": "ذكر",
+    "image": "/files/EDU-STU-2026-00351-Capture.PNG",
+    "email": "st1270351@match-edu.ps",
+    "phone": "05958702281",
+    "birthDate": "",
+    "address": "رام الله - الارسال",
+    "enrolled": "2026-09-02",
+    "grade": "توجيهي علمي",
+    "section": "أ",
+    "guardian": "سامر خليل النجار",
+    "guardianPhone": "0595870228",
+    "attendanceRate": 87.5,
+    "average": 0.0,
+    "feeTotal": null,
+    "feePaid": null,
+    "status": null,
+    "active": true,
+    "enrolmentStatus": "active",
+    "leftOn": "",
+    "leftReason": ""
+   }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 20
+ },
+ "students.filter_options": {
+  "grades": [
+   "توجيهي علمي"
+  ],
+  "sections": [
+   "أ",
+   "ب"
+  ],
+  "statuses": []
  }
 }

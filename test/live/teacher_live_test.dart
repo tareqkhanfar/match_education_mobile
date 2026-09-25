@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:match_education/api/api.dart';
 import 'package:match_education/api/client.dart';
 import 'package:match_education/api/logger.dart';
+import 'package:match_education/api/staff_api.dart';
 import 'package:match_education/api/teacher_api.dart';
 import 'package:match_education/models/json.dart';
 
@@ -786,6 +787,33 @@ void main() {
             .firstWhere((r) => r.str('student') == row.str('student'))
             .str('status'),
         row.str('status'),
+      );
+    });
+  });
+
+  group('student file', () {
+    test('dossier and documents, read-only for a teacher', () async {
+      final d = await ok(api.studentDossier(student));
+      expect(d.obj('profile').str('id'), student);
+      expect(d['billing'], isNull);
+      for (final k in [
+        'attendance',
+        'grades',
+        'behaviour',
+        'health',
+        'services',
+        'timetableGrid',
+      ]) {
+        expect(d[k], isA<Map<String, dynamic>>(), reason: k);
+      }
+      final files = await ok(api.attachmentsOf('Student', student));
+      expect(files.flag('canWrite'), isFalse);
+      // The server refuses what the screen does not offer.
+      final dir = await Directory.systemTemp.createTemp('mdoc');
+      final f = File('${dir.path}/x.txt')..writeAsStringSync('x');
+      await expectLater(
+        api.uploadRecordAttachment('Student', student, f.path),
+        throwsA(isA<ApiError>()),
       );
     });
   });

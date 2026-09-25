@@ -354,7 +354,7 @@ class _BehaviourCard extends StatelessWidget {
                       child: Text(
                         showStudent
                             ? row.studentName
-                            : (row.category ?? row.type),
+                            : codeLabel(context, row.category ?? row.type),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

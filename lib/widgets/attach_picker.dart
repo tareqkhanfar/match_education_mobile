@@ -81,7 +81,11 @@ Future<List<PickedFile>> pickAttachments(
   BuildContext context, {
   bool multiple = true,
   bool imagesOnly = false,
+  Set<String>? allowed,
+  int? maxBytes,
 }) async {
+  final types = allowed ?? allowedExtensions;
+  final limit = maxBytes ?? maxUploadBytes;
   final c = context.c;
   final source = await showAppSheet<String>(
     context,
@@ -167,7 +171,7 @@ Future<List<PickedFile>> pickAttachments(
         final result = await FilePicker.pickFiles(
           allowMultiple: multiple,
           type: FileType.custom,
-          allowedExtensions: allowedExtensions.toList(),
+          allowedExtensions: types.toList(),
         );
         for (final f in result?.files ?? const <PlatformFile>[]) {
           final path = f.path;
@@ -195,7 +199,7 @@ Future<List<PickedFile>> pickAttachments(
     final ext = f.name.contains('.')
         ? f.name.split('.').last.toLowerCase()
         : '';
-    if (!allowedExtensions.contains(ext)) {
+    if (!types.contains(ext)) {
       if (context.mounted) {
         showAppToast(
           context,
@@ -204,11 +208,12 @@ Future<List<PickedFile>> pickAttachments(
       }
       continue;
     }
-    if (f.size > maxUploadBytes) {
+    if (f.size > limit) {
       if (context.mounted) {
+        final mb = (limit / 1024 / 1024).round();
         showAppToast(
           context,
-          '${f.name}: ${L('أكبر من 15 ميغابايت', 'larger than 15 MB').of(context)}',
+          '${f.name}: ${L('أكبر من $mb ميغابايت', 'larger than $mb MB').of(context)}',
         );
       }
       continue;

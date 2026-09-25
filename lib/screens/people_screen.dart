@@ -7,6 +7,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import 'staff/student_dossier_screen.dart';
 import '../widgets/paged_list.dart';
 
 /// الطلاب والمعلمون وأولياء الأمور.
@@ -193,8 +194,12 @@ class _StudentCard extends StatelessWidget {
     return AppCard(
       radius: 17,
       padding: const EdgeInsets.all(14),
-      onTap: () =>
-          showAppSheet<void>(context, child: _StudentSheet(student: student)),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              StudentDossierScreen(student: student.id, name: student.name),
+        ),
+      ),
       child: Row(
         children: [
           Monogram(student.initials, size: 42, fontSize: 13),
@@ -225,252 +230,8 @@ class _StudentCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          // المتبقّي من الرسوم هو أكثر ما تبحث عنه السكرتارية في السجل.
-          if (student.feeOutstanding > 0)
-            Pill(money(student.feeOutstanding), tone: Tone.danger)
-          else if (!student.active)
-            Pill(s.inactive, tone: Tone.muted),
-        ],
-      ),
-    );
-  }
-}
-
-/// ملف الطالب: يُحمَّل عند الفتح فقط.
-class _StudentSheet extends StatefulWidget {
-  const _StudentSheet({required this.student});
-
-  final StudentRow student;
-
-  @override
-  State<_StudentSheet> createState() => _StudentSheetState();
-}
-
-class _StudentSheetState extends State<_StudentSheet> {
-  late final Future<Map<String, dynamic>> _future = context
-      .read<Api>()
-      .getStudent(widget.student.id);
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Strings.of(context);
-    final c = context.c;
-    final s = widget.student;
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height * 0.8,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SheetHeader(title: s.name),
-          const SizedBox(height: 13),
-          Row(
-            children: [
-              Expanded(
-                child: _Stat(
-                  label: t.attendance,
-                  value: '${s.attendanceRate.round()}%',
-                  tone: s.attendanceRate >= 90 ? Tone.success : Tone.warm,
-                ),
-              ),
-              const SizedBox(width: 9),
-              Expanded(
-                child: _Stat(
-                  label: t.average,
-                  value: '${s.average.round()}%',
-                  tone: Tone.primary,
-                ),
-              ),
-              // الرسوم شأن الإدارة والأسرة؛ المعلّم يفتح الطالب ليدرّسه.
-              if (context.read<AppState>().role != Role.teacher) ...[
-                const SizedBox(width: 9),
-                Expanded(
-                  child: _Stat(
-                    label: t.remaining,
-                    value: money(s.feeOutstanding),
-                    tone: s.feeOutstanding > 0 ? Tone.danger : Tone.success,
-                  ),
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: 14),
-          Flexible(
-            child: FutureBuilder<Map<String, dynamic>>(
-              future: _future,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 30),
-                    child: Center(child: CircularProgressIndicator()),
-                  );
-                }
-                if (snapshot.hasError) {
-                  return ErrorView(
-                    error: snapshot.error,
-                    title: t.cannotLoadProfile,
-                  );
-                }
-                final data = snapshot.data ?? const <String, dynamic>{};
-                final profile =
-                    data['profile'] as Map<String, dynamic>? ?? const {};
-                final guardians = (data['guardians'] as List?) ?? const [];
-                return ListView(
-                  shrinkWrap: true,
-                  children: [
-                    _Field(label: t.studentNumber, value: s.id),
-                    if (s.classLabel.isNotEmpty)
-                      _Field(label: t.grade, value: s.classLabel),
-                    if ((profile['birthDate'] as String?)?.isNotEmpty ?? false)
-                      _Field(
-                        label: t.birthDate,
-                        value: profile['birthDate'] as String,
-                      ),
-                    if (s.email != null && s.email!.isNotEmpty)
-                      _Field(label: t.email, value: s.email!),
-                    if (s.phone != null && s.phone!.isNotEmpty)
-                      _Field(label: t.phone, value: s.phone!),
-                    if (guardians.isNotEmpty) ...[
-                      const SizedBox(height: 12),
-                      Text(
-                        t.guardiansOf,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w800,
-                          color: c.muted,
-                        ),
-                      ),
-                      const SizedBox(height: 9),
-                      for (final g in guardians.cast<Map<String, dynamic>>())
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 9),
-                          child: AppCard(
-                            radius: 14,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 11,
-                            ),
-                            child: Row(
-                              children: [
-                                Monogram(
-                                  monogram((g['name'] ?? '') as String),
-                                  size: 34,
-                                  fontSize: 11,
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        (g['name'] ?? '') as String,
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w700,
-                                          color: c.fg,
-                                        ),
-                                      ),
-                                      if (g['relation'] != null)
-                                        Text(
-                                          '${g['relation']}',
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            color: c.muted,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                                if (g['phone'] != null)
-                                  Num(
-                                    '${g['phone']}',
-                                    style: TextStyle(
-                                      fontSize: 11.5,
-                                      color: c.muted,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                    ],
-                  ],
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Stat extends StatelessWidget {
-  const _Stat({required this.label, required this.value, required this.tone});
-
-  final String label;
-  final String value;
-  final Tone tone;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.c;
-    final (bg, fg) = c.tone(tone);
-    return Container(
-      padding: const EdgeInsets.all(11),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Column(
-        children: [
-          Num(
-            value,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-              color: fg,
-            ),
-          ),
-          const SizedBox(height: 3),
-          Text(label, style: TextStyle(fontSize: 10.5, color: c.muted)),
-        ],
-      ),
-    );
-  }
-}
-
-class _Field extends StatelessWidget {
-  const _Field({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.c;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 96,
-            child: Text(label, style: TextStyle(fontSize: 12, color: c.muted)),
-          ),
-          Expanded(
-            child: Text(
-              value,
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w700,
-                color: c.fg,
-              ),
-            ),
-          ),
+          // الرسوم أُزيلت من قائمة الطلاب (كما في الويب)؛ هي في ملف الطالب.
+          if (!student.active) Pill(s.inactive, tone: Tone.muted),
         ],
       ),
     );
