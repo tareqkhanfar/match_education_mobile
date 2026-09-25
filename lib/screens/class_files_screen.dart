@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../api/api.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/server_file.dart';
 
 /// ملفات الشعبة — ما نشره المعلّم لشعبة الطالب.
 ///
@@ -86,7 +86,11 @@ class _ClassFilesScreenState extends State<ClassFilesScreen> {
                     api.client.fileUrl(f['file_url'] as String?),
                   );
                   if (uri != null) {
-                    await launchUrl(uri, mode: LaunchMode.externalApplication);
+                    await openServerFile(
+                      context,
+                      f['file_url'] as String?,
+                      name: (f['file_name'] ?? f['title']) as String?,
+                    );
                   }
                 },
                 child: Row(

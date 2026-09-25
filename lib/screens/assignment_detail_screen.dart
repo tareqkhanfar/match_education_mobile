@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../api/api.dart';
 import '../api/client.dart';
@@ -9,6 +8,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/server_file.dart';
 
 /// صفحة الواجب للطالب ووليّ الأمر.
 ///
@@ -301,7 +301,11 @@ class _Files extends StatelessWidget {
                   final url = f['file_url'] as String?;
                   final uri = Uri.tryParse(api.client.fileUrl(url));
                   if (uri != null) {
-                    await launchUrl(uri, mode: LaunchMode.externalApplication);
+                    await openServerFile(
+                      context,
+                      url,
+                      name: f['file_name'] as String?,
+                    );
                   }
                 },
                 child: Row(

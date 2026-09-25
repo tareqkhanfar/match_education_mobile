@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../api/api.dart';
 import '../state/app_state.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/server_file.dart';
 
 /// الشهادات والوثائق: شهادة قيد، كشف علامات، حسن سيرة وسلوك…
 ///
@@ -44,22 +44,14 @@ class _CertificatesScreenState extends State<CertificatesScreen> {
     return context.read<Api>().availableDocuments(student: app.viewedStudent);
   }
 
-  /// الوثائق تُطبع من الخادم كـ PDF، فتُفتح في المتصفّح بجلسة المستخدم.
-  Future<void> _open(String kind, String student) async {
-    final s = Strings.of(context);
-    final api = context.read<Api>();
-    final url = api.client.fileUrl(
-      '/api/method/match_schools.api.certificates.$kind'
-      '?student=${Uri.encodeComponent(student)}',
-    );
-    final uri = Uri.tryParse(url);
-    if (uri == null) {
-      showAppToast(context, s.invalidLink);
-      return;
-    }
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!ok && mounted) showAppToast(context, s.cannotOpenDocument);
-  }
+  /// الوثائق يولّدها الخادم PDF لجلسة المستخدم. كانت تُفتح في المتصفّح،
+  /// والمتصفّح لا يحمل جلسة التطبيق فيعود بصفحة الدخول بدل الوثيقة.
+  Future<void> _open(String kind, String student) => downloadAndOpen(
+    context,
+    'certificates.$kind',
+    {'student': student},
+    fallbackName: '$kind-$student.pdf',
+  );
 
   @override
   Widget build(BuildContext context) {

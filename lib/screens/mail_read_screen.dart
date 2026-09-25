@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../api/api.dart';
 import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/server_file.dart';
 import '../widgets/mail_actions.dart';
 import '../widgets/moderation.dart';
 import 'mail_compose_screen.dart';
@@ -361,7 +361,7 @@ class _Attachment extends StatelessWidget {
             : () async {
                 final uri = Uri.tryParse(api.client.fileUrl(url));
                 if (uri != null) {
-                  await launchUrl(uri, mode: LaunchMode.externalApplication);
+                  await openServerFile(context, url);
                 }
               },
         child: Row(
