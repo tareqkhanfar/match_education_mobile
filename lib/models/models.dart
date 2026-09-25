@@ -441,6 +441,8 @@ class AnnouncementRow {
     required this.date,
     this.type = '',
     this.audience = '',
+    this.typeRaw = 'Announcement',
+    this.expiresOn,
   });
 
   factory AnnouncementRow.fromJson(Map<String, dynamic> json) =>
@@ -451,6 +453,8 @@ class AnnouncementRow {
         date: json['date'] as String? ?? '',
         type: json['type'] as String? ?? '',
         audience: json['audience'] as String? ?? '',
+        typeRaw: json['type_raw'] as String? ?? 'Announcement',
+        expiresOn: json['expires_on'] as String?,
       );
 
   final String id;
@@ -463,6 +467,10 @@ class AnnouncementRow {
   final String date;
   final String type;
   final String audience;
+
+  /// `Announcement` / `Event` / `Alert` — `type` is its Arabic label.
+  final String typeRaw;
+  final String? expiresOn;
 
   /// The body as readable text: tags stripped and the common entities
   /// resolved. Enough for a card; full rich text would need a HTML widget.
@@ -2333,6 +2341,10 @@ class Appointment {
     this.studentName,
     this.reason,
     this.canCancel = false,
+    this.canDecide = false,
+    this.isStaff = false,
+    this.location,
+    this.dayLabel,
   });
 
   factory Appointment.fromJson(Map<String, dynamic> json) => Appointment(
@@ -2349,8 +2361,13 @@ class Appointment {
     subject: (json['subject'] ?? '') as String,
     notes: json['notes'] as String?,
     studentName: json['student_name'] as String?,
-    reason: json['reason'] as String?,
+    // الخادم يرسل سبب الاعتذار في `decline_reason`؛ `reason` كان لا يصل أبداً.
+    reason: (json['decline_reason'] ?? json['reason']) as String?,
     canCancel: json['can_cancel'] == true,
+    canDecide: json['can_decide'] == true,
+    isStaff: json['is_staff'] == true,
+    location: json['location'] as String?,
+    dayLabel: json['day_label'] as String?,
   );
 
   final String id;
@@ -2367,6 +2384,14 @@ class Appointment {
   final String? studentName;
   final String? reason;
   final bool canCancel;
+
+  /// الموعد مطلوب من المستخدم (هو الموظّف) وما زال بانتظار ردّه.
+  final bool canDecide;
+
+  /// المستخدم هو الموظّف في هذا الموعد لا طالبه.
+  final bool isStaff;
+  final String? location;
+  final String? dayLabel;
 
   bool get isOpen => status == 'Requested' || status == 'Confirmed';
 

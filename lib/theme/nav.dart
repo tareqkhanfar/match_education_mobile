@@ -539,6 +539,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
     MenuGroup(L('التواصل', 'Contact'), Icons.forum_rounded, [
       MenuEntry(L('المراسلات', 'Mail'), Icons.mail_rounded, AppScreen.mail),
       MenuEntry(
+        L('التواصل والإعلانات', 'Messages & announcements'),
+        Icons.campaign_rounded,
+        AppScreen.chat,
+      ),
+      MenuEntry(
         L('مجتمع المدرسة', 'School community'),
         Icons.groups_2_rounded,
         AppScreen.community,

@@ -8,6 +8,8 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/teacher_kit.dart';
+import 'staff/announcement_form_screen.dart';
 
 /// Messages and announcements: a search field, the school's latest
 /// announcement in a warm card, then the conversation list — the prototype's
@@ -23,6 +25,43 @@ class _ChatScreenState extends State<ChatScreen> {
   late Future<_ChatData> _future;
   String _query = '';
   String? _loadedFor;
+
+  Future<void> _announce([AnnouncementRow? existing]) async {
+    final saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => AnnouncementFormScreen(announcement: existing),
+      ),
+    );
+    if (saved == true && mounted) {
+      setState(() {
+        _future = _load();
+      });
+    }
+  }
+
+  Future<void> _deleteAnnouncement(AnnouncementRow a) async {
+    final ok = await confirmAction(
+      context,
+      title: L('حذف الإعلان «${a.title}»؟', 'Delete “${a.title}”?').of(context),
+      body: L(
+        'سيختفي من لوحة الإعلانات لدى الجميع.',
+        'It disappears from everyone’s board.',
+      ).of(context),
+      confirm: L('حذف', 'Delete').of(context),
+      danger: true,
+    );
+    if (!ok || !mounted) return;
+    final api = context.read<Api>();
+    final done = await runAction(context, () async {
+      await api.deleteAnnouncement(a.id);
+      return true;
+    });
+    if (done == true && mounted) {
+      setState(() {
+        _future = _load();
+      });
+    }
+  }
 
   Future<void> _compose() async {
     final sent = await showAppSheet<bool>(
@@ -74,6 +113,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final c = context.c;
+    final role = context.watch<AppState>().role;
     return FutureBuilder<_ChatData>(
       future: _future,
       builder: (context, snapshot) {
@@ -120,6 +160,21 @@ class _ChatScreenState extends State<ChatScreen> {
               icon: Icons.edit_rounded,
               onPressed: _compose,
             ),
+            // الطاقم ينشر إعلانات (الخادم يسمح للمعلّم والإدارة).
+            if (isStaff(role)) ...[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => _announce(),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                icon: const Icon(Icons.campaign_rounded, size: 19),
+                label: Text(L('إعلان جديد', 'New announcement').of(context)),
+              ),
+            ],
             const SizedBox(height: 13),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -153,7 +208,16 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
             const SizedBox(height: 13),
             for (final announcement in data.announcements) ...[
-              _AnnouncementCard(announcement: announcement),
+              _AnnouncementCard(
+                announcement: announcement,
+                // التعديل والحذف للإدارة وحدها، كما في الويب.
+                onEdit: isBackOffice(role)
+                    ? () => _announce(announcement)
+                    : null,
+                onDelete: isBackOffice(role)
+                    ? () => _deleteAnnouncement(announcement)
+                    : null,
+              ),
               const SizedBox(height: 13),
             ],
             if (threads.isEmpty)
@@ -174,9 +238,15 @@ class _ChatScreenState extends State<ChatScreen> {
 }
 
 class _AnnouncementCard extends StatelessWidget {
-  const _AnnouncementCard({required this.announcement});
+  const _AnnouncementCard({
+    required this.announcement,
+    this.onEdit,
+    this.onDelete,
+  });
 
   final AnnouncementRow announcement;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -205,6 +275,29 @@ class _AnnouncementCard extends StatelessWidget {
                   ),
                 ),
               ),
+              if (onEdit != null || onDelete != null)
+                PopupMenuButton<String>(
+                  tooltip: L('خيارات', 'Options').of(context),
+                  icon: Icon(
+                    Icons.more_vert_rounded,
+                    color: c.warmFg,
+                    size: 20,
+                  ),
+                  onSelected: (v) =>
+                      v == 'edit' ? onEdit?.call() : onDelete?.call(),
+                  itemBuilder: (context) => [
+                    if (onEdit != null)
+                      PopupMenuItem(
+                        value: 'edit',
+                        child: Text(L('تعديل', 'Edit').of(context)),
+                      ),
+                    if (onDelete != null)
+                      PopupMenuItem(
+                        value: 'delete',
+                        child: Text(L('حذف', 'Delete').of(context)),
+                      ),
+                  ],
+                ),
             ],
           ),
           if (announcement.plainBody.isNotEmpty) ...[

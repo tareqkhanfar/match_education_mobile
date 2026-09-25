@@ -18,6 +18,8 @@ import 'package:match_education/api/logger.dart';
 import 'package:match_education/api/staff_api.dart';
 import 'package:match_education/api/teacher_api.dart';
 import 'package:match_education/screens/staff/behaviour_screen.dart';
+import 'package:match_education/screens/staff/announcement_form_screen.dart';
+import 'package:match_education/screens/staff/office_hours_screen.dart';
 import 'package:match_education/screens/staff/resource_form_screen.dart';
 import 'package:match_education/models/json.dart';
 
@@ -985,6 +987,80 @@ void main() {
       } finally {
         await ok(api.deleteResource(id));
       }
+    });
+  });
+
+  group('office hours and announcements', () {
+    test('office hours round trip, restored', () async {
+      final before = await ok(api.myOfficeHours());
+      final original = [
+        for (final h in before.objs('hours'))
+          {
+            for (final k in [
+              'day',
+              'from_time',
+              'to_time',
+              'slot_minutes',
+              'location',
+              'is_active',
+              'allow_students',
+              'allow_guardians',
+              'notes',
+            ])
+              k: h[k],
+          },
+      ];
+      try {
+        await ok(
+          api.saveOfficeHours([
+            ...original,
+            {
+              'day': 'Saturday',
+              'from_time': '09:00',
+              'to_time': '10:00',
+              'slot_minutes': 20,
+              'location': 'اختبار التطبيق',
+              'is_active': true,
+              'allow_students': true,
+              'allow_guardians': true,
+            },
+          ]),
+        );
+        final after = await ok(api.myOfficeHours());
+        expect(
+          after.objs('hours').where((h) => h.str('day') == 'Saturday'),
+          hasLength(1),
+        );
+        // Overlapping windows are refused.
+        await expectLater(
+          api.saveOfficeHours([
+            {
+              'day': 'Saturday',
+              'from_time': '09:00',
+              'to_time': '10:00',
+              'slot_minutes': 15,
+            },
+            {
+              'day': 'Saturday',
+              'from_time': '09:30',
+              'to_time': '10:30',
+              'slot_minutes': 15,
+            },
+          ]),
+          throwsA(isA<ApiError>()),
+        );
+      } finally {
+        await ok(api.saveOfficeHours(original));
+      }
+    });
+
+    test('a teacher cannot edit the office announcement', () async {
+      final list = await ok(api.announcements());
+      expect(list, isNotEmpty);
+      await expectLater(
+        api.saveAnnouncement({'id': list.first.id, 'title': list.first.title}),
+        throwsA(isA<ApiError>()),
+      );
     });
   });
 
