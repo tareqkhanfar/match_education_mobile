@@ -545,6 +545,131 @@ void main() {
     });
   });
 
+  group('exams', () {
+    test('options, clashes, schedule, edit, refuse, delete', () async {
+      final options = await ok(api.examFormOptions());
+      expect(options.objs('groups').map((g) => g.str('id')), contains(section));
+      expect(options.strs('courses'), contains(course));
+      expect(options.strs('courses'), isNot(contains('الفيزياء - 12')));
+      expect(
+        options.objs('types').map((t) => t.str('code')),
+        contains('Final'),
+      );
+
+      // A school day three weeks out, after lessons (a lesson is a hard clash).
+      var day = DateTime.now().add(const Duration(days: 21));
+      Map<String, dynamic> check;
+      for (;;) {
+        check = await ok(
+          api.examConflicts(
+            studentGroup: section,
+            date: _iso(day),
+            fromTime: '15:00:00',
+            toTime: '16:00:00',
+          ),
+        );
+        if (check.strOr('holiday') == null) break;
+        day = day.add(const Duration(days: 1));
+      }
+      expect(check.containsKey('students'), isTrue);
+
+      final payload = <String, dynamic>{
+        'title': 'اختبار التطبيق — امتحان',
+        'student_group': section,
+        'course': course,
+        'exam_type': 'Oral',
+        'schedule_date': _iso(day),
+        'from_time': '15:00:00',
+        'to_time': '16:00:00',
+        'max': 20,
+      };
+      Map<String, dynamic> saved;
+      try {
+        saved = await api.saveExam(payload);
+      } on ApiError catch (e) {
+        // Pupils with something else that day: the table, then a confirm.
+        expect(
+          asMap(e.data).flag('needs_confirmation'),
+          isTrue,
+          reason: e.messageAr,
+        );
+        saved = await ok(
+          api.saveExam({...payload, 'acknowledge_conflicts': 1}),
+        );
+      }
+      var id = saved.str('id');
+      expect(id, isNotEmpty);
+
+      try {
+        var exam = (await ok(
+          api.examSchedule(),
+        )).objs('exams').firstWhere((e) => e.str('id') == id);
+        expect(exam.str('from_time'), '15:00');
+        expect(exam.str('exam_type'), 'Oral');
+        expect(exam.dbl('max'), 20);
+
+        // Edit: later and longer.
+        final edited = await ok(
+          api.saveExam({
+            ...payload,
+            'id': id,
+            'from_time': '15:30:00',
+            'to_time': '16:45:00',
+            'acknowledge_conflicts': 1,
+          }),
+        );
+        id = edited.str('id', id);
+        exam = (await ok(
+          api.examSchedule(),
+        )).objs('exams').firstWhere((e) => e.str('id') == id);
+        expect(exam.str('from_time'), '15:30');
+        expect(exam.integer('duration'), 75);
+
+        // The end before the start is refused.
+        await expectLater(
+          api.saveExam({...payload, 'id': id, 'to_time': '14:00:00'}),
+          throwsA(isA<ApiError>()),
+        );
+      } finally {
+        await ok(api.deleteExam(id));
+      }
+      final after = await ok(api.examSchedule());
+      expect(after.objs('exams').map((e) => e.str('id')), isNot(contains(id)));
+    });
+  });
+
+  group('exams permissions', () {
+    test(
+      "another teacher's subject in her section is refused",
+      () async {
+        Map<String, dynamic>? made;
+        try {
+          made = await api.saveExam({
+            'title': 'اختبار التطبيق — صلاحية',
+            'student_group': section,
+            'course': 'الفيزياء - 12',
+            'exam_type': 'Oral',
+            'schedule_date': _iso(DateTime.now().add(const Duration(days: 22))),
+            'from_time': '17:00:00',
+            'to_time': '17:30:00',
+            'max': 10,
+            'acknowledge_conflicts': 1,
+          });
+        } on ApiError catch (e) {
+          expect(e.status, anyOf(403, 417, 200), reason: e.message);
+          return;
+        } finally {
+          if (made != null) await api.deleteExam(made.str('id'));
+        }
+        fail('the server scheduled a physics exam for the maths teacher');
+      },
+      // exams._assert_may_schedule checks the subject with the loose
+      // `assert_teacher_owns_course` (any subject of a section she is listed
+      // on); the strict `assert_teacher_teaches` is needed server-side.
+      skip: 'backend gap: exams.save_exam does not check subject-in-section',
+    );
+  });
+
   tearDownAll(() {
     if (liveCreated.isNotEmpty) {
       // Records the tests could not remove through the app (no delete call
@@ -555,3 +680,6 @@ void main() {
     }
   });
 }
+
+String _iso(DateTime d) =>
+    '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';

@@ -48,6 +48,14 @@ class Posted {
   String toString() => '$method ${jsonEncode(body)}';
 }
 
+/// A refused write: `success: false`, with the data the server sends along.
+class Fail {
+  const Fail({this.data, this.ar = '', this.en = ''});
+  final Object? data;
+  final String ar;
+  final String en;
+}
+
 class FakeServer {
   FakeServer({Map<String, dynamic>? fixtures})
     : fixtures = fixtures ?? teacherLive;
@@ -56,7 +64,11 @@ class FakeServer {
   final List<Posted> posts = [];
   final List<String> misses = [];
 
-  /// Replies for writes, by method. Default: success with a message.
+  /// Every read, by the same key the fixtures use.
+  final List<String> gets = [];
+
+  /// Replies for writes, by method. Default: success with a message; a
+  /// [Fail] makes it a refusal.
   final Map<String, Object? Function(Map<String, dynamic> body)> onPost = {};
 
   static String key(String method, Map<String, String> query) {
@@ -67,6 +79,7 @@ class FakeServer {
 
   Object? read(String method, Map<String, String> query) {
     final exact = key(method, query);
+    gets.add(exact);
     if (fixtures.containsKey(exact)) return fixtures[exact];
     if (fixtures.containsKey(method)) return fixtures[method];
     // Same method, other parameters: the closest recorded answer.
@@ -97,9 +110,12 @@ class FakeServer {
           } else {
             posts.add(Posted(method, sent));
             final handler = onPost[method];
-            body = handler == null
-                ? _env({'message_ar': 'تم', 'message_en': 'Done'})
-                : _env(handler(sent));
+            final reply = handler == null
+                ? {'message_ar': 'تم', 'message_en': 'Done'}
+                : handler(sent);
+            body = reply is Fail
+                ? _env(reply.data, ok: false, ar: reply.ar, en: reply.en)
+                : _env(reply);
           }
         } else {
           body = _env(read(method, r.url.queryParameters));
@@ -199,7 +215,11 @@ Future<(Api, AppState)> teacher(FakeServer server) async {
 }
 
 /// A text field by its hint, scrolled into view.
-Future<Finder> fieldByHint(WidgetTester tester, String hint, {int index = 0}) async {
+Future<Finder> fieldByHint(
+  WidgetTester tester,
+  String hint, {
+  int index = 0,
+}) async {
   final f = find.byWidgetPredicate(
     (w) => w is TextField && w.decoration?.hintText == hint,
   );

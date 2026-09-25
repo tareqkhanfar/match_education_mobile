@@ -826,8 +826,11 @@ class Api {
   }
 
   /// جدول الامتحانات — خطط التقييم تلعب دور جدول الامتحانات.
-  Future<Map<String, dynamic>> examSchedule() =>
-      client.get<Map<String, dynamic>>('exams.schedule');
+  ///
+  /// `{exams: [...], upcoming: n, past: n, types: [...]}`؛ كل امتحان يحمل
+  /// `upcoming` و`days_away` ولون نوعه. [student] يحصر وليّ الأمر في ابنٍ واحد.
+  Future<Map<String, dynamic>> examSchedule({String? student}) =>
+      client.get<Map<String, dynamic>>('exams.schedule', {'student': ?student});
 
   // ------------------------------------------------------- طلبات الالتحاق
 

@@ -341,4 +341,36 @@ extension TeacherApi on Api {
     String attempt,
     List<Map<String, dynamic>> marks,
   ) => _post('quizzes.review_attempt', {'attempt': attempt, 'marks': marks});
+
+  // ------------------------------------------------------------ الامتحانات
+
+  /// الشعب (مع عدد طلابها) والمواد التي يدرّسها المعلّم والقاعات وأنواع
+  /// الامتحانات — كل ما يحتاجه نموذج الجدولة.
+  Future<Map<String, dynamic>> examFormOptions() =>
+      _getMap('exams.form_options');
+
+  /// من لديه من طلاب الشعبة امتحان آخر في ذلك اليوم، وهل اليوم عطلة.
+  Future<Map<String, dynamic>> examConflicts({
+    required String studentGroup,
+    required String date,
+    String? fromTime,
+    String? toTime,
+    String? exam,
+  }) => _getMap('exams.check_conflicts', {
+    'student_group': studentGroup,
+    'schedule_date': date,
+    'from_time': fromTime,
+    'to_time': toTime,
+    'exam': exam,
+  });
+
+  /// جدولة امتحان أو تعديله (`id` للتعديل). إن كان لبعض الطلاب امتحان آخر
+  /// في اليوم نفسه يرفض الخادم الحفظ الأول ويعيد الجدول في
+  /// `ApiError.data = {conflicts, needs_confirmation}`، ويُعاد الإرسال مع
+  /// `acknowledge_conflicts: 1` للمتابعة رغم ذلك.
+  Future<Map<String, dynamic>> saveExam(Map<String, dynamic> payload) =>
+      _post('exams.save_exam', {'payload': payload});
+
+  Future<void> deleteExam(String exam) =>
+      _post('exams.delete_exam', {'exam': exam});
 }

@@ -1344,5 +1344,361 @@
     "possible": 1.0
    }
   ]
+ },
+ "exams.schedule": {
+  "exams": [
+   {
+    "id": "EDU-ASP-2026-00021",
+    "title": "امتحان منتصف الفصل — الرياضيات",
+    "course": "رياضيات /12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - أ",
+    "date": "2026-09-29",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Midterm",
+    "exam_type_label": "امتحان نصفي",
+    "colour": "#0ea5e9",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 4
+   },
+   {
+    "id": "EDU-ASP-2026-00025",
+    "title": "امتحان منتصف الفصل — الرياضيات",
+    "course": "رياضيات /12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - ب",
+    "date": "2026-09-29",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Midterm",
+    "exam_type_label": "امتحان نصفي",
+    "colour": "#0ea5e9",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 4
+   },
+   {
+    "id": "EDU-ASP-2026-00022",
+    "title": "امتحان منتصف الفصل — الفيزياء",
+    "course": "الفيزياء - 12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - أ",
+    "date": "2026-10-01",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Midterm",
+    "exam_type_label": "امتحان نصفي",
+    "colour": "#0ea5e9",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 6
+   },
+   {
+    "id": "EDU-ASP-2026-00026",
+    "title": "امتحان منتصف الفصل — الفيزياء",
+    "course": "الفيزياء - 12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - ب",
+    "date": "2026-10-01",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Midterm",
+    "exam_type_label": "امتحان نصفي",
+    "colour": "#0ea5e9",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 6
+   },
+   {
+    "id": "EDU-ASP-2026-00023",
+    "title": "اختبار قصير — اللغة العربية",
+    "course": "عربي /12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - أ",
+    "date": "2026-10-04",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Quiz",
+    "exam_type_label": "اختبار قصير",
+    "colour": "#8b5cf6",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 9
+   },
+   {
+    "id": "EDU-ASP-2026-00027",
+    "title": "اختبار قصير — اللغة العربية",
+    "course": "عربي /12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - ب",
+    "date": "2026-10-04",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Quiz",
+    "exam_type_label": "اختبار قصير",
+    "colour": "#8b5cf6",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 9
+   },
+   {
+    "id": "EDU-ASP-2026-00024",
+    "title": "امتحان عملي — الكيمياء",
+    "course": "كيماء / 12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - أ",
+    "date": "2026-10-06",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Practical",
+    "exam_type_label": "امتحان عملي",
+    "colour": "#10b981",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 11
+   },
+   {
+    "id": "EDU-ASP-2026-00028",
+    "title": "امتحان عملي — الكيمياء",
+    "course": "كيماء / 12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - ب",
+    "date": "2026-10-06",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Practical",
+    "exam_type_label": "امتحان عملي",
+    "colour": "#10b981",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 11
+   }
+  ],
+  "upcoming": 8,
+  "past": 0,
+  "types": [
+   {
+    "code": "Quiz",
+    "label": "اختبار قصير",
+    "colour": "#8b5cf6"
+   },
+   {
+    "code": "Midterm",
+    "label": "امتحان نصفي",
+    "colour": "#0ea5e9"
+   },
+   {
+    "code": "Final",
+    "label": "امتحان نهائي",
+    "colour": "#ef4444"
+   },
+   {
+    "code": "Practical",
+    "label": "امتحان عملي",
+    "colour": "#10b981"
+   },
+   {
+    "code": "Oral",
+    "label": "امتحان شفوي",
+    "colour": "#f59e0b"
+   },
+   {
+    "code": "Makeup",
+    "label": "امتحان إعادة",
+    "colour": "#64748b"
+   }
+  ]
+ },
+ "exams.form_options": {
+  "groups": [
+   {
+    "id": "توجيهي - أ",
+    "name": "توجيهي - أ",
+    "program": "توجيهي علمي",
+    "students": 1
+   },
+   {
+    "id": "توجيهي - ب",
+    "name": "توجيهي - ب",
+    "program": "توجيهي علمي",
+    "students": 1
+   }
+  ],
+  "courses": [
+   "رياضيات /12"
+  ],
+  "rooms": [
+   {
+    "id": "HTL-ROOM-2026-00001",
+    "name": "قاعة 101 (101)",
+    "capacity": 35
+   },
+   {
+    "id": "HTL-ROOM-2026-00002",
+    "name": "قاعة 102 (102)",
+    "capacity": 35
+   },
+   {
+    "id": "HTL-ROOM-2026-00003",
+    "name": "قاعة 103 (103)",
+    "capacity": 35
+   },
+   {
+    "id": "HTL-ROOM-2026-00004",
+    "name": "قاعة 104 (104)",
+    "capacity": 35
+   },
+   {
+    "id": "HTL-ROOM-2026-00005",
+    "name": "قاعة 105 (105)",
+    "capacity": 35
+   },
+   {
+    "id": "HTL-ROOM-2026-00006",
+    "name": "قاعة 106 (106)",
+    "capacity": 35
+   },
+   {
+    "id": "HTL-ROOM-2026-00007",
+    "name": "قاعة 107 (107)",
+    "capacity": 35
+   },
+   {
+    "id": "HTL-ROOM-2026-00008",
+    "name": "قاعة 108 (108)",
+    "capacity": 35
+   }
+  ],
+  "types": [
+   {
+    "code": "Quiz",
+    "label": "اختبار قصير",
+    "colour": "#8b5cf6"
+   },
+   {
+    "code": "Midterm",
+    "label": "امتحان نصفي",
+    "colour": "#0ea5e9"
+   },
+   {
+    "code": "Final",
+    "label": "امتحان نهائي",
+    "colour": "#ef4444"
+   },
+   {
+    "code": "Practical",
+    "label": "امتحان عملي",
+    "colour": "#10b981"
+   },
+   {
+    "code": "Oral",
+    "label": "امتحان شفوي",
+    "colour": "#f59e0b"
+   },
+   {
+    "code": "Makeup",
+    "label": "امتحان إعادة",
+    "colour": "#64748b"
+   }
+  ]
+ },
+ "exams.check_conflicts?schedule_date=2026-09-29&student_group=توجيهي - أ": {
+  "students": [
+   {
+    "student": "EDU-STU-2026-00351",
+    "name": "يوسف سامر النجار",
+    "conflicts": [
+     {
+      "exam": "EDU-ASP-2026-00021",
+      "title": "امتحان منتصف الفصل — الرياضيات",
+      "course": "رياضيات /12",
+      "student_group": "توجيهي - أ",
+      "from_time": "14:00",
+      "to_time": "15:30",
+      "room": null,
+      "overlapping": false
+     }
+    ],
+    "overlapping": false
+   }
+  ],
+  "total": 1,
+  "exams": 1,
+  "overlapping": 0,
+  "holiday": null
  }
 }
