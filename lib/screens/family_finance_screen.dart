@@ -292,13 +292,8 @@ class _ChildCard extends StatelessWidget {
                   color: c.primary,
                 ),
               ),
-              Icon(
-                Directionality.of(context) == TextDirection.rtl
-                    ? Icons.chevron_left_rounded
-                    : Icons.chevron_right_rounded,
-                size: 18,
-                color: c.primary,
-              ),
+              // تنعكس وحدها في العربية (matchTextDirection).
+              Icon(Icons.chevron_right_rounded, size: 18, color: c.primary),
             ],
           ),
         ],

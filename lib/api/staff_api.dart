@@ -38,4 +38,77 @@ extension StaffApi on Api {
       client.post<dynamic>('attachments.delete_attachment', {
         'attachment': attachment,
       });
+
+  // ------------------------------------------------------------ نماذج التقييم
+
+  /// `{forms: [{id, title, form_type, scale_type, is_active, criteria_count,
+  /// entry_count, can_edit}], form_types, scale_types, presets}`.
+  Future<Map<String, dynamic>> evaluationForms({
+    String? formType,
+    String? studentGroup,
+  }) async => asMap(
+    await client.get<dynamic>('evaluations.list_forms', {
+      'form_type': ?formType,
+      'student_group': ?studentGroup,
+    }),
+  );
+
+  /// النموذج ببنوده (`criteria: [{key, category, item, max_score}]`) ومقياسه.
+  Future<Map<String, dynamic>> evaluationForm(String form) async =>
+      asMap(await client.get<dynamic>('evaluations.get_form', {'form': form}));
+
+  Future<Map<String, dynamic>> saveEvaluationForm(
+    Map<String, dynamic> payload,
+  ) async => asMap(
+    await client.post<dynamic>('evaluations.save_form', {'payload': payload}),
+  );
+
+  /// يُحذف إن لم يُستخدم، ويُعطَّل إن استُخدم (`deactivated: true`).
+  Future<Map<String, dynamic>> deleteEvaluationForm(String form) async => asMap(
+    await client.post<dynamic>('evaluations.delete_form', {'form': form}),
+  );
+
+  /// شعبة كاملة على نموذج: `{form, students: [{id, name, entry, total, is_published}],
+  /// answers: {student: {criterionKey: {value, score, note}}}}`.
+  Future<Map<String, dynamic>> evaluationGrid(
+    String form,
+    String studentGroup,
+  ) async => asMap(
+    await client.get<dynamic>('evaluations.grid', {
+      'form': form,
+      'student_group': studentGroup,
+    }),
+  );
+
+  /// `rows: {student: {values: {key: {value}}}}` — كل إجابات الطالب لا
+  /// المتغيّر منها فقط: الخادم يستبدل مجموعة الإجابات كاملة.
+  Future<Map<String, dynamic>> saveEvaluationGrid(
+    Map<String, dynamic> payload,
+  ) async => asMap(
+    await client.post<dynamic>('evaluations.save_grid', {'payload': payload}),
+  );
+
+  Future<Map<String, dynamic>> publishEvaluations(
+    List<String> entries,
+    bool published,
+  ) async => asMap(
+    await client.post<dynamic>('evaluations.publish_entries', {
+      'payload': {'entries': entries, 'is_published': published ? 1 : 0},
+    }),
+  );
+
+  /// تقييم طالب واحد: `{form, student, student_group, values, notes, is_published}`.
+  Future<Map<String, dynamic>> saveEvaluationEntry(
+    Map<String, dynamic> payload,
+  ) async => asMap(
+    await client.post<dynamic>('evaluations.save_entry', {'payload': payload}),
+  );
+
+  /// تقييمات طالب عبر النماذج كلها (للطاقم: المنشور وغيره).
+  Future<Map<String, dynamic>> studentEvaluationsRaw(String student) async =>
+      asMap(
+        await client.get<dynamic>('evaluations.student_evaluations', {
+          'student': student,
+        }),
+      );
 }

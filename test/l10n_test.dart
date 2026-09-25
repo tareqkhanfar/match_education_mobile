@@ -215,10 +215,7 @@ void main() {
 
     test('أنواع نماذج التقييم وحالات المواعيد مترجمة', () {
       expectTableTranslated(evaluationFormTypes, 'evaluationFormTypes');
-      expectTableTranslated(
-        appointmentStatusLabels,
-        'appointmentStatusLabels',
-      );
+      expectTableTranslated(appointmentStatusLabels, 'appointmentStatusLabels');
     });
 
     test('مجموعتا الحالات لا تتقاطعان خطأً', () {

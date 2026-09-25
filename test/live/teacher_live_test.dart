@@ -818,6 +818,73 @@ void main() {
     });
   });
 
+  group('assessment forms', () {
+    test('create and delete a form; fill, publish and hide a class', () async {
+      final meta = await ok(api.evaluationForms());
+      final made = await ok(
+        api.saveEvaluationForm({
+          'title': 'اختبار التطبيق — نموذج',
+          'form_type': 'سلوك',
+          'scale_type': 'نعم/لا',
+          'criteria': [
+            {
+              'category': '',
+              'item': 'بند تجريبي',
+              'max_score': 0,
+              'sort_order': 0,
+            },
+          ],
+          'scale': [
+            for (final (i, o) in asMaps(meta.obj('presets')['نعم/لا']).indexed)
+              {...o, 'sort_order': i},
+          ],
+        }),
+      );
+      final id = made.str('id');
+      final listed = await ok(api.evaluationForms());
+      final row = listed.objs('forms').firstWhere((f) => f.str('id') == id);
+      expect(row.flag('can_edit'), isTrue);
+      final gone = await ok(api.deleteEvaluationForm(id));
+      expect(gone.flag('deactivated'), isFalse);
+
+      // The sample form: fill the class, show it, hide it again.
+      final form = listed
+          .objs('forms')
+          .firstWhere(
+            (f) => f.str('scale_type') == 'مقياس' && f.flag('can_edit'),
+          );
+      final grid = await ok(api.evaluationGrid(form.str('id'), section));
+      final pupil = grid.objs('students').first;
+      final answers = grid.obj('answers').obj(pupil.str('id'));
+      await ok(
+        api.saveEvaluationGrid({
+          'form': form.str('id'),
+          'student_group': section,
+          'rows': {
+            pupil.str('id'): {
+              'values': {
+                for (final e in answers.entries)
+                  e.key: {'value': asMap(e.value).str('value')},
+              },
+            },
+          },
+        }),
+      );
+      final again = await ok(api.evaluationGrid(form.str('id'), section));
+      final entry = again.objs('students').first;
+      expect(entry.dbl('total'), pupil.dbl('total'));
+      final wasShown = entry.flag('is_published');
+      await ok(api.publishEvaluations([entry.str('entry')], !wasShown));
+      await ok(api.publishEvaluations([entry.str('entry')], wasShown));
+
+      // A section she does not teach is refused.
+      await expectLater(
+        api.evaluationGrid(form.str('id'), 'Not-A-Class'),
+        throwsA(isA<ApiError>()),
+      );
+    });
+  });
+
   group('exams permissions', () {
     test("another teacher's subject in her section is refused", () async {
       Map<String, dynamic>? made;

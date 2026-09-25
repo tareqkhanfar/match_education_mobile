@@ -550,8 +550,7 @@ void main() {
     });
 
     test('الأسرة لا يصلها إلا المنشور', () {
-      for (final raw
-          in (fx['student_evaluations'] as Map)['entries'] as List) {
+      for (final raw in (fx['student_evaluations'] as Map)['entries'] as List) {
         expect((raw as Map)['is_published'], isTrue);
       }
     });
@@ -565,7 +564,11 @@ void main() {
       expect(subjects.length, greaterThan(1));
       final percents = subjects.map((x) => x.studentPercent).toList();
       final sorted = [...percents]..sort();
-      expect(percents, equals(sorted), reason: 'لا نُعِد ترتيب ما رتّبه الخادم');
+      expect(
+        percents,
+        equals(sorted),
+        reason: 'لا نُعِد ترتيب ما رتّبه الخادم',
+      );
     });
 
     test('المادة تحمل النطاق ونبرته جاهزين', () {
@@ -638,8 +641,9 @@ void main() {
 
   group('mail — الرد والجدولة', () {
     test('الرسالة تحمل no_reply و scheduled_for', () {
-      final raw = ((fx['mail_message_fields'] as Map)['messages'] as List)
-          .first as Map<String, dynamic>;
+      final raw =
+          ((fx['mail_message_fields'] as Map)['messages'] as List).first
+              as Map<String, dynamic>;
       expect(raw.containsKey('no_reply'), isTrue);
       expect(raw.containsKey('is_scheduled'), isTrue);
       expect(raw.containsKey('copy_guardians'), isTrue);

@@ -10,6 +10,7 @@ import '../../theme/tokens.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/record_attachments.dart';
 import '../../widgets/teacher_kit.dart';
+import 'evaluations_screen.dart';
 
 /// ملف الطالب للطاقم — نظير صفحة الطالب في الويب، بأقسامها كلها.
 ///
@@ -66,6 +67,16 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
   Widget build(BuildContext context) {
     return TeacherPage(
       title: widget.name ?? L('ملف الطالب', 'Student file').of(context),
+      actions: [
+        IconButton(
+          tooltip: L('تقييم بنموذج', 'Assess with a form').of(context),
+          onPressed: () => pushPage<bool>(
+            context,
+            StudentEvaluationScreen(student: widget.student, name: widget.name),
+          ),
+          icon: Icon(Icons.fact_check_rounded, color: context.c.primary),
+        ),
+      ],
       body: FutureBuilder<Map<String, dynamic>>(
         future: _future,
         builder: (context, snap) {

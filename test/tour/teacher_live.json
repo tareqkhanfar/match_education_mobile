@@ -5041,5 +5041,453 @@
    "ب"
   ],
   "statuses": []
+ },
+ "evaluations.list_forms": {
+  "forms": [
+   {
+    "id": "K12-EVF-2026-00007",
+    "title": "سلوك الطالب في الحصة",
+    "form_type": "سلوك",
+    "scale_type": "مقياس",
+    "description": "متابعة أسبوعية",
+    "is_active": true,
+    "program": null,
+    "student_group": null,
+    "course": null,
+    "criteria_count": 3,
+    "entry_count": 1,
+    "modified": "2026-09-25 15:02:41.975218",
+    "can_edit": true
+   },
+   {
+    "id": "K12-EVF-2026-00008",
+    "title": "مهارات حل المسائل",
+    "form_type": "مهارات",
+    "scale_type": "علامة رقمية",
+    "description": null,
+    "is_active": true,
+    "program": null,
+    "student_group": null,
+    "course": null,
+    "criteria_count": 2,
+    "entry_count": 1,
+    "modified": "2026-09-25 15:02:42.306957",
+    "can_edit": true
+   }
+  ],
+  "form_types": [
+   "سلوك",
+   "مهارات",
+   "روضة",
+   "تقرير تقدم",
+   "مشاركة صفية",
+   "أخرى"
+  ],
+  "scale_types": [
+   "مقياس",
+   "علامة رقمية",
+   "نعم/لا",
+   "نص"
+  ],
+  "presets": {
+   "مقياس": [
+    {
+     "label": "دائماً",
+     "score": 3,
+     "tone": "success"
+    },
+    {
+     "label": "أحياناً",
+     "score": 2,
+     "tone": "warning"
+    },
+    {
+     "label": "نادراً",
+     "score": 1,
+     "tone": "warning"
+    },
+    {
+     "label": "أبداً",
+     "score": 0,
+     "tone": "danger"
+    }
+   ],
+   "نعم/لا": [
+    {
+     "label": "نعم",
+     "score": 1,
+     "tone": "success"
+    },
+    {
+     "label": "لا",
+     "score": 0,
+     "tone": "danger"
+    }
+   ],
+   "تقدم": [
+    {
+     "label": "متميّز",
+     "score": 4,
+     "tone": "success"
+    },
+    {
+     "label": "جيد",
+     "score": 3,
+     "tone": "info"
+    },
+    {
+     "label": "مقبول",
+     "score": 2,
+     "tone": "warning"
+    },
+    {
+     "label": "يحتاج دعماً",
+     "score": 1,
+     "tone": "danger"
+    }
+   ]
+  }
+ },
+ "evaluations.get_form?form=K12-EVF-2026-00007": {
+  "id": "K12-EVF-2026-00007",
+  "title": "سلوك الطالب في الحصة",
+  "form_type": "سلوك",
+  "scale_type": "مقياس",
+  "description": "متابعة أسبوعية",
+  "is_active": true,
+  "allow_notes": true,
+  "program": null,
+  "student_group": null,
+  "course": null,
+  "criteria": [
+   {
+    "key": "n6lee6gr7e",
+    "category": "الانضباط",
+    "item": "يلتزم بموعد الحصة",
+    "max_score": 0.0,
+    "weight": 0.0,
+    "sort_order": 0,
+    "help_text": null
+   },
+   {
+    "key": "n6l6fd3vau",
+    "category": "الانضباط",
+    "item": "يحضر أدواته",
+    "max_score": 0.0,
+    "weight": 0.0,
+    "sort_order": 1,
+    "help_text": null
+   },
+   {
+    "key": "n6lsfp099p",
+    "category": "المشاركة",
+    "item": "يشارك في النقاش",
+    "max_score": 0.0,
+    "weight": 0.0,
+    "sort_order": 2,
+    "help_text": null
+   }
+  ],
+  "scale": [
+   {
+    "label": "دائماً",
+    "score": 3.0,
+    "tone": "success",
+    "sort_order": 0
+   },
+   {
+    "label": "أحياناً",
+    "score": 2.0,
+    "tone": "warning",
+    "sort_order": 1
+   },
+   {
+    "label": "نادراً",
+    "score": 1.0,
+    "tone": "warning",
+    "sort_order": 2
+   },
+   {
+    "label": "أبداً",
+    "score": 0.0,
+    "tone": "danger",
+    "sort_order": 3
+   }
+  ],
+  "categories": [
+   "الانضباط",
+   "المشاركة"
+  ],
+  "max_total": 9.0
+ },
+ "evaluations.get_form?form=K12-EVF-2026-00008": {
+  "id": "K12-EVF-2026-00008",
+  "title": "مهارات حل المسائل",
+  "form_type": "مهارات",
+  "scale_type": "علامة رقمية",
+  "description": null,
+  "is_active": true,
+  "allow_notes": true,
+  "program": null,
+  "student_group": null,
+  "course": null,
+  "criteria": [
+   {
+    "key": "n6nuj1ub7c",
+    "category": "",
+    "item": "فهم المسألة",
+    "max_score": 5.0,
+    "weight": 0.0,
+    "sort_order": 0,
+    "help_text": null
+   },
+   {
+    "key": "n6nmq0e6mc",
+    "category": "",
+    "item": "خطوات الحل",
+    "max_score": 10.0,
+    "weight": 0.0,
+    "sort_order": 1,
+    "help_text": null
+   }
+  ],
+  "scale": [],
+  "categories": [],
+  "max_total": 15.0
+ },
+ "evaluations.grid?form=K12-EVF-2026-00007&student_group=توجيهي - أ": {
+  "form": {
+   "id": "K12-EVF-2026-00007",
+   "title": "سلوك الطالب في الحصة",
+   "form_type": "سلوك",
+   "scale_type": "مقياس",
+   "description": "متابعة أسبوعية",
+   "is_active": true,
+   "allow_notes": true,
+   "program": null,
+   "student_group": null,
+   "course": null,
+   "criteria": [
+    {
+     "key": "n6lee6gr7e",
+     "category": "الانضباط",
+     "item": "يلتزم بموعد الحصة",
+     "max_score": 0.0,
+     "weight": 0.0,
+     "sort_order": 0,
+     "help_text": null
+    },
+    {
+     "key": "n6l6fd3vau",
+     "category": "الانضباط",
+     "item": "يحضر أدواته",
+     "max_score": 0.0,
+     "weight": 0.0,
+     "sort_order": 1,
+     "help_text": null
+    },
+    {
+     "key": "n6lsfp099p",
+     "category": "المشاركة",
+     "item": "يشارك في النقاش",
+     "max_score": 0.0,
+     "weight": 0.0,
+     "sort_order": 2,
+     "help_text": null
+    }
+   ],
+   "scale": [
+    {
+     "label": "دائماً",
+     "score": 3.0,
+     "tone": "success",
+     "sort_order": 0
+    },
+    {
+     "label": "أحياناً",
+     "score": 2.0,
+     "tone": "warning",
+     "sort_order": 1
+    },
+    {
+     "label": "نادراً",
+     "score": 1.0,
+     "tone": "warning",
+     "sort_order": 2
+    },
+    {
+     "label": "أبداً",
+     "score": 0.0,
+     "tone": "danger",
+     "sort_order": 3
+    }
+   ],
+   "categories": [
+    "الانضباط",
+    "المشاركة"
+   ],
+   "max_total": 9.0
+  },
+  "student_group": "توجيهي - أ",
+  "course": null,
+  "students": [
+   {
+    "id": "EDU-STU-2026-00351",
+    "name": "يوسف سامر النجار",
+    "roll": 1,
+    "entry": "K12-EVE-2026-00233",
+    "total": 5.0,
+    "max": 6.0,
+    "percent": 83.33,
+    "notes": null,
+    "is_published": false,
+    "evaluated_on": "2026-09-25 15:02:42.654508"
+   }
+  ],
+  "answers": {
+   "EDU-STU-2026-00351": {
+    "n6l6fd3vau": {
+     "value": "أحياناً",
+     "score": 2.0,
+     "note": null
+    },
+    "n6lee6gr7e": {
+     "value": "دائماً",
+     "score": 3.0,
+     "note": null
+    }
+   }
+  }
+ },
+ "evaluations.grid?form=K12-EVF-2026-00008&student_group=توجيهي - أ": {
+  "form": {
+   "id": "K12-EVF-2026-00008",
+   "title": "مهارات حل المسائل",
+   "form_type": "مهارات",
+   "scale_type": "علامة رقمية",
+   "description": null,
+   "is_active": true,
+   "allow_notes": true,
+   "program": null,
+   "student_group": null,
+   "course": null,
+   "criteria": [
+    {
+     "key": "n6nuj1ub7c",
+     "category": "",
+     "item": "فهم المسألة",
+     "max_score": 5.0,
+     "weight": 0.0,
+     "sort_order": 0,
+     "help_text": null
+    },
+    {
+     "key": "n6nmq0e6mc",
+     "category": "",
+     "item": "خطوات الحل",
+     "max_score": 10.0,
+     "weight": 0.0,
+     "sort_order": 1,
+     "help_text": null
+    }
+   ],
+   "scale": [],
+   "categories": [],
+   "max_total": 15.0
+  },
+  "student_group": "توجيهي - أ",
+  "course": null,
+  "students": [
+   {
+    "id": "EDU-STU-2026-00351",
+    "name": "يوسف سامر النجار",
+    "roll": 1,
+    "entry": "K12-EVE-2026-00234",
+    "total": 12.0,
+    "max": 15.0,
+    "percent": 80.0,
+    "notes": "",
+    "is_published": false,
+    "evaluated_on": "2026-09-25 15:02:43.144094"
+   }
+  ],
+  "answers": {
+   "EDU-STU-2026-00351": {
+    "n6nmq0e6mc": {
+     "value": "8",
+     "score": 8.0,
+     "note": null
+    },
+    "n6nuj1ub7c": {
+     "value": "4",
+     "score": 4.0,
+     "note": null
+    }
+   }
+  }
+ },
+ "evaluations.student_evaluations?student=EDU-STU-2026-00351": {
+  "entries": [
+   {
+    "id": "K12-EVE-2026-00234",
+    "form": "K12-EVF-2026-00008",
+    "form_title": "مهارات حل المسائل",
+    "form_type": "مهارات",
+    "course": null,
+    "student_group": "توجيهي - أ",
+    "total": 12.0,
+    "max": 15.0,
+    "percent": 80.0,
+    "notes": "",
+    "is_published": false,
+    "evaluated_on": "2026-09-25 15:02:43.144094",
+    "answers": [
+     {
+      "category": "",
+      "item": "خطوات الحل",
+      "value": "8",
+      "score": 8.0,
+      "note": null
+     },
+     {
+      "category": "",
+      "item": "فهم المسألة",
+      "value": "4",
+      "score": 4.0,
+      "note": null
+     }
+    ]
+   },
+   {
+    "id": "K12-EVE-2026-00233",
+    "form": "K12-EVF-2026-00007",
+    "form_title": "سلوك الطالب في الحصة",
+    "form_type": "سلوك",
+    "course": null,
+    "student_group": "توجيهي - أ",
+    "total": 5.0,
+    "max": 6.0,
+    "percent": 83.33,
+    "notes": null,
+    "is_published": false,
+    "evaluated_on": "2026-09-25 15:02:42.654508",
+    "answers": [
+     {
+      "category": "الانضباط",
+      "item": "يحضر أدواته",
+      "value": "أحياناً",
+      "score": 2.0,
+      "note": null
+     },
+     {
+      "category": "الانضباط",
+      "item": "يلتزم بموعد الحصة",
+      "value": "دائماً",
+      "score": 3.0,
+      "note": null
+     }
+    ]
+   }
+  ]
  }
 }

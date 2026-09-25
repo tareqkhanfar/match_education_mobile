@@ -561,7 +561,6 @@ class DayBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final rtl = Directionality.of(context) == TextDirection.rtl;
     return AppCard(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
       child: Row(
@@ -569,10 +568,8 @@ class DayBar extends StatelessWidget {
           IconButton(
             tooltip: L('اليوم السابق', 'Previous day').of(context),
             onPressed: onPrev,
-            icon: Icon(
-              rtl ? Icons.chevron_right_rounded : Icons.chevron_left_rounded,
-              color: c.muted,
-            ),
+            // الأيقونة تنعكس وحدها في العربية (matchTextDirection).
+            icon: Icon(Icons.chevron_left_rounded, color: c.muted),
           ),
           Expanded(
             child: InkWell(
@@ -605,7 +602,7 @@ class DayBar extends StatelessWidget {
             tooltip: L('اليوم التالي', 'Next day').of(context),
             onPressed: nextEnabled ? onNext : null,
             icon: Icon(
-              rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+              Icons.chevron_right_rounded,
               color: nextEnabled ? c.muted : c.border,
             ),
           ),

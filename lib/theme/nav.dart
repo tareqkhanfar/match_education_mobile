@@ -591,6 +591,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         Icons.monitor_heart_rounded,
         AppScreen.wellbeing,
       ),
+      MenuEntry(
+        L('نماذج التقييم', 'Assessment forms'),
+        Icons.fact_check_rounded,
+        AppScreen.evaluations,
+      ),
     ]),
   ],
   Role.admin: [
