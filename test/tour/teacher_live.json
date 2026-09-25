@@ -7078,5 +7078,850 @@
   "total": 2,
   "page": 1,
   "page_size": 50
+ },
+ "forms.categories": {
+  "categories": [
+   {
+    "key": "nursing",
+    "label": "التمريض",
+    "forms": 0,
+    "teachersMayFill": true,
+    "teachersMayDesign": false
+   },
+   {
+    "key": "counselling",
+    "label": "الإرشاد",
+    "forms": 4,
+    "teachersMayFill": true,
+    "teachersMayDesign": false
+   },
+   {
+    "key": "special_needs",
+    "label": "الاحتياجات الخاصة",
+    "forms": 0,
+    "teachersMayFill": true,
+    "teachersMayDesign": false
+   },
+   {
+    "key": "learning_difficulties",
+    "label": "صعوبات التعلم",
+    "forms": 0,
+    "teachersMayFill": true,
+    "teachersMayDesign": false
+   },
+   {
+    "key": "speech_language",
+    "label": "النطق واللغة",
+    "forms": 0,
+    "teachersMayFill": true,
+    "teachersMayDesign": false
+   }
+  ],
+  "fieldTypes": [
+   {
+    "value": "Section",
+    "label": "قسم"
+   },
+   {
+    "value": "Heading",
+    "label": "عنوان"
+   },
+   {
+    "value": "Data",
+    "label": "نص قصير"
+   },
+   {
+    "value": "Long Text",
+    "label": "نص طويل"
+   },
+   {
+    "value": "Number",
+    "label": "رقم"
+   },
+   {
+    "value": "Date",
+    "label": "تاريخ"
+   },
+   {
+    "value": "Time",
+    "label": "وقت"
+   },
+   {
+    "value": "Datetime",
+    "label": "تاريخ ووقت"
+   },
+   {
+    "value": "Select",
+    "label": "قائمة اختيار"
+   },
+   {
+    "value": "Multi Select",
+    "label": "اختيار متعدد"
+   },
+   {
+    "value": "Checkbox",
+    "label": "مربع اختيار"
+   },
+   {
+    "value": "Rating",
+    "label": "تقييم"
+   },
+   {
+    "value": "Table",
+    "label": "جدول"
+   },
+   {
+    "value": "Attach",
+    "label": "مرفق"
+   },
+   {
+    "value": "Student Table",
+    "label": "جدول طلاب"
+   },
+   {
+    "value": "Text Block",
+    "label": "نص ثابت"
+   }
+  ],
+  "icons": [
+   {
+    "value": "target",
+    "label": "هدف"
+   },
+   {
+    "value": "flag",
+    "label": "راية"
+   },
+   {
+    "value": "presentation",
+    "label": "عرض / حصة"
+   },
+   {
+    "value": "gear",
+    "label": "أساليب / إعدادات"
+   },
+   {
+    "value": "users",
+    "label": "مجموعة"
+   },
+   {
+    "value": "user",
+    "label": "شخص"
+   },
+   {
+    "value": "note",
+    "label": "ملاحظة / قلم"
+   },
+   {
+    "value": "bulb",
+    "label": "فكرة"
+   },
+   {
+    "value": "clipboard",
+    "label": "قائمة مهام"
+   },
+   {
+    "value": "calendar",
+    "label": "تقويم"
+   },
+   {
+    "value": "book",
+    "label": "كتاب"
+   },
+   {
+    "value": "clock",
+    "label": "ساعة"
+   },
+   {
+    "value": "heart",
+    "label": "قلب"
+   },
+   {
+    "value": "star",
+    "label": "نجمة"
+   },
+   {
+    "value": "check",
+    "label": "صح"
+   },
+   {
+    "value": "info",
+    "label": "معلومة"
+   },
+   {
+    "value": "pin",
+    "label": "مكان"
+   },
+   {
+    "value": "list",
+    "label": "قائمة"
+   },
+   {
+    "value": "activity",
+    "label": "نشاط / نبض"
+   },
+   {
+    "value": "message",
+    "label": "رسالة"
+   },
+   {
+    "value": "school",
+    "label": "تعليم"
+   },
+   {
+    "value": "health",
+    "label": "صحة"
+   },
+   {
+    "value": "home",
+    "label": "أسرة / منزل"
+   },
+   {
+    "value": "phone",
+    "label": "هاتف"
+   }
+  ],
+  "tones": [
+   {
+    "value": "violet",
+    "label": "بنفسجي",
+    "color": "#6f5db5",
+    "background": "#f4f1fa"
+   },
+   {
+    "value": "green",
+    "label": "أخضر",
+    "color": "#3e8a58",
+    "background": "#eff6ef"
+   },
+   {
+    "value": "blue",
+    "label": "أزرق",
+    "color": "#3a73a4",
+    "background": "#edf3f9"
+   },
+   {
+    "value": "orange",
+    "label": "برتقالي",
+    "color": "#bb7428",
+    "background": "#fbf2e7"
+   },
+   {
+    "value": "pink",
+    "label": "وردي",
+    "color": "#bf5268",
+    "background": "#fbeef0"
+   },
+   {
+    "value": "teal",
+    "label": "فيروزي",
+    "color": "#2c8780",
+    "background": "#eaf5f3"
+   },
+   {
+    "value": "yellow",
+    "label": "أصفر",
+    "color": "#a3821b",
+    "background": "#fbf6e5"
+   },
+   {
+    "value": "gray",
+    "label": "رمادي",
+    "color": "#586078",
+    "background": "#f3f4f7"
+   }
+  ],
+  "entryFor": [
+   {
+    "value": "Student",
+    "label": "طالب"
+   },
+   {
+    "value": "Section",
+    "label": "شعبة"
+   },
+   {
+    "value": "General",
+    "label": "عام"
+   }
+  ]
+ },
+ "forms.list_templates?category=counselling": {
+  "category": "counselling",
+  "label": "الإرشاد",
+  "teachersMayFill": true,
+  "teachersMayDesign": false,
+  "templates": [
+   {
+    "name": "MS-FRM-2026-00003",
+    "title": "توثيق حصة إرشاد جمعي",
+    "description": "توثيق حصة إرشاد جمعي لشعبة: موضوعها وهدفها وسيرها وتفاعل الطلبة والتوصيات.",
+    "isActive": 1,
+    "entryFor": "Section",
+    "fields": 12,
+    "entries": 0,
+    "subjects": 0,
+    "modified": "2026-09-25 15:46:39.973642"
+   },
+   {
+    "name": "MS-FRM-2026-00004",
+    "title": "توثيق حصة ارشاد جمعي",
+    "description": "",
+    "isActive": 1,
+    "entryFor": "Student",
+    "fields": 22,
+    "entries": 0,
+    "subjects": 1,
+    "modified": "2026-09-25 15:47:13.348887"
+   },
+   {
+    "name": "MS-FRM-2026-00002",
+    "title": "سجل الأعمال والأنشطة اليومية",
+    "description": "سجل يومي لأعمال المرشد التربوي وأنشطته: نوع النشاط ومكانه وتفاصيله.",
+    "isActive": 1,
+    "entryFor": "General",
+    "fields": 3,
+    "entries": 0,
+    "subjects": 0,
+    "modified": "2026-09-25 15:46:39.959246"
+   },
+   {
+    "name": "MS-FRM-2026-00001",
+    "title": "نموذج متابعة الطلبة حسب الصفوف",
+    "description": "متابعة كل طالب في الشعبة: الوضع السلوكي والأكاديمي والاجتماعي، مع ملخص للصف.",
+    "isActive": 1,
+    "entryFor": "Section",
+    "fields": 5,
+    "entries": 0,
+    "subjects": 0,
+    "modified": "2026-09-25 15:46:39.736282"
+   }
+  ]
+ },
+ "forms.get_template?template=MS-FRM-2026-00001": {
+  "name": "MS-FRM-2026-00001",
+  "title": "نموذج متابعة الطلبة حسب الصفوف",
+  "category": "counselling",
+  "categoryLabel": "الإرشاد",
+  "description": "متابعة كل طالب في الشعبة: الوضع السلوكي والأكاديمي والاجتماعي، مع ملخص للصف.",
+  "isActive": 1,
+  "printTemplate": "<div class=\"ms-form\">\n  {{ letterhead() }}\n  <div class=\"slogan\">— معاً .. نساندهم لننمّي قدراتهم ونبني مستقبلهم —</div>\n  {{ card(tone=\"blue\") }}{{ grid(3) }}\n    {{ info(\"الصف والشعبة\", section_label) }}\n    {{ info(\"التاريخ\", filled_date) }}\n    {{ info(\"اسم المرشدة\", filled_by_name) }}\n  {{ endgrid() }}{{ endcard() }}\n  {{ field(\"متابعة الطلبة\", \"Student Table\") }}\n  <div class=\"bottom\">\n    {{ grid(5) }}\n      {{ box(\"مفتاح التصنيفات\", \"Text Block\") }}\n      {{ box(\"الوضع السلوكي\", \"Select\", \"ممتاز|جيد جداً|جيد|يحتاج إلى متابعة\") }}\n      {{ box(\"الوضع الأكاديمي\", \"Select\", \"ممتاز|جيد جداً|جيد|يحتاج إلى دعم\") }}\n      {{ box(\"الوضع الاجتماعي (الأسري)\", \"Multi Select\", \"مستقر (الوالدان معاً)|أحد الوالدين متوفى|انفصال (أبوين منفصلين)|كفالة أو وصاية|أخرى (توضيح)\") }}\n      {{ box(\"ملاحظات عامة على الصف\", \"Long Text\") }}\n    {{ endgrid() }}\n  </div>\n  <div class=\"ms-sign\">\n    {{ info(\"توقيع المرشدة التربوية\") }}\n    {{ info(\"التاريخ\", filled_date) }}\n  </div>\n  {{ footer() }}\n</div>",
+  "printCss": "/* الشعار تحت العنوان، وصف الصناديق السفلية بخط أصغر */\n.slogan { text-align: center; color: #55607a; font-size: 12px; margin: -2px 0 6px; }\n.bottom .ms-card-head { font-size: 11.5px; }\n.bottom .opt, .bottom .txt { font-size: 10.5px; }\n.bottom .txt { line-height: 1.6; }",
+  "entryFor": "Section",
+  "printTheme": "soft",
+  "printOrientation": "Portrait",
+  "printLogo": "",
+  "printSchool": "",
+  "printDepartment": "قسم الإرشاد التربوي",
+  "printMotto": "كل طالب ..\nقصة نجاح تستحق\nالاهتمام ♡",
+  "printSignatures": "",
+  "printFooter": "معاً .. نحو بيئة مدرسية آمنة وداعمة",
+  "subjectsCount": 0,
+  "fields": [
+   {
+    "fieldname": "field_1",
+    "label": "متابعة الطلبة",
+    "fieldtype": "Student Table",
+    "options": "الوضع السلوكي: ممتاز|جيد جداً|جيد|يحتاج إلى متابعة\nالوضع الأكاديمي: ممتاز|جيد جداً|جيد|يحتاج إلى دعم\nالوضع الاجتماعي (الأسري): مستقر (الوالدان معاً)|أحد الوالدين متوفى|انفصال (أبوين منفصلين)|كفالة أو وصاية|أخرى (توضيح)\nملاحظات أخرى",
+    "default": "",
+    "reqd": 0,
+    "width": "full",
+    "description": "",
+    "icon": "users",
+    "tone": "",
+    "print_rows": 15,
+    "idx": 1
+   },
+   {
+    "fieldname": "field_2",
+    "label": "مفتاح التصنيفات",
+    "fieldtype": "Text Block",
+    "options": "• الوضع الاجتماعي: يحدد نوع الوضع الأسري للطالب/ة.\n• الوضع الأكاديمي: يوضح مستوى التحصيل الدراسي.\n• الوضع السلوكي: يبين السلوك العام والانضباط.\n• ملاحظات أخرى: أي ملاحظات مهمة (صحية، نفسية، اجتماعية) أو ملاحظات من المعلمين.",
+    "default": "",
+    "reqd": 0,
+    "width": "full",
+    "description": "",
+    "icon": "bulb",
+    "tone": "gray",
+    "print_rows": 0,
+    "idx": 2
+   },
+   {
+    "fieldname": "field_3",
+    "label": "الوضع السلوكي",
+    "fieldtype": "Select",
+    "options": "ممتاز\nجيد جداً\nجيد\nيحتاج إلى متابعة",
+    "default": "",
+    "reqd": 0,
+    "width": "full",
+    "description": "",
+    "icon": "user",
+    "tone": "violet",
+    "print_rows": 0,
+    "idx": 3
+   },
+   {
+    "fieldname": "field_4",
+    "label": "الوضع الأكاديمي",
+    "fieldtype": "Select",
+    "options": "ممتاز\nجيد جداً\nجيد\nيحتاج إلى دعم",
+    "default": "",
+    "reqd": 0,
+    "width": "full",
+    "description": "",
+    "icon": "school",
+    "tone": "green",
+    "print_rows": 0,
+    "idx": 4
+   },
+   {
+    "fieldname": "field_5",
+    "label": "الوضع الاجتماعي (الأسري)",
+    "fieldtype": "Multi Select",
+    "options": "مستقر (الوالدان معاً)\nأحد الوالدين متوفى\nانفصال (أبوين منفصلين)\nكفالة أو وصاية\nأخرى (توضيح)",
+    "default": "",
+    "reqd": 0,
+    "width": "full",
+    "description": "",
+    "icon": "home",
+    "tone": "pink",
+    "print_rows": 0,
+    "idx": 5
+   },
+   {
+    "fieldname": "field_6",
+    "label": "ملاحظات عامة على الصف",
+    "fieldtype": "Long Text",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "full",
+    "description": "",
+    "icon": "clipboard",
+    "tone": "blue",
+    "print_rows": 4,
+    "idx": 6
+   }
+  ]
+ },
+ "forms.get_template?template=MS-FRM-2026-00004": {
+  "name": "MS-FRM-2026-00004",
+  "title": "توثيق حصة ارشاد جمعي",
+  "category": "counselling",
+  "categoryLabel": "الإرشاد",
+  "description": "",
+  "isActive": 1,
+  "printTemplate": "<div class=\"ms-form\">\n\n<div class=\"ms-head\">\n    <h1>{{ school }}</h1>\n    <h2>{{ template.title }}</h2>\n    <p>قسم الإرشاد التربوي</p>\n</div>\n\n<table class=\"info\">\n<tr>\n<td>اسم الطالب:</td>\n<td>{{ entry.student_name }}</td>\n<td>الشعبة:</td>\n<td>{{ entry.student_group }}</td>\n</tr>\n\n<tr>\n<td>التاريخ:</td>\n<td>{{ field(\"التاريخ\", \"Date\") }}</td>\n<td>رقم الحصة:</td>\n<td>{{ field(\"رقم الحصة\") }}</td>\n</tr>\n</table>\n\n\n<h2 class=\"section\">بيانات الحصة</h2>\n\n<table class=\"fields\">\n<tr>\n<th>موضوع الحصة</th>\n<td>{{ field(\"موضوع الحصة\", \"Long Text\") }}</td>\n</tr>\n\n<tr>\n<th>هدف الحصة</th>\n<td>{{ field(\"هدف الحصة\", \"Long Text\") }}</td>\n</tr>\n\n<tr>\n<th>سير الحصة / مجريات التنفيذ</th>\n<td>{{ field(\"سير الحصة / مجريات التنفيذ\", \"Long Text\") }}</td>\n</tr>\n</table>\n\n\n<h2 class=\"section\">الأساليب والأنشطة المستخدمة</h2>\n\n<table class=\"fields\">\n<tr>\n<td>\n{{ field(\"مناقشة وحوار\", \"Checkbox\") }}\n<br>\n{{ field(\"ورقة عمل\", \"Checkbox\") }}\n<br>\n{{ field(\"عصف ذهني\", \"Checkbox\") }}\n<br>\n{{ field(\"قصة / موقف\", \"Checkbox\") }}\n<br>\n{{ field(\"نشاط جماعي\", \"Checkbox\") }}\n<br>\n{{ field(\"فيديو\", \"Checkbox\") }}\n<br>\n{{ field(\"لعب أدوار\", \"Checkbox\") }}\n<br>\n{{ field(\"أخرى\") }}\n</td>\n</tr>\n</table>\n\n\n<h2 class=\"section\">مدى تفاعل الطلبة</h2>\n\n<table class=\"fields\">\n<tr>\n<td>\n{{ field(\"ممتاز\", \"Checkbox\") }}\n{{ field(\"جيد جداً\", \"Checkbox\") }}\n{{ field(\"جيد\", \"Checkbox\") }}\n{{ field(\"يحتاج إلى تعزيز\", \"Checkbox\") }}\n</td>\n</tr>\n</table>\n\n\n<h2 class=\"section\">أبرز الملاحظات والنتائج</h2>\n\n{{ field(\"أبرز الملاحظات والنتائج\", \"Long Text\") }}\n\n\n<h2 class=\"section\">الاحتياجات / الأمور التي ظهرت أثناء الحصة</h2>\n\n{{ field(\"الاحتياجات / الأمور التي ظهرت أثناء الحصة\", \"Long Text\") }}\n\n\n<h2 class=\"section\">التوصيات والخطوات اللاحقة</h2>\n\n{{ field(\"التوصيات والخطوات اللاحقة\", \"Long Text\") }}\n\n\n<h2 class=\"section\">هل توجد حالات تحتاج متابعة فردية؟</h2>\n\n{{ field(\"هل توجد حالات تحتاج متابعة فردية؟\", \"Select\", \"نعم|لا\") }}\n\n{{ field(\"عدد الحالات\") }}\n\n\n<br><br>\n\n<div class=\"signatures\">\n<table>\n<tr>\n<td>\nاسم المرشد:\n<br>\n____________________\n</td>\n\n<td>\nالتوقيع:\n<br>\n____________________\n</td>\n</tr>\n</table>\n</div>\n\n</div>",
+  "printCss": ".ms-form {\n    direction: rtl;\n    font-family: Arial, sans-serif;\n    padding: 20px;\n}\n\n.ms-head {\n    text-align: center;\n    border-bottom: 2px solid #555;\n    padding-bottom: 15px;\n}\n\n.ms-head h1 {\n    font-size: 22px;\n}\n\n.ms-head h2 {\n    background: #eee;\n    padding: 10px;\n    border-radius: 10px;\n}\n\ntable {\n    width: 100%;\n    border-collapse: collapse;\n    margin: 15px 0;\n}\n\ntable td,\ntable th {\n    border: 1px solid #999;\n    padding: 10px;\n    text-align: right;\n}\n\ntable.info td:first-child,\ntable.info td:nth-child(3) {\n    font-weight: bold;\n    width: 20%;\n}\n\nh2.section {\n    background: #e8f0ff;\n    padding: 8px;\n    border-radius: 8px;\n    font-size: 18px;\n}\n\n.signatures {\n    margin-top: 40px;\n}\n\n@page {\n    size: A4;\n    margin: 1cm;\n}",
+  "entryFor": "Student",
+  "printTheme": "soft",
+  "printOrientation": "Portrait",
+  "printLogo": "",
+  "printSchool": "",
+  "printDepartment": "",
+  "printMotto": "",
+  "printSignatures": "",
+  "printFooter": "",
+  "subjectsCount": 1,
+  "fields": [
+   {
+    "fieldname": "field_1",
+    "label": "التاريخ",
+    "fieldtype": "Date",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 1
+   },
+   {
+    "fieldname": "field_2",
+    "label": "رقم الحصة",
+    "fieldtype": "Data",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 2
+   },
+   {
+    "fieldname": "field_3",
+    "label": "موضوع الحصة",
+    "fieldtype": "Long Text",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 3
+   },
+   {
+    "fieldname": "field_4",
+    "label": "هدف الحصة",
+    "fieldtype": "Long Text",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 4
+   },
+   {
+    "fieldname": "field_5",
+    "label": "سير الحصة / مجريات التنفيذ",
+    "fieldtype": "Long Text",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 5
+   },
+   {
+    "fieldname": "field_6",
+    "label": "مناقشة وحوار",
+    "fieldtype": "Checkbox",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 6
+   },
+   {
+    "fieldname": "field_7",
+    "label": "ورقة عمل",
+    "fieldtype": "Checkbox",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 7
+   },
+   {
+    "fieldname": "field_8",
+    "label": "عصف ذهني",
+    "fieldtype": "Checkbox",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 8
+   },
+   {
+    "fieldname": "field_9",
+    "label": "قصة / موقف",
+    "fieldtype": "Checkbox",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 9
+   },
+   {
+    "fieldname": "field_10",
+    "label": "نشاط جماعي",
+    "fieldtype": "Checkbox",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 10
+   },
+   {
+    "fieldname": "field_11",
+    "label": "فيديو",
+    "fieldtype": "Checkbox",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 11
+   },
+   {
+    "fieldname": "field_12",
+    "label": "لعب أدوار",
+    "fieldtype": "Checkbox",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 12
+   },
+   {
+    "fieldname": "field_13",
+    "label": "أخرى",
+    "fieldtype": "Data",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 13
+   },
+   {
+    "fieldname": "field_14",
+    "label": "ممتاز",
+    "fieldtype": "Checkbox",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 14
+   },
+   {
+    "fieldname": "field_15",
+    "label": "جيد جداً",
+    "fieldtype": "Checkbox",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 15
+   },
+   {
+    "fieldname": "field_16",
+    "label": "جيد",
+    "fieldtype": "Checkbox",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 16
+   },
+   {
+    "fieldname": "field_17",
+    "label": "يحتاج إلى تعزيز",
+    "fieldtype": "Checkbox",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 17
+   },
+   {
+    "fieldname": "field_18",
+    "label": "أبرز الملاحظات والنتائج",
+    "fieldtype": "Long Text",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 18
+   },
+   {
+    "fieldname": "field_19",
+    "label": "الاحتياجات / الأمور التي ظهرت أثناء الحصة",
+    "fieldtype": "Long Text",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 19
+   },
+   {
+    "fieldname": "field_20",
+    "label": "التوصيات والخطوات اللاحقة",
+    "fieldtype": "Long Text",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 20
+   },
+   {
+    "fieldname": "field_21",
+    "label": "هل توجد حالات تحتاج متابعة فردية؟",
+    "fieldtype": "Select",
+    "options": "نعم\nلا",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 21
+   },
+   {
+    "fieldname": "field_22",
+    "label": "عدد الحالات",
+    "fieldtype": "Data",
+    "options": "",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 22
+   }
+  ]
+ },
+ "forms.get_template?template=MS-FRM-2026-00002": {
+  "name": "MS-FRM-2026-00002",
+  "title": "سجل الأعمال والأنشطة اليومية",
+  "category": "counselling",
+  "categoryLabel": "الإرشاد",
+  "description": "سجل يومي لأعمال المرشد التربوي وأنشطته: نوع النشاط ومكانه وتفاصيله.",
+  "isActive": 1,
+  "printTemplate": "<div class=\"ms-form\">\n  {{ letterhead(motto=False) }}\n  {{ card(tone=\"gray\") }}{{ grid(2) }}\n    {{ inline(\"اليوم *\", \"Date\") }}\n    {{ inline(\"الفصل\", \"Select\", \"الأول|الثاني\") }}\n  {{ endgrid() }}{{ endcard() }}\n  <div class=\"log\">\n    {{ field(\"الأعمال والأنشطة\", \"Table\", \"نوع النشاط|مكان النشاط|التفاصيل\") }}\n  </div>\n  <div class=\"ms-sign\">\n    {{ info(\"المرشد التربوي\", filled_by_name) }}\n    {{ info(\"توقيع وختم مدير المدرسة\") }}\n  </div>\n  {{ footer() }}\n</div>",
+  "printCss": "/* الأسطر أعلى لتتسع للكتابة باليد، والتفاصيل أعرض */\n.log .ms-table td { height: 34px; }\n.log .ms-table th { font-size: 13px; padding: 7px 4px; }\n.log .ms-table th:nth-child(1) { width: 24%; }\n.log .ms-table th:nth-child(2) { width: 24%; }",
+  "entryFor": "General",
+  "printTheme": "soft",
+  "printOrientation": "Portrait",
+  "printLogo": "",
+  "printSchool": "",
+  "printDepartment": "قسم الإرشاد التربوي",
+  "printMotto": "",
+  "printSignatures": "المرشد التربوي\nتوقيع وختم مدير المدرسة",
+  "printFooter": "",
+  "subjectsCount": 0,
+  "fields": [
+   {
+    "fieldname": "field_1",
+    "label": "اليوم",
+    "fieldtype": "Date",
+    "options": "",
+    "default": "",
+    "reqd": 1,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 1
+   },
+   {
+    "fieldname": "field_2",
+    "label": "الفصل",
+    "fieldtype": "Select",
+    "options": "الأول\nالثاني",
+    "default": "",
+    "reqd": 0,
+    "width": "half",
+    "description": "",
+    "icon": "",
+    "tone": "",
+    "print_rows": 0,
+    "idx": 2
+   },
+   {
+    "fieldname": "field_3",
+    "label": "الأعمال والأنشطة",
+    "fieldtype": "Table",
+    "options": "نوع النشاط\nمكان النشاط\nالتفاصيل",
+    "default": "",
+    "reqd": 0,
+    "width": "full",
+    "description": "",
+    "icon": "clipboard",
+    "tone": "",
+    "print_rows": 18,
+    "idx": 3
+   }
+  ]
+ },
+ "forms.students?limit=200&search=&template=MS-FRM-2026-00004": {
+  "students": [
+   {
+    "id": "EDU-STU-2026-00351",
+    "name": "يوسف سامر النجار",
+    "image": "/files/EDU-STU-2026-00351-Capture.PNG",
+    "group": "توجيهي - أ",
+    "groupLabel": "توجيهي - أ"
+   }
+  ],
+  "subjectsCount": 1
+ },
+ "forms.students?group=توجيهي - أ&limit=200&search=": {
+  "students": [
+   {
+    "id": "EDU-STU-2026-00351",
+    "name": "يوسف سامر النجار",
+    "image": null,
+    "group": "توجيهي - أ",
+    "groupLabel": ""
+   }
+  ]
+ },
+ "forms.list_entries?category=counselling&limit=100": {
+  "entries": []
  }
 }

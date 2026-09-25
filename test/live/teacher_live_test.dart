@@ -22,6 +22,7 @@ import 'package:match_education/screens/staff/announcement_form_screen.dart';
 import 'package:match_education/screens/staff/office_hours_screen.dart';
 import 'package:match_education/screens/staff/resource_form_screen.dart';
 import 'package:match_education/screens/staff/results_screens.dart';
+import 'package:match_education/screens/staff/specialist_forms_screen.dart';
 import 'package:match_education/screens/teacher/term_screen.dart';
 import 'package:match_education/models/json.dart';
 
@@ -1106,6 +1107,49 @@ void main() {
         );
       },
     );
+  });
+
+  group('specialist forms', () {
+    test('fill a section form, print it; another section refused', () async {
+      final cats = await ok(api.formCategories());
+      expect(
+        cats.objs('categories').map((c) => c.str('key')),
+        contains('counselling'),
+      );
+      final list = await ok(api.formTemplates('counselling'));
+      final sectionForm = list
+          .objs('templates')
+          .firstWhere((t) => t.str('entryFor') == 'Section');
+      final blank = await ok(api.printBlankForm(sectionForm.str('name')));
+      expect(blank.str('html'), contains('<'));
+      await expectLater(
+        api.saveFormEntry({
+          'template': sectionForm.str('name'),
+          'studentGroup': 'Not-Her-Section',
+          'status': 'مسودة',
+          'values': <String, String>{},
+          'notes': '',
+        }),
+        throwsA(isA<ApiError>()),
+      );
+      final saved = await ok(
+        api.saveFormEntry({
+          'template': sectionForm.str('name'),
+          'studentGroup': section,
+          'status': 'مسودة',
+          'values': <String, String>{},
+          'notes': 'اختبار التطبيق — نموذج',
+        }),
+      );
+      liveCreated.add('MS Form Entry ${saved.str('name')}');
+      final printed = await ok(api.printFormEntry(saved.str('name')));
+      expect(printed.str('html'), isNotEmpty);
+      final entries = await ok(api.formEntries('counselling'));
+      expect(
+        entries.objs('entries').map((e) => e.str('name')),
+        contains(saved.str('name')),
+      );
+    });
   });
 
   group('exams permissions', () {
