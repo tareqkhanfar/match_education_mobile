@@ -8031,5 +8031,104 @@
     "comment": null
    }
   ]
+ },
+ "drive.list_items": {
+  "folder": null,
+  "breadcrumb": [],
+  "folders": [
+   {
+    "id": "K12-DFD-2026-00002",
+    "title": "أوراق عمل",
+    "parent_folder": null,
+    "colour": null,
+    "file_count": 1,
+    "folder_count": 0,
+    "modified": "2026-09-25 22:14:49.107678"
+   }
+  ],
+  "files": [],
+  "usage": {
+   "used": 12,
+   "quota": 2147483648,
+   "percent": 0.0,
+   "files": 1,
+   "folders": 1
+  },
+  "searching": false
+ },
+ "drive.list_items?folder=K12-DFD-2026-00002": {
+  "folder": "K12-DFD-2026-00002",
+  "breadcrumb": [
+   {
+    "id": "K12-DFD-2026-00002",
+    "title": "أوراق عمل"
+   }
+  ],
+  "folders": [],
+  "files": [
+   {
+    "id": "K12-DFL-2026-00002",
+    "title": "ورقة عمل 1.txt",
+    "file_url": "/private/files/ورقة عمل 1.txt",
+    "file_name": "ورقة عمل 1.txt",
+    "file_size": 12,
+    "kind": "document",
+    "extension": "txt",
+    "folder": "K12-DFD-2026-00002",
+    "description": "للمراجعة",
+    "shared_with_staff": true,
+    "is_published": true,
+    "student_group": "توجيهي - أ",
+    "course": null,
+    "download_count": 0,
+    "modified": "2026-09-25 22:15:52.798981",
+    "owner_user": "teacher@match-edu.ps",
+    "mine": true
+   }
+  ],
+  "usage": {
+   "used": 12,
+   "quota": 2147483648,
+   "percent": 0.0,
+   "files": 1,
+   "folders": 1
+  },
+  "searching": false
+ },
+ "drive.folder_tree": {
+  "folders": [
+   {
+    "id": "K12-DFD-2026-00002",
+    "title": "أوراق عمل",
+    "parent_folder": null
+   }
+  ]
+ },
+ "drive.shared_with_me": {
+  "files": []
+ },
+ "drive.class_files?student_group=توجيهي - أ": {
+  "files": [
+   {
+    "id": "K12-DFL-2026-00002",
+    "title": "ورقة عمل 1.txt",
+    "file_url": "/private/files/ورقة عمل 1.txt",
+    "file_name": "ورقة عمل 1.txt",
+    "file_size": 12,
+    "kind": "document",
+    "extension": "txt",
+    "folder": "K12-DFD-2026-00002",
+    "description": "للمراجعة",
+    "shared_with_staff": true,
+    "is_published": true,
+    "student_group": "توجيهي - أ",
+    "course": null,
+    "download_count": 0,
+    "modified": "2026-09-25 22:15:52.798981",
+    "owner_user": "teacher@match-edu.ps",
+    "mine": true,
+    "owner_name": "معلم تجريبي"
+   }
+  ]
  }
 }

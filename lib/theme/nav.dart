@@ -42,6 +42,7 @@ enum AppScreen {
   quarterResults,
   specialistForms,
   appraisal,
+  drive,
   appointments,
   comparison,
   classFiles,
@@ -79,6 +80,7 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'quarter-results' => AppScreen.quarterResults,
   'forms' => AppScreen.specialistForms,
   'appraisal' => AppScreen.appraisal,
+  'files' => AppScreen.drive,
   'appointments' => AppScreen.appointments,
   'comparison' => AppScreen.comparison,
   'class-files' => AppScreen.classFiles,
@@ -599,6 +601,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           AppScreen.resources,
         ),
         MenuEntry(
+          L('ملفاتي', 'My files'),
+          Icons.folder_rounded,
+          AppScreen.drive,
+        ),
+        MenuEntry(
           L('الأنشطة', 'Activities'),
           Icons.confirmation_number_rounded,
           AppScreen.activities,
@@ -965,6 +972,13 @@ const screenMeta = <AppScreen, ScreenMeta>{
   AppScreen.term: ScreenMeta(
     L('ترحيل علاماتي', 'Submit my marks'),
     L('راجع ثم رحّل إلى الإدارة', 'Review, then hand in'),
+  ),
+  AppScreen.drive: ScreenMeta(
+    L('ملفاتي', 'My files'),
+    L(
+      'مساحتي والمشاركة مع الزملاء والشعب',
+      'My space, shared with colleagues and classes',
+    ),
   ),
   AppScreen.appraisal: ScreenMeta(
     L('ملف أدائي', 'My performance'),

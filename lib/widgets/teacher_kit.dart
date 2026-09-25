@@ -611,3 +611,7 @@ class DayBar extends StatelessWidget {
     );
   }
 }
+
+/// نص يُعرض من اليسار إلى اليمين كوحدة داخل سطر عربي (حجم ملف، رمز، رقم
+/// بوحدة) — عزل LRI…PDI يمنع تبعثر «12 B» إلى «B … 12».
+String ltr(String s) => '\u2066$s\u2069';

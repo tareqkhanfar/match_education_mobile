@@ -20,6 +20,7 @@ import 'package:match_education/api/teacher_api.dart';
 import 'package:match_education/screens/staff/behaviour_screen.dart';
 import 'package:match_education/screens/staff/announcement_form_screen.dart';
 import 'package:match_education/screens/staff/office_hours_screen.dart';
+import 'package:match_education/screens/staff/drive_screen.dart';
 import 'package:match_education/screens/staff/resource_form_screen.dart';
 import 'package:match_education/screens/staff/results_screens.dart';
 import 'package:match_education/screens/staff/specialist_forms_screen.dart';
@@ -1149,6 +1150,48 @@ void main() {
         entries.objs('entries').map((e) => e.str('name')),
         contains(saved.str('name')),
       );
+    });
+  });
+
+  group('my files', () {
+    test('folder, upload, share, refuse a foreign class, clean up', () async {
+      final folder = (await ok(
+        api.createFolder('اختبار التطبيق — مجلد'),
+      )).str('id');
+      String? fileId;
+      try {
+        final dir = await Directory.systemTemp.createTemp('mdrv');
+        final f = File('${dir.path}/notes.txt')..writeAsStringSync('ملاحظات');
+        fileId = (await ok(
+          api.uploadToDrive(f.path, folder: folder),
+        )).str('id');
+        await ok(
+          api.setDriveSharing({
+            'file': fileId,
+            'shared_with_staff': 1,
+            'is_published': 1,
+            'student_group': section,
+          }),
+        );
+        final inside = await ok(api.driveItems(folder: folder));
+        final row = inside.objs('files').single;
+        expect(row.flag('is_published'), isTrue);
+        await expectLater(
+          api.setDriveSharing({
+            'file': fileId,
+            'is_published': 1,
+            'student_group': 'Not-Her-Class',
+          }),
+          throwsA(isA<ApiError>()),
+        );
+        await ok(
+          api.renameDriveItem(folder, 'folder', 'اختبار التطبيق — معدّل'),
+        );
+        await ok(api.moveDriveItem(fileId, 'file'));
+      } finally {
+        if (fileId != null) await ok(api.deleteDriveItem(fileId, 'file'));
+        await ok(api.deleteDriveItem(folder, 'folder'));
+      }
     });
   });
 
