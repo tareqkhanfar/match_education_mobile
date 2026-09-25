@@ -337,34 +337,8 @@ String examTypeLabel(BuildContext context, Map<String, dynamic> t) {
   return Strings.of(context).isArabic ? ar : (_typesEn[code] ?? ar);
 }
 
-const _weekdaysAr = [
-  'الإثنين',
-  'الثلاثاء',
-  'الأربعاء',
-  'الخميس',
-  'الجمعة',
-  'السبت',
-  'الأحد',
-];
-const _weekdaysEn = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
-];
-
 /// «الثلاثاء 2026-09-29».
-String examDay(BuildContext context, String iso) {
-  final d = DateTime.tryParse(iso);
-  if (d == null) return iso;
-  final names = Strings.of(context).isArabic ? _weekdaysAr : _weekdaysEn;
-  // علامة LTR قبل التاريخ: بعد اسم يوم عربي تتحوّل أرقامه إلى أرقام عربية
-  // الاتجاه فينقلب ترتيبها (29-09-2026).
-  return '${names[d.weekday - 1]} \u200E$iso';
-}
+String examDay(BuildContext context, String iso) => weekdayDate(context, iso);
 
 /// «اليوم» / «غداً» / «بعد ٣ أيام» — أوضح من تاريخ مجرّد.
 (String, bool)? countdown(BuildContext context, int? days) {

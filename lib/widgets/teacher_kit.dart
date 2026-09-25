@@ -511,3 +511,106 @@ class StatRow extends StatelessWidget {
     ],
   );
 }
+
+const _weekdaysAr = [
+  'الإثنين',
+  'الثلاثاء',
+  'الأربعاء',
+  'الخميس',
+  'الجمعة',
+  'السبت',
+  'الأحد',
+];
+const _weekdaysEn = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+];
+
+/// «الثلاثاء 2026-09-29».
+String weekdayDate(BuildContext context, String iso) {
+  final d = DateTime.tryParse(iso);
+  if (d == null) return iso;
+  final names = Strings.of(context).isArabic ? _weekdaysAr : _weekdaysEn;
+  // علامة LTR قبل التاريخ: بعد اسم يوم عربي تتحوّل أرقامه إلى أرقام عربية
+  // الاتجاه فينقلب ترتيبها (29-09-2026).
+  return '${names[d.weekday - 1]} \u200E$iso';
+}
+
+/// شريط اليوم: السابق، واليوم (يُضغط لاختيار تاريخ)، والتالي.
+class DayBar extends StatelessWidget {
+  const DayBar({
+    super.key,
+    required this.day,
+    required this.onPrev,
+    required this.onNext,
+    required this.onPick,
+    this.nextEnabled = true,
+  });
+
+  final DateTime day;
+  final VoidCallback onPrev;
+  final VoidCallback onNext;
+  final VoidCallback onPick;
+  final bool nextEnabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return AppCard(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: L('اليوم السابق', 'Previous day').of(context),
+            onPressed: onPrev,
+            icon: Icon(
+              rtl ? Icons.chevron_right_rounded : Icons.chevron_left_rounded,
+              color: c.muted,
+            ),
+          ),
+          Expanded(
+            child: InkWell(
+              onTap: onPick,
+              borderRadius: BorderRadius.circular(10),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.event_rounded, size: 17, color: c.primary),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        weekdayDate(context, isoDate(day)),
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w800,
+                          color: c.fg,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: L('اليوم التالي', 'Next day').of(context),
+            onPressed: nextEnabled ? onNext : null,
+            icon: Icon(
+              rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+              color: nextEnabled ? c.muted : c.border,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

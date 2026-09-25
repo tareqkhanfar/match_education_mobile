@@ -417,4 +417,39 @@ extension TeacherApi on Api {
     'lesson_plans.delete_lesson_plan',
     {'course_schedule': courseSchedule},
   );
+
+  // ---------------------------------------------------------------- الحضور
+
+  /// شعب المستخدم مع عدد طلابها (للمعلّم: شعبه؛ للإدارة: الكل).
+  Future<List<Map<String, dynamic>>> attendanceGroups() =>
+      _getList('attendance.my_groups');
+
+  /// كشف يوم لشعبة: `{students: [{student, student_name, status, reason}], marked, total}`.
+  Future<Map<String, dynamic>> attendanceSheet(
+    String studentGroup,
+    String date,
+  ) => _getMap('attendance.get_group_sheet', {
+    'student_group': studentGroup,
+    'date': date,
+  });
+
+  /// يحفظ ما تغيّر فقط: `[{student, status, reason}]`. السجل معتمد، فإرسال
+  /// الصف كاملاً لتصحيح طالب كان يلغي سجلات الجميع ويعيد إنشاءها.
+  Future<Map<String, dynamic>> saveAttendance(
+    String studentGroup,
+    String date,
+    List<Map<String, String>> entries,
+  ) => _post('attendance.mark_attendance', {
+    'student_group': studentGroup,
+    'date': date,
+    'entries': entries,
+  });
+
+  /// تقرير الشعبة: `{summary, rows (لكل يوم), chronic_absentees}`.
+  Future<Map<String, dynamic>> groupAttendanceReport(String studentGroup) =>
+      _getMap('attendance.attendance_report', {'student_group': studentGroup});
+
+  /// أيام العطل القادمة: `{holidays: [{date, reason}]}`.
+  Future<Map<String, dynamic>> upcomingHolidays([int days = 365]) =>
+      _getMap('academic_context.upcoming_holidays', {'days': '$days'});
 }

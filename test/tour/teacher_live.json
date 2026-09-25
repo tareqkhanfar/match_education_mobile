@@ -2161,5 +2161,502 @@
     "extra": false
    }
   ]
+ },
+ "attendance.my_groups": [
+  {
+   "name": "توجيهي - أ",
+   "student_group_name": "توجيهي - أ",
+   "program": "توجيهي علمي",
+   "batch": "أ",
+   "academic_year": "2026-2027",
+   "students": 1
+  },
+  {
+   "name": "توجيهي - ب",
+   "student_group_name": "توجيهي - ب",
+   "program": "توجيهي علمي",
+   "batch": "ب",
+   "academic_year": "2026-2027",
+   "students": 1
+  }
+ ],
+ "attendance.get_group_sheet?date=2026-09-24&student_group=توجيهي - أ": {
+  "student_group": "توجيهي - أ",
+  "date": "2026-09-24",
+  "students": [
+   {
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "roll_number": 1,
+    "status": null,
+    "reason": "",
+    "status_label": null,
+    "attendance_id": null,
+    "submitted": false
+   }
+  ],
+  "marked": 0,
+  "total": 1
+ },
+ "attendance.attendance_report?student_group=توجيهي - أ": {
+  "summary": {
+   "present": 14,
+   "absent": 0,
+   "excused": 2,
+   "leave": 2,
+   "total": 14,
+   "recorded": 16,
+   "rate": 100.0
+  },
+  "rows": [
+   {
+    "date": "2026-09-01",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-02",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-03",
+    "total": 0,
+    "present": 0,
+    "absent": 0,
+    "excused": 1.0,
+    "rate": 0.0
+   },
+   {
+    "date": "2026-09-06",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-07",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-08",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-09",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-10",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-13",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-14",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-15",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-16",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-17",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-20",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-21",
+    "total": 0,
+    "present": 0,
+    "absent": 0,
+    "excused": 1.0,
+    "rate": 0.0
+   },
+   {
+    "date": "2026-09-22",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   }
+  ],
+  "chronic_absentees": []
+ },
+ "academic_context.upcoming_holidays?days=365": {
+  "holidays": [
+   {
+    "date": "2026-09-25",
+    "reason": "Friday",
+    "inDays": 0,
+    "isToday": true
+   },
+   {
+    "date": "2026-09-26",
+    "reason": "Saturday",
+    "inDays": 1,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-02",
+    "reason": "Friday",
+    "inDays": 7,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-03",
+    "reason": "Saturday",
+    "inDays": 8,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-09",
+    "reason": "Friday",
+    "inDays": 14,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-10",
+    "reason": "Saturday",
+    "inDays": 15,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-16",
+    "reason": "Friday",
+    "inDays": 21,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-17",
+    "reason": "Saturday",
+    "inDays": 22,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-23",
+    "reason": "Friday",
+    "inDays": 28,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-24",
+    "reason": "Saturday",
+    "inDays": 29,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-30",
+    "reason": "Friday",
+    "inDays": 35,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-31",
+    "reason": "Saturday",
+    "inDays": 36,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-06",
+    "reason": "Friday",
+    "inDays": 42,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-07",
+    "reason": "Saturday",
+    "inDays": 43,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-13",
+    "reason": "Friday",
+    "inDays": 49,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-14",
+    "reason": "Saturday",
+    "inDays": 50,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-20",
+    "reason": "Friday",
+    "inDays": 56,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-21",
+    "reason": "Saturday",
+    "inDays": 57,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-27",
+    "reason": "Friday",
+    "inDays": 63,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-28",
+    "reason": "Saturday",
+    "inDays": 64,
+    "isToday": false
+   },
+   {
+    "date": "2026-12-04",
+    "reason": "Friday",
+    "inDays": 70,
+    "isToday": false
+   },
+   {
+    "date": "2026-12-05",
+    "reason": "Saturday",
+    "inDays": 71,
+    "isToday": false
+   },
+   {
+    "date": "2026-12-11",
+    "reason": "Friday",
+    "inDays": 77,
+    "isToday": false
+   },
+   {
+    "date": "2026-12-12",
+    "reason": "Saturday",
+    "inDays": 78,
+    "isToday": false
+   },
+   {
+    "date": "2026-12-18",
+    "reason": "Friday",
+    "inDays": 84,
+    "isToday": false
+   },
+   {
+    "date": "2026-12-19",
+    "reason": "Saturday",
+    "inDays": 85,
+    "isToday": false
+   },
+   {
+    "date": "2026-12-25",
+    "reason": "Friday",
+    "inDays": 91,
+    "isToday": false
+   },
+   {
+    "date": "2026-12-26",
+    "reason": "Saturday",
+    "inDays": 92,
+    "isToday": false
+   },
+   {
+    "date": "2027-01-01",
+    "reason": "Friday",
+    "inDays": 98,
+    "isToday": false
+   },
+   {
+    "date": "2027-01-02",
+    "reason": "Saturday",
+    "inDays": 99,
+    "isToday": false
+   },
+   {
+    "date": "2027-01-08",
+    "reason": "Friday",
+    "inDays": 105,
+    "isToday": false
+   },
+   {
+    "date": "2027-01-09",
+    "reason": "Saturday",
+    "inDays": 106,
+    "isToday": false
+   },
+   {
+    "date": "2027-01-15",
+    "reason": "Friday",
+    "inDays": 112,
+    "isToday": false
+   },
+   {
+    "date": "2027-01-16",
+    "reason": "Saturday",
+    "inDays": 113,
+    "isToday": false
+   },
+   {
+    "date": "2027-01-22",
+    "reason": "Friday",
+    "inDays": 119,
+    "isToday": false
+   },
+   {
+    "date": "2027-01-23",
+    "reason": "Saturday",
+    "inDays": 120,
+    "isToday": false
+   },
+   {
+    "date": "2027-01-29",
+    "reason": "Friday",
+    "inDays": 126,
+    "isToday": false
+   },
+   {
+    "date": "2027-01-30",
+    "reason": "Saturday",
+    "inDays": 127,
+    "isToday": false
+   },
+   {
+    "date": "2027-02-05",
+    "reason": "Friday",
+    "inDays": 133,
+    "isToday": false
+   },
+   {
+    "date": "2027-02-06",
+    "reason": "Saturday",
+    "inDays": 134,
+    "isToday": false
+   },
+   {
+    "date": "2027-02-12",
+    "reason": "Friday",
+    "inDays": 140,
+    "isToday": false
+   },
+   {
+    "date": "2027-02-13",
+    "reason": "Saturday",
+    "inDays": 141,
+    "isToday": false
+   },
+   {
+    "date": "2027-02-19",
+    "reason": "Friday",
+    "inDays": 147,
+    "isToday": false
+   },
+   {
+    "date": "2027-02-20",
+    "reason": "Saturday",
+    "inDays": 148,
+    "isToday": false
+   },
+   {
+    "date": "2027-02-26",
+    "reason": "Friday",
+    "inDays": 154,
+    "isToday": false
+   },
+   {
+    "date": "2027-02-27",
+    "reason": "Saturday",
+    "inDays": 155,
+    "isToday": false
+   },
+   {
+    "date": "2027-03-05",
+    "reason": "Friday",
+    "inDays": 161,
+    "isToday": false
+   },
+   {
+    "date": "2027-03-06",
+    "reason": "Saturday",
+    "inDays": 162,
+    "isToday": false
+   },
+   {
+    "date": "2027-03-12",
+    "reason": "Friday",
+    "inDays": 168,
+    "isToday": false
+   },
+   {
+    "date": "2027-03-13",
+    "reason": "Saturday",
+    "inDays": 169,
+    "isToday": false
+   },
+   {
+    "date": "2027-03-19",
+    "reason": "Friday",
+    "inDays": 175,
+    "isToday": false
+   },
+   {
+    "date": "2027-03-20",
+    "reason": "Saturday",
+    "inDays": 176,
+    "isToday": false
+   }
+  ],
+  "today": "2026-09-25",
+  "todayIsHoliday": true,
+  "todayReason": "Friday"
  }
 }

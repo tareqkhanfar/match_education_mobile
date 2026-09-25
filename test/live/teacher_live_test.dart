@@ -745,6 +745,51 @@ void main() {
     });
   });
 
+  group('attendance', () {
+    test('register, report, holidays; re-save changes nothing', () async {
+      final groups = await ok(api.attendanceGroups());
+      expect(groups.map((g) => g.str('name')), contains(section));
+      final report = await ok(api.groupAttendanceReport(section));
+      expect(report.containsKey('chronic_absentees'), isTrue);
+      final holidays = await ok(api.upcomingHolidays());
+      expect(holidays.objs('holidays'), isNotEmpty);
+
+      // A day already recorded: send it back as it stands.
+      final day = report.objs('rows').lastWhere((r) => r.dbl('present') > 0);
+      final sheet = await ok(api.attendanceSheet(section, day.str('date')));
+      final row = sheet
+          .objs('students')
+          .firstWhere((r) => r.strOr('status') != null);
+      final res = await ok(
+        api.saveAttendance(section, day.str('date'), [
+          {
+            'student': row.str('student'),
+            'status': row.str('status'),
+            'reason': row.str('reason'),
+          },
+        ]),
+      );
+      expect(res.integer('unchanged'), 1);
+      expect(res.integer('created') + res.integer('updated'), 0);
+
+      // "Late" is not a status the register can hold.
+      await expectLater(
+        api.saveAttendance(section, day.str('date'), [
+          {'student': row.str('student'), 'status': 'Late', 'reason': ''},
+        ]),
+        throwsA(isA<ApiError>()),
+      );
+      final again = await ok(api.attendanceSheet(section, day.str('date')));
+      expect(
+        again
+            .objs('students')
+            .firstWhere((r) => r.str('student') == row.str('student'))
+            .str('status'),
+        row.str('status'),
+      );
+    });
+  });
+
   group('exams permissions', () {
     test("another teacher's subject in her section is refused", () async {
       Map<String, dynamic>? made;

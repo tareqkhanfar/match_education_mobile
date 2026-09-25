@@ -154,7 +154,7 @@ class _TeacherClassLogScreenState extends State<TeacherClassLogScreen> {
               onPressed: writable ? () => _open() : null,
             ),
             const SizedBox(height: 12),
-            _DayBar(
+            DayBar(
               day: _day,
               onPrev: () => _shiftDay(-1),
               onNext: () => _shiftDay(1),
@@ -287,76 +287,6 @@ class _TeacherClassLogScreenState extends State<TeacherClassLogScreen> {
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-class _DayBar extends StatelessWidget {
-  const _DayBar({
-    required this.day,
-    required this.onPrev,
-    required this.onNext,
-    required this.onPick,
-  });
-
-  final DateTime day;
-  final VoidCallback onPrev;
-  final VoidCallback onNext;
-  final VoidCallback onPick;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.c;
-    final rtl = Directionality.of(context) == TextDirection.rtl;
-    return AppCard(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-      child: Row(
-        children: [
-          IconButton(
-            tooltip: L('اليوم السابق', 'Previous day').of(context),
-            onPressed: onPrev,
-            icon: Icon(
-              rtl ? Icons.chevron_right_rounded : Icons.chevron_left_rounded,
-              color: c.muted,
-            ),
-          ),
-          Expanded(
-            child: InkWell(
-              onTap: onPick,
-              borderRadius: BorderRadius.circular(10),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.event_rounded, size: 17, color: c.primary),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        examDay(context, isoDate(day)),
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w800,
-                          color: c.fg,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          IconButton(
-            tooltip: L('اليوم التالي', 'Next day').of(context),
-            onPressed: onNext,
-            icon: Icon(
-              rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
-              color: c.muted,
-            ),
-          ),
-        ],
       ),
     );
   }
