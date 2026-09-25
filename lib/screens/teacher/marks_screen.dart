@@ -84,8 +84,9 @@ class _TeacherMarksScreenState extends State<TeacherMarksScreen> {
   int get _dirtyCount => _edits.values.fold(0, (n, m) => n + m.length);
 
   void _choose(ClassChoice? choice) {
-    if (choice?.group == _choice?.group && choice?.course == _choice?.course)
+    if (choice?.group == _choice?.group && choice?.course == _choice?.course) {
       return;
+    }
     setState(() {
       _choice = choice;
       _edits.clear();
@@ -123,10 +124,12 @@ class _TeacherMarksScreenState extends State<TeacherMarksScreen> {
     final ar = Strings.of(context).isArabic;
     if (v == null) return ar ? 'ليست رقماً' : 'Not a number';
     if (v < 0) return ar ? 'سالبة' : 'Negative';
-    if (max > 0 && v > max)
+    if (max > 0 && v > max) {
       return ar ? 'أكبر من ${fmtNum(max)}' : 'Over ${fmtNum(max)}';
-    if (((v * 2) - (v * 2).round()).abs() > 0.001)
+    }
+    if (((v * 2) - (v * 2).round()).abs() > 0.001) {
       return ar ? 'مضاعفات ٠٫٥' : 'Use halves';
+    }
     return null;
   }
 

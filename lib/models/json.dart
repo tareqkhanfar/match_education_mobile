@@ -25,8 +25,9 @@ double? asDouble(Object? value) {
 int? asInt(Object? value) {
   if (value is int) return value;
   if (value is num) return value.round();
-  if (value is String)
+  if (value is String) {
     return int.tryParse(value.trim()) ?? double.tryParse(value.trim())?.round();
+  }
   return null;
 }
 
