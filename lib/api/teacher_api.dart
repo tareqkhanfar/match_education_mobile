@@ -1,0 +1,241 @@
+import '../models/json.dart';
+import '../models/period.dart';
+import 'api.dart';
+
+/// نداءات الخادم الخاصة بعمل المعلّم (وما يشاركه فيه الطاقم).
+///
+/// امتدادٌ على [Api] لا ملفّ منفصل الحالة: الجلسة والعميل واحد، وهذا يبقي
+/// `api.dart` مقروءاً بعد أن تضاعفت النداءات. أسماء الدوال تطابق دوال
+/// `match_schools.api` على الخادم كما يستدعيها الويب تماماً — الحمولات
+/// منسوخة من `src/lib/api/hooks.ts` لا مُعاد اختراعها.
+///
+/// الردود تُعاد خرائط (`Map`) وتُقرأ في الشاشات عبر `models/json.dart`، لأن
+/// أشكالها كثيرة ومتغيّرة، والتحويل الصارم فيها كان أكثر مصادر الانهيار.
+extension TeacherApi on Api {
+  Future<Map<String, dynamic>> _getMap(
+    String method, [
+    Map<String, dynamic> params = const {},
+  ]) async => asMap(await client.get<dynamic>(method, _clean(params)));
+
+  Future<List<Map<String, dynamic>>> _getList(
+    String method, [
+    Map<String, dynamic> params = const {},
+    String? key,
+  ]) async {
+    final data = await client.get<dynamic>(method, _clean(params));
+    if (data is List) return asMaps(data);
+    if (key != null && data is Map) return asMaps(data[key]);
+    return const [];
+  }
+
+  Future<Map<String, dynamic>> _post(
+    String method, [
+    Map<String, dynamic> body = const {},
+  ]) async => asMap(await client.post<dynamic>(method, _clean(body)));
+
+  /// الحقول الفارغة لا تُرسَل: الخادم يفرّق بين «لم يُرسَل» و«فارغ».
+  static Map<String, dynamic> _clean(Map<String, dynamic> params) => {
+    for (final e in params.entries)
+      if (e.value != null) e.key: e.value,
+  };
+
+  // ------------------------------------------------------------- الفترة
+
+  Future<PeriodContext> academicContext() async =>
+      PeriodContext.fromJson(await _getMap('academic_context.get_context'));
+
+  Future<void> setPeriod({String? academicYear, String? academicTerm}) => _post(
+    'academic_context.set_period',
+    {'academic_year': academicYear, 'academic_term': academicTerm},
+  );
+
+  // ----------------------------------------------------------- صفوفي وموادي
+
+  /// شعب المعلّم في الفترة الحالية، ومع كل شعبة المواد التي يدرّسها فيها
+  /// (`taught_subjects`) — مصدر اختيار «الشعبة والمادة» في كل شاشاته.
+  Future<List<Map<String, dynamic>>> teacherClasses() =>
+      _getList('academics.list_classes', const {}, 'items');
+
+  /// مواد شعبة، لمن لا يُرجع له الخادم `taught_subjects`.
+  Future<List<Map<String, dynamic>>> subjectsOf(String studentGroup) =>
+      _getList('academics.list_subjects', {
+        'student_group': studentGroup,
+      }, 'items');
+
+  // ----------------------------------------------------------- خطة التقييم
+
+  Future<Map<String, dynamic>> quarters() =>
+      _getMap('assessment_plan.get_quarters');
+
+  Future<Map<String, dynamic>> assessmentPlan(
+    String course, {
+    String? program,
+  }) => _getMap('assessment_plan.get_plan', {
+    'course': course,
+    'program': program,
+  });
+
+  /// `categories`: `[{quarter, name, type, weight, children:[{name, maxScore}]}]`.
+  Future<Map<String, dynamic>> saveAssessmentPlan({
+    required String course,
+    required List<Map<String, dynamic>> categories,
+  }) => _post('assessment_plan.save_plan', {
+    'course': course,
+    'categories': categories,
+  });
+
+  // ----------------------------------------------------------- رصد العلامات
+
+  Future<Map<String, dynamic>> entrySheet(String studentGroup, String course) =>
+      _getMap('gradebook.get_entry_sheet', {
+        'student_group': studentGroup,
+        'course': course,
+      });
+
+  /// يحفظ الأعمدة المعدّلة دفعة واحدة. `columns`:
+  /// `[{component_name, component_type, max_score, weight, marks:[{student, score}]}]`.
+  Future<Map<String, dynamic>> saveMarksGrid({
+    required String studentGroup,
+    required String course,
+    String? academicTerm,
+    required List<Map<String, dynamic>> columns,
+  }) => _post('gradebook.save_grid', {
+    'payload': {
+      'student_group': studentGroup,
+      'course': course,
+      'academic_term': academicTerm,
+      'columns': columns,
+    },
+  });
+
+  Future<Map<String, dynamic>> publishComponent({
+    required String studentGroup,
+    required String course,
+    required String componentName,
+    String? academicTerm,
+    required bool published,
+  }) => _post('gradebook.publish_component', {
+    'student_group': studentGroup,
+    'course': course,
+    'component_name': componentName,
+    'academic_term': academicTerm,
+    'published': published ? 1 : 0,
+  });
+
+  /// موعد ظهور علامات مكوّن للأهالي. `releaseOn` فارغ يلغي الموعد.
+  Future<Map<String, dynamic>> scheduleRelease({
+    required String studentGroup,
+    required String course,
+    required String componentName,
+    String? releaseOn,
+    String? academicTerm,
+  }) => _post('grade_appeals.schedule_release', {
+    'student_group': studentGroup,
+    'course': course,
+    'component_name': componentName,
+    'release_on': releaseOn ?? '',
+    'academic_term': academicTerm,
+  });
+
+  Future<Map<String, dynamic>> excludeColumn({
+    required String studentGroup,
+    required String course,
+    required String componentName,
+    required bool excluded,
+    String? academicTerm,
+  }) => _post('gradebook.exclude_column', {
+    'student_group': studentGroup,
+    'course': course,
+    'component_name': componentName,
+    'excluded': excluded ? 1 : 0,
+    'academic_term': academicTerm,
+  });
+
+  /// رفع عمود أو خفضه: بنقاط ثابتة أو بنسبة.
+  Future<Map<String, dynamic>> curveColumn({
+    required String studentGroup,
+    required String course,
+    required String componentName,
+    double? points,
+    double? percent,
+    String? academicTerm,
+  }) => _post('gradebook.curve_column', {
+    'student_group': studentGroup,
+    'course': course,
+    'component_name': componentName,
+    'points': points,
+    'percent': percent,
+    'academic_term': academicTerm,
+  });
+
+  /// كيف يجمع التصنيف امتحاناته: `sum` | `average` | `best_n` | `worst_drop`.
+  Future<Map<String, dynamic>> setAggregation({
+    required String course,
+    required String componentName,
+    required String mode,
+    int n = 0,
+    String? program,
+  }) => _post('gradebook.set_aggregation', {
+    'course': course,
+    'component_name': componentName,
+    'mode': mode,
+    'n': n,
+    'program': program,
+  });
+
+  Future<Map<String, dynamic>> classTermGrades(
+    String studentGroup,
+    String course,
+  ) => _getMap('gradebook.class_term_grades', {
+    'student_group': studentGroup,
+    'course': course,
+  });
+
+  Future<Map<String, dynamic>> markChangeLog(
+    String studentGroup,
+    String course,
+  ) => _getMap('grade_appeals.change_log', {
+    'student_group': studentGroup,
+    'course': course,
+  });
+
+  Future<Map<String, dynamic>> columnExams(
+    String studentGroup,
+    String course,
+  ) => _getMap('gradebook.column_exams', {
+    'student_group': studentGroup,
+    'course': course,
+  });
+
+  Future<List<Map<String, dynamic>>> importableAssignments(
+    String studentGroup,
+    String course,
+  ) => _getList('gradebook.importable_assignments', {
+    'student_group': studentGroup,
+    'course': course,
+  }, 'items');
+
+  Future<Map<String, dynamic>> importAssignment({
+    required String assignment,
+    String? componentName,
+    double? weight,
+  }) => _post('gradebook.import_assignment', {
+    'assignment': assignment,
+    'component_name': componentName,
+    'weight': weight,
+  });
+
+  Future<Map<String, dynamic>> importAssignmentsCombined({
+    required String studentGroup,
+    required String course,
+    required List<String> assignments,
+    String? componentName,
+    double? weight,
+  }) => _post('gradebook.import_assignments_combined', {
+    'student_group': studentGroup,
+    'course': course,
+    'assignments': assignments,
+    'component_name': componentName,
+    'weight': weight,
+  });
+}

@@ -1,0 +1,931 @@
+{
+ "auth.me": {
+  "user": "teacher@match-edu.ps",
+  "email": "teacher@match-edu.ps",
+  "role": "teacher",
+  "name": "معلم تجريبي",
+  "image": null,
+  "language": "ar",
+  "mustChangePassword": false,
+  "scope": {
+   "student": null,
+   "instructor": "أ. سارة درويش",
+   "guardian": null,
+   "students": [],
+   "children": []
+  },
+  "context": {
+   "academic_year": "2026-2027",
+   "academic_term": "2026-2027 (الفصل الاول)"
+  }
+ },
+ "academic_context.get_context": {
+  "school": {
+   "name": "Education Portal",
+   "logo": "",
+   "email": "",
+   "phone": ""
+  },
+  "academicYear": "2026-2027",
+  "academicTerm": "2026-2027 (الفصل الاول)",
+  "years": [
+   {
+    "name": "2026-2027",
+    "from": "2026-09-01",
+    "to": "2027-08-30",
+    "closed": false
+   },
+   {
+    "name": "2025-2026",
+    "from": "2025-09-03",
+    "to": "2026-08-30",
+    "closed": true
+   }
+  ],
+  "terms": [
+   {
+    "name": "2025-2026 (الفصل الثاني)",
+    "label": "الفصل الثاني",
+    "academicYear": "2025-2026",
+    "from": "2026-03-03",
+    "to": "2026-08-30",
+    "closed": true
+   },
+   {
+    "name": "2026-2027 (الفصل الاول)",
+    "label": "الفصل الاول",
+    "academicYear": "2026-2027",
+    "from": "2026-09-01",
+    "to": "2027-02-28",
+    "closed": false
+   },
+   {
+    "name": "2026-2027 (الفصل الثاني)",
+    "label": "الفصل الثاني",
+    "academicYear": "2026-2027",
+    "from": "2027-03-01",
+    "to": "2027-08-30",
+    "closed": false
+   }
+  ],
+  "closed": false,
+  "canWrite": true,
+  "readOnlyReason": null,
+  "today": "2026-09-25",
+  "todayIsHoliday": true,
+  "todayHolidayReason": "Friday"
+ },
+ "academics.list_classes": [
+  {
+   "name": "توجيهي - أ",
+   "student_group_name": "توجيهي - أ",
+   "program": "توجيهي علمي",
+   "batch": "أ",
+   "course": null,
+   "academic_year": "2026-2027",
+   "academic_term": "2026-2027 (الفصل الاول)",
+   "students": 1,
+   "capacity": 35,
+   "homeroom": "معلم تجريبي",
+   "instructors": [
+    {
+     "id": "أ. سارة درويش",
+     "name": "معلم تجريبي"
+    },
+    {
+     "id": "أ. أنس شاهين",
+     "name": "أ. أنس شاهين"
+    },
+    {
+     "id": "أ. خالد المصري",
+     "name": "أ. خالد المصري"
+    },
+    {
+     "id": "أ. رانيا سمير",
+     "name": "أ. رانيا سمير"
+    },
+    {
+     "id": "أ. بشار قاسم",
+     "name": "أ. بشار قاسم"
+    },
+    {
+     "id": "أ. أحمد العبد الله",
+     "name": "أ. أحمد العبد الله"
+    }
+   ],
+   "subjects": [
+    "الأحياء",
+    "التربية الإسلامية",
+    "تربية الاسلامية /12",
+    "عربي /12",
+    "رياضيات /12",
+    "كيماء / 12",
+    "الفيزياء - 12"
+   ],
+   "taught_subjects": [
+    "رياضيات /12"
+   ]
+  },
+  {
+   "name": "توجيهي - ب",
+   "student_group_name": "توجيهي - ب",
+   "program": "توجيهي علمي",
+   "batch": "ب",
+   "course": null,
+   "academic_year": "2026-2027",
+   "academic_term": "2026-2027 (الفصل الاول)",
+   "students": 1,
+   "capacity": 35,
+   "homeroom": "أ. بشار قاسم",
+   "instructors": [
+    {
+     "id": "أ. بشار قاسم",
+     "name": "أ. بشار قاسم"
+    },
+    {
+     "id": "انس احمد",
+     "name": "انس احمد"
+    },
+    {
+     "id": "أ. خالد المصري",
+     "name": "أ. خالد المصري"
+    },
+    {
+     "id": "أ. رزان زيدان",
+     "name": "أ. رزان زيدان"
+    },
+    {
+     "id": "أ. رانيا سمير",
+     "name": "أ. رانيا سمير"
+    },
+    {
+     "id": "أ. سارة درويش",
+     "name": "معلم تجريبي"
+    }
+   ],
+   "subjects": [
+    "الأحياء",
+    "التربية الإسلامية",
+    "تربية الاسلامية /12",
+    "عربي /12",
+    "رياضيات /12",
+    "كيماء / 12",
+    "الفيزياء - 12"
+   ],
+   "taught_subjects": [
+    "رياضيات /12"
+   ]
+  }
+ ],
+ "academics.list_subjects?student_group=توجيهي - أ": [
+  {
+   "name": "رياضيات /12",
+   "course_name": "رياضيات /12",
+   "department": "",
+   "grades": [
+    "توجيهي علمي"
+   ],
+   "teachers": [
+    "معلم تجريبي"
+   ],
+   "teacher": "معلم تجريبي",
+   "id": "رياضيات /12",
+   "name_ar": "رياضيات /12",
+   "code": "رياضيات /12"
+  }
+ ],
+ "assessment_plan.get_quarters": {
+  "academicTerm": "2026-2027 (الفصل الاول)",
+  "termName": "الفصل الاول",
+  "quarters": [
+   {
+    "name": "الربع الأول",
+    "totalMarks": 40.0,
+    "from": "",
+    "to": "",
+    "idx": 1
+   },
+   {
+    "name": "الربع الثاني",
+    "totalMarks": 60.0,
+    "from": "",
+    "to": "",
+    "idx": 2
+   }
+  ],
+  "total": 100.0,
+  "canEdit": false
+ },
+ "gradebook.get_entry_sheet?course=رياضيات /12&student_group=توجيهي - أ": {
+  "student_group": "توجيهي - أ",
+  "course": "رياضيات /12",
+  "program": "توجيهي علمي",
+  "academic_year": "2026-2027",
+  "academic_term": "2026-2027 (الفصل الاول)",
+  "component_name": null,
+  "scheme": {
+   "id": "MS-SCH-2026-00010",
+   "scheme_name": "خطة رياضيات /12",
+   "parents": [
+    {
+     "component_name": "الاختبارات القصيرة",
+     "component_type": "Quiz",
+     "weight": 10.0,
+     "max_score": 100.0,
+     "quarter": "الربع الأول",
+     "children_total": 40.0,
+     "children": [
+      "اختبار قصير (1)",
+      "اختبار قصير (2)"
+     ],
+     "aggregation": "sum",
+     "aggregation_n": 0
+    },
+    {
+     "component_name": "الواجبات والمشاركة",
+     "component_type": "Homework",
+     "weight": 10.0,
+     "max_score": 100.0,
+     "quarter": "الربع الأول",
+     "children_total": 10.0,
+     "children": [
+      "الواجبات"
+     ],
+     "aggregation": "sum",
+     "aggregation_n": 0
+    },
+    {
+     "component_name": "امتحان الشهر",
+     "component_type": "Exam",
+     "weight": 20.0,
+     "max_score": 100.0,
+     "quarter": "الربع الأول",
+     "children_total": 50.0,
+     "children": [
+      "امتحان الشهر الأول"
+     ],
+     "aggregation": "sum",
+     "aggregation_n": 0
+    },
+    {
+     "component_name": "اختبارات الربع الثاني",
+     "component_type": "Quiz",
+     "weight": 15.0,
+     "max_score": 100.0,
+     "quarter": "الربع الثاني",
+     "children_total": 20.0,
+     "children": [
+      "اختبار قصير (3)"
+     ],
+     "aggregation": "sum",
+     "aggregation_n": 0
+    },
+    {
+     "component_name": "المشروع",
+     "component_type": "Project",
+     "weight": 15.0,
+     "max_score": 100.0,
+     "quarter": "الربع الثاني",
+     "children_total": 20.0,
+     "children": [
+      "مشروع الوحدة"
+     ],
+     "aggregation": "sum",
+     "aggregation_n": 0
+    },
+    {
+     "component_name": "الامتحان النهائي",
+     "component_type": "Exam",
+     "weight": 30.0,
+     "max_score": 100.0,
+     "quarter": "الربع الثاني",
+     "children_total": 100.0,
+     "children": [
+      "ورقة الامتحان النهائي"
+     ],
+     "aggregation": "sum",
+     "aggregation_n": 0
+    }
+   ],
+   "components": [
+    {
+     "component_name": "اختبار قصير (1)",
+     "component_type": "Quiz",
+     "weight": 0.0,
+     "max_score": 20.0,
+     "quarter": "الربع الأول",
+     "category": "الاختبارات القصيرة"
+    },
+    {
+     "component_name": "اختبار قصير (2)",
+     "component_type": "Quiz",
+     "weight": 0.0,
+     "max_score": 20.0,
+     "quarter": "الربع الأول",
+     "category": "الاختبارات القصيرة"
+    },
+    {
+     "component_name": "الواجبات",
+     "component_type": "Homework",
+     "weight": 0.0,
+     "max_score": 10.0,
+     "quarter": "الربع الأول",
+     "category": "الواجبات والمشاركة"
+    },
+    {
+     "component_name": "امتحان الشهر الأول",
+     "component_type": "Exam",
+     "weight": 0.0,
+     "max_score": 50.0,
+     "quarter": "الربع الأول",
+     "category": "امتحان الشهر"
+    },
+    {
+     "component_name": "اختبار قصير (3)",
+     "component_type": "Quiz",
+     "weight": 0.0,
+     "max_score": 20.0,
+     "quarter": "الربع الثاني",
+     "category": "اختبارات الربع الثاني"
+    },
+    {
+     "component_name": "مشروع الوحدة",
+     "component_type": "Project",
+     "weight": 0.0,
+     "max_score": 20.0,
+     "quarter": "الربع الثاني",
+     "category": "المشروع"
+    },
+    {
+     "component_name": "ورقة الامتحان النهائي",
+     "component_type": "Exam",
+     "weight": 0.0,
+     "max_score": 100.0,
+     "quarter": "الربع الثاني",
+     "category": "الامتحان النهائي"
+    }
+   ]
+  },
+  "components": [
+   {
+    "component_name": "اختبار قصير (1)",
+    "component_type": "Quiz",
+    "weight": 0.0,
+    "max_score": 20.0,
+    "quarter": "الربع الأول",
+    "category": "الاختبارات القصيرة"
+   },
+   {
+    "component_name": "اختبار قصير (2)",
+    "component_type": "Quiz",
+    "weight": 0.0,
+    "max_score": 20.0,
+    "quarter": "الربع الأول",
+    "category": "الاختبارات القصيرة"
+   },
+   {
+    "component_name": "الواجبات",
+    "component_type": "Homework",
+    "weight": 0.0,
+    "max_score": 10.0,
+    "quarter": "الربع الأول",
+    "category": "الواجبات والمشاركة"
+   },
+   {
+    "component_name": "امتحان الشهر الأول",
+    "component_type": "Exam",
+    "weight": 0.0,
+    "max_score": 50.0,
+    "quarter": "الربع الأول",
+    "category": "امتحان الشهر"
+   },
+   {
+    "component_name": "اختبار قصير (3)",
+    "component_type": "Quiz",
+    "weight": 0.0,
+    "max_score": 20.0,
+    "quarter": "الربع الثاني",
+    "category": "اختبارات الربع الثاني"
+   },
+   {
+    "component_name": "مشروع الوحدة",
+    "component_type": "Project",
+    "weight": 0.0,
+    "max_score": 20.0,
+    "quarter": "الربع الثاني",
+    "category": "المشروع"
+   },
+   {
+    "component_name": "ورقة الامتحان النهائي",
+    "component_type": "Exam",
+    "weight": 0.0,
+    "max_score": 100.0,
+    "quarter": "الربع الثاني",
+    "category": "الامتحان النهائي"
+   }
+  ],
+  "rows": [
+   {
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "roll_number": 1,
+    "entry_id": null,
+    "score": null,
+    "max_score": null,
+    "remarks": null,
+    "entries": [
+     {
+      "id": "MS-GRD-2026-00277",
+      "component_name": "امتحان الشهر الأول",
+      "component_type": "Exam",
+      "type_label": "امتحان",
+      "score": 41.5,
+      "max_score": 50.0,
+      "is_bonus": false,
+      "excluded": false
+     },
+     {
+      "id": "MS-GRD-2026-00276",
+      "component_name": "الواجبات",
+      "component_type": "Homework",
+      "type_label": "واجب",
+      "score": 8.5,
+      "max_score": 10.0,
+      "is_bonus": false,
+      "excluded": false
+     },
+     {
+      "id": "MS-GRD-2026-00275",
+      "component_name": "اختبار قصير (1)",
+      "component_type": "Quiz",
+      "type_label": "اختبار قصير",
+      "score": 18.0,
+      "max_score": 20.0,
+      "is_bonus": false,
+      "excluded": false
+     }
+    ]
+   }
+  ],
+  "entered": 0,
+  "total": 1,
+  "publishedCount": 3,
+  "draftCount": 0,
+  "columns": [
+   {
+    "component_name": "اختبار قصير (1)",
+    "marked": 1,
+    "missing": 0,
+    "published": 1,
+    "publish_state": "published",
+    "excluded": false,
+    "release_on": null,
+    "average": 18.0,
+    "highest": 18.0,
+    "lowest": 18.0,
+    "average_pct": 90.0
+   },
+   {
+    "component_name": "اختبار قصير (2)",
+    "marked": 0,
+    "missing": 1,
+    "published": 0,
+    "publish_state": "draft",
+    "excluded": false,
+    "release_on": null,
+    "average": null,
+    "highest": null,
+    "lowest": null,
+    "average_pct": null
+   },
+   {
+    "component_name": "الواجبات",
+    "marked": 1,
+    "missing": 0,
+    "published": 1,
+    "publish_state": "published",
+    "excluded": false,
+    "release_on": null,
+    "average": 8.5,
+    "highest": 8.5,
+    "lowest": 8.5,
+    "average_pct": 85.0
+   },
+   {
+    "component_name": "امتحان الشهر الأول",
+    "marked": 1,
+    "missing": 0,
+    "published": 1,
+    "publish_state": "published",
+    "excluded": false,
+    "release_on": null,
+    "average": 41.5,
+    "highest": 41.5,
+    "lowest": 41.5,
+    "average_pct": 83.0
+   },
+   {
+    "component_name": "اختبار قصير (3)",
+    "marked": 0,
+    "missing": 1,
+    "published": 0,
+    "publish_state": "draft",
+    "excluded": false,
+    "release_on": null,
+    "average": null,
+    "highest": null,
+    "lowest": null,
+    "average_pct": null
+   },
+   {
+    "component_name": "مشروع الوحدة",
+    "marked": 0,
+    "missing": 1,
+    "published": 0,
+    "publish_state": "draft",
+    "excluded": false,
+    "release_on": null,
+    "average": null,
+    "highest": null,
+    "lowest": null,
+    "average_pct": null
+   },
+   {
+    "component_name": "ورقة الامتحان النهائي",
+    "marked": 0,
+    "missing": 1,
+    "published": 0,
+    "publish_state": "draft",
+    "excluded": false,
+    "release_on": null,
+    "average": null,
+    "highest": null,
+    "lowest": null,
+    "average_pct": null
+   }
+  ],
+  "parents": [
+   {
+    "component_name": "الاختبارات القصيرة",
+    "component_type": "Quiz",
+    "weight": 10.0,
+    "max_score": 100.0,
+    "quarter": "الربع الأول",
+    "children_total": 40.0,
+    "children": [
+     "اختبار قصير (1)",
+     "اختبار قصير (2)"
+    ],
+    "aggregation": "sum",
+    "aggregation_n": 0
+   },
+   {
+    "component_name": "الواجبات والمشاركة",
+    "component_type": "Homework",
+    "weight": 10.0,
+    "max_score": 100.0,
+    "quarter": "الربع الأول",
+    "children_total": 10.0,
+    "children": [
+     "الواجبات"
+    ],
+    "aggregation": "sum",
+    "aggregation_n": 0
+   },
+   {
+    "component_name": "امتحان الشهر",
+    "component_type": "Exam",
+    "weight": 20.0,
+    "max_score": 100.0,
+    "quarter": "الربع الأول",
+    "children_total": 50.0,
+    "children": [
+     "امتحان الشهر الأول"
+    ],
+    "aggregation": "sum",
+    "aggregation_n": 0
+   },
+   {
+    "component_name": "اختبارات الربع الثاني",
+    "component_type": "Quiz",
+    "weight": 15.0,
+    "max_score": 100.0,
+    "quarter": "الربع الثاني",
+    "children_total": 20.0,
+    "children": [
+     "اختبار قصير (3)"
+    ],
+    "aggregation": "sum",
+    "aggregation_n": 0
+   },
+   {
+    "component_name": "المشروع",
+    "component_type": "Project",
+    "weight": 15.0,
+    "max_score": 100.0,
+    "quarter": "الربع الثاني",
+    "children_total": 20.0,
+    "children": [
+     "مشروع الوحدة"
+    ],
+    "aggregation": "sum",
+    "aggregation_n": 0
+   },
+   {
+    "component_name": "الامتحان النهائي",
+    "component_type": "Exam",
+    "weight": 30.0,
+    "max_score": 100.0,
+    "quarter": "الربع الثاني",
+    "children_total": 100.0,
+    "children": [
+     "ورقة الامتحان النهائي"
+    ],
+    "aggregation": "sum",
+    "aggregation_n": 0
+   }
+  ],
+  "quarter_totals": [
+   {
+    "quarter": "الربع الأول",
+    "weight": 40.0,
+    "max_score": 40.0
+   },
+   {
+    "quarter": "الربع الثاني",
+    "weight": 60.0,
+    "max_score": 60.0
+   }
+  ]
+ },
+ "gradebook.class_term_grades?course=رياضيات /12&student_group=توجيهي - أ": {
+  "student_group": "توجيهي - أ",
+  "course": "رياضيات /12",
+  "academic_year": "2026-2027",
+  "academic_term": "2026-2027 (الفصل الاول)",
+  "rows": [
+   {
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "entries": 3,
+    "percentage": 86.0,
+    "bonus": 0,
+    "final": 86.0,
+    "covered": 300.0,
+    "grade": "B+",
+    "label": "جيد جداً مرتفع",
+    "emoji": "😃"
+   }
+  ],
+  "class_average": 86.0
+ },
+ "grade_appeals.change_log?course=رياضيات /12&student_group=توجيهي - أ": {
+  "changes": [],
+  "changedStudents": [],
+  "total": 0,
+  "reopen": null,
+  "since": null
+ },
+ "gradebook.importable_assignments?course=رياضيات /12&student_group=توجيهي - أ": [
+  {
+   "id": "MS-ASG-2026-00010",
+   "title": "حل تمارين الاشتقاق — الوحدة الأولى",
+   "course": "رياضيات /12",
+   "max": 20.0,
+   "due": "2026-09-17",
+   "status": "Open",
+   "graded": 1,
+   "total": 1,
+   "ready": true,
+   "imported": false
+  }
+ ],
+ "gradebook.column_exams?course=رياضيات /12&student_group=توجيهي - أ": {
+  "exams": {
+   "امتحان منتصف الفصل — الرياضيات": {
+    "id": "EDU-ASP-2026-00021",
+    "title": "امتحان منتصف الفصل — الرياضيات",
+    "date": "2026-09-29",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "room": null,
+    "max_score": 50.0
+   }
+  }
+ },
+ "dashboard.summary": {
+  "instructor": "أ. سارة درويش",
+  "kpi": {
+   "classes": 2,
+   "students": 2,
+   "attendance_today": 0.0,
+   "pending_grading": 0
+  },
+  "groups": [
+   {
+    "name": "توجيهي - ب",
+    "student_group_name": "توجيهي - ب",
+    "program": "توجيهي علمي",
+    "batch": "ب",
+    "course": null,
+    "academic_year": "2026-2027"
+   },
+   {
+    "name": "توجيهي - أ",
+    "student_group_name": "توجيهي - أ",
+    "program": "توجيهي علمي",
+    "batch": "أ",
+    "course": null,
+    "academic_year": "2026-2027"
+   }
+  ],
+  "today_schedule": [],
+  "assignments": [
+   {
+    "id": "K12-ASG-2026-00007",
+    "title": "واجب اختبار",
+    "subject": "الرياضيات",
+    "grade": "الصف الأول - أ",
+    "due": "2026-08-20",
+    "submitted": 1,
+    "total": 3,
+    "status": "مفتوح"
+   }
+  ],
+  "announcements": [
+   {
+    "id": "MS-ANN-2026-00011",
+    "title": "جدول مراجعة قبل امتحانات منتصف الفصل — توجيهي - أ",
+    "body": "<p>أعزائي الطلبة، أرفقنا جدول حصص المراجعة قبل امتحانات منتصف الفصل. يرجى إحضار الكتب والدفاتر.</p>",
+    "date": "2026-09-23",
+    "audience": "الجميع",
+    "type": "إعلان"
+   },
+   {
+    "id": "MS-ANN-2026-00009",
+    "title": "اجتماع أولياء أمور طلبة التوجيهي",
+    "body": "<p>ندعوكم لحضور اجتماع أولياء أمور طلبة التوجيهي يوم الخميس القادم الساعة 12:30 ظهراً في قاعة المدرسة، لمناقشة خطة الفصل الدراسي ومواعيد الامتحانات.</p>",
+    "date": "2026-09-22",
+    "audience": "الجميع",
+    "type": "حدث"
+   },
+   {
+    "id": "MS-ANN-2026-00010",
+    "title": "تذكير: الزي المدرسي الشتوي",
+    "body": "<p>نذكّر الطلبة بالالتزام بالزي المدرسي الشتوي ابتداءً من الأسبوع القادم.</p>",
+    "date": "2026-09-21",
+    "audience": "الجميع",
+    "type": "إعلان"
+   },
+   {
+    "id": "MS-ANN-2026-00012",
+    "title": "جدول مراجعة قبل امتحانات منتصف الفصل — توجيهي - ب",
+    "body": "<p>أعزائي الطلبة، أرفقنا جدول حصص المراجعة قبل امتحانات منتصف الفصل. يرجى إحضار الكتب والدفاتر.</p>",
+    "date": "2026-09-19",
+    "audience": "الجميع",
+    "type": "إعلان"
+   },
+   {
+    "id": "MS-ANN-2026-00008",
+    "title": "بدء التسجيل في الأنشطة اللامنهجية",
+    "body": "<p>يسرّنا الإعلان عن فتح باب التسجيل في الأنشطة اللامنهجية للفصل الأول: نادي الروبوت، الرحلة العلمية، وفريق كرة السلة. التسجيل من قسم «الأنشطة» في التطبيق.</p>",
+    "date": "2026-09-18",
+    "audience": "الجميع",
+    "type": "إعلان"
+   }
+  ]
+ },
+ "notifications.unread_count": {
+  "unread": 3
+ },
+ "assessment_plan.get_plan?course=رياضيات /12": {
+  "course": "رياضيات /12",
+  "program": null,
+  "academicTerm": "2026-2027 (الفصل الاول)",
+  "scheme": "MS-SCH-2026-00010",
+  "schemeName": "خطة رياضيات /12",
+  "quarters": [
+   {
+    "name": "الربع الأول",
+    "totalMarks": 40.0,
+    "from": "",
+    "to": "",
+    "idx": 1,
+    "categories": [
+     {
+      "name": "الاختبارات القصيرة",
+      "type": "Quiz",
+      "quarter": "الربع الأول",
+      "weight": 10.0,
+      "maxScore": 100.0,
+      "children": [
+       {
+        "name": "اختبار قصير (1)",
+        "type": "Quiz",
+        "maxScore": 20.0,
+        "parent": "الاختبارات القصيرة"
+       },
+       {
+        "name": "اختبار قصير (2)",
+        "type": "Quiz",
+        "maxScore": 20.0,
+        "parent": "الاختبارات القصيرة"
+       }
+      ]
+     },
+     {
+      "name": "الواجبات والمشاركة",
+      "type": "Homework",
+      "quarter": "الربع الأول",
+      "weight": 10.0,
+      "maxScore": 100.0,
+      "children": [
+       {
+        "name": "الواجبات",
+        "type": "Homework",
+        "maxScore": 10.0,
+        "parent": "الواجبات والمشاركة"
+       }
+      ]
+     },
+     {
+      "name": "امتحان الشهر",
+      "type": "Exam",
+      "quarter": "الربع الأول",
+      "weight": 20.0,
+      "maxScore": 100.0,
+      "children": [
+       {
+        "name": "امتحان الشهر الأول",
+        "type": "Exam",
+        "maxScore": 50.0,
+        "parent": "امتحان الشهر"
+       }
+      ]
+     }
+    ],
+    "weightUsed": 40.0,
+    "balanced": true
+   },
+   {
+    "name": "الربع الثاني",
+    "totalMarks": 60.0,
+    "from": "",
+    "to": "",
+    "idx": 2,
+    "categories": [
+     {
+      "name": "اختبارات الربع الثاني",
+      "type": "Quiz",
+      "quarter": "الربع الثاني",
+      "weight": 15.0,
+      "maxScore": 100.0,
+      "children": [
+       {
+        "name": "اختبار قصير (3)",
+        "type": "Quiz",
+        "maxScore": 20.0,
+        "parent": "اختبارات الربع الثاني"
+       }
+      ]
+     },
+     {
+      "name": "المشروع",
+      "type": "Project",
+      "quarter": "الربع الثاني",
+      "weight": 15.0,
+      "maxScore": 100.0,
+      "children": [
+       {
+        "name": "مشروع الوحدة",
+        "type": "Project",
+        "maxScore": 20.0,
+        "parent": "المشروع"
+       }
+      ]
+     },
+     {
+      "name": "الامتحان النهائي",
+      "type": "Exam",
+      "quarter": "الربع الثاني",
+      "weight": 30.0,
+      "maxScore": 100.0,
+      "children": [
+       {
+        "name": "ورقة الامتحان النهائي",
+        "type": "Exam",
+        "maxScore": 100.0,
+        "parent": "الامتحان النهائي"
+       }
+      ]
+     }
+    ],
+    "weightUsed": 60.0,
+    "balanced": true
+   }
+  ],
+  "unassigned": [],
+  "orphans": [],
+  "canEdit": true
+ }
+}

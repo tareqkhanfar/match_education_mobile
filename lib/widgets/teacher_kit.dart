@@ -1,0 +1,309 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../api/client.dart';
+import '../l10n/strings.dart';
+import '../models/json.dart';
+import '../theme/tokens.dart';
+import 'kit.dart';
+
+/// أدوات مشتركة لشاشات المعلّم: صفحة تُفتح فوق الغلاف، وتنفيذ عملية على
+/// الخادم مع رسالتها، وتأكيد، وحقل إدخال بنفس شكل بقية التطبيق.
+
+/// صفحة كاملة تُفتح فوق الغلاف، بترويسة مثل بقية الصفحات المدفوعة.
+class TeacherPage extends StatelessWidget {
+  const TeacherPage({
+    super.key,
+    required this.title,
+    required this.body,
+    this.actions = const [],
+    this.bottom,
+  });
+
+  final String title;
+  final Widget body;
+  final List<Widget> actions;
+  final Widget? bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Scaffold(
+      backgroundColor: c.bg,
+      appBar: AppBar(
+        backgroundColor: c.card,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shape: Border(bottom: BorderSide(color: c.border)),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_rounded, color: c.muted),
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
+        title: Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 15.5,
+            fontWeight: FontWeight.w800,
+            color: c.fg,
+          ),
+        ),
+        actions: actions,
+      ),
+      body: SafeArea(top: false, bottom: bottom == null, child: body),
+      bottomNavigationBar: bottom == null
+          ? null
+          : SafeArea(top: false, child: bottom!),
+    );
+  }
+}
+
+Future<T?> pushPage<T>(BuildContext context, Widget page) =>
+    Navigator.of(context).push<T>(MaterialPageRoute(builder: (_) => page));
+
+/// رسالة الخادم العربية/الإنجليزية من ردّ ناجح، إن وُجدت.
+String? serverMessage(BuildContext context, Map<String, dynamic>? data) {
+  if (data == null) return null;
+  final ar = data.strOr('message_ar');
+  final en = data.strOr('message_en');
+  return Strings.of(context).isArabic ? (ar ?? en) : (en ?? ar);
+}
+
+/// ينفّذ عملية على الخادم ويعرض نتيجتها في رسالة عابرة.
+///
+/// يعيد نتيجة العملية، أو `null` إن فشلت — والفشل معروض للمستخدم برسالة
+/// الخادم نفسها (مثلاً «الفصل مغلق»)، لا برسالة عامة.
+Future<T?> runAction<T>(
+  BuildContext context,
+  Future<T> Function() op, {
+  String? success,
+}) async {
+  final s = Strings.of(context);
+  try {
+    final result = await op();
+    if (context.mounted) {
+      final fromServer = result is Map<String, dynamic>
+          ? serverMessage(context, result)
+          : null;
+      final text = fromServer ?? success;
+      if (text != null && text.isNotEmpty) showAppToast(context, text);
+    }
+    return result;
+  } on ApiError catch (e) {
+    if (context.mounted) showAppToast(context, e.displayIn(s.isArabic));
+    return null;
+  } catch (_) {
+    if (context.mounted) showAppToast(context, s.errGeneric);
+    return null;
+  }
+}
+
+/// سؤال تأكيد قبل عملية لا تُتراجع بسهولة.
+Future<bool> confirmAction(
+  BuildContext context, {
+  required String title,
+  String? body,
+  required String confirm,
+  bool danger = false,
+}) async {
+  final c = context.c;
+  final s = Strings.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      backgroundColor: c.card,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      title: Text(
+        title,
+        style: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w800,
+          color: c.fg,
+        ),
+      ),
+      content: body == null
+          ? null
+          : Text(
+              body,
+              style: TextStyle(fontSize: 13, height: 1.6, color: c.muted),
+            ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(s.cancel),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: danger ? c.danger : c.primary,
+          ),
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(confirm),
+        ),
+      ],
+    ),
+  );
+  return ok ?? false;
+}
+
+/// حقل إدخال بشكل حقول التطبيق.
+class AppTextField extends StatelessWidget {
+  const AppTextField({
+    super.key,
+    this.controller,
+    this.hint,
+    this.lines = 1,
+    this.keyboard,
+    this.onChanged,
+    this.initialValue,
+    this.number = false,
+    this.dense = false,
+    this.errorText,
+    this.suffix,
+    this.textAlign = TextAlign.start,
+    this.enabled = true,
+  });
+
+  final TextEditingController? controller;
+  final String? hint;
+  final int lines;
+  final TextInputType? keyboard;
+  final ValueChanged<String>? onChanged;
+  final String? initialValue;
+  final bool number;
+  final bool dense;
+  final String? errorText;
+  final String? suffix;
+  final TextAlign textAlign;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    OutlineInputBorder border(Color color) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: color),
+    );
+    return TextFormField(
+      controller: controller,
+      initialValue: controller == null ? initialValue : null,
+      enabled: enabled,
+      maxLines: lines,
+      minLines: 1,
+      textAlign: textAlign,
+      keyboardType: number
+          ? const TextInputType.numberWithOptions(decimal: true, signed: true)
+          : keyboard,
+      inputFormatters: number
+          ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9.\-٠-٩٫]'))]
+          : null,
+      onChanged: onChanged,
+      style: TextStyle(fontSize: 13.5, color: c.fg),
+      decoration: InputDecoration(
+        hintText: hint,
+        isDense: true,
+        filled: true,
+        fillColor: c.card,
+        errorText: errorText,
+        suffixText: suffix,
+        contentPadding: dense
+            ? const EdgeInsets.symmetric(horizontal: 10, vertical: 9)
+            : const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        border: border(c.border),
+        enabledBorder: border(c.border),
+        focusedBorder: border(c.primary),
+      ),
+    );
+  }
+}
+
+/// يقرأ رقماً كتبه المستخدم، بما فيه الأرقام العربية الهندية والفاصلة
+/// العربية (`٨٫٥`).
+double? parseNumber(String raw) {
+  const arabic = '٠١٢٣٤٥٦٧٨٩';
+  final buf = StringBuffer();
+  for (final ch in raw.trim().split('')) {
+    final i = arabic.indexOf(ch);
+    buf.write(i >= 0 ? '$i' : (ch == '٫' ? '.' : ch));
+  }
+  return double.tryParse(buf.toString());
+}
+
+/// عنوان قسم صغير داخل الشاشة.
+class SectionLabel extends StatelessWidget {
+  const SectionLabel(this.text, {super.key, this.trailing});
+
+  final String text;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(2, 14, 2, 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w800,
+                color: c.fg,
+              ),
+            ),
+          ),
+          ?trailing,
+        ],
+      ),
+    );
+  }
+}
+
+/// زر صغير بأيقونة ونص، لأدوات الشاشة.
+class ToolButton extends StatelessWidget {
+  const ToolButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.tone = Tone.primary,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+  final Tone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final (bg, fg) = c.tone(tone);
+    return Material(
+      color: bg,
+      borderRadius: BorderRadius.circular(13),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(13),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 17, color: onTap == null ? c.muted : fg),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: onTap == null ? c.muted : fg,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

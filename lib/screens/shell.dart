@@ -8,6 +8,7 @@ import '../state/app_state.dart';
 import '../theme/nav.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/period_sheet.dart';
 import 'activities_screen.dart';
 import 'admissions_screen.dart';
 import 'alerts_screen.dart';
@@ -48,6 +49,7 @@ import 'resources_screen.dart';
 import 'schedule_screen.dart';
 import 'surveys_screen.dart';
 import 'wellbeing_screen.dart';
+import 'teacher/marks_screen.dart';
 
 /// The signed-in shell: header, scrolling body and the five-tab bar, matching
 /// the prototype's `inApp` branch.
@@ -153,13 +155,16 @@ class _AppShellState extends State<AppShell> {
                 onSwitchChild: (role == Role.parent && app.children.length > 1)
                     ? _switchChild
                     : null,
+                // الفترة تُبدَّل من سطرها تحت الاسم، كما في ترويسة الويب.
+                onPeriod: personal ? () => showPeriodSheet(context) : null,
               ),
               // الشاشات تبقى حيّة بين التنقّلات: التبديل فوري ولا يُعاد
               // تحميل الشبكة في كل ضغطة تبويب. المفتاح يحمل الابن المختار
               // حتى يُعاد البناء عند تبديل ولي الأمر لابنه فقط.
               Expanded(
                 child: _ScreenHost(
-                  key: ValueKey(app.activeChild),
+                  // تغيير الفترة يعيد بناء الشاشات فتُعيد تحميل بياناتها.
+                  key: ValueKey('${app.activeChild}|${app.periodVersion}'),
                   screen: _screen,
                   role: role,
                   onNavigate: _go,
@@ -180,6 +185,7 @@ class _AppShellState extends State<AppShell> {
   String _homeSubtitle(AppState app) {
     final session = app.session;
     if (session == null) return '';
+    final period = app.period?.label;
     // A guardian's home is scoped to one child; everyone else sees the term.
     if (app.role == Role.parent) {
       final child = app.activeChildRef;
@@ -189,6 +195,7 @@ class _AppShellState extends State<AppShell> {
         term,
       ].where((v) => v != null && v.isNotEmpty).join(' · ');
     }
+    if (period != null && period.isNotEmpty) return period;
     return [
       session.academicYear,
       session.academicTerm,
@@ -265,7 +272,10 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.home => HomeScreen(onNavigate: widget.onNavigate),
     AppScreen.schedule => const ScheduleScreen(),
     AppScreen.attendance => const AttendanceScreen(),
-    AppScreen.grades => const GradesScreen(),
+    // المعلّم يرصد العلامات؛ الطالب ووليّ الأمر يقرآنها.
+    AppScreen.grades => widget.role == Role.teacher
+        ? const TeacherMarksScreen()
+        : const GradesScreen(),
     AppScreen.assignments => const AssignmentsScreen(),
     AppScreen.fees => const FeesScreen(),
     AppScreen.chat => const ChatScreen(),
@@ -328,6 +338,7 @@ class _Header extends StatelessWidget {
     required this.onBack,
     required this.onNotifications,
     this.onSwitchChild,
+    this.onPeriod,
   });
 
   final String title;
@@ -344,6 +355,9 @@ class _Header extends StatelessWidget {
 
   /// لوليّ الأمر وحده: العودة إلى شاشة اختيار الابن. `null` لبقية الأدوار.
   final VoidCallback? onSwitchChild;
+
+  /// فتح مبدّل الفترة الدراسية من سطر العام والفصل.
+  final VoidCallback? onPeriod;
 
   @override
   Widget build(BuildContext context) {
@@ -381,11 +395,24 @@ class _Header extends StatelessWidget {
                 ),
                 if (subtitle.isNotEmpty) ...[
                   const SizedBox(height: 1.5),
-                  Text(
-                    subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 11.5, color: c.muted),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onPeriod,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 11.5, color: c.muted),
+                          ),
+                        ),
+                        if (onPeriod != null)
+                          Icon(Icons.expand_more_rounded, size: 16, color: c.muted),
+                      ],
+                    ),
                   ),
                 ],
               ],

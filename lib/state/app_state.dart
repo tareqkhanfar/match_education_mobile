@@ -7,8 +7,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/api.dart';
 import '../api/client.dart';
+import '../api/teacher_api.dart';
 import '../l10n/strings.dart';
 import '../models/models.dart';
+import '../models/period.dart';
 import 'app_lock.dart';
 import 'push.dart';
 import 'saved_credentials.dart';
@@ -44,8 +46,20 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   ThemeMode _themeMode = ThemeMode.light;
   AppLanguage _language = AppLanguage.ar;
   String? _activeChild;
+  PeriodContext? _period;
+  int _periodVersion = 0;
 
   Session? get session => _session;
+
+  /// الفترة الدراسية التي يعمل فيها المستخدم (العام والفصل)، أو `null` قبل
+  /// تحميلها أو إن تعذّر.
+  PeriodContext? get period => _period;
+
+  /// يزيد كلما تغيّرت الفترة، فتُعاد الشاشات المفتوحة تحميل بياناتها.
+  int get periodVersion => _periodVersion;
+
+  /// هل تقبل الفترة الحالية التعديل؟ قبل تحميلها نفترض نعم، والخادم يحكم.
+  bool get periodWritable => _period?.canWrite ?? true;
   bool get signedIn => _session != null;
   bool get ready => _ready;
   bool get signingIn => _signingIn;
@@ -161,6 +175,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     if (session != null) {
       await _restoreActiveChild(prefs);
       unawaited(Push.init(api));
+      unawaited(loadPeriod());
     }
     _lastCheck = DateTime.now();
     _ready = true;
@@ -240,6 +255,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       // من يقرأ علامات ابن وهو يظنّها لآخر لا شيء في الشاشة يصحّح له ظنّه.
       // الابن الواحد لا سؤال فيه، فيُفتح مباشرة.
       if (role == Role.parent && children.length > 1) _activeChild = null;
+      unawaited(loadPeriod());
       // تسجيل الجهاز بعد الدخول لا قبله: التسجيل يربط الرمز بالحساب،
       // ويحتاج جلسة قائمة.
       unawaited(Push.init(api));
@@ -322,7 +338,34 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     await _forgetSession();
     _session = null;
     _activeChild = null;
+    _period = null;
     AppLock.instance.reset();
+    notifyListeners();
+  }
+
+  /// يقرأ الفترة الدراسية المختارة. فشلها لا يمنع شيئاً: الشاشات تعمل
+  /// بفترة الخادم الافتراضية كما كانت.
+  Future<void> loadPeriod() async {
+    try {
+      _period = await api.academicContext();
+      notifyListeners();
+    } catch (_) {
+      // لا اتصال: تبقى الفترة السابقة إن وُجدت.
+    }
+  }
+
+  /// يغيّر الفترة على الخادم (محفوظة للمستخدم، فالويب يتبعها أيضاً)، ثم
+  /// يعيد تحميل الجلسة والفترة ويطلب من الشاشات إعادة التحميل.
+  Future<void> setPeriod({String? academicYear, String? academicTerm}) async {
+    await api.setPeriod(academicYear: academicYear, academicTerm: academicTerm);
+    try {
+      _session = await api.me();
+      await _cacheSession();
+    } catch (_) {
+      // الجلسة كما هي؛ الفترة وحدها تغيّرت.
+    }
+    _period = await api.academicContext();
+    _periodVersion++;
     notifyListeners();
   }
 
