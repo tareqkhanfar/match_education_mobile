@@ -11,7 +11,10 @@ import 'grades_screen.dart' show bandFor, bandLabel, toneForScore;
 /// العلامات النهائية: نتيجة كل فصل والمعدل التراكمي، من
 /// `gradebook.academic_record` — نفس ما تعرضه شاشة الويب.
 class FinalsScreen extends StatefulWidget {
-  const FinalsScreen({super.key});
+  const FinalsScreen({super.key, this.student});
+
+  /// للطاقم: الطالب المختار. للأسرة يُؤخذ من رأس الشاشة.
+  final String? student;
 
   @override
   State<FinalsScreen> createState() => _FinalsScreenState();
@@ -30,7 +33,7 @@ class _FinalsScreenState extends State<FinalsScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final student = context.watch<AppState>().viewedStudent;
+    final student = widget.student ?? context.watch<AppState>().viewedStudent;
     if (_loadedFor != student) {
       _loadedFor = student;
       _future = _load();
@@ -39,7 +42,9 @@ class _FinalsScreenState extends State<FinalsScreen> {
 
   Future<Map<String, dynamic>> _load() {
     final app = context.read<AppState>();
-    return context.read<Api>().academicRecord(student: app.viewedStudent);
+    return context.read<Api>().academicRecord(
+      student: widget.student ?? app.viewedStudent,
+    );
   }
 
   @override

@@ -6735,5 +6735,348 @@
    "passing": 1,
    "at_risk": 0
   }
+ },
+ "export.quarter_results?quarter=الربع الأول&student_group=توجيهي - أ": {
+  "quarter": "الربع الأول",
+  "quarterTotal": 40.0,
+  "courses": [
+   "الفيزياء - 12",
+   "تربية الاسلامية /12",
+   "رياضيات /12",
+   "عربي /12",
+   "كيماء / 12"
+  ],
+  "students": [
+   {
+    "student": "EDU-STU-2026-00351",
+    "studentName": "يوسف سامر النجار",
+    "subjects": {
+     "الفيزياء - 12": {
+      "marks": 0.0,
+      "totalMarks": 40.0,
+      "percent": 0.0
+     },
+     "تربية الاسلامية /12": {
+      "marks": 0.0,
+      "totalMarks": 40.0,
+      "percent": 0.0
+     },
+     "رياضيات /12": {
+      "marks": 33.98,
+      "totalMarks": 40.0,
+      "percent": 84.95
+     },
+     "عربي /12": {
+      "marks": 0.0,
+      "totalMarks": 40.0,
+      "percent": 0.0
+     },
+     "كيماء / 12": {
+      "marks": 0.0,
+      "totalMarks": 40.0,
+      "percent": 0.0
+     }
+    },
+    "total": 33.98,
+    "outOf": 200.0,
+    "average": 16.99
+   }
+  ],
+  "classAverage": 16.99
+ },
+ "gradebook.academic_record?student=EDU-STU-2026-00351": {
+  "student": "EDU-STU-2026-00351",
+  "student_name": "يوسف سامر النجار",
+  "image": "/files/EDU-STU-2026-00351-Capture.PNG",
+  "periods": [
+   {
+    "academic_year": "2026-2027",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "subjects": [
+     {
+      "course": "رياضيات /12",
+      "components": [
+       {
+        "id": "MS-GRD-2026-00275",
+        "component_name": "اختبار قصير (1)",
+        "component_type": "Quiz",
+        "type_label": "اختبار قصير",
+        "score": 18.0,
+        "max_score": 20.0,
+        "weight": 0.0,
+        "percentage": 90.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "A",
+        "label": "ممتاز",
+        "emoji": "🎉"
+       },
+       {
+        "id": "MS-GRD-2026-00276",
+        "component_name": "الواجبات",
+        "component_type": "Homework",
+        "type_label": "واجب",
+        "score": 8.5,
+        "max_score": 10.0,
+        "weight": 0.0,
+        "percentage": 85.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B+",
+        "label": "جيد جداً مرتفع",
+        "emoji": "😃"
+       },
+       {
+        "id": "MS-GRD-2026-00277",
+        "component_name": "امتحان الشهر الأول",
+        "component_type": "Exam",
+        "type_label": "امتحان",
+        "score": 41.5,
+        "max_score": 50.0,
+        "weight": 0.0,
+        "percentage": 83.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B",
+        "label": "جيد جداً",
+        "emoji": "🙂"
+       },
+       {
+        "id": "MS-GRD-2026-00296",
+        "component_name": "اختبار قصير (2)",
+        "component_type": "Quiz",
+        "type_label": "اختبار قصير",
+        "score": 17.5,
+        "max_score": 20.0,
+        "weight": 0.0,
+        "percentage": 87.5,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B+",
+        "label": "جيد جداً مرتفع",
+        "emoji": "😃"
+       }
+      ],
+      "section_average": null,
+      "grade_average": null,
+      "section_name": null,
+      "final": 34.0,
+      "percentage": 34.0,
+      "bonus": 0.0,
+      "covered": 100.0,
+      "marks": 33.98,
+      "totalMarks": 100.0,
+      "quarters": [
+       {
+        "quarter": "الربع الأول",
+        "totalMarks": 40.0,
+        "percent": 84.95,
+        "marks": 33.98,
+        "categories": [
+         {
+          "category": "الاختبارات القصيرة",
+          "weight": 10.0,
+          "percent": 88.75,
+          "earned": 8.88,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "اختبار قصير (1)",
+            "score": 18.0,
+            "maxScore": 20.0,
+            "percent": 90.0,
+            "missing": false
+           },
+           {
+            "name": "اختبار قصير (2)",
+            "score": 17.5,
+            "maxScore": 20.0,
+            "percent": 87.5,
+            "missing": false
+           }
+          ],
+          "dropped": []
+         },
+         {
+          "category": "الواجبات والمشاركة",
+          "weight": 10.0,
+          "percent": 85.0,
+          "earned": 8.5,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "الواجبات",
+            "score": 8.5,
+            "maxScore": 10.0,
+            "percent": 85.0,
+            "missing": false
+           }
+          ],
+          "dropped": []
+         },
+         {
+          "category": "امتحان الشهر",
+          "weight": 20.0,
+          "percent": 83.0,
+          "earned": 16.6,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "امتحان الشهر الأول",
+            "score": 41.5,
+            "maxScore": 50.0,
+            "percent": 83.0,
+            "missing": false
+           }
+          ],
+          "dropped": []
+         }
+        ]
+       },
+       {
+        "quarter": "الربع الثاني",
+        "totalMarks": 60.0,
+        "percent": 0.0,
+        "marks": 0.0,
+        "categories": [
+         {
+          "category": "اختبارات الربع الثاني",
+          "weight": 15.0,
+          "percent": 0.0,
+          "earned": 0.0,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "اختبار قصير (3)",
+            "score": 0.0,
+            "maxScore": 20.0,
+            "percent": 0.0,
+            "missing": true
+           }
+          ],
+          "dropped": []
+         },
+         {
+          "category": "المشروع",
+          "weight": 15.0,
+          "percent": 0.0,
+          "earned": 0.0,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "مشروع الوحدة",
+            "score": 0.0,
+            "maxScore": 20.0,
+            "percent": 0.0,
+            "missing": true
+           }
+          ],
+          "dropped": []
+         },
+         {
+          "category": "الامتحان النهائي",
+          "weight": 30.0,
+          "percent": 0.0,
+          "earned": 0.0,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "ورقة الامتحان النهائي",
+            "score": 0.0,
+            "maxScore": 100.0,
+            "percent": 0.0,
+            "missing": true
+           }
+          ],
+          "dropped": []
+         }
+        ]
+       }
+      ],
+      "grade": "F",
+      "label": "راسب",
+      "emoji": "❌"
+     }
+    ],
+    "overall": null,
+    "overall_grade": null,
+    "published": false,
+    "shows_overall": false
+   }
+  ],
+  "cumulative": null,
+  "cumulative_grade": null,
+  "shows_cumulative": false
+ },
+ "students.list_students?page=1&page_size=50": {
+  "items": [
+   {
+    "id": "EDU-STU-2026-00352",
+    "name": "آدم سامر النجار",
+    "gender": "ذكر",
+    "image": null,
+    "email": "st1270352@match-edu.ps",
+    "phone": "64851230",
+    "birthDate": "",
+    "address": "",
+    "enrolled": "2026-09-02",
+    "grade": "توجيهي علمي",
+    "section": "ب",
+    "guardian": "سامر خليل النجار",
+    "guardianPhone": "0595870228",
+    "attendanceRate": 93.8,
+    "average": 0.0,
+    "feeTotal": null,
+    "feePaid": null,
+    "status": null,
+    "active": true,
+    "enrolmentStatus": "active",
+    "leftOn": "",
+    "leftReason": ""
+   },
+   {
+    "id": "EDU-STU-2026-00351",
+    "name": "يوسف سامر النجار",
+    "gender": "ذكر",
+    "image": "/files/EDU-STU-2026-00351-Capture.PNG",
+    "email": "st1270351@match-edu.ps",
+    "phone": "05958702281",
+    "birthDate": "",
+    "address": "رام الله - الارسال",
+    "enrolled": "2026-09-02",
+    "grade": "توجيهي علمي",
+    "section": "أ",
+    "guardian": "سامر خليل النجار",
+    "guardianPhone": "0595870228",
+    "attendanceRate": 87.5,
+    "average": 0.0,
+    "feeTotal": null,
+    "feePaid": null,
+    "status": null,
+    "active": true,
+    "enrolmentStatus": "active",
+    "leftOn": "",
+    "leftReason": ""
+   }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 50
  }
 }

@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../api/api.dart';
+import '../api/client.dart';
 import '../l10n/strings.dart';
 import 'kit.dart';
 
@@ -82,6 +83,58 @@ Future<void> openServerFile(
             : L('تعذّر فتح الملف.', 'Could not open the file.').of(context),
       );
     }
+  } catch (_) {
+    if (context.mounted) {
+      showAppToast(
+        context,
+        L('تعذّر تنزيل الملف.', 'Could not download the file.').of(context),
+      );
+    }
+  }
+}
+
+/// يطلب من الخادم ملفاً يولّده (كشف علامات، شهادة…) ويفتحه على الجهاز.
+///
+/// [method] مسار الدالة تحت `match_schools.api` (مثل
+/// `export.export_report_card`). رفض الخادم يُعرض برسالته.
+Future<void> downloadAndOpen(
+  BuildContext context,
+  String method,
+  Map<String, dynamic> body, {
+  required String fallbackName,
+}) async {
+  final s = Strings.of(context);
+  final api = context.read<Api>();
+  showAppToast(
+    context,
+    L('جارٍ تجهيز الملف…', 'Preparing the file…').of(context),
+  );
+  try {
+    final file = await api.client.download(method, body);
+    final dir = Directory(
+      '${(await getTemporaryDirectory()).path}/match_files',
+    );
+    await dir.create(recursive: true);
+    final name = (file.filename ?? fallbackName).replaceAll(
+      RegExp(r'[\\/:*?"<>|]'),
+      '_',
+    );
+    final out = File('${dir.path}/$name');
+    await out.writeAsBytes(file.bytes, flush: true);
+    final opened = await OpenFilex.open(out.path);
+    if (opened.type != ResultType.done && context.mounted) {
+      showAppToast(
+        context,
+        opened.type == ResultType.noAppToOpen
+            ? L(
+                'لا يوجد تطبيق على الجهاز يفتح هذا النوع من الملفات.',
+                'No app on this device opens this file type.',
+              ).of(context)
+            : L('تعذّر فتح الملف.', 'Could not open the file.').of(context),
+      );
+    }
+  } on ApiError catch (e) {
+    if (context.mounted) showAppToast(context, e.displayIn(s.isArabic));
   } catch (_) {
     if (context.mounted) {
       showAppToast(

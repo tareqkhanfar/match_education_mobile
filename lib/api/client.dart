@@ -426,6 +426,60 @@ class ApiClient {
     return {...body, 'password': '«redacted»'};
   }
 
+  /// يطلب ملفاً يولّده الخادم (PDF، إكسل…) ويعيد بايتاته واسمه.
+  ///
+  /// الردّ JSON يعني رفضاً بغلافه المعتاد، فيُرمى [ApiError] برسالة الخادم.
+  Future<({List<int> bytes, String? filename, String contentType})> download(
+    String method, [
+    Map<String, dynamic> body = const {},
+  ]) async {
+    final uri = _endpoint(method);
+    final http.Response res;
+    try {
+      res = await _http
+          .post(uri, headers: _headers(json: true), body: jsonEncode(body))
+          .timeout(const Duration(seconds: 90));
+    } on TimeoutException {
+      throw ApiError.timeout();
+    } on SocketException catch (e) {
+      throw ApiError.network(e.message);
+    } on http.ClientException catch (e) {
+      throw ApiError.network(e.message);
+    }
+    final type = res.headers['content-type'] ?? '';
+    if (res.statusCode != 200 || type.contains('application/json')) {
+      Map<String, dynamic>? envelope;
+      try {
+        final decoded = jsonDecode(utf8.decode(res.bodyBytes));
+        final message = decoded is Map ? decoded['message'] : null;
+        if (message is Map<String, dynamic>) envelope = message;
+      } catch (_) {}
+      throw ApiError(
+        envelope?['message_en'] as String? ??
+            'Download of $method failed (${res.statusCode})',
+        res.statusCode == 200 ? 417 : res.statusCode,
+        messageAr: envelope?['message_ar'] as String? ?? '',
+        data: envelope?['data'],
+      );
+    }
+    final disposition = res.headers['content-disposition'] ?? '';
+    String? name;
+    final encoded = RegExp(
+      r"filename\*=UTF-8''([^;]+)",
+      caseSensitive: false,
+    ).firstMatch(disposition);
+    if (encoded != null) {
+      try {
+        name = Uri.decodeComponent(encoded.group(1)!);
+      } catch (_) {}
+    }
+    name ??= RegExp(
+      r'filename="?([^";]+)"?',
+      caseSensitive: false,
+    ).firstMatch(disposition)?.group(1);
+    return (bytes: res.bodyBytes.toList(), filename: name, contentType: type);
+  }
+
   /// Headers that let `Image.network` reach `/private/files`, which Frappe
   /// serves only to an authenticated session.
   Map<String, String> get fileHeaders =>

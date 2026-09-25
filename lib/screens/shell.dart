@@ -50,6 +50,7 @@ import 'schedule_screen.dart';
 import 'surveys_screen.dart';
 import 'wellbeing_screen.dart';
 import 'staff/evaluations_screen.dart';
+import 'staff/results_screens.dart';
 import 'teacher/assignments_screen.dart';
 import 'teacher/class_log_screen.dart';
 import 'teacher/marks_screen.dart';
@@ -304,7 +305,8 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.admissions => const AdmissionsScreen(),
     AppScreen.exams => const ExamsScreen(),
     AppScreen.enrollment => const EnrollmentScreen(),
-    AppScreen.finals => const FinalsScreen(),
+    AppScreen.finals =>
+      _staff ? const StaffFinalsScreen() : const FinalsScreen(),
     AppScreen.library => const LibraryScreen(),
     AppScreen.transport => const TransportScreen(),
     AppScreen.calendar => const CalendarScreen(),
@@ -317,6 +319,7 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.appointments => const AppointmentsScreen(),
     AppScreen.term => const TeacherTermScreen(),
     AppScreen.marksRecord => const MarksRecordScreen(),
+    AppScreen.quarterResults => const QuarterResultsScreen(),
     AppScreen.comparison => const ComparisonScreen(),
     AppScreen.classFiles => const ClassFilesScreen(),
     AppScreen.community => const CommunityScreen(),

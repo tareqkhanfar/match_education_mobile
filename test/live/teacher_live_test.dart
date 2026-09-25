@@ -21,6 +21,7 @@ import 'package:match_education/screens/staff/behaviour_screen.dart';
 import 'package:match_education/screens/staff/announcement_form_screen.dart';
 import 'package:match_education/screens/staff/office_hours_screen.dart';
 import 'package:match_education/screens/staff/resource_form_screen.dart';
+import 'package:match_education/screens/staff/results_screens.dart';
 import 'package:match_education/screens/teacher/term_screen.dart';
 import 'package:match_education/models/json.dart';
 
@@ -1080,6 +1081,31 @@ void main() {
         throwsA(isA<ApiError>()),
       );
     });
+  });
+
+  group('results and certificates', () {
+    test(
+      'quarter certificate is a PDF; unpublished report card refused',
+      () async {
+        final q = await ok(api.quarters());
+        final first = q.objs('quarters').first.str('name');
+        final results = await ok(api.quarterResults(section, first));
+        expect(results.objs('students'), isNotEmpty);
+        final pdf = await api.client.download(
+          'export.export_quarter_report_card',
+          {'student': student, 'quarter': first, 'student_group': section},
+        );
+        expect(String.fromCharCodes(pdf.bytes.take(4)), '%PDF');
+        await expectLater(
+          api.client.download('export.export_report_card', {
+            'student': student,
+          }),
+          throwsA(
+            isA<ApiError>().having((e) => e.messageAr, 'messageAr', isNotEmpty),
+          ),
+        );
+      },
+    );
   });
 
   group('exams permissions', () {

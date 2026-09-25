@@ -39,6 +39,7 @@ enum AppScreen {
   classLog,
   term,
   marksRecord,
+  quarterResults,
   appointments,
   comparison,
   classFiles,
@@ -73,6 +74,7 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'class-log' => AppScreen.classLog,
   'term' => AppScreen.term,
   'record' => AppScreen.marksRecord,
+  'quarter-results' => AppScreen.quarterResults,
   'appointments' => AppScreen.appointments,
   'comparison' => AppScreen.comparison,
   'class-files' => AppScreen.classFiles,
@@ -534,6 +536,16 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           AppScreen.term,
         ),
         MenuEntry(
+          L('العلامات النهائية', 'Final marks'),
+          Icons.workspace_premium_rounded,
+          AppScreen.finals,
+        ),
+        MenuEntry(
+          L('شهادات الأرباع', 'Quarter results'),
+          Icons.military_tech_rounded,
+          AppScreen.quarterResults,
+        ),
+        MenuEntry(
           L('الواجبات', 'Homework'),
           Icons.assignment_rounded,
           AppScreen.assignments,
@@ -939,6 +951,10 @@ const screenMeta = <AppScreen, ScreenMeta>{
   AppScreen.term: ScreenMeta(
     L('ترحيل علاماتي', 'Submit my marks'),
     L('راجع ثم رحّل إلى الإدارة', 'Review, then hand in'),
+  ),
+  AppScreen.quarterResults: ScreenMeta(
+    L('شهادات الأرباع', 'Quarter results'),
+    L('نتائج كل ربع وشهادته', 'Each quarter and its certificate'),
   ),
   AppScreen.marksRecord: ScreenMeta(
     L('علامات طلابي', "My pupils' marks"),
