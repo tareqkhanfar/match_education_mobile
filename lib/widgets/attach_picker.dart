@@ -168,7 +168,7 @@ Future<List<PickedFile>> pickAttachments(
           );
         }
       case 'files':
-        final result = await FilePicker.pickFiles(
+        final result = await FilePicker.platform.pickFiles(
           allowMultiple: multiple,
           type: FileType.custom,
           allowedExtensions: types.toList(),

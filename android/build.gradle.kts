@@ -33,3 +33,15 @@ subprojects {
         }
     }
 }
+
+// Some plugins (file_picker 8.x) set compileSdk inside their own android {}
+// block, which runs after the hook above and puts it back to 34 — below what
+// flutter_plugin_android_lifecycle requires. Pin it again once each plugin
+// project has been evaluated.
+subprojects {
+    val pin = { p: Project ->
+        p.extensions.findByType(com.android.build.gradle.LibraryExtension::class.java)
+            ?.compileSdk = 36
+    }
+    if (state.executed) pin(this) else afterEvaluate { pin(this) }
+}

@@ -41,6 +41,7 @@ enum AppScreen {
   marksRecord,
   quarterResults,
   specialistForms,
+  appraisal,
   appointments,
   comparison,
   classFiles,
@@ -77,6 +78,7 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'record' => AppScreen.marksRecord,
   'quarter-results' => AppScreen.quarterResults,
   'forms' => AppScreen.specialistForms,
+  'appraisal' => AppScreen.appraisal,
   'appointments' => AppScreen.appointments,
   'comparison' => AppScreen.comparison,
   'class-files' => AppScreen.classFiles,
@@ -634,6 +636,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         Icons.folder_special_rounded,
         AppScreen.specialistForms,
       ),
+      MenuEntry(
+        L('ملف أدائي', 'My performance'),
+        Icons.workspace_premium_outlined,
+        AppScreen.appraisal,
+      ),
     ]),
   ],
   Role.admin: [
@@ -958,6 +965,10 @@ const screenMeta = <AppScreen, ScreenMeta>{
   AppScreen.term: ScreenMeta(
     L('ترحيل علاماتي', 'Submit my marks'),
     L('راجع ثم رحّل إلى الإدارة', 'Review, then hand in'),
+  ),
+  AppScreen.appraisal: ScreenMeta(
+    L('ملف أدائي', 'My performance'),
+    L('الزيارات الصفية وملاحظات الإدارة', 'Visits and the office’s notes'),
   ),
   AppScreen.specialistForms: ScreenMeta(
     L('النماذج التخصصية', 'Specialist forms'),

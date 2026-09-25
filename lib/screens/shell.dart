@@ -55,6 +55,7 @@ import 'staff/specialist_forms_screen.dart';
 import 'teacher/assignments_screen.dart';
 import 'teacher/class_log_screen.dart';
 import 'teacher/marks_screen.dart';
+import 'teacher/performance_screen.dart';
 import 'teacher/quizzes_screen.dart';
 import 'teacher/term_screen.dart';
 
@@ -322,6 +323,7 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.marksRecord => const MarksRecordScreen(),
     AppScreen.quarterResults => const QuarterResultsScreen(),
     AppScreen.specialistForms => const SpecialistFormsHub(),
+    AppScreen.appraisal => const PerformanceFileScreen(),
     AppScreen.comparison => const ComparisonScreen(),
     AppScreen.classFiles => const ClassFilesScreen(),
     AppScreen.community => const CommunityScreen(),

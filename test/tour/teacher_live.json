@@ -7923,5 +7923,113 @@
  },
  "forms.list_entries?category=counselling&limit=100": {
   "entries": []
+ },
+ "appraisal.performance_file": {
+  "instructor": "أ. سارة درويش",
+  "name": "معلم تجريبي",
+  "department": null,
+  "summary": {
+   "observations": 1,
+   "average_percent": 89.3,
+   "latest_rating": "جيد جداً",
+   "trend": null,
+   "awaiting_response": 0
+  },
+  "teaching": {
+   "classes": 2,
+   "subjects": 1,
+   "students": 2,
+   "assignments": 5,
+   "marks_entered": 0,
+   "terms_submitted": 2
+  },
+  "observations": [
+   {
+    "id": "K12-OBS-2026-00001",
+    "date": "2026-08-04",
+    "type_label": "زيارة صفية",
+    "status": "Acknowledged",
+    "status_label": "تم الاطلاع",
+    "percent": 89.3,
+    "rating": "جيد جداً",
+    "course": "الرياضيات",
+    "student_group": "الصف الأول - أ",
+    "strengths": "شرح واضح وتفاعل جيد",
+    "improvements": "زيادة استخدام الوسائل"
+   }
+  ]
+ },
+ "appraisal.get_observation?observation=K12-OBS-2026-00001": {
+  "id": "K12-OBS-2026-00001",
+  "instructor": "أ. سارة درويش",
+  "instructor_name": "معلم تجريبي",
+  "date": "2026-08-04",
+  "type": "Lesson Observation",
+  "type_label": "زيارة صفية",
+  "status": "Acknowledged",
+  "status_label": "تم الاطلاع",
+  "course": "الرياضيات",
+  "student_group": "الصف الأول - أ",
+  "academic_year": "2025-2026",
+  "academic_term": "2025-2026 (الفصل الثاني)",
+  "observer": "admin@match-edu.ps",
+  "percent": 89.3,
+  "score": 6.7,
+  "rating": "جيد جداً",
+  "strengths": "شرح واضح وتفاعل جيد",
+  "improvements": "زيادة استخدام الوسائل",
+  "action_plan": null,
+  "teacher_response": "شكراً، سألتزم بزيادة الوسائل التعليمية",
+  "criteria": [
+   {
+    "criterion": "التخطيط للدرس",
+    "weight": 1.0,
+    "score": 4.0,
+    "max_score": 5.0,
+    "comment": null
+   },
+   {
+    "criterion": "إدارة الصف",
+    "weight": 1.0,
+    "score": 5.0,
+    "max_score": 5.0,
+    "comment": null
+   },
+   {
+    "criterion": "وضوح الشرح",
+    "weight": 1.5,
+    "score": 4.0,
+    "max_score": 5.0,
+    "comment": null
+   },
+   {
+    "criterion": "تفاعل الطلاب",
+    "weight": 1.5,
+    "score": 5.0,
+    "max_score": 5.0,
+    "comment": null
+   },
+   {
+    "criterion": "استخدام الوسائل التعليمية",
+    "weight": 1.0,
+    "score": 4.0,
+    "max_score": 5.0,
+    "comment": null
+   },
+   {
+    "criterion": "التقويم ومتابعة الفهم",
+    "weight": 1.0,
+    "score": 5.0,
+    "max_score": 5.0,
+    "comment": null
+   },
+   {
+    "criterion": "الالتزام بالوقت",
+    "weight": 0.5,
+    "score": 4.0,
+    "max_score": 5.0,
+    "comment": null
+   }
+  ]
  }
 }
