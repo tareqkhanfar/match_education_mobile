@@ -54,6 +54,7 @@ import 'teacher/assignments_screen.dart';
 import 'teacher/class_log_screen.dart';
 import 'teacher/marks_screen.dart';
 import 'teacher/quizzes_screen.dart';
+import 'teacher/term_screen.dart';
 
 /// The signed-in shell: header, scrolling body and the five-tab bar, matching
 /// the prototype's `inApp` branch.
@@ -314,6 +315,8 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.classLog =>
       _staff ? const TeacherClassLogScreen() : const ClassLogScreen(),
     AppScreen.appointments => const AppointmentsScreen(),
+    AppScreen.term => const TeacherTermScreen(),
+    AppScreen.marksRecord => const MarksRecordScreen(),
     AppScreen.comparison => const ComparisonScreen(),
     AppScreen.classFiles => const ClassFilesScreen(),
     AppScreen.community => const CommunityScreen(),

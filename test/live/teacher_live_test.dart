@@ -21,6 +21,7 @@ import 'package:match_education/screens/staff/behaviour_screen.dart';
 import 'package:match_education/screens/staff/announcement_form_screen.dart';
 import 'package:match_education/screens/staff/office_hours_screen.dart';
 import 'package:match_education/screens/staff/resource_form_screen.dart';
+import 'package:match_education/screens/teacher/term_screen.dart';
 import 'package:match_education/models/json.dart';
 
 const _pw = String.fromEnvironment('TEACHER_PW');
@@ -1059,6 +1060,23 @@ void main() {
       expect(list, isNotEmpty);
       await expectLater(
         api.saveAnnouncement({'id': list.first.id, 'title': list.first.title}),
+        throwsA(isA<ApiError>()),
+      );
+    });
+  });
+
+  group('term marks', () {
+    test('her subjects only; another subject cannot be handed in', () async {
+      final mine = await ok(api.mySubmissions());
+      final pairs = {
+        for (final r in mine.objs('rows'))
+          '${r.str('student_group')}|${r.str('course')}',
+      };
+      expect(pairs, {'$section|$course', 'توجيهي - ب|$course'});
+      final overview = await ok(api.subjectOverview(section, course));
+      expect(overview.objs('rows'), isNotEmpty);
+      await expectLater(
+        api.submitTerm(section, 'الفيزياء - 12'),
         throwsA(isA<ApiError>()),
       );
     });

@@ -6630,5 +6630,110 @@
    "outgoing": true,
    "about_student": null
   }
- ]
+ ],
+ "gradeflow.my_submissions": {
+  "rows": [
+   {
+    "id": null,
+    "student_group": "توجيهي - أ",
+    "course": "رياضيات /12",
+    "status": "Draft",
+    "status_label": "قيد الإدخال",
+    "students": 1,
+    "entered": 1,
+    "complete": true,
+    "submitted_on": "",
+    "review_notes": null,
+    "instructor": null
+   },
+   {
+    "id": null,
+    "student_group": "توجيهي - ب",
+    "course": "رياضيات /12",
+    "status": "Draft",
+    "status_label": "قيد الإدخال",
+    "students": 1,
+    "entered": 1,
+    "complete": true,
+    "submitted_on": "",
+    "review_notes": null,
+    "instructor": null
+   }
+  ],
+  "academic_term": "2026-2027 (الفصل الاول)"
+ },
+ "gradebook.subject_overview?course=رياضيات /12&student_group=توجيهي - أ": {
+  "student_group": "توجيهي - أ",
+  "course": "رياضيات /12",
+  "academic_year": "2026-2027",
+  "academic_term": "2026-2027 (الفصل الاول)",
+  "components": [
+   {
+    "name": "اختبار قصير (1)",
+    "max": 20.0,
+    "weight": 0.0
+   },
+   {
+    "name": "الواجبات",
+    "max": 10.0,
+    "weight": 0.0
+   },
+   {
+    "name": "امتحان الشهر الأول",
+    "max": 50.0,
+    "weight": 0.0
+   },
+   {
+    "name": "اختبار قصير (2)",
+    "max": 20.0,
+    "weight": 0.0
+   }
+  ],
+  "rows": [
+   {
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "entries": 4,
+    "marks": {
+     "اختبار قصير (1)": {
+      "score": 18.0,
+      "max": 20.0,
+      "published": true
+     },
+     "الواجبات": {
+      "score": 8.5,
+      "max": 10.0,
+      "published": true
+     },
+     "امتحان الشهر الأول": {
+      "score": 41.5,
+      "max": 50.0,
+      "published": true
+     },
+     "اختبار قصير (2)": {
+      "score": 17.5,
+      "max": 20.0,
+      "published": false
+     }
+    },
+    "percentage": 84.9,
+    "bonus": 0,
+    "final": 84.9,
+    "covered": 40.0,
+    "grade": "B",
+    "label": "جيد جداً",
+    "emoji": "🙂"
+   }
+  ],
+  "stats": {
+   "students": 1,
+   "graded": 1,
+   "unmarked": 0,
+   "average": 84.9,
+   "highest": 84.9,
+   "lowest": 84.9,
+   "passing": 1,
+   "at_risk": 0
+  }
+ }
 }

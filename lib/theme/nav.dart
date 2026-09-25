@@ -37,6 +37,8 @@ enum AppScreen {
   mail,
   evaluations,
   classLog,
+  term,
+  marksRecord,
   appointments,
   comparison,
   classFiles,
@@ -69,6 +71,8 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'mail' => AppScreen.mail,
   'evaluations' => AppScreen.evaluations,
   'class-log' => AppScreen.classLog,
+  'term' => AppScreen.term,
+  'record' => AppScreen.marksRecord,
   'appointments' => AppScreen.appointments,
   'comparison' => AppScreen.comparison,
   'class-files' => AppScreen.classFiles,
@@ -520,6 +524,16 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           AppScreen.grades,
         ),
         MenuEntry(
+          L('علامات طلابي', "My pupils' marks"),
+          Icons.leaderboard_rounded,
+          AppScreen.marksRecord,
+        ),
+        MenuEntry(
+          L('ترحيل علاماتي', 'Submit my marks'),
+          Icons.outbox_rounded,
+          AppScreen.term,
+        ),
+        MenuEntry(
           L('الواجبات', 'Homework'),
           Icons.assignment_rounded,
           AppScreen.assignments,
@@ -921,6 +935,14 @@ const screenMeta = <AppScreen, ScreenMeta>{
   AppScreen.evaluations: ScreenMeta(
     L('التقييمات', 'Evaluations'),
     L('تقييمات المعلّمين', "Teachers' evaluations"),
+  ),
+  AppScreen.term: ScreenMeta(
+    L('ترحيل علاماتي', 'Submit my marks'),
+    L('راجع ثم رحّل إلى الإدارة', 'Review, then hand in'),
+  ),
+  AppScreen.marksRecord: ScreenMeta(
+    L('علامات طلابي', "My pupils' marks"),
+    L('كل مادة وشعبة', 'By subject and section'),
   ),
   AppScreen.classLog: ScreenMeta(
     L('دفتر الحصص', 'Lesson log'),

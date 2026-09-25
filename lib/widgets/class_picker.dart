@@ -38,6 +38,12 @@ class ClassChoice {
 String? _lastGroup;
 String? _lastCourse;
 
+/// يفتح المُختار التالي على شعبة ومادة بعينهما (مثلاً من «ترحيل علاماتي»).
+void preselectClass(String group, String? course) {
+  _lastGroup = group;
+  _lastCourse = course;
+}
+
 /// اختيار الشعبة ثم المادة، من شعب المعلّم في الفترة الحالية وما يدرّسه في
 /// كل منها. [needSubject] بـ false لشاشات يكفيها الشعبة (الحضور، دفتر الصف).
 class ClassSubjectPicker extends StatefulWidget {
@@ -181,8 +187,21 @@ class _ClassSubjectPickerState extends State<ClassSubjectPicker> {
                       Padding(
                         padding: const EdgeInsetsDirectional.only(end: 6),
                         child: ChoiceChip(
-                          label: Text(
-                            '${r.str('student_group_name', r.str('name'))} · ${r.integer('students')}',
+                          // الاسم والعدد نصّان منفصلان: في سطر واحد يختلط
+                          // اتجاههما في الواجهة الإنجليزية.
+                          label: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(r.str('student_group_name', r.str('name'))),
+                              const SizedBox(width: 6),
+                              Text(
+                                '${r.integer('students')}',
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  color: context.c.muted,
+                                ),
+                              ),
+                            ],
                           ),
                           selected: _group == r.str('name'),
                           onSelected: (_) => _selectGroup(rows, r.str('name')),
