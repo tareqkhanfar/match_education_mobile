@@ -352,17 +352,17 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
       StatRow(
         tiles: [
           StatTile(
-            value: '+${b.integer('positivePoints')}',
+            value: '\u200E+${b.integer('positivePoints')}',
             label: L('نقاط إيجابية', 'Positive').of(context),
             tone: Tone.success,
           ),
           StatTile(
-            value: '${b.integer('negativePoints')}',
+            value: '\u200E${b.integer('negativePoints')}',
             label: L('نقاط سلبية', 'Negative').of(context),
             tone: Tone.danger,
           ),
           StatTile(
-            value: '${b.integer('net')}',
+            value: '\u200E${b.integer('net')}',
             label: L('الصافي', 'Net').of(context),
           ),
         ],
@@ -381,8 +381,8 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
           ].where((x) => x.isNotEmpty).join(' · '),
           note: r.strOr('description'),
           pill: r.integer('points') > 0
-              ? '+${r.integer('points')}'
-              : '${r.integer('points')}',
+              ? '\u200E+${r.integer('points')}'
+              : '\u200E${r.integer('points')}',
           pillTone: r.integer('points') >= 0 ? Tone.success : Tone.danger,
         ),
     ];

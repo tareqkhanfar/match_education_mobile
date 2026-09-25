@@ -17,6 +17,7 @@ import 'package:match_education/api/client.dart';
 import 'package:match_education/api/logger.dart';
 import 'package:match_education/api/staff_api.dart';
 import 'package:match_education/api/teacher_api.dart';
+import 'package:match_education/screens/staff/behaviour_screen.dart';
 import 'package:match_education/models/json.dart';
 
 const _pw = String.fromEnvironment('TEACHER_PW');
@@ -880,6 +881,59 @@ void main() {
       // A section she does not teach is refused.
       await expectLater(
         api.evaluationGrid(form.str('id'), 'Not-A-Class'),
+        throwsA(isA<ApiError>()),
+      );
+    });
+  });
+
+  group('behaviour', () {
+    test('record, edit, delete her own; others refused', () async {
+      final page = await ok(api.staffBehaviour());
+      final saved = await ok(
+        api.saveBehaviourRecord({
+          'student': student,
+          'record_type': 'Positive',
+          'points': 2,
+          'category': 'Participation,Helpfulness',
+          'description': 'اختبار التطبيق — سلوك',
+          'parent_notified': 0,
+        }),
+      );
+      final id = saved.str('id');
+      try {
+        final mine = (await ok(
+          api.staffBehaviour(student: student),
+        )).objs('items').firstWhere((r) => r.str('id') == id);
+        expect(mine.flag('can_edit'), isTrue);
+        expect(mine.str('category'), 'Participation,Helpfulness');
+        await ok(
+          api.saveBehaviourRecord({'id': id, 'student': student, 'points': 3}),
+        );
+        final again = (await ok(
+          api.staffBehaviour(student: student),
+        )).objs('items').firstWhere((r) => r.str('id') == id);
+        expect(again.integer('points'), 3);
+      } finally {
+        await ok(api.deleteBehaviourRecord(id));
+      }
+
+      // A colleague's record: not hers to change or delete.
+      final theirs = page.objs('items').firstWhere((r) => !r.flag('can_edit'));
+      await expectLater(
+        api.deleteBehaviourRecord(theirs.str('id')),
+        throwsA(isA<ApiError>()),
+      );
+      await expectLater(
+        api.saveBehaviourRecord({
+          'id': theirs.str('id'),
+          'student': theirs.str('student'),
+          'description': 'x',
+        }),
+        throwsA(isA<ApiError>()),
+      );
+      // A pupil she does not teach.
+      await expectLater(
+        api.saveBehaviourRecord({'student': 'EDU-STU-2026-00001', 'points': 1}),
         throwsA(isA<ApiError>()),
       );
     });

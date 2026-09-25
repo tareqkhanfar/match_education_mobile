@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
-import '../api/client.dart';
 import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import 'staff/behaviour_screen.dart';
 
 /// السلوك والصحة.
 ///
@@ -74,7 +74,9 @@ class _WellbeingScreenState extends State<WellbeingScreen> {
         const SizedBox(height: 13),
         Expanded(
           child: _tab == 0
-              ? BehaviourList(staff: staff)
+              ? (staff
+                    ? const StaffBehaviourList()
+                    : const BehaviourList(staff: false))
               : HealthView(staff: staff),
         ),
       ],
@@ -109,18 +111,6 @@ class _BehaviourListState extends State<BehaviourList> {
     if (_loadedFor != student) {
       _loadedFor = student;
       _future = _load();
-    }
-  }
-
-  Future<void> _record() async {
-    final saved = await showAppSheet<bool>(
-      context,
-      child: const RecordBehaviourSheet(),
-    );
-    if (saved == true && mounted) {
-      setState(() {
-        _future = _load();
-      });
     }
   }
 
@@ -164,14 +154,6 @@ class _BehaviourListState extends State<BehaviourList> {
             return ListView(
               padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
               children: [
-                if (widget.staff) ...[
-                  PrimaryButton(
-                    label: s.recordNote,
-                    icon: Icons.add_rounded,
-                    onPressed: _record,
-                  ),
-                  const SizedBox(height: 20),
-                ],
                 EmptyState(
                   icon: Icons.emoji_emotions_rounded,
                   title: s.noBehaviourNotes,
@@ -184,14 +166,6 @@ class _BehaviourListState extends State<BehaviourList> {
           return ListView(
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
             children: [
-              if (widget.staff) ...[
-                PrimaryButton(
-                  label: s.recordNote,
-                  icon: Icons.add_rounded,
-                  onPressed: _record,
-                ),
-                const SizedBox(height: 13),
-              ],
               // الملخّص ذو معنى فقط حين تكون الشاشة مقصورة على طالب.
               if (data.hasSummary) ...[
                 _BehaviourSummaryCard(page: data),
@@ -366,7 +340,7 @@ class _BehaviourCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Pill(
-                      '${row.points > 0 ? '+' : ''}${row.points}',
+                      '\u200E${row.points > 0 ? '+' : ''}${row.points}',
                       tone: tone,
                     ),
                   ],
@@ -692,381 +666,6 @@ class _VisitCard extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// تسجيل ملاحظة سلوكية — للكادر.
-///
-/// الحقول مطابقة لما يقبله `wellbeing.save_behaviour`: الطالب، النوع،
-/// النقاط، الفئة والوصف.
-class RecordBehaviourSheet extends StatefulWidget {
-  const RecordBehaviourSheet({super.key});
-
-  @override
-  State<RecordBehaviourSheet> createState() => _RecordBehaviourSheetState();
-}
-
-class _RecordBehaviourSheetState extends State<RecordBehaviourSheet> {
-  late final Future<List<GroupRef>> _groups = context.read<Api>().myGroups();
-
-  GroupRef? _group;
-  AttendanceStudent? _student;
-  Future<AttendanceSheet>? _roster;
-
-  bool _positive = true;
-  int _points = 1;
-  final _description = TextEditingController();
-  bool _notifyParent = false;
-  bool _saving = false;
-
-  @override
-  void dispose() {
-    _description.dispose();
-    super.dispose();
-  }
-
-  void _pickGroup(GroupRef g) {
-    setState(() {
-      _group = g;
-      _student = null;
-      _roster = context.read<Api>().groupSheet(g.name);
-    });
-  }
-
-  Future<void> _save() async {
-    final s = Strings.of(context);
-    final student = _student;
-    if (student == null) {
-      showAppToast(context, s.pickStudentFirst);
-      return;
-    }
-    if (_saving) return;
-    setState(() => _saving = true);
-    try {
-      await context.read<Api>().saveBehaviour({
-        'student': student.student,
-        'record_type': _positive ? 'Positive' : 'Negative',
-        // النقاط السالبة تُرسل سالبة كما يتوقّع الباك اند.
-        'points': _positive ? _points : -_points,
-        if (_group != null) 'student_group': _group!.name,
-        if (_description.text.trim().isNotEmpty)
-          'description': _description.text.trim(),
-        'parent_notified': _notifyParent ? 1 : 0,
-      });
-      if (!mounted) return;
-      Navigator.of(context).pop(true);
-      showAppToast(context, s.noteSaved);
-    } on ApiError catch (e) {
-      if (mounted) {
-        setState(() => _saving = false);
-        showAppToast(context, e.displayIn(context.isArabic));
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final s = Strings.of(context);
-    final c = context.c;
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height * 0.85,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SheetHeader(title: s.recordBehaviourNote),
-          const SizedBox(height: 13),
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                Text(
-                  s.section,
-                  style: TextStyle(fontSize: 12.5, color: c.muted),
-                ),
-                const SizedBox(height: 8),
-                FutureBuilder<List<GroupRef>>(
-                  future: _groups,
-                  builder: (context, snapshot) {
-                    final gs = snapshot.data ?? const <GroupRef>[];
-                    if (gs.isEmpty) {
-                      return Text(
-                        snapshot.connectionState == ConnectionState.waiting
-                            ? s.loading
-                            : s.noSectionsAssigned,
-                        style: TextStyle(fontSize: 12.5, color: c.muted),
-                      );
-                    }
-                    return SizedBox(
-                      height: 38,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: gs.length,
-                        separatorBuilder: (_, _) => const SizedBox(width: 8),
-                        itemBuilder: (context, i) {
-                          final active = gs[i].name == _group?.name;
-                          return GestureDetector(
-                            onTap: () => _pickGroup(gs[i]),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 13,
-                              ),
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: active ? c.primary : c.card,
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: active ? c.primary : c.border,
-                                ),
-                              ),
-                              child: Text(
-                                gs[i].label,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: active ? Colors.white : c.fg,
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    );
-                  },
-                ),
-                if (_roster != null) ...[
-                  const SizedBox(height: 15),
-                  Text(
-                    s.student,
-                    style: TextStyle(fontSize: 12.5, color: c.muted),
-                  ),
-                  const SizedBox(height: 8),
-                  FutureBuilder<AttendanceSheet>(
-                    future: _roster,
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.waiting) {
-                        return const Skeleton(height: 46, radius: 13);
-                      }
-                      final students =
-                          snapshot.data?.students ??
-                          const <AttendanceStudent>[];
-                      if (students.isEmpty) {
-                        return Text(
-                          s.noStudentsInSection,
-                          style: TextStyle(fontSize: 12.5, color: c.muted),
-                        );
-                      }
-                      return Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final st in students)
-                            GestureDetector(
-                              onTap: () => setState(() => _student = st),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 9,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: st.student == _student?.student
-                                      ? c.primarySoft
-                                      : Colors.transparent,
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: st.student == _student?.student
-                                        ? c.primary
-                                        : c.border,
-                                  ),
-                                ),
-                                child: Text(
-                                  st.studentName,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: st.student == _student?.student
-                                        ? c.primary
-                                        : c.fg,
-                                  ),
-                                ),
-                              ),
-                            ),
-                        ],
-                      );
-                    },
-                  ),
-                ],
-                const SizedBox(height: 15),
-                Text(
-                  s.noteType,
-                  style: TextStyle(fontSize: 12.5, color: c.muted),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _TypeChip(
-                        label: s.positive,
-                        icon: Icons.thumb_up_rounded,
-                        tone: Tone.success,
-                        active: _positive,
-                        onTap: () => setState(() => _positive = true),
-                      ),
-                    ),
-                    const SizedBox(width: 9),
-                    Expanded(
-                      child: _TypeChip(
-                        label: s.negative,
-                        icon: Icons.thumb_down_rounded,
-                        tone: Tone.danger,
-                        active: !_positive,
-                        onTap: () => setState(() => _positive = false),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 15),
-                Row(
-                  children: [
-                    Text(
-                      s.points,
-                      style: TextStyle(fontSize: 12.5, color: c.muted),
-                    ),
-                    const Spacer(),
-                    for (final p in [1, 2, 3, 5]) ...[
-                      GestureDetector(
-                        onTap: () => setState(() => _points = p),
-                        child: Container(
-                          width: 38,
-                          height: 38,
-                          margin: const EdgeInsets.only(right: 7),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: _points == p ? c.primary : c.card,
-                            borderRadius: BorderRadius.circular(11),
-                            border: Border.all(
-                              color: _points == p ? c.primary : c.border,
-                            ),
-                          ),
-                          child: Num(
-                            '$p',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                              color: _points == p ? Colors.white : c.fg,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: 15),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 13,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    border: Border.all(color: c.border),
-                  ),
-                  child: TextField(
-                    controller: _description,
-                    minLines: 2,
-                    maxLines: 4,
-                    style: TextStyle(fontSize: 13, height: 1.6, color: c.fg),
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: s.noteDescription,
-                      hintStyle: TextStyle(fontSize: 13, color: c.muted),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 11),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        s.notifyGuardian,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: c.fg,
-                        ),
-                      ),
-                    ),
-                    Switch(
-                      value: _notifyParent,
-                      onChanged: (v) => setState(() => _notifyParent = v),
-                      activeTrackColor: c.success,
-                      inactiveTrackColor: c.secondary,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 14),
-                PrimaryButton(
-                  label: s.saveNote,
-                  loading: _saving,
-                  onPressed: _save,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TypeChip extends StatelessWidget {
-  const _TypeChip({
-    required this.label,
-    required this.icon,
-    required this.tone,
-    required this.active,
-    required this.onTap,
-  });
-
-  final String label;
-  final IconData icon;
-  final Tone tone;
-  final bool active;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.c;
-    final (bg, fg) = c.tone(tone);
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 13),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: active ? bg : Colors.transparent,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: active ? fg : c.border),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 17, color: active ? fg : c.muted),
-            const SizedBox(width: 7),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w800,
-                color: active ? fg : c.muted,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
