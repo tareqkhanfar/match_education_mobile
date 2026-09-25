@@ -1,16 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../api/api.dart';
 import '../l10n/strings.dart';
+import '../models/json.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/period_sheet.dart';
+import '../widgets/server_file.dart';
+import '../widgets/teacher_kit.dart';
+import 'staff/resource_form_screen.dart';
 
 /// مصادر المواد: فيديوهات وأوراق عمل ومستندات، مجمّعة حسب المادة كما
 /// يرجعها `resources_hub.list_resources`.
+///
+/// الأسرة تقرأ وتفتح. الطاقم ينشر ويعدّل ويحذف — والمعلّم ما نشره هو فقط
+/// (`can_edit` من الخادم)، ويرى المسودات التي لا يراها الطلاب.
 class ResourcesScreen extends StatefulWidget {
   const ResourcesScreen({super.key});
 
@@ -53,69 +60,143 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
     _future = _load();
   });
 
-  /// يسجّل الفتح لدى الباك اند ثم يفتح الرابط.
-  Future<void> _open(ResourceRow r) async {
+  /// الملفات والرابط: واحد يُفتح مباشرة، وأكثر يُختار منها.
+  Future<void> _open(Map<String, dynamic> r) async {
     final s = Strings.of(context);
-    final target = r.target;
-    if (target == null || target.isEmpty) {
+    final targets = <(String, String, IconData)>[
+      if (r.str('url').isNotEmpty)
+        (r.str('url'), r.str('url'), Icons.link_rounded),
+      for (final f in r.objs('files'))
+        (
+          f.str('file_url'),
+          f.str('file_name', f.str('file_url').split('/').last),
+          Icons.insert_drive_file_rounded,
+        ),
+    ];
+    if (targets.isEmpty) {
       showAppToast(context, s.noFileAttached);
       return;
     }
     final api = context.read<Api>();
     // تسجيل المشاهدة إضافة لطيفة: فشلها يجب ألا يمنع الفتح.
-    try {
-      await api.openResource(r.id);
-    } catch (_) {}
-    final uri = Uri.tryParse(api.client.fileUrl(target));
-    if (uri == null) {
-      if (mounted) showAppToast(context, s.invalidLink);
+    api.openResource(r.str('id')).then((_) {}, onError: (_) {});
+    if (targets.length == 1) {
+      await openServerFile(context, targets.first.$1, name: targets.first.$2);
       return;
     }
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!ok && mounted) showAppToast(context, s.cannotOpenResource);
+    final c = context.c;
+    final picked = await showAppSheet<(String, String)>(
+      context,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SheetHeader(title: r.str('title')),
+          for (final (url, name, icon) in targets)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(icon, color: c.primary),
+              title: Text(name, maxLines: 2, overflow: TextOverflow.ellipsis),
+              onTap: () => Navigator.of(context).pop((url, name)),
+            ),
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+    if (picked != null && mounted) {
+      await openServerFile(context, picked.$1, name: picked.$2);
+    }
+  }
+
+  Future<void> _edit([Map<String, dynamic>? r]) async {
+    final saved = await pushPage<bool>(
+      context,
+      ResourceFormScreen(resource: r),
+    );
+    if (saved == true && mounted) _reload();
+  }
+
+  Future<void> _delete(Map<String, dynamic> r) async {
+    final ok = await confirmAction(
+      context,
+      title: L(
+        'حذف «${r.str('title')}»؟',
+        'Delete “${r.str('title')}”?',
+      ).of(context),
+      body: L(
+        'سيختفي من صفحة الطلاب ولا يمكن التراجع.',
+        'It disappears for pupils; this cannot be undone.',
+      ).of(context),
+      confirm: L('حذف', 'Delete').of(context),
+      danger: true,
+    );
+    if (!ok || !mounted) return;
+    final api = context.read<Api>();
+    final done = await runAction(context, () async {
+      await api.deleteResource(r.str('id'));
+      return true;
+    });
+    if (done == true && mounted) _reload();
   }
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final c = context.c;
+    final app = context.watch<AppState>();
+    final staff = isStaff(app.role);
     return Column(
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            decoration: BoxDecoration(
-              color: c.card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: c.border),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.search_rounded, size: 19, color: c.muted),
-                const SizedBox(width: 9),
-                Expanded(
-                  child: TextField(
-                    onSubmitted: (v) {
-                      _query = v.trim();
-                      _reload();
-                    },
-                    textInputAction: TextInputAction.search,
-                    style: TextStyle(fontSize: 13, color: c.fg),
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(vertical: 13),
-                      hintText: s.searchResources,
-                      hintStyle: TextStyle(fontSize: 13, color: c.muted),
-                    ),
-                  ),
+          child: Column(
+            children: [
+              if (staff) ...[
+                const ReadOnlyPeriodBanner(),
+                PrimaryButton(
+                  label: L('مصدر تعليمي جديد', 'New resource').of(context),
+                  icon: Icons.add_rounded,
+                  onPressed: app.periodWritable ? () => _edit() : null,
                 ),
+                const SizedBox(height: 10),
               ],
-            ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(
+                  color: c.card,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: c.border),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.search_rounded, size: 19, color: c.muted),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: TextField(
+                        onSubmitted: (v) {
+                          _query = v.trim();
+                          _reload();
+                        },
+                        textInputAction: TextInputAction.search,
+                        style: TextStyle(fontSize: 13, color: c.fg),
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          isDense: true,
+                          contentPadding: const EdgeInsets.symmetric(
+                            vertical: 13,
+                          ),
+                          hintText: s.searchResources,
+                          hintStyle: TextStyle(fontSize: 13, color: c.muted),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: 13),
+        const SizedBox(height: 10),
         Expanded(
           child: RefreshIndicator(
             onRefresh: () async => _reload(),
@@ -132,29 +213,72 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                   );
                 }
                 if (snapshot.hasError) {
-                  final error = snapshot.error;
                   return ErrorView(
-                    error: error,
+                    error: snapshot.error,
                     title: s.cannotLoadResources,
                     onRetry: _reload,
                   );
                 }
 
                 final data = snapshot.data ?? const <String, dynamic>{};
-                final subjects = (data['subjects'] as List?) ?? const [];
-                if (subjects.isEmpty) {
-                  return EmptyState(
-                    icon: Icons.menu_book_rounded,
-                    title: _query.isEmpty ? s.noResources : s.noSearchResults,
-                    subtitle: _query.isEmpty ? s.resourcesAppearHere : null,
-                  );
-                }
-
+                final subjects = data.objs('subjects');
+                final types = data.objs('types');
                 return ListView(
                   padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
                   children: [
-                    for (final s in subjects.cast<Map<String, dynamic>>()) ...[
-                      _SubjectGroup(group: s, onOpen: _open),
+                    if (types.isNotEmpty) ...[
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            ChoiceChip(
+                              label: Text(L('الكل', 'All').of(context)),
+                              selected: _type == null,
+                              onSelected: (_) {
+                                _type = null;
+                                _reload();
+                              },
+                            ),
+                            for (final t in types) ...[
+                              const SizedBox(width: 6),
+                              ChoiceChip(
+                                label: Text(resourceTypeLabel(context, t)),
+                                selected: _type == t.str('code'),
+                                onSelected: (_) {
+                                  _type = t.str('code');
+                                  _reload();
+                                },
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    if (subjects.isEmpty)
+                      EmptyState(
+                        icon: Icons.menu_book_rounded,
+                        title: _query.isEmpty && _type == null
+                            ? s.noResources
+                            : s.noSearchResults,
+                        subtitle: _query.isEmpty && _type == null
+                            ? (staff
+                                  ? L(
+                                      'انشر ملخصاً أو ورقة عمل أو فيديو لطلابك.',
+                                      'Publish a summary, worksheet or video.',
+                                    ).of(context)
+                                  : s.resourcesAppearHere)
+                            : null,
+                      ),
+                    for (final g in subjects) ...[
+                      _SubjectGroup(
+                        group: g,
+                        staff: staff,
+                        writable: app.periodWritable,
+                        onOpen: _open,
+                        onEdit: _edit,
+                        onDelete: _delete,
+                      ),
                       const SizedBox(height: 18),
                     ],
                   ],
@@ -169,16 +293,27 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
 }
 
 class _SubjectGroup extends StatelessWidget {
-  const _SubjectGroup({required this.group, required this.onOpen});
+  const _SubjectGroup({
+    required this.group,
+    required this.staff,
+    required this.writable,
+    required this.onOpen,
+    required this.onEdit,
+    required this.onDelete,
+  });
 
   final Map<String, dynamic> group;
-  final ValueChanged<ResourceRow> onOpen;
+  final bool staff;
+  final bool writable;
+  final ValueChanged<Map<String, dynamic>> onOpen;
+  final ValueChanged<Map<String, dynamic>> onEdit;
+  final ValueChanged<Map<String, dynamic>> onDelete;
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final c = context.c;
-    final items = (group['items'] as List?) ?? const [];
+    final items = group.objs('items');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -187,7 +322,7 @@ class _SubjectGroup extends StatelessWidget {
           child: Row(
             children: [
               Text(
-                (group['course'] ?? s.resources) as String,
+                group.str('course', s.resources),
                 style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w800,
@@ -196,14 +331,20 @@ class _SubjectGroup extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Num(
-                '${group['count'] ?? items.length}',
+                '${group.integer('count', items.length)}',
                 style: TextStyle(fontSize: 11.5, color: c.muted),
               ),
             ],
           ),
         ),
-        for (final raw in items.cast<Map<String, dynamic>>()) ...[
-          _ResourceCard(resource: ResourceRow.fromJson(raw), onOpen: onOpen),
+        for (final r in items) ...[
+          _ResourceCard(
+            resource: r,
+            staff: staff,
+            onOpen: onOpen,
+            onEdit: staff && writable && r.flag('can_edit') ? onEdit : null,
+            onDelete: staff && writable && r.flag('can_edit') ? onDelete : null,
+          ),
           const SizedBox(height: 10),
         ],
       ],
@@ -212,19 +353,30 @@ class _SubjectGroup extends StatelessWidget {
 }
 
 class _ResourceCard extends StatelessWidget {
-  const _ResourceCard({required this.resource, required this.onOpen});
+  const _ResourceCard({
+    required this.resource,
+    required this.staff,
+    required this.onOpen,
+    this.onEdit,
+    this.onDelete,
+  });
 
-  final ResourceRow resource;
-  final ValueChanged<ResourceRow> onOpen;
+  final Map<String, dynamic> resource;
+  final bool staff;
+  final ValueChanged<Map<String, dynamic>> onOpen;
+  final ValueChanged<Map<String, dynamic>>? onEdit;
+  final ValueChanged<Map<String, dynamic>>? onDelete;
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final c = context.c;
     final (bg, fg) = c.tone(_tone);
+    final row = ResourceRow.fromJson(resource);
+    final files = resource.objs('files').length;
     return AppCard(
       radius: 17,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.fromLTRB(14, 14, 6, 14),
       onTap: () => onOpen(resource),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -244,7 +396,7 @@ class _ResourceCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  resource.title,
+                  row.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -253,10 +405,10 @@ class _ResourceCard extends StatelessWidget {
                     color: c.fg,
                   ),
                 ),
-                if (resource.plainDescription.isNotEmpty) ...[
+                if (row.plainDescription.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Text(
-                    resource.plainDescription,
+                    row.plainDescription,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 12, height: 1.5, color: c.muted),
@@ -265,20 +417,37 @@ class _ResourceCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 Wrap(
                   spacing: 10,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    if (resource.typeLabel.isNotEmpty)
+                    if (staff && resource.str('status') == 'Draft')
+                      Pill(L('مسودة', 'Draft').of(context), tone: Tone.warm),
+                    if (row.typeLabel.isNotEmpty)
                       Text(
-                        resource.typeLabel,
+                        resourceTypeLabel(context, {
+                          'code': row.type,
+                          'label': row.typeLabel,
+                        }),
                         style: TextStyle(fontSize: 11, color: c.muted),
                       ),
-                    if (resource.topic != null && resource.topic!.isNotEmpty)
+                    if (row.topic != null && row.topic!.isNotEmpty)
                       Text(
-                        resource.topic!,
+                        row.topic!,
                         style: TextStyle(fontSize: 11, color: c.muted),
                       ),
-                    if (resource.views > 0)
+                    if (staff && resource.str('student_group').isNotEmpty)
+                      Text(
+                        resource.str('student_group'),
+                        style: TextStyle(fontSize: 11, color: c.muted),
+                      ),
+                    if (files > 1)
+                      Text(
+                        L('$files ملفات', '$files files').of(context),
+                        style: TextStyle(fontSize: 11, color: c.muted),
+                      ),
+                    if (row.views > 0)
                       Num(
-                        s.viewsCount(resource.views),
+                        s.viewsCount(row.views),
                         style: TextStyle(fontSize: 11, color: c.muted),
                       ),
                   ],
@@ -286,13 +455,42 @@ class _ResourceCard extends StatelessWidget {
               ],
             ),
           ),
-          Icon(Icons.open_in_new_rounded, size: 17, color: c.muted),
+          if (onEdit != null || onDelete != null)
+            Column(
+              children: [
+                if (onEdit != null)
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    tooltip: L('تعديل', 'Edit').of(context),
+                    onPressed: () => onEdit!(resource),
+                    icon: Icon(Icons.edit_rounded, size: 18, color: c.muted),
+                  ),
+                if (onDelete != null)
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    tooltip: L('حذف', 'Delete').of(context),
+                    onPressed: () => onDelete!(resource),
+                    icon: Icon(
+                      Icons.delete_outline_rounded,
+                      size: 18,
+                      color: c.danger,
+                    ),
+                  ),
+              ],
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.only(right: 8, left: 8),
+              child: Icon(Icons.open_in_new_rounded, size: 17, color: c.muted),
+            ),
         ],
       ),
     );
   }
 
-  Tone get _tone => switch (resource.type.toLowerCase()) {
+  String get _type => resource.str('type').toLowerCase();
+
+  Tone get _tone => switch (_type) {
     'video' => Tone.danger,
     'presentation' => Tone.warm,
     'worksheet' => Tone.info,
@@ -301,7 +499,7 @@ class _ResourceCard extends StatelessWidget {
     _ => Tone.muted,
   };
 
-  IconData get _icon => switch (resource.type.toLowerCase()) {
+  IconData get _icon => switch (_type) {
     'video' => Icons.play_circle_rounded,
     'presentation' => Icons.slideshow_rounded,
     'worksheet' => Icons.assignment_rounded,

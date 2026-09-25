@@ -5629,5 +5629,147 @@
    "negative": 2,
    "net_points": 24
   }
+ },
+ "resources_hub.list_resources": {
+  "subjects": [
+   {
+    "course": "رياضيات /12",
+    "count": 2,
+    "items": [
+     {
+      "id": "MS-RES-2026-00002",
+      "title": "ملخص قواعد الاشتقاق",
+      "course": "رياضيات /12",
+      "student_group": "توجيهي - أ",
+      "type": "Document",
+      "type_label": "مستند",
+      "icon": "file-text",
+      "status": "Published",
+      "description": "<p>ملخص <b>مركّز</b> لقواعد الاشتقاق.</p>",
+      "url": "https://www.youtube.com/watch?v=abc",
+      "instructor": "أ. سارة درويش",
+      "topic": "الوحدة الأولى",
+      "published_on": "2026-09-25",
+      "views": 0,
+      "files": [
+       {
+        "file_url": "/private/files/ملخص الاشتقاق.txt",
+        "file_name": "ملخص الاشتقاق.txt",
+        "file_size": 8
+       }
+      ],
+      "can_edit": true
+     },
+     {
+      "id": "MS-RES-2026-00003",
+      "title": "ورقة عمل (مسودة)",
+      "course": "رياضيات /12",
+      "student_group": null,
+      "type": "Worksheet",
+      "type_label": "ورقة عمل",
+      "icon": "clipboard-list",
+      "status": "Draft",
+      "description": null,
+      "url": null,
+      "instructor": "أ. سارة درويش",
+      "topic": null,
+      "published_on": "2026-09-25",
+      "views": 0,
+      "files": [],
+      "can_edit": true
+     }
+    ]
+   }
+  ],
+  "total": 2,
+  "types": [
+   {
+    "code": "Document",
+    "label": "مستند",
+    "icon": "file-text"
+   },
+   {
+    "code": "Video",
+    "label": "فيديو",
+    "icon": "video"
+   },
+   {
+    "code": "Presentation",
+    "label": "عرض تقديمي",
+    "icon": "presentation"
+   },
+   {
+    "code": "Worksheet",
+    "label": "ورقة عمل",
+    "icon": "clipboard-list"
+   },
+   {
+    "code": "Link",
+    "label": "رابط",
+    "icon": "link"
+   },
+   {
+    "code": "Audio",
+    "label": "ملف صوتي",
+    "icon": "headphones"
+   },
+   {
+    "code": "Other",
+    "label": "أخرى",
+    "icon": "file"
+   }
+  ]
+ },
+ "resources_hub.resource_options": {
+  "courses": [
+   "رياضيات /12"
+  ],
+  "types": [
+   {
+    "code": "Document",
+    "label": "مستند",
+    "icon": "file-text"
+   },
+   {
+    "code": "Video",
+    "label": "فيديو",
+    "icon": "video"
+   },
+   {
+    "code": "Presentation",
+    "label": "عرض تقديمي",
+    "icon": "presentation"
+   },
+   {
+    "code": "Worksheet",
+    "label": "ورقة عمل",
+    "icon": "clipboard-list"
+   },
+   {
+    "code": "Link",
+    "label": "رابط",
+    "icon": "link"
+   },
+   {
+    "code": "Audio",
+    "label": "ملف صوتي",
+    "icon": "headphones"
+   },
+   {
+    "code": "Other",
+    "label": "أخرى",
+    "icon": "file"
+   }
+  ],
+  "groups": [
+   {
+    "id": "توجيهي - أ",
+    "name": "توجيهي - أ"
+   },
+   {
+    "id": "توجيهي - ب",
+    "name": "توجيهي - ب"
+   }
+  ]
  }
 }

@@ -18,6 +18,7 @@ import 'package:match_education/api/logger.dart';
 import 'package:match_education/api/staff_api.dart';
 import 'package:match_education/api/teacher_api.dart';
 import 'package:match_education/screens/staff/behaviour_screen.dart';
+import 'package:match_education/screens/staff/resource_form_screen.dart';
 import 'package:match_education/models/json.dart';
 
 const _pw = String.fromEnvironment('TEACHER_PW');
@@ -936,6 +937,54 @@ void main() {
         api.saveBehaviourRecord({'student': 'EDU-STU-2026-00001', 'points': 1}),
         throwsA(isA<ApiError>()),
       );
+    });
+  });
+
+  group('resources', () {
+    test('publish with a file, edit, delete', () async {
+      final options = await ok(api.resourceOptions());
+      expect(options.strs('courses'), contains(course));
+      final dir = await Directory.systemTemp.createTemp('mres');
+      final f = File('${dir.path}/summary.txt')..writeAsStringSync('ملخص');
+      final up = await ok(api.uploadAssignmentFile(f.path));
+      final saved = await ok(
+        api.saveResource({
+          'title': 'اختبار التطبيق — مصدر',
+          'course': course,
+          'student_group': section,
+          'resource_type': 'Document',
+          'status': 'Draft',
+          'external_url': '',
+          'topic': '',
+          'description': '',
+          'files': [up],
+        }),
+      );
+      final id = saved.str('id');
+      try {
+        Map<String, dynamic> find() => {};
+        Future<Map<String, dynamic>> fetch() async =>
+            (await ok(api.listResources()))
+                .objs('subjects')
+                .expand((g) => g.objs('items'))
+                .firstWhere((r) => r.str('id') == id, orElse: find);
+        final r = await fetch();
+        expect(r.flag('can_edit'), isTrue);
+        expect(r.str('status'), 'Draft');
+        expect(r.objs('files'), hasLength(1));
+        await ok(
+          api.saveResource({
+            ...r,
+            'id': id,
+            'course': course,
+            'resource_type': 'Worksheet',
+            'files': r.objs('files'),
+          }),
+        );
+        expect((await fetch()).str('type'), 'Worksheet');
+      } finally {
+        await ok(api.deleteResource(id));
+      }
     });
   });
 
