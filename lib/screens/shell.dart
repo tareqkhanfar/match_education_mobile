@@ -51,6 +51,7 @@ import 'schedule_screen.dart';
 import 'surveys_screen.dart';
 import 'wellbeing_screen.dart';
 import 'staff/drive_screen.dart';
+import 'staff/fees_office_screen.dart';
 import 'staff/subjects_screen.dart';
 import 'staff/evaluations_screen.dart';
 import 'staff/results_screens.dart';
@@ -748,7 +749,8 @@ Widget buildAppScreen(
       role == Role.teacher
           ? const TeacherAssignmentsScreen()
           : const AssignmentsScreen(),
-    AppScreen.fees => const FeesScreen(),
+    AppScreen.fees =>
+      isBackOffice(role) ? const StaffFeesScreen() : const FeesScreen(),
     AppScreen.chat => const ChatScreen(),
     AppScreen.alerts => const AlertsScreen(),
     AppScreen.quizzes =>

@@ -16,7 +16,10 @@ import '../models/json.dart';
 /// الدفاتر حرفياً. وكل حركة تُفتح على تفاصيلها: الفاتورة بأصنافها وخصوماتها
 /// وأقساطها، والدفعة بما خُصّص منها لكل فاتورة.
 class StatementScreen extends StatefulWidget {
-  const StatementScreen({super.key});
+  const StatementScreen({super.key, this.student});
+
+  /// طالب بعينه (من شاشة المالية للإدارة)؛ وإلا الابن المختار في الترويسة.
+  final String? student;
 
   @override
   State<StatementScreen> createState() => _StatementScreenState();
@@ -32,7 +35,7 @@ class _StatementScreenState extends State<StatementScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     // تغيير الابن من رأس التطبيق يعيد بناء الكشف له.
-    final student = context.watch<AppState>().viewedStudent;
+    final student = widget.student ?? context.watch<AppState>().viewedStudent;
     if (!_started || _loadedFor != student) {
       _started = true;
       _loadedFor = student;
@@ -41,7 +44,7 @@ class _StatementScreenState extends State<StatementScreen> {
   }
 
   Future<FamilyStatement> _load() => context.read<Api>().familyStatement(
-    student: context.read<AppState>().viewedStudent,
+    student: widget.student ?? context.read<AppState>().viewedStudent,
   );
 
   Future<void> _refresh() async {

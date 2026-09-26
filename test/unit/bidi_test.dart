@@ -3,7 +3,7 @@ import 'package:match_education/models/json.dart';
 
 void main() {
   test('dates, years and times are isolated; words are left alone', () {
-    const lri = '⁦', pdi = '⁩';
+    const lri = '\u2066', pdi = '\u2069';
     expect(
       'توجيهي علمي · 2026-2027 (الفصل الاول)'.bidi,
       'توجيهي علمي · ${lri}2026-2027$pdi (الفصل الاول)',

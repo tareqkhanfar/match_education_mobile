@@ -16,6 +16,7 @@ import 'package:match_education/api/logger.dart';
 import 'package:match_education/api/teacher_api.dart';
 import 'package:match_education/models/json.dart';
 import 'package:match_education/screens/activities_screen.dart';
+import 'package:match_education/screens/staff/fees_office_screen.dart';
 import 'package:match_education/screens/staff/subjects_screen.dart';
 
 const _pw = String.fromEnvironment('ADMIN_PW');
@@ -131,6 +132,54 @@ void main() {
         await ok(api.deleteActivity(a.str('id')));
       }
       expect(await ok(api.activities(search: 'نشاط اختبار التطبيق')), isEmpty);
+    });
+  });
+
+  group('fees', () {
+    test('a draft invoice from a structure, then deleted', () async {
+      const student = 'EDU-STU-2026-00352';
+      final enrolments = await ok(api.studentEnrollments(student));
+      expect(enrolments, isNotEmpty);
+      final options = await ok(api.structureOptions(student));
+      final structure = options.objs('structures').first.str('id');
+      final preview = await ok(api.structurePreview(structure));
+      final draft = await ok(
+        api.invoiceStudent({
+          'student': student,
+          'program_enrollment': enrolments.first.str('id'),
+          'components': [
+            for (final c in preview.objs('components'))
+              {
+                'item': c.str('item', c.str('category')),
+                'amount': c.dbl('amount'),
+                'description': c.str('description'),
+              },
+          ],
+          'submit': 0,
+        }),
+      );
+      final id = draft.str('id');
+      try {
+        expect(draft.flag('isDraft'), isTrue);
+        expect(draft.dbl('total'), preview.dbl('total'));
+        final detail = await ok(api.feeDetail(id));
+        expect(detail.str('student'), student);
+      } finally {
+        final gone = await ok(api.cancelInvoice(id));
+        expect(gone.flag('deleted'), isTrue);
+      }
+    });
+
+    test('a payment above what is due is refused', () async {
+      final page = await ok(api.officeFees(status: 'partial'));
+      final f = page.objs('items').first;
+      await expectLater(
+        api.recordPayment(
+          invoice: f.str('id'),
+          amount: f.dbl('outstanding') + 1000,
+        ),
+        throwsA(isA<ApiError>()),
+      );
     });
   });
 }
