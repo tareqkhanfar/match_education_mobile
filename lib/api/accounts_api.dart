@@ -177,4 +177,35 @@ extension AccountsApi on Api {
       'holiday': holiday,
     }),
   );
+
+  // ----------------------------------------------------------------- المكتبة
+
+  Future<Map<String, dynamic>> saveBook(Map<String, dynamic> payload) async =>
+      asMap(
+        await client.post<dynamic>('resources.save_book', {'payload': payload}),
+      );
+
+  Future<Map<String, dynamic>> deleteBook(String book) async => asMap(
+    await client.post<dynamic>('resources.delete_book', {'book': book}),
+  );
+
+  Future<Map<String, dynamic>> issueBook({
+    required String book,
+    required String student,
+    String? dueDate,
+  }) async => asMap(
+    await client.post<dynamic>('resources.issue_book', {
+      'payload': {'book': book, 'student': student, 'due_date': ?dueDate},
+    }),
+  );
+
+  Future<Map<String, dynamic>> returnBook(
+    String loan, {
+    String status = 'Returned',
+  }) async => asMap(
+    await client.post<dynamic>('resources.return_book', {
+      'loan': loan,
+      'status': status,
+    }),
+  );
 }

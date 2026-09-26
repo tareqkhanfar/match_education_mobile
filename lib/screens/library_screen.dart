@@ -10,6 +10,7 @@ import '../widgets/kit.dart';
 import '../widgets/paged_list.dart';
 import '../models/json.dart';
 import '../widgets/bidi_text.dart';
+import 'staff/library_admin.dart';
 
 /// المكتبة: الكتب المتاحة واستعارات الطالب.
 ///
@@ -24,12 +25,20 @@ class LibraryScreen extends StatefulWidget {
 
 class _LibraryScreenState extends State<LibraryScreen> {
   int _tab = 0;
+  // Bumped after the office changes something, so both lists refetch.
+  int _version = 0;
+
+  void _changed() => setState(() => _version++);
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final c = context.c;
-    final tabs = [s.myLoans, s.books];
+    final office = isBackOffice(context.watch<AppState>().role);
+    final tabs = [
+      office ? L('الإعارات', 'Loans').of(context) : s.myLoans,
+      s.books,
+    ];
     return Column(
       children: [
         Padding(
@@ -68,10 +77,40 @@ class _LibraryScreenState extends State<LibraryScreen> {
         ),
         const SizedBox(height: 13),
         Expanded(
-          child: IndexedStack(
-            index: _tab,
-            sizing: StackFit.expand,
-            children: const [_LoansTab(), _BooksTab()],
+          child: Stack(
+            children: [
+              IndexedStack(
+                index: _tab,
+                sizing: StackFit.expand,
+                children: [
+                  _LoansTab(
+                    key: ValueKey('loans-$_version'),
+                    onChanged: office ? _changed : null,
+                  ),
+                  _BooksTab(
+                    key: ValueKey('books-$_version'),
+                    onChanged: office ? _changed : null,
+                  ),
+                ],
+              ),
+              if (office && _tab == 1)
+                Positioned(
+                  bottom: 18,
+                  left: 18,
+                  child: FilledButton.icon(
+                    onPressed: () async {
+                      final saved = await Navigator.of(context).push<bool>(
+                        MaterialPageRoute(
+                          builder: (_) => const BookFormScreen(),
+                        ),
+                      );
+                      if (saved == true) _changed();
+                    },
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(L('كتاب جديد', 'New book').of(context)),
+                  ),
+                ),
+            ],
           ),
         ),
       ],
@@ -80,7 +119,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
 }
 
 class _LoansTab extends StatelessWidget {
-  const _LoansTab();
+  const _LoansTab({super.key, this.onChanged});
+
+  /// Set for the office: a loan still out can be closed.
+  final VoidCallback? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -96,15 +138,21 @@ class _LoansTab extends StatelessWidget {
         final r = await api.listLoans(page: page, student: student);
         return (items: r.items, total: r.total);
       },
-      itemBuilder: (context, l) => _LoanCard(loan: l),
+      itemBuilder: (context, l) => _LoanCard(
+        loan: l,
+        onTap: onChanged == null
+            ? null
+            : () => loanOfficeActions(context, l, onChanged: onChanged!),
+      ),
     );
   }
 }
 
 class _LoanCard extends StatelessWidget {
-  const _LoanCard({required this.loan});
+  const _LoanCard({required this.loan, this.onTap});
 
   final LoanRow loan;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -119,6 +167,7 @@ class _LoanCard extends StatelessWidget {
     return AppCard(
       radius: 17,
       padding: const EdgeInsets.all(14),
+      onTap: onTap,
       borderColor: loan.isOverdue ? fg : null,
       child: Row(
         children: [
@@ -166,7 +215,10 @@ class _LoanCard extends StatelessWidget {
 }
 
 class _BooksTab extends StatelessWidget {
-  const _BooksTab();
+  const _BooksTab({super.key, this.onChanged});
+
+  /// Set for the office: a book can be lent, edited or removed.
+  final VoidCallback? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -184,6 +236,9 @@ class _BooksTab extends StatelessWidget {
       itemBuilder: (context, b) => AppCard(
         radius: 17,
         padding: const EdgeInsets.all(14),
+        onTap: onChanged == null
+            ? null
+            : () => bookOfficeActions(context, b, onChanged: onChanged!),
         child: Row(
           children: [
             Container(
