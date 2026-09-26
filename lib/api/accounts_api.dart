@@ -354,4 +354,30 @@ extension AccountsApi on Api {
       'txt': txt,
     }),
   );
+
+  // ------------------------------------------------------------------ الشعب
+
+  Future<Map<String, dynamic>> saveClass(Map<String, dynamic> payload) async =>
+      asMap(
+        await client.post<dynamic>('academics.save_class', {
+          'payload': payload,
+        }),
+      );
+
+  Future<Map<String, dynamic>> deleteClass(String group) async => asMap(
+    await client.post<dynamic>('academics.delete_class', {
+      'student_group': group,
+    }),
+  );
+
+  /// Replaces the section's whole list of pupils.
+  Future<Map<String, dynamic>> setClassStudents(
+    String group,
+    List<String> students,
+  ) async => asMap(
+    await client.post<dynamic>('academics.set_class_students', {
+      'student_group': group,
+      'students': jsonEncode(students),
+    }),
+  );
 }

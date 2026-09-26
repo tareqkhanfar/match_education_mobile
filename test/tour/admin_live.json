@@ -11512,5 +11512,12 @@
     ]
    }
   ]
- }
+ },
+ "academics.class_students?student_group=توجيهي - أ": [
+  {
+   "student": "EDU-STU-2026-00351",
+   "student_name": "يوسف سامر النجار",
+   "roll_number": 1
+  }
+ ]
 }

@@ -7,6 +7,10 @@ import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/bidi_text.dart';
+import '../api/accounts_api.dart';
+import '../state/app_state.dart';
+import '../widgets/student_picker.dart';
+import '../widgets/teacher_kit.dart';
 
 /// الصفوف والمواد.
 ///
@@ -96,6 +100,8 @@ class _ClassesScreenState extends State<ClassesScreen> {
 class _ClassesTab extends StatelessWidget {
   const _ClassesTab({required this.future, required this.onRetry});
 
+  // The same callback reloads after the office changes a section.
+
   final Future<List<ClassRow>> future;
   final VoidCallback onRetry;
 
@@ -121,17 +127,53 @@ class _ClassesTab extends StatelessWidget {
           );
         }
         final rows = snapshot.data ?? const <ClassRow>[];
-        if (rows.isEmpty) {
-          return EmptyState(
-            icon: Icons.meeting_room_rounded,
-            title: s.noSectionsFound,
-          );
-        }
-        return ListView.separated(
-          padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
-          itemCount: rows.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 11),
-          itemBuilder: (context, i) => _ClassCard(row: rows[i]),
+        final office = isBackOffice(context.watch<AppState>().role);
+        final programs = {
+          for (final r in rows)
+            if ((r.program ?? '').isNotEmpty) r.program!,
+        }.toList()..sort();
+        final list = rows.isEmpty
+            ? ListView(
+                children: [
+                  const SizedBox(height: 40),
+                  EmptyState(
+                    icon: Icons.meeting_room_rounded,
+                    title: s.noSectionsFound,
+                  ),
+                ],
+              )
+            : ListView.separated(
+                padding: EdgeInsets.fromLTRB(18, 0, 18, office ? 92 : 22),
+                itemCount: rows.length,
+                separatorBuilder: (_, _) => const SizedBox(height: 11),
+                itemBuilder: (context, i) => _ClassCard(
+                  row: rows[i],
+                  office: office,
+                  programs: programs,
+                  onChanged: onRetry,
+                ),
+              );
+        if (!office) return list;
+        return Stack(
+          children: [
+            Positioned.fill(child: list),
+            Positioned(
+              bottom: 18,
+              left: 18,
+              child: FilledButton.icon(
+                onPressed: () async {
+                  final saved = await Navigator.of(context).push<bool>(
+                    MaterialPageRoute(
+                      builder: (_) => ClassFormScreen(programs: programs),
+                    ),
+                  );
+                  if (saved == true) onRetry();
+                },
+                icon: const Icon(Icons.add_rounded),
+                label: Text(L('شعبة جديدة', 'New section').of(context)),
+              ),
+            ),
+          ],
         );
       },
     );
@@ -139,9 +181,17 @@ class _ClassesTab extends StatelessWidget {
 }
 
 class _ClassCard extends StatelessWidget {
-  const _ClassCard({required this.row});
+  const _ClassCard({
+    required this.row,
+    this.office = false,
+    this.programs = const [],
+    this.onChanged,
+  });
 
   final ClassRow row;
+  final bool office;
+  final List<String> programs;
+  final VoidCallback? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -156,7 +206,14 @@ class _ClassCard extends StatelessWidget {
     return AppCard(
       radius: 17,
       padding: const EdgeInsets.all(15),
-      onTap: () => showAppSheet<void>(context, child: _RosterSheet(row: row)),
+      onTap: () async {
+        await showAppSheet<bool>(
+          context,
+          child: _RosterSheet(row: row, office: office, programs: programs),
+        );
+        // The office may have changed the list or the section itself.
+        if (office) onChanged?.call();
+      },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -212,18 +269,100 @@ class _ClassCard extends StatelessWidget {
 
 /// روستر الشعبة، يُحمَّل عند الفتح فقط.
 class _RosterSheet extends StatefulWidget {
-  const _RosterSheet({required this.row});
+  const _RosterSheet({
+    required this.row,
+    this.office = false,
+    this.programs = const [],
+  });
 
   final ClassRow row;
+  final bool office;
+  final List<String> programs;
 
   @override
   State<_RosterSheet> createState() => _RosterSheetState();
 }
 
 class _RosterSheetState extends State<_RosterSheet> {
-  late final Future<List<RosterStudent>> _future = context
-      .read<Api>()
-      .classStudents(widget.row.name);
+  late Future<List<RosterStudent>> _future = _load();
+  List<RosterStudent> _rows = const [];
+
+  Future<List<RosterStudent>> _load() async =>
+      _rows = await context.read<Api>().classStudents(widget.row.name);
+
+  Future<void> _setRoster(List<String> ids) async {
+    final res = await runAction(
+      context,
+      () => context.read<Api>().setClassStudents(widget.row.name, ids),
+    );
+    if (res != null && mounted) {
+      setState(() {
+        _future = _load();
+      });
+    }
+  }
+
+  Future<void> _add() async {
+    final p = await pickStudent(
+      context,
+      title: L(
+        'إضافة طالب إلى ${widget.row.label}',
+        'Add a pupil to ${widget.row.label}',
+      ).of(context),
+    );
+    if (p == null || !mounted) return;
+    if (_rows.any((r) => r.id == p.id)) {
+      showAppToast(
+        context,
+        L('الطالب في الشعبة بالفعل', 'Already in this section').of(context),
+      );
+      return;
+    }
+    await _setRoster([..._rows.map((r) => r.id), p.id]);
+  }
+
+  Future<void> _remove(RosterStudent st) async {
+    final ok = await confirmAction(
+      context,
+      title: L('إخراج ${st.name} من الشعبة؟', 'Remove ${st.name}?').of(context),
+      confirm: L('إخراج', 'Remove').of(context),
+      danger: true,
+    );
+    if (!ok || !mounted) return;
+    await _setRoster([
+      for (final r in _rows)
+        if (r.id != st.id) r.id,
+    ]);
+  }
+
+  Future<void> _edit() async {
+    final saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) =>
+            ClassFormScreen(row: widget.row, programs: widget.programs),
+      ),
+    );
+    if (saved == true && mounted) Navigator.of(context).pop(true);
+  }
+
+  Future<void> _delete() async {
+    final ok = await confirmAction(
+      context,
+      title: L('حذف الشعبة؟', 'Delete the section?').of(context),
+      body: L(
+        'لا تُحذف شعبة فيها طلاب — أخرجهم أولاً.',
+        'A section with pupils cannot be deleted — remove them first.',
+      ).of(context),
+      confirm: L('حذف', 'Delete').of(context),
+      danger: true,
+    );
+    if (!ok || !mounted) return;
+    final res = await runAction(
+      context,
+      () => context.read<Api>().deleteClass(widget.row.name),
+    );
+    if (res != null && mounted) Navigator.of(context).pop(true);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -237,6 +376,29 @@ class _RosterSheetState extends State<_RosterSheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           SheetHeader(title: widget.row.label),
+          if (widget.office)
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                FilledButton.icon(
+                  onPressed: _add,
+                  icon: const Icon(Icons.person_add_rounded, size: 18),
+                  label: Text(L('إضافة طالب', 'Add a pupil').of(context)),
+                ),
+                OutlinedButton.icon(
+                  onPressed: _edit,
+                  icon: const Icon(Icons.edit_outlined, size: 18),
+                  label: Text(L('تعديل الشعبة', 'Edit section').of(context)),
+                ),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(foregroundColor: c.danger),
+                  onPressed: _delete,
+                  icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                  label: Text(L('حذف', 'Delete').of(context)),
+                ),
+              ],
+            ),
           const SizedBox(height: 13),
           Flexible(
             child: FutureBuilder<List<RosterStudent>>(
@@ -293,6 +455,16 @@ class _RosterSheetState extends State<_RosterSheet> {
                             Num(
                               '${rows[i].rollNumber}',
                               style: TextStyle(fontSize: 11.5, color: c.muted),
+                            ),
+                          if (widget.office)
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              icon: Icon(
+                                Icons.close_rounded,
+                                size: 18,
+                                color: c.muted,
+                              ),
+                              onPressed: () => _remove(rows[i]),
                             ),
                         ],
                       ),
@@ -398,6 +570,114 @@ class _SubjectsTab extends StatelessWidget {
           },
         );
       },
+    );
+  }
+}
+
+/// A section created or edited: its name, grade and seats.
+class ClassFormScreen extends StatefulWidget {
+  const ClassFormScreen({super.key, this.row, this.programs = const []});
+
+  final ClassRow? row;
+  final List<String> programs;
+
+  @override
+  State<ClassFormScreen> createState() => _ClassFormScreenState();
+}
+
+class _ClassFormScreenState extends State<ClassFormScreen> {
+  late final _name = TextEditingController(text: widget.row?.label ?? '');
+  late final _capacity = TextEditingController(
+    text: (widget.row?.capacity ?? 0) > 0 ? '${widget.row!.capacity}' : '',
+  );
+  late String? _program = widget.row?.program;
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _capacity.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_name.text.trim().isEmpty || (_program ?? '').isEmpty) {
+      showAppToast(
+        context,
+        L(
+          'اسم الشعبة والصف مطلوبان',
+          'A name and a grade are required',
+        ).of(context),
+      );
+      return;
+    }
+    setState(() => _saving = true);
+    final res = await runAction(
+      context,
+      () => context.read<Api>().saveClass({
+        if (widget.row != null) 'id': widget.row!.name,
+        'student_group_name': _name.text.trim(),
+        'program': _program,
+        if (_capacity.text.trim().isNotEmpty)
+          'max_strength': int.tryParse(_capacity.text.trim()) ?? 0,
+      }),
+    );
+    if (!mounted) return;
+    setState(() => _saving = false);
+    if (res != null) Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TeacherPage(
+      title: widget.row == null
+          ? L('شعبة جديدة', 'New section').of(context)
+          : L('تعديل الشعبة', 'Edit section').of(context),
+      bottom: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 10),
+        child: PrimaryButton(
+          label: L('حفظ', 'Save').of(context),
+          icon: Icons.check_rounded,
+          loading: _saving,
+          onPressed: _saving ? null : _save,
+        ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 26),
+        children: [
+          FieldLabel(L('اسم الشعبة', 'Section name').of(context)),
+          AppTextField(
+            controller: _name,
+            hint: L('مثال: الصف السابع - أ', 'e.g. Grade 7 - A').of(context),
+          ),
+          FieldLabel(L('الصف', 'Grade').of(context)),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final p in {...widget.programs, ?_program})
+                ChoiceChip(
+                  label: Text(p),
+                  selected: _program == p,
+                  onSelected: (_) => setState(() => _program = p),
+                ),
+            ],
+          ),
+          FieldLabel(L('عدد المقاعد', 'Seats').of(context)),
+          AppTextField(controller: _capacity, number: true),
+          if (widget.row != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Text(
+                L(
+                  'تغيير الاسم ينقل معه الجدول والعلامات والتسجيل.',
+                  'Renaming carries the timetable, marks and enrolment with it.',
+                ).of(context),
+                style: TextStyle(fontSize: 11.5, color: context.c.muted),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
