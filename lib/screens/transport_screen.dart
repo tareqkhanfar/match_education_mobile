@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../api/api.dart';
+import 'staff/transport_office_screen.dart';
 import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
@@ -61,6 +62,10 @@ class _TransportScreenState extends State<TransportScreen> {
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
+    // The office runs the routes and who rides them; families see their own.
+    if (isBackOffice(context.watch<AppState>().role)) {
+      return const TransportOfficeScreen();
+    }
     return RefreshIndicator(
       onRefresh: () async => setState(() {
         _future = _load();

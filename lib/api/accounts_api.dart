@@ -208,4 +208,45 @@ extension AccountsApi on Api {
       'status': status,
     }),
   );
+
+  // ------------------------------------------------------------------ النقل
+
+  /// Routes as the server sends them (with `stops`, `monthly_fee`, `active`).
+  Future<List<Map<String, dynamic>>> routesRaw() async {
+    final data = await client.get<dynamic>('resources.list_routes');
+    return asMaps(data is Map ? data['items'] : data);
+  }
+
+  Future<Map<String, dynamic>> transportAssignmentsRaw({int page = 1}) async =>
+      asMap(
+        await client.get<dynamic>('resources.list_transport_assignments', {
+          'page': page,
+        }),
+      );
+
+  Future<Map<String, dynamic>> saveRoute(Map<String, dynamic> payload) async =>
+      asMap(
+        await client.post<dynamic>('resources.save_route', {
+          'payload': payload,
+        }),
+      );
+
+  Future<Map<String, dynamic>> deleteRoute(String route) async => asMap(
+    await client.post<dynamic>('resources.delete_route', {'route': route}),
+  );
+
+  Future<Map<String, dynamic>> saveTransportAssignment(
+    Map<String, dynamic> payload,
+  ) async => asMap(
+    await client.post<dynamic>('resources.save_transport_assignment', {
+      'payload': payload,
+    }),
+  );
+
+  Future<Map<String, dynamic>> deleteTransportAssignment(String id) async =>
+      asMap(
+        await client.post<dynamic>('resources.delete_transport_assignment', {
+          'assignment': id,
+        }),
+      );
 }
