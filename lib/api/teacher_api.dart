@@ -79,10 +79,23 @@ extension TeacherApi on Api {
   Future<Map<String, dynamic>> saveAssessmentPlan({
     required String course,
     required List<Map<String, dynamic>> categories,
+    double? termTotal,
+    double? certificateMax,
   }) => _post('assessment_plan.save_plan', {
     'course': course,
     'categories': categories,
+    'term_total': ?termTotal,
+    'certificate_max': ?certificateMax,
   });
+
+  /// `{templates: [{id, name, termTotal, certificateMax, categories, …}]}`.
+  Future<Map<String, dynamic>> planTemplates() =>
+      _getMap('assessment_plan.list_plan_templates');
+
+  /// A template with `applied`: its categories fitted to this term's quarters
+  /// (`{categories, problems, notes, termTotal, certificateMax}`).
+  Future<Map<String, dynamic>> planTemplate(String template) =>
+      _getMap('assessment_plan.get_plan_template', {'template': template});
 
   // ----------------------------------------------------------- رصد العلامات
 

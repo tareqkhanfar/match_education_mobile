@@ -155,5 +155,49 @@ void main() {
         {'name': 'اختبار قصير (2)', 'maxScore': 20.0},
       ]);
     });
+
+    // A subject out of 200: the quarters become shares of 200 and every
+    // weight follows, so the plan still adds up and saves with its scale.
+    testWidgets('plan: a subject out of 200 ($lang)', (tester) async {
+      phone(tester);
+      final server = FakeServer();
+      final (api, app) = await teacher(server);
+      await tester.pumpWidget(
+        host(
+          api,
+          app,
+          const AssessmentPlanScreen(
+            course: 'رياضيات /12',
+            program: 'توجيهي علمي',
+          ),
+          locale: lang,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ChoiceChip, '200').first);
+      await tester.pumpAndSettle();
+      expect(find.text('80 / 80'), findsOneWidget);
+      // The fields show the doubled weights, not the ones they were built with.
+      Finder field(String v) => find.byWidgetPredicate(
+        (w) => w is EditableText && w.controller.text == v,
+      );
+      // The first category (10 of 40) now reads 20 of 80; its two quizzes
+      // stay out of 20. The field was seeded with 10 and must not keep it.
+      expect(field('10'), findsNothing);
+      expect(field('20'), findsNWidgets(3));
+      await shoot(tester, 'teacher-plan-200-$lang');
+      await tester.tap(find.text(lang == 'ar' ? 'حفظ الخطة' : 'Save plan'));
+      await tester.pumpAndSettle();
+      final save = server.posts.singleWhere(
+        (p) => p.method == "assessment_plan.save_plan",
+      );
+      expect(save.body['term_total'], 200.0);
+      expect(save.body['certificate_max'], 100.0);
+      final firstQuarter = (save.body['categories'] as List)
+          .cast<Map>()
+          .where((c) => c['quarter'] == 'الربع الأول')
+          .fold<double>(0, (a, c) => a + (c['weight'] as num).toDouble());
+      expect(firstQuarter, closeTo(80, 0.01));
+    });
   }
 }

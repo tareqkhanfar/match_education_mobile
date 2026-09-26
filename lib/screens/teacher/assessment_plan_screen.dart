@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
+import '../../api/client.dart';
 import '../../api/teacher_api.dart';
 import '../../l10n/strings.dart';
 import '../../models/json.dart';
@@ -70,6 +71,21 @@ class _AssessmentPlanScreenState extends State<AssessmentPlanScreen> {
   bool _saving = false;
   bool _dirty = false;
 
+  // What the subject is marked out of during the term (100/150/200) and on
+  // the certificate. A quarter is a share of the term: 40/60 on a 100 term
+  // becomes 80/120 for a subject out of 200.
+  double _termTotal = 100;
+  double _baseTotal = 100;
+  double _certMax = 100;
+  Map<String, double> _share = const {};
+
+  // Bumped when the weights are rewritten from code (a new scale), so their
+  // fields — seeded once from `initialValue` — show the new numbers.
+  int _scaleVersion = 0;
+
+  double _quarterTotal(String quarter) =>
+      ((_share[quarter] ?? 0) * _termTotal * 100).roundToDouble() / 100;
+
   Future<void> _load() async {
     final api = context.read<Api>();
     // بلا الصف: الخطة تُحفظ للمادة وحدها (كما في الويب)، وطلبها مع الصف
@@ -77,6 +93,15 @@ class _AssessmentPlanScreenState extends State<AssessmentPlanScreen> {
     final plan = await api.assessmentPlan(widget.course);
     _quarters = plan.objs('quarters');
     _canEdit = plan.containsKey('canEdit') ? plan.flag('canEdit') : true;
+    final sum = _quarters.fold<double>(0, (a, q) => a + q.dbl('totalMarks'));
+    _termTotal = plan.dblOr('termTotal') ?? sum;
+    if (_termTotal <= 0) _termTotal = sum;
+    _baseTotal = plan.dblOr('termBaseTotal') ?? _termTotal;
+    _certMax = plan.dblOr('certificateMax') ?? 100;
+    _share = {
+      for (final q in _quarters)
+        q.str('name'): _termTotal > 0 ? q.dbl('totalMarks') / _termTotal : 0,
+    };
     _draft.clear();
     for (final q in _quarters) {
       for (final cat in q.objs('categories')) {
@@ -122,7 +147,7 @@ class _AssessmentPlanScreenState extends State<AssessmentPlanScreen> {
     for (final q in _quarters) {
       final name = q.str('name');
       if (!_draft.any((c) => c.quarter == name)) continue;
-      final total = q.dbl('totalMarks');
+      final total = _quarterTotal(name);
       final used = _used(name);
       if ((used - total).abs() > 0.01) {
         showAppToast(
@@ -155,13 +180,213 @@ class _AssessmentPlanScreenState extends State<AssessmentPlanScreen> {
     final api = context.read<Api>();
     final ok = await runAction(
       context,
-      () =>
-          api.saveAssessmentPlan(course: widget.course, categories: categories),
+      () => api.saveAssessmentPlan(
+        course: widget.course,
+        categories: categories,
+        termTotal: _termTotal,
+        certificateMax: _certMax,
+      ),
       success: L('تم حفظ خطة التقييم', 'Assessment plan saved').of(context),
     );
     if (!mounted) return;
     setState(() => _saving = false);
     if (ok != null) Navigator.of(context).pop(true);
+  }
+
+  /// A new «out of»: every weight follows, so each quarter still adds up.
+  void _setTermTotal(double next) {
+    if (next <= 0 || next == _termTotal) return;
+    final factor = next / _termTotal;
+    _touch(() {
+      for (final cat in _draft) {
+        final w = parseNumber(cat.weight);
+        if (w != null) {
+          cat.weight = fmtNum(
+            (w * factor * 100).roundToDouble() / 100,
+          ).replaceAll('—', '');
+        }
+      }
+      _termTotal = next;
+      _scaleVersion++;
+    });
+  }
+
+  /// A template, fitted to this term by the server, becomes the draft to
+  /// review and save — the subject's own plan, not a live link to it.
+  Future<void> _fromTemplate() async {
+    final api = context.read<Api>();
+    final List<Map<String, dynamic>> templates;
+    try {
+      templates = (await api.planTemplates()).objs('templates');
+    } on ApiError catch (e) {
+      if (mounted) showAppToast(context, e.displayIn(context.isArabic));
+      return;
+    }
+    if (!mounted) return;
+    if (templates.isEmpty) {
+      showAppToast(
+        context,
+        L(
+          'لا توجد نماذج خطط بعد — تنشئها الإدارة من الويب.',
+          'No plan templates yet — the office creates them on the web.',
+        ).of(context),
+      );
+      return;
+    }
+    final picked = await showAppSheet<String>(
+      context,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SheetHeader(title: L('نموذج خطة', 'Plan template').of(context)),
+          const SizedBox(height: 8),
+          Flexible(
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                for (final t in templates)
+                  ListTile(
+                    title: Text(t.str('name')),
+                    subtitle: Text(
+                      [
+                        '${L('من', 'out of').of(context)} ${fmtNum(t.dblOr('termTotal'))}',
+                        '${L('الشهادة', 'certificate').of(context)} ${fmtNum(t.dblOr('certificateMax'))}',
+                        '${t.integer('categories')} ${L('تصنيف', 'categories').of(context)}',
+                      ].join(' · ').bidi,
+                    ),
+                    onTap: () => Navigator.of(context).pop(t.str('id')),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    if (picked == null || !mounted) return;
+    if (_draft.isNotEmpty) {
+      final ok = await confirmAction(
+        context,
+        title: L(
+          'استبدال الخطة الحالية؟',
+          'Replace the current plan?',
+        ).of(context),
+        body: L(
+          'تحلّ تصنيفات النموذج محل ما في الشاشة، ولا يُحفظ شيء حتى تضغط «حفظ الخطة».',
+          'The template replaces what is on screen; nothing is saved until you press Save.',
+        ).of(context),
+        confirm: L('استبدال', 'Replace').of(context),
+      );
+      if (!ok || !mounted) return;
+    }
+    final Map<String, dynamic> t;
+    try {
+      t = await api.planTemplate(picked);
+    } on ApiError catch (e) {
+      if (mounted) showAppToast(context, e.displayIn(context.isArabic));
+      return;
+    }
+    if (!mounted) return;
+    final applied = t.obj('applied');
+    final problems = applied.strs('problems');
+    if (problems.isNotEmpty) {
+      showAppToast(context, problems.join('\n'));
+      return;
+    }
+    _touch(() {
+      _termTotal = applied.dblOr('termTotal') ?? _termTotal;
+      _certMax = applied.dblOr('certificateMax') ?? _certMax;
+      _draft
+        ..clear()
+        ..addAll([
+          for (final cat in applied.objs('categories'))
+            _fromServer(cat, cat.str('quarter')),
+        ]);
+    });
+    final notes = applied.strs('notes');
+    showAppToast(
+      context,
+      notes.isEmpty
+          ? L(
+              'طُبّق النموذج — راجعه ثم احفظ.',
+              'Template applied — review and save.',
+            ).of(context)
+          : notes.join('\n'),
+    );
+  }
+
+  Widget _scaleCard() {
+    final c = context.c;
+    final termChoices = <double>{_baseTotal, 100, 150, 200, _termTotal}.toList()
+      ..sort();
+    final certChoices = <double>{100, 150, 200, _certMax}.toList()..sort();
+    Widget chips(
+      List<double> values,
+      double current,
+      void Function(double) on,
+    ) => Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        for (final v in values)
+          ChoiceChip(
+            label: Text(fmtNum(v)),
+            selected: (v - current).abs() < 0.001,
+            onSelected: _canEdit ? (_) => on(v) : null,
+          ),
+      ],
+    );
+    return AppCard(
+      radius: 16,
+      padding: const EdgeInsets.all(13),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  L('علامة المادة', "The subject's marks").of(context),
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w800,
+                    color: c.fg,
+                  ),
+                ),
+              ),
+              if (_canEdit)
+                TextButton.icon(
+                  onPressed: _fromTemplate,
+                  icon: const Icon(Icons.content_copy_rounded, size: 17),
+                  label: Text(L('من نموذج', 'From a template').of(context)),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            L('خلال الفصل من', 'During the term, out of').of(context),
+            style: TextStyle(fontSize: 12, color: c.muted),
+          ),
+          const SizedBox(height: 5),
+          chips(termChoices, _termTotal, _setTermTotal),
+          const SizedBox(height: 10),
+          Text(
+            L('على الشهادة من', 'On the certificate, out of').of(context),
+            style: TextStyle(fontSize: 12, color: c.muted),
+          ),
+          const SizedBox(height: 5),
+          chips(certChoices, _certMax, (v) => _touch(() => _certMax = v)),
+          const SizedBox(height: 6),
+          Text(
+            L(
+              'المادة من 200 تزن ضعف المادة من 100 في المعدل العام. العلامة على الشهادة تُقرَّب لأقرب علامة صحيحة.',
+              'A subject out of 200 weighs double in the overall. Certificate marks are rounded to a whole mark.',
+            ).of(context),
+            style: TextStyle(fontSize: 11, height: 1.5, color: c.muted),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<bool> _confirmLeave() async {
@@ -246,6 +471,8 @@ class _AssessmentPlanScreenState extends State<AssessmentPlanScreen> {
                   ).of(context),
                   style: TextStyle(fontSize: 12, height: 1.6, color: c.muted),
                 ),
+                const SizedBox(height: 10),
+                _scaleCard(),
                 for (final q in _quarters) ..._quarter(q),
               ],
             );
@@ -258,7 +485,7 @@ class _AssessmentPlanScreenState extends State<AssessmentPlanScreen> {
   List<Widget> _quarter(Map<String, dynamic> q) {
     final c = context.c;
     final name = q.str('name');
-    final total = q.dbl('totalMarks');
+    final total = _quarterTotal(name);
     final used = _used(name);
     final balanced = (used - total).abs() < 0.01;
     final cats = _draft.where((x) => x.quarter == name).toList();
@@ -315,6 +542,7 @@ class _AssessmentPlanScreenState extends State<AssessmentPlanScreen> {
                 Expanded(
                   flex: 2,
                   child: AppTextField(
+                    key: ValueKey('w-${cat.id}-$_scaleVersion'),
                     initialValue: cat.weight,
                     enabled: _canEdit,
                     dense: true,
