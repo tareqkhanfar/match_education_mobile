@@ -10975,5 +10975,65 @@
   ],
   "canEdit": false,
   "persona": "teacher"
+ },
+ "credentials.account_candidates": {
+  "people": [
+   {
+    "id": "أ. سارة درويش",
+    "name": "أ. سارة درويش",
+    "hint": "",
+    "hasAccount": true
+   },
+   {
+    "id": "أ. أنس شاهين",
+    "name": "أ. أنس شاهين",
+    "hint": "",
+    "hasAccount": false
+   }
+  ],
+  "groups": [],
+  "noun": "المعلم",
+  "nounPlural": "المعلمين"
+ },
+ "staff.list_staff": {
+  "staff": [
+   {
+    "id": "MS-STF-2026-00001",
+    "fullName": "سكرتارية المدرسة",
+    "jobTitle": "سكرتير/ة",
+    "status": "Active",
+    "gender": "",
+    "dateOfBirth": "",
+    "nationalId": "",
+    "phone": "0599000000",
+    "email": "",
+    "joiningDate": "2026-08-01",
+    "address": "",
+    "qualification": "",
+    "notes": "",
+    "image": "",
+    "account": {
+     "user": "secretary@match-edu.ps",
+     "username": "secretary",
+     "enabled": true,
+     "lastLogin": ""
+    },
+    "modified": "2026-09-26 17:40:00"
+   }
+  ]
+ },
+ "credentials.account_for": {
+  "doctype": "Student",
+  "name": "EDU-STU-2026-00351",
+  "label": "الطالب",
+  "hasAccount": true,
+  "account": {
+   "user": "st1270351@match-edu.ps",
+   "username": "st1270351",
+   "name": "يوسف سامر النجار",
+   "enabled": true,
+   "lastLogin": "2026-09-25 18:02:11",
+   "mustChange": false
+  }
  }
 }

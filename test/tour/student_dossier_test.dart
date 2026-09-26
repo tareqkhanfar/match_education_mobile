@@ -13,6 +13,7 @@ const _id = 'EDU-STU-2026-00351';
 
 Map<String, dynamic> _asAdmin() => {
   ...teacherLive,
+  ..._account,
   'auth.me': {
     ...(teacherLive['auth.me'] as Map<String, dynamic>),
     'role': 'admin',
@@ -37,6 +38,23 @@ Map<String, dynamic> _asAdmin() => {
   },
 };
 
+const _account = {
+  'credentials.account_for': {
+    "doctype": "Student",
+    "name": "EDU-STU-2026-00351",
+    "label": "الطالب",
+    "hasAccount": true,
+    "account": {
+      "user": "st1270351@match-edu.ps",
+      "username": "st1270351",
+      "name": "يوسف سامر النجار",
+      "enabled": true,
+      "lastLogin": "2026-09-25 18:02:11",
+      "mustChange": false,
+    },
+  },
+};
+
 Future<void> _tab(WidgetTester tester, String label) async {
   final chip = find.widgetWithText(ChoiceChip, label);
   await tester.ensureVisible(chip);
@@ -55,9 +73,11 @@ void main() {
 
   for (final lang in ['ar', 'en']) {
     final ar = lang == 'ar';
-    testWidgets('dossier: every section, as a teacher ($lang)', (tester) async {
+    // Captured when teachers could still open the file; the screens are the
+    // office's now (2026-09-26), and the content is the same.
+    testWidgets('dossier: every section ($lang)', (tester) async {
       phone(tester);
-      final server = FakeServer();
+      final server = FakeServer(fixtures: {...teacherLive, ..._account});
       final (api, app) = await teacher(server);
       await tester.pumpWidget(
         host(

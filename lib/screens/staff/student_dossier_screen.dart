@@ -9,6 +9,7 @@ import '../../models/json.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/record_attachments.dart';
+import '../../widgets/account_card.dart';
 import '../../widgets/teacher_kit.dart';
 import 'evaluations_screen.dart';
 import '../../widgets/bidi_text.dart';
@@ -147,6 +148,8 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
                   _Tab.family => _family(d),
                   _Tab.documents => [
                     const SizedBox(height: 8),
+                    AccountCard(doctype: 'Student', name: widget.student),
+                    const SizedBox(height: 12),
                     RecordAttachments(doctype: 'Student', name: widget.student),
                   ],
                 },

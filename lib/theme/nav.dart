@@ -53,6 +53,8 @@ enum AppScreen {
   gallery,
   printRequests,
   help,
+  issueAccounts,
+  secretaries,
   statement,
   familyFinance,
   profile,
@@ -95,6 +97,8 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'gallery' => AppScreen.gallery,
   'print-requests' => AppScreen.printRequests,
   'help' => AppScreen.help,
+  'issue-accounts' => AppScreen.issueAccounts,
+  'secretaries' => AppScreen.secretaries,
   'statement' => AppScreen.statement,
   'family-finance' => AppScreen.familyFinance,
   'menu' => AppScreen.menu,
@@ -713,6 +717,16 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         Icons.family_restroom_rounded,
         AppScreen.guardians,
       ),
+      MenuEntry(
+        L('السكرتارية', 'Secretaries'),
+        Icons.support_agent_rounded,
+        AppScreen.secretaries,
+      ),
+      MenuEntry(
+        L('إصدار الحسابات', 'Issue accounts'),
+        Icons.key_rounded,
+        AppScreen.issueAccounts,
+      ),
     ]),
     MenuGroup(
       L('البنية الأكاديمية', 'Academic structure'),
@@ -956,6 +970,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         L('أولياء الأمور', 'Guardians'),
         Icons.family_restroom_rounded,
         AppScreen.guardians,
+      ),
+      MenuEntry(
+        L('إصدار الحسابات', 'Issue accounts'),
+        Icons.key_rounded,
+        AppScreen.issueAccounts,
       ),
     ]),
     MenuGroup(
@@ -1348,6 +1367,14 @@ const screenMeta = <AppScreen, ScreenMeta>{
   AppScreen.printRequests: ScreenMeta(
     L('طلبات الطباعة', 'Print requests'),
     L('طابور الطباعة', 'The print queue'),
+  ),
+  AppScreen.issueAccounts: ScreenMeta(
+    L('إصدار الحسابات', 'Issue accounts'),
+    L('حسابات دخول بالجملة إلى Excel', 'Bulk sign-in accounts to Excel'),
+  ),
+  AppScreen.secretaries: ScreenMeta(
+    L('السكرتارية', 'Secretaries'),
+    L('ملفاتهم وحساباتهم', 'Their files and accounts'),
   ),
   AppScreen.help: ScreenMeta(
     L('مركز المساعدة', 'Help centre'),

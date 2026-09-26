@@ -43,6 +43,8 @@ import 'menu_screen.dart';
 import 'people_screen.dart';
 import 'print_requests_screen.dart';
 import 'help_screen.dart';
+import 'staff/issue_accounts_screen.dart';
+import 'staff/secretaries_screen.dart';
 import 'statement_screen.dart';
 import 'family_finance_screen.dart';
 import 'quizzes_screen.dart';
@@ -798,6 +800,8 @@ Widget buildAppScreen(
     AppScreen.gallery => const GalleryScreen(),
     AppScreen.printRequests => const PrintRequestsScreen(),
     AppScreen.help => const HelpScreen(),
+    AppScreen.issueAccounts => const IssueAccountsScreen(),
+    AppScreen.secretaries => const SecretariesScreen(),
     AppScreen.statement => const StatementScreen(),
     AppScreen.familyFinance => FamilyFinanceScreen(onNavigate: onNavigate),
     AppScreen.profile => const ProfileScreen(),

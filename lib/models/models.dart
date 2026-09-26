@@ -1070,6 +1070,7 @@ class TeacherRow {
     this.classes = const [],
     this.phone,
     this.email,
+    this.username,
   });
 
   factory TeacherRow.fromJson(Map<String, dynamic> json) => TeacherRow(
@@ -1082,10 +1083,14 @@ class TeacherRow {
     classes: ((json['classes'] as List?) ?? const []).cast<String>(),
     phone: json['phone'] as String?,
     email: json['email'] as String?,
+    username: json['username'] as String?,
   );
 
   final String id;
   final String name;
+
+  /// The login linked to this teacher; null when they have none yet.
+  final String? username;
   final String? gender;
   final String? image;
   final String? status;

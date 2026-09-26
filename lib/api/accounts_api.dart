@@ -1,0 +1,86 @@
+import 'dart:convert';
+
+import '../models/json.dart';
+import 'api.dart';
+
+/// حسابات الدخول وملفات السكرتارية — للإدارة.
+///
+/// كلمة المرور لا تُقرأ من الخادم إلا لحظة إصدارها: كل نداء هنا يعيدها مرة
+/// واحدة، والشاشة تعرضها وتنزّل ملفها ثم لا تحفظها.
+extension AccountsApi on Api {
+  /// `{hasAccount, account: {user, username, name, enabled, lastLogin,
+  /// mustChange}}` لسجلّ شخص (Student / Instructor / Guardian / MS Staff Member).
+  Future<Map<String, dynamic>> accountFor(String doctype, String name) async =>
+      asMap(
+        await client.get<dynamic>('credentials.account_for', {
+          'doctype': doctype,
+          'name': name,
+        }),
+      );
+
+  /// ينشئ الحساب ويعيد `{credentials: {username, password, …}}`.
+  Future<Map<String, dynamic>> issueAccount(
+    String doctype,
+    String name,
+  ) async => asMap(
+    await client.post<dynamic>('credentials.issue_account', {
+      'doctype': doctype,
+      'name': name,
+    }),
+  );
+
+  Future<Map<String, dynamic>> resetAccountPassword(
+    String doctype,
+    String name,
+  ) async => asMap(
+    await client.post<dynamic>('credentials.reset_account_password', {
+      'doctype': doctype,
+      'name': name,
+    }),
+  );
+
+  /// `{people: [{id, name, hint, hasAccount}], groups: [{id, label}], noun,
+  /// nounPlural}` — مَن يمكن إصدار حسابات لهم، مضيَّقاً بشعبة للطلاب والأهالي.
+  Future<Map<String, dynamic>> accountCandidates(
+    String doctype, {
+    String? group,
+  }) async => asMap(
+    await client.get<dynamic>('credentials.account_candidates', {
+      'doctype': doctype,
+      'group': ?group,
+    }),
+  );
+
+  /// `{rows, created, reset, skipped, file (base64 xlsx), filename}`.
+  Future<Map<String, dynamic>> issueAccounts(
+    String doctype,
+    List<String> names, {
+    required String mode,
+  }) async => asMap(
+    await client.post<dynamic>('credentials.issue_accounts', {
+      'doctype': doctype,
+      'names': jsonEncode(names),
+      'mode': mode,
+    }),
+  );
+
+  // --------------------------------------------------------------- السكرتارية
+
+  Future<List<Map<String, dynamic>>> staffList() async =>
+      asMap(await client.get<dynamic>('staff.list_staff')).objs('staff');
+
+  Future<Map<String, dynamic>> staffMember(String name) async => asMap(
+    asMap(
+      await client.get<dynamic>('staff.get_staff', {'name': name}),
+    )['staff'],
+  );
+
+  /// `{staff, credentials}` — `credentials` حين طُلب إنشاء الحساب مع الملف.
+  Future<Map<String, dynamic>> saveStaff(Map<String, dynamic> payload) async =>
+      asMap(
+        await client.post<dynamic>('staff.save_staff', {'payload': payload}),
+      );
+
+  Future<void> deleteStaff(String name) =>
+      client.post<dynamic>('staff.delete_staff', {'name': name});
+}

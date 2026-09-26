@@ -8,6 +8,7 @@ import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import 'staff/student_dossier_screen.dart';
+import '../widgets/account_card.dart';
 import '../widgets/paged_list.dart';
 import '../widgets/bidi_text.dart';
 
@@ -267,6 +268,7 @@ class _TeachersList extends StatelessWidget {
       itemBuilder: (context, t) => AppCard(
         radius: 17,
         padding: const EdgeInsets.all(14),
+        onTap: () => _showAccount(context, 'Instructor', t.id, t.name),
         child: Row(
           children: [
             Monogram(t.initials, size: 42, fontSize: 13),
@@ -293,6 +295,18 @@ class _TeachersList extends StatelessWidget {
                         : s.sectionsCount(t.classes.length),
                     style: TextStyle(fontSize: 11.5, color: c.muted),
                   ),
+                  const SizedBox(height: 3),
+                  // The login joined to this teacher, so the office sees the
+                  // link at a glance.
+                  (t.username ?? '').isEmpty
+                      ? Text(
+                          L('بلا حساب دخول', 'No sign-in account').of(context),
+                          style: TextStyle(fontSize: 11, color: c.warm),
+                        )
+                      : Num(
+                          t.username!,
+                          style: TextStyle(fontSize: 11, color: c.muted),
+                        ),
                 ],
               ),
             ),
@@ -320,6 +334,7 @@ class _GuardiansList extends StatelessWidget {
       itemBuilder: (context, g) => AppCard(
         radius: 17,
         padding: const EdgeInsets.all(14),
+        onTap: () => _showAccount(context, 'Guardian', g.id, g.name),
         child: Row(
           children: [
             Monogram(g.initials, size: 42, fontSize: 13),
@@ -369,3 +384,22 @@ class _GuardiansList extends StatelessWidget {
     );
   }
 }
+
+/// A teacher's or parent's login, from the office's list.
+Future<void> _showAccount(
+  BuildContext context,
+  String doctype,
+  String id,
+  String name,
+) => showAppSheet<void>(
+  context,
+  child: Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      SheetHeader(title: name),
+      const SizedBox(height: 10),
+      AccountCard(doctype: doctype, name: id),
+    ],
+  ),
+);
