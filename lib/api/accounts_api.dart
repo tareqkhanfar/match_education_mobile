@@ -249,4 +249,46 @@ extension AccountsApi on Api {
           'assignment': id,
         }),
       );
+
+  // --------------------------------------------------------------- التنبيهات
+
+  Future<List<Map<String, dynamic>>> alertRules() async =>
+      asMaps(await client.get<dynamic>('alerts.list_rules'));
+
+  Future<Map<String, dynamic>> alertRule(String rule) async =>
+      asMap(await client.get<dynamic>('alerts.get_rule', {'rule': rule}));
+
+  Future<Map<String, dynamic>> alertRuleOptions() async =>
+      asMap(await client.get<dynamic>('alerts.rule_options'));
+
+  Future<Map<String, dynamic>> saveAlertRule(
+    Map<String, dynamic> payload,
+  ) async => asMap(
+    await client.post<dynamic>('alerts.save_rule', {'payload': payload}),
+  );
+
+  Future<Map<String, dynamic>> deleteAlertRule(String rule) async =>
+      asMap(await client.post<dynamic>('alerts.delete_rule', {'rule': rule}));
+
+  Future<Map<String, dynamic>> runAlertRules({String? rule}) async =>
+      asMap(await client.post<dynamic>('alerts.run_rules', {'rule': ?rule}));
+
+  /// `{matched, sample…}` — how many pupils a draft rule would catch.
+  Future<Map<String, dynamic>> previewAlertRule(
+    Map<String, dynamic> payload,
+  ) async => asMap(
+    await client.post<dynamic>('alerts.preview_rule', {'payload': payload}),
+  );
+
+  Future<Map<String, dynamic>> resolveAlert(
+    String alert, {
+    String? notes,
+    bool dismiss = false,
+  }) async => asMap(
+    await client.post<dynamic>('alerts.resolve_alert', {
+      'alert': alert,
+      'notes': ?notes,
+      if (dismiss) 'dismiss': 1,
+    }),
+  );
 }

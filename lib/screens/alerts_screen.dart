@@ -9,6 +9,7 @@ import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/bidi_text.dart';
+import 'staff/alert_rules.dart';
 
 /// Alerts and warnings. Families see the alerts raised about them; staff see
 /// the school-wide register. The prototype's `isAlerts` card, either way.
@@ -21,6 +22,9 @@ class AlertsScreen extends StatefulWidget {
 
 class _AlertsScreenState extends State<AlertsScreen> {
   late Future<List<AlertRow>> _future;
+
+  /// The office's second tab: the rules that raise alerts.
+  int _tab = 0;
   String? _loadedFor;
 
   @override
@@ -62,8 +66,47 @@ class _AlertsScreenState extends State<AlertsScreen> {
     }
   }
 
+  Future<void> _resolve(AlertRow alert) async {
+    if (await resolveAlertSheet(context, alert.id) && mounted) {
+      setState(() {
+        _future = _load();
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final role = context.watch<AppState>().role;
+    if (!isBackOffice(role)) return _alerts(context, role);
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: SegmentedButton<int>(
+            segments: [
+              ButtonSegment(
+                value: 0,
+                label: Text(L('التنبيهات', 'Alerts').of(context)),
+              ),
+              ButtonSegment(
+                value: 1,
+                label: Text(L('القواعد', 'Rules').of(context)),
+              ),
+            ],
+            selected: {_tab},
+            showSelectedIcon: false,
+            onSelectionChanged: (v) => setState(() => _tab = v.first),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Expanded(
+          child: _tab == 0 ? _alerts(context, role) : const AlertRulesView(),
+        ),
+      ],
+    );
+  }
+
+  Widget _alerts(BuildContext context, Role role) {
     final s = Strings.of(context);
     return FutureBuilder<List<AlertRow>>(
       future: _future,
@@ -102,7 +145,13 @@ class _AlertsScreenState extends State<AlertsScreen> {
           separatorBuilder: (_, _) => const SizedBox(height: 11),
           itemBuilder: (context, i) => _AlertCard(
             alert: alerts[i],
-            onAcknowledge: () => _acknowledge(alerts[i]),
+            // Families acknowledge; the office resolves; a teacher reads.
+            onAcknowledge: isBackOffice(role)
+                ? () => _resolve(alerts[i])
+                : (isStaff(role) ? null : () => _acknowledge(alerts[i])),
+            actionLabel: isBackOffice(role)
+                ? L('معالجة', 'Handle').of(context)
+                : null,
           ),
         );
       },
@@ -111,10 +160,17 @@ class _AlertsScreenState extends State<AlertsScreen> {
 }
 
 class _AlertCard extends StatelessWidget {
-  const _AlertCard({required this.alert, required this.onAcknowledge});
+  const _AlertCard({
+    required this.alert,
+    required this.onAcknowledge,
+    this.actionLabel,
+  });
 
   final AlertRow alert;
-  final VoidCallback onAcknowledge;
+  final VoidCallback? onAcknowledge;
+
+  /// The button's text when it is not a family's «اطّلعت».
+  final String? actionLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -206,11 +262,13 @@ class _AlertCard extends StatelessWidget {
                   children: [
                     Pill(label, tone: tone),
                     const Spacer(),
-                    if (!acknowledged)
+                    if (onAcknowledge == null)
+                      const SizedBox.shrink()
+                    else if (!acknowledged || actionLabel != null)
                       GestureDetector(
                         onTap: onAcknowledge,
                         child: Text(
-                          s.acknowledged,
+                          actionLabel ?? s.acknowledged,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,

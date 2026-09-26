@@ -11221,5 +11221,153 @@
     "reason": "بانتظار نشر النتائج من الإدارة"
    }
   ]
+ },
+ "alerts.list_rules": [
+  {
+   "id": "K12-RUL-2026-00001",
+   "name": "تأخر سداد الرسوم",
+   "trigger": "Fee Overdue Amount",
+   "trigger_label": "مبلغ رسوم متأخر",
+   "group": "مالية",
+   "unit": "₪",
+   "enabled": true,
+   "severity": "Warning",
+   "severity_label": "تنبيه",
+   "operator": ">=",
+   "threshold": 500.0,
+   "within_days": 0,
+   "applies_to": "All",
+   "program": null,
+   "student_group": null,
+   "title": "رسوم متأخرة",
+   "message": "يرجى تسديد الرسوم المتأخرة",
+   "emoji": "⚠️",
+   "last_run": "2026-09-25 06:00:00",
+   "last_matched": 3,
+   "open_alerts": 2
+  }
+ ],
+ "alerts.get_rule": {
+  "id": "K12-RUL-2026-00001",
+  "name": "تأخر سداد الرسوم",
+  "trigger": "Fee Overdue Amount",
+  "enabled": true,
+  "severity": "Warning",
+  "operator": ">=",
+  "threshold": 500.0,
+  "within_days": 0,
+  "applies_to": "All",
+  "program": null,
+  "student_group": null,
+  "title": "رسوم متأخرة",
+  "message": "يرجى تسديد الرسوم المتأخرة",
+  "emoji": "⚠️",
+  "notes": null,
+  "actions": [
+   {
+    "action_type": "Notify",
+    "action_label": "تنبيه",
+    "notify_roles": "student,parent",
+    "escalate_after_days": 7,
+    "block_pages": null
+   }
+  ]
+ },
+ "alerts.rule_options": {
+  "triggers": [
+   {
+    "code": "Fee Overdue Amount",
+    "label": "مبلغ رسوم متأخر",
+    "unit": "₪",
+    "group": "مالية"
+   },
+   {
+    "code": "Absence Days",
+    "label": "أيام الغياب",
+    "unit": "يوم",
+    "group": "حضور"
+   }
+  ],
+  "severities": [
+   {
+    "code": "Info",
+    "label": "معلومة",
+    "emoji": "ℹ️"
+   },
+   {
+    "code": "Warning",
+    "label": "تنبيه",
+    "emoji": "⚠️"
+   },
+   {
+    "code": "Serious",
+    "label": "إنذار",
+    "emoji": "🚨"
+   },
+   {
+    "code": "Critical",
+    "label": "إنذار نهائي",
+    "emoji": "⛔"
+   }
+  ],
+  "levels": [
+   {
+    "code": "Notify",
+    "label": "تنبيه"
+   },
+   {
+    "code": "Warning",
+    "label": "إنذار أول"
+   },
+   {
+    "code": "Final Warning",
+    "label": "إنذار نهائي"
+   },
+   {
+    "code": "Block Access",
+    "label": "حجب الوصول"
+   }
+  ],
+  "pages": [
+   {
+    "path": "*",
+    "label": "الموقع بالكامل (عدا التنبيهات)"
+   },
+   {
+    "path": "/app/record",
+    "label": "علامات الطلبة"
+   }
+  ],
+  "operators": [
+   {
+    "code": ">=",
+    "label": "أكبر من أو يساوي"
+   },
+   {
+    "code": ">",
+    "label": "أكبر من"
+   },
+   {
+    "code": "<=",
+    "label": "أقل من أو يساوي"
+   },
+   {
+    "code": "<",
+    "label": "أقل من"
+   },
+   {
+    "code": "=",
+    "label": "يساوي"
+   }
+  ],
+  "programs": [
+   "توجيهي علمي"
+  ],
+  "groups": [
+   {
+    "id": "12-أ",
+    "name": "الصف الثاني عشر - أ"
+   }
+  ]
  }
 }
