@@ -136,4 +136,25 @@ extension AccountsApi on Api {
       'reason': reason,
     }),
   );
+
+  // ------------------------------------------------------------- الاستبيانات
+
+  Future<Map<String, dynamic>> surveyForEdit(String survey) async => asMap(
+    await client.get<dynamic>('surveys.get_survey', {'survey': survey}),
+  );
+
+  Future<Map<String, dynamic>> saveSurvey(Map<String, dynamic> payload) async =>
+      asMap(
+        await client.post<dynamic>('surveys.save_survey', {'payload': payload}),
+      );
+
+  Future<Map<String, dynamic>> deleteSurvey(String survey) async => asMap(
+    await client.post<dynamic>('surveys.delete_survey', {'survey': survey}),
+  );
+
+  /// `{survey, summary: {responses, by_role}, questions: [{question, type,
+  /// answered, average, scale_max, distribution, options, responses}]}`.
+  Future<Map<String, dynamic>> surveyResults(String survey) async => asMap(
+    await client.get<dynamic>('surveys.survey_results', {'survey': survey}),
+  );
 }

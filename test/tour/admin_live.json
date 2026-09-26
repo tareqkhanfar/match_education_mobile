@@ -11101,5 +11101,105 @@
    }
   ],
   "academic_term": "2026-2027 (الفصل الاول)"
+ },
+ "surveys.survey_results": {
+  "survey": {
+   "id": "MS-SRV-2026-00004",
+   "title": "استبيان رضا أولياء الأمور",
+   "audience_label": "أولياء الأمور",
+   "anonymous": true,
+   "status": "Open"
+  },
+  "summary": {
+   "responses": 12,
+   "by_role": [
+    {
+     "role": "parent",
+     "count": 12
+    }
+   ]
+  },
+  "questions": [
+   {
+    "idx": 1,
+    "question": "ما مدى رضاك عن التواصل مع المدرسة؟",
+    "type": "Rating",
+    "type_label": "تقييم بالنجوم",
+    "answered": 12,
+    "average": 4.25,
+    "scale_max": 5,
+    "distribution": [
+     {
+      "value": 1,
+      "count": 0
+     },
+     {
+      "value": 2,
+      "count": 1
+     },
+     {
+      "value": 3,
+      "count": 1
+     },
+     {
+      "value": 4,
+      "count": 4
+     },
+     {
+      "value": 5,
+      "count": 6
+     }
+    ]
+   },
+   {
+    "idx": 2,
+    "question": "أفضل وسيلة للتواصل؟",
+    "type": "Single Choice",
+    "type_label": "اختيار واحد",
+    "answered": 12,
+    "options": [
+     {
+      "option": "التطبيق",
+      "count": 8,
+      "percent": 66.7
+     },
+     {
+      "option": "الهاتف",
+      "count": 4,
+      "percent": 33.3
+     }
+    ]
+   },
+   {
+    "idx": 3,
+    "question": "اقتراحاتك",
+    "type": "Text",
+    "type_label": "إجابة نصية",
+    "answered": 2,
+    "responses": [
+     "زيادة الأنشطة",
+     "تقارير شهرية"
+    ]
+   }
+  ]
+ },
+ "surveys.get_survey": {
+  "id": "MS-SRV-2026-00005",
+  "title": "رأيك في الأنشطة اللامنهجية",
+  "audience_label": "الطلاب",
+  "anonymous": true,
+  "intro": "",
+  "closes_on": "2026-10-13",
+  "questions": [
+   {
+    "idx": 1,
+    "question_text": "ما رأيك بالأنشطة؟",
+    "question_type": "Rating",
+    "type_label": "تقييم بالنجوم",
+    "required": true,
+    "options": [],
+    "scale_max": 5
+   }
+  ]
  }
 }

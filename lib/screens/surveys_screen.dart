@@ -8,6 +8,8 @@ import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/bidi_text.dart';
+import '../state/app_state.dart';
+import 'staff/survey_admin.dart';
 
 /// الاستبيانات: قائمة ثم نموذج إجابة يدعم أنواع الأسئلة التي يرسلها
 /// `surveys.get_survey` — تقييم بالنجوم، اختيار، نعم/لا، ونص.
@@ -70,15 +72,56 @@ class _SurveysScreenState extends State<SurveysScreen> {
             );
           }
           final rows = snapshot.data ?? const <SurveyRow>[];
-          if (rows.isEmpty) {
-            return EmptyState(icon: Icons.poll_rounded, title: s.noSurveys);
-          }
-          return ListView.separated(
-            padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
-            itemCount: rows.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, i) =>
-                _SurveyCard(survey: rows[i], onOpen: () => _open(rows[i])),
+          // The office manages surveys here as on the web: every card opens
+          // its actions, and a new one is a tap away.
+          final office = isBackOffice(context.watch<AppState>().role);
+          void reload() => setState(() {
+            _future = _load();
+          });
+          final list = rows.isEmpty
+              ? ListView(
+                  children: [
+                    const SizedBox(height: 60),
+                    EmptyState(icon: Icons.poll_rounded, title: s.noSurveys),
+                  ],
+                )
+              : ListView.separated(
+                  padding: EdgeInsets.fromLTRB(18, 0, 18, office ? 92 : 22),
+                  itemCount: rows.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (context, i) => _SurveyCard(
+                    survey: rows[i],
+                    onOpen: office
+                        ? () => surveyOfficeActions(
+                            context,
+                            rows[i],
+                            onChanged: reload,
+                          )
+                        : () => _open(rows[i]),
+                    office: office,
+                  ),
+                );
+          if (!office) return list;
+          return Stack(
+            children: [
+              Positioned.fill(child: list),
+              Positioned(
+                bottom: 18,
+                left: 18,
+                child: FilledButton.icon(
+                  onPressed: () async {
+                    final saved = await Navigator.of(context).push<bool>(
+                      MaterialPageRoute(
+                        builder: (_) => const SurveyFormScreen(),
+                      ),
+                    );
+                    if (saved == true) reload();
+                  },
+                  icon: const Icon(Icons.add_rounded),
+                  label: Text(L('استبيان جديد', 'New survey').of(context)),
+                ),
+              ),
+            ],
           );
         },
       ),
@@ -87,10 +130,15 @@ class _SurveysScreenState extends State<SurveysScreen> {
 }
 
 class _SurveyCard extends StatelessWidget {
-  const _SurveyCard({required this.survey, required this.onOpen});
+  const _SurveyCard({
+    required this.survey,
+    required this.onOpen,
+    this.office = false,
+  });
 
   final SurveyRow survey;
   final VoidCallback onOpen;
+  final bool office;
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +152,7 @@ class _SurveyCard extends StatelessWidget {
       padding: const EdgeInsets.all(15),
       // استبيان مفتوح ولم يُجب عليه هو ما نريد لفت النظر إليه.
       borderColor: survey.open && !survey.answered ? c.primary : null,
-      onTap: survey.open && !survey.answered ? onOpen : null,
+      onTap: office || (survey.open && !survey.answered) ? onOpen : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

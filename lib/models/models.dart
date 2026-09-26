@@ -895,11 +895,15 @@ class SurveyRow {
     this.responses = 0,
     this.answered = false,
     this.open = false,
+    this.audience = '',
+    this.status = '',
   });
 
   factory SurveyRow.fromJson(Map<String, dynamic> json) => SurveyRow(
     id: json['id'] as String? ?? '',
     title: json['title'] as String? ?? '',
+    audience: json['audience'] as String? ?? '',
+    status: json['status'] as String? ?? '',
     audienceLabel: json['audience_label'] as String? ?? '',
     statusLabel: json['status_label'] as String? ?? '',
     intro: json['intro'] as String?,
@@ -922,6 +926,11 @@ class SurveyRow {
   final int responses;
   final bool answered;
   final bool open;
+
+  /// Codes (Students / Teachers / Parents / All; Draft / Open / Closed) —
+  /// what the office's editor writes back.
+  final String audience;
+  final String status;
 }
 
 /// صف في سجل الطلاب (`students.list_students`).
