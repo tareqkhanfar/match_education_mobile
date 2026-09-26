@@ -11420,5 +11420,97 @@
     "parent_notified": true
    }
   ]
+ },
+ "records.record_fields": {
+  "doctype": "Student",
+  "name": "EDU-STU-2026-00351",
+  "sections": [
+   {
+    "label": "البيانات الشخصية",
+    "fields": [
+     {
+      "fieldname": "first_name",
+      "label": "الاسم الأول",
+      "fieldtype": "Data",
+      "options": null,
+      "reqd": 1,
+      "editable": true,
+      "value": "يوسف",
+      "display": null
+     },
+     {
+      "fieldname": "student_name",
+      "label": "اسم الطالب",
+      "fieldtype": "Data",
+      "options": null,
+      "reqd": 0,
+      "editable": false,
+      "value": "يوسف سامر النجار",
+      "display": null
+     },
+     {
+      "fieldname": "gender",
+      "label": "الجنس",
+      "fieldtype": "Select",
+      "options": [
+       {
+        "value": "Male",
+        "label": "ذكر"
+       },
+       {
+        "value": "Female",
+        "label": "أنثى"
+       }
+      ],
+      "reqd": 0,
+      "editable": true,
+      "value": "Male",
+      "display": null
+     },
+     {
+      "fieldname": "date_of_birth",
+      "label": "تاريخ الميلاد",
+      "fieldtype": "Date",
+      "options": null,
+      "reqd": 0,
+      "editable": true,
+      "value": "2012-05-01",
+      "display": null
+     },
+     {
+      "fieldname": "nationality",
+      "label": "الجنسية",
+      "fieldtype": "Link",
+      "options": "Country",
+      "reqd": 0,
+      "editable": true,
+      "value": "Palestine",
+      "display": "فلسطين"
+     }
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "fieldname": "guardians",
+    "label": "أولياء الأمور",
+    "columns": [
+     {
+      "fieldname": "guardian_name",
+      "label": "الاسم"
+     },
+     {
+      "fieldname": "relation",
+      "label": "الصلة"
+     }
+    ],
+    "rows": [
+     {
+      "guardian_name": "سامر خليل النجار",
+      "relation": "Father"
+     }
+    ]
+   }
+  ]
  }
 }

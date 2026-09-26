@@ -9,6 +9,7 @@ import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import 'staff/student_dossier_screen.dart';
 import '../widgets/account_card.dart';
+import 'staff/record_editor.dart';
 import '../widgets/paged_list.dart';
 import '../widgets/bidi_text.dart';
 
@@ -398,6 +399,19 @@ Future<void> _showAccount(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       SheetHeader(title: name),
+      OutlinedButton.icon(
+        onPressed: () {
+          Navigator.of(context).pop();
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) =>
+                  RecordEditorScreen(doctype: doctype, name: id, title: name),
+            ),
+          );
+        },
+        icon: const Icon(Icons.edit_note_rounded),
+        label: Text(L('تعديل البيانات', 'Edit details').of(context)),
+      ),
       const SizedBox(height: 10),
       AccountCard(doctype: doctype, name: id),
     ],

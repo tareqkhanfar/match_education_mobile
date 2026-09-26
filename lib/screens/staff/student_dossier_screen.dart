@@ -10,6 +10,7 @@ import '../../theme/tokens.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/record_attachments.dart';
 import '../../widgets/account_card.dart';
+import 'record_editor.dart';
 import '../../widgets/teacher_kit.dart';
 import 'evaluations_screen.dart';
 import '../../widgets/bidi_text.dart';
@@ -77,6 +78,24 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
             StudentEvaluationScreen(student: widget.student, name: widget.name),
           ),
           icon: Icon(Icons.fact_check_rounded, color: context.c.primary),
+        ),
+        // Only the office reaches this file; its record is theirs to edit.
+        IconButton(
+          tooltip: L('تعديل البيانات', 'Edit details').of(context),
+          onPressed: () async {
+            final saved = await pushPage<bool>(
+              context,
+              RecordEditorScreen(
+                doctype: 'Student',
+                name: widget.student,
+                title:
+                    widget.name ??
+                    L('بيانات الطالب', 'Pupil details').of(context),
+              ),
+            );
+            if (saved == true) _reload();
+          },
+          icon: Icon(Icons.edit_note_rounded, color: context.c.primary),
         ),
       ],
       body: FutureBuilder<Map<String, dynamic>>(

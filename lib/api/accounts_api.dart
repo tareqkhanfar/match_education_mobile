@@ -315,4 +315,43 @@ extension AccountsApi on Api {
       'visit': visit,
     }),
   );
+
+  // ------------------------------------------------ محرر السجلات (طالب/ولي/معلم)
+
+  /// `{doctype, name, sections: [{label, fields: [{fieldname, label,
+  /// fieldtype, options, reqd, editable, value, display}]}], tables}`.
+  Future<Map<String, dynamic>> recordFields(
+    String doctype,
+    String name,
+  ) async => asMap(
+    await client.get<dynamic>('records.record_fields', {
+      'doctype': doctype,
+      'name': name,
+    }),
+  );
+
+  Future<Map<String, dynamic>> saveRecordFields(
+    String doctype,
+    String name,
+    Map<String, dynamic> values,
+  ) async => asMap(
+    await client.post<dynamic>('records.save_record_fields', {
+      'doctype': doctype,
+      'name': name,
+      'values': jsonEncode(values),
+    }),
+  );
+
+  /// Choices for one Link field: `[{value, label}]`.
+  Future<List<Map<String, dynamic>>> linkOptions(
+    String doctype,
+    String fieldname,
+    String txt,
+  ) async => asMaps(
+    await client.get<dynamic>('records.link_options', {
+      'doctype': doctype,
+      'fieldname': fieldname,
+      'txt': txt,
+    }),
+  );
 }
