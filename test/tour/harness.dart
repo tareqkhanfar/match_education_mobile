@@ -29,6 +29,11 @@ final Map<String, dynamic> teacherLive =
     jsonDecode(File('test/tour/teacher_live.json').readAsStringSync())
         as Map<String, dynamic>;
 
+/// The principal's real answers from test3 (admin@match-edu.ps).
+final Map<String, dynamic> adminLive =
+    jsonDecode(File('test/tour/admin_live.json').readAsStringSync())
+        as Map<String, dynamic>;
+
 String _env(Object? data, {bool ok = true, String ar = '', String en = ''}) =>
     jsonEncode({
       'message': {
@@ -210,6 +215,15 @@ Future<(Api, AppState)> teacher(FakeServer server) async {
   final api = server.api();
   final app = AppState(api: api);
   await app.signIn('teacher@match-edu.ps', 'x');
+  await app.loadPeriod();
+  return (api, app);
+}
+
+/// A signed-in principal; [server] should replay [adminLive].
+Future<(Api, AppState)> admin(FakeServer server) async {
+  final api = server.api();
+  final app = AppState(api: api);
+  await app.signIn('admin@match-edu.ps', 'x');
   await app.loadPeriod();
   return (api, app);
 }

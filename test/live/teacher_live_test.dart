@@ -1223,10 +1223,7 @@ void main() {
         expect(after.objs('counted'), hasLength(1));
         expect(after.objs('dropped'), hasLength(1));
         // «أعلى 1» يحتسب الأفضل: لا تقلّ النسبة عن احتساب الجميع.
-        expect(
-          after.dbl('percent'),
-          greaterThanOrEqualTo(cat.dbl('percent')),
-        );
+        expect(after.dbl('percent'), greaterThanOrEqualTo(cat.dbl('percent')));
       } finally {
         await ok(
           api.saveGradeRule({...vars, 'count_mode': 'all', 'count_n': 0}),

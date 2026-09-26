@@ -43,6 +43,7 @@ enum AppScreen {
   specialistForms,
   appraisal,
   drive,
+  subjects,
   appointments,
   comparison,
   classFiles,
@@ -81,6 +82,7 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'forms' => AppScreen.specialistForms,
   'appraisal' => AppScreen.appraisal,
   'files' => AppScreen.drive,
+  'subjects' => AppScreen.subjects,
   'appointments' => AppScreen.appointments,
   'comparison' => AppScreen.comparison,
   'class-files' => AppScreen.classFiles,
@@ -521,6 +523,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         Icons.groups_rounded,
         AppScreen.people,
       ),
+      MenuEntry(
+        L('موادي', 'My subjects'),
+        Icons.auto_stories_rounded,
+        AppScreen.subjects,
+      ),
     ]),
     MenuGroup(
       L('التقييم والعلامات', 'Assessment & marks'),
@@ -670,6 +677,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           Icons.meeting_room_rounded,
           AppScreen.classes,
         ),
+        MenuEntry(
+          L('المواد الدراسية', 'Subjects'),
+          Icons.auto_stories_rounded,
+          AppScreen.subjects,
+        ),
       ],
     ),
     MenuGroup(
@@ -780,6 +792,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         L('التسجيل الدراسي', 'Enrolment'),
         Icons.how_to_reg_rounded,
         AppScreen.enrollment,
+      ),
+      MenuEntry(
+        L('المواد الدراسية', 'Subjects'),
+        Icons.auto_stories_rounded,
+        AppScreen.subjects,
       ),
     ]),
     MenuGroup(L('الوثائق', 'Documents'), Icons.description_rounded, [
@@ -972,6 +989,10 @@ const screenMeta = <AppScreen, ScreenMeta>{
   AppScreen.term: ScreenMeta(
     L('ترحيل علاماتي', 'Submit my marks'),
     L('راجع ثم رحّل إلى الإدارة', 'Review, then hand in'),
+  ),
+  AppScreen.subjects: ScreenMeta(
+    L('المواد الدراسية', 'Subjects'),
+    L('المواد وصفوفها ومعلموها', 'Subjects, their grades and teachers'),
   ),
   AppScreen.drive: ScreenMeta(
     L('ملفاتي', 'My files'),

@@ -75,3 +75,47 @@ String fmtNum(num? value, {int digits = 2}) {
       ? s.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '')
       : s;
 }
+
+const _gradeWords = [
+  'الأول',
+  'الثاني',
+  'الثالث',
+  'الرابع',
+  'الخامس',
+  'السادس',
+  'السابع',
+  'الثامن',
+  'التاسع',
+  'العاشر',
+  'الحادي عشر',
+  'الثاني عشر',
+];
+
+/// ترتيب الصف في السلّم الدراسي («الصف الثالث» ← 3، «توجيهي» ← 13)؛ ما لا
+/// يُعرف يأتي آخراً. الخادم يرتّب الصفوف أبجدياً فيأتي «التاسع» قبل «الثاني».
+int gradeRank(String grade) {
+  final g = grade.replaceFirst('الصف ', '').trim();
+  if (g.startsWith('توجيهي')) return 13;
+  // الروضة قبل الأول: KG1 ← -9، KG2 ← -8.
+  final kg = RegExp(
+    r'^(?:KG|روضة|بستان)\s*(\d*)',
+    caseSensitive: false,
+  ).firstMatch(g);
+  if (kg != null) return -10 + (int.tryParse(kg.group(1)!) ?? 0);
+  // «الثاني عشر» قبل «الثاني»: نطابق الأطول أولاً.
+  for (var i = _gradeWords.length - 1; i >= 0; i--) {
+    if (g == _gradeWords[i] || g.startsWith('${_gradeWords[i]} ')) {
+      if (i < 10 && g.contains('عشر')) continue;
+      return i + 1;
+    }
+  }
+  final n = RegExp(r'\d+').firstMatch(g);
+  return n != null ? int.parse(n.group(0)!) : 99;
+}
+
+/// الصفوف مرتّبة من الأول إلى التوجيهي.
+List<String> sortGrades(Iterable<String> grades) => [...grades]
+  ..sort((a, b) {
+    final r = gradeRank(a).compareTo(gradeRank(b));
+    return r != 0 ? r : a.compareTo(b);
+  });

@@ -50,6 +50,7 @@ import 'schedule_screen.dart';
 import 'surveys_screen.dart';
 import 'wellbeing_screen.dart';
 import 'staff/drive_screen.dart';
+import 'staff/subjects_screen.dart';
 import 'staff/evaluations_screen.dart';
 import 'staff/results_screens.dart';
 import 'staff/specialist_forms_screen.dart';
@@ -326,6 +327,7 @@ class _ScreenHostState extends State<_ScreenHost> {
     AppScreen.specialistForms => const SpecialistFormsHub(),
     AppScreen.appraisal => const PerformanceFileScreen(),
     AppScreen.drive => const DriveScreen(),
+    AppScreen.subjects => const SubjectsScreen(),
     AppScreen.comparison => const ComparisonScreen(),
     AppScreen.classFiles => const ClassFilesScreen(),
     AppScreen.community => const CommunityScreen(),

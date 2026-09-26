@@ -151,7 +151,7 @@ class PagedListState<T> extends State<PagedList<T>> {
         if (widget.searchHint != null) ...[
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: _SearchField(
+            child: SearchBox(
               controller: _searchController,
               hint: widget.searchHint!,
               onChanged: _onSearchChanged,
@@ -231,16 +231,20 @@ class PagedListState<T> extends State<PagedList<T>> {
   }
 }
 
-class _SearchField extends StatelessWidget {
-  const _SearchField({
-    required this.controller,
+/// حقل البحث الموحّد أعلى القوائم.
+class SearchBox extends StatelessWidget {
+  const SearchBox({
+    super.key,
+    this.controller,
     required this.hint,
-    required this.onChanged,
+    this.onChanged,
+    this.onSubmitted,
   });
 
-  final TextEditingController controller;
+  final TextEditingController? controller;
   final String hint;
-  final ValueChanged<String> onChanged;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
 
   @override
   Widget build(BuildContext context) {
@@ -260,6 +264,7 @@ class _SearchField extends StatelessWidget {
             child: TextField(
               controller: controller,
               onChanged: onChanged,
+              onSubmitted: onSubmitted,
               textInputAction: TextInputAction.search,
               style: TextStyle(fontSize: 13, color: c.fg),
               decoration: InputDecoration(
