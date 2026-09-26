@@ -4438,6 +4438,19 @@
  "enrollment.list_enrollments?page=1&page_size=25": {
   "items": [
    {
+    "id": "EDU-ENR-DRAFT",
+    "student": "EDU-STU-2026-00352",
+    "studentName": "ليان النجار",
+    "program": "توجيهي علمي",
+    "academicYear": "2026-2027",
+    "academicTerm": "2026-2027 (الفصل الاول)",
+    "batch": "ب",
+    "category": null,
+    "enrolledOn": "2026-09-02",
+    "docstatus": 0,
+    "status": "مسودة"
+   },
+   {
     "id": "EDU-ENR-2026-00352",
     "student": "EDU-STU-2026-00352",
     "studentName": "آدم سامر النجار",
@@ -4763,7 +4776,7 @@
     "status": "معتمد"
    }
   ],
-  "total": 351,
+  "total": 26,
   "page": 1,
   "page_size": 25
  },
@@ -11565,5 +11578,64 @@
   ],
   "defaultAcademicYear": "2026-2027",
   "statuses": []
+ },
+ "enrollment.form_options": {
+  "programs": [
+   "الصف الأول",
+   "توجيهي علمي"
+  ],
+  "academicYears": [
+   "2026-2027",
+   "2025-2026"
+  ],
+  "academicTerms": [
+   {
+    "name": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027"
+   }
+  ],
+  "batches": [
+   "أ",
+   "ب"
+  ],
+  "categories": [],
+  "defaultAcademicYear": "2026-2027",
+  "courses": []
+ },
+ "enrollment.form_options?program=الصف الأول": {
+  "programs": [
+   "الصف الأول",
+   "توجيهي علمي"
+  ],
+  "academicYears": [
+   "2026-2027",
+   "2025-2026"
+  ],
+  "academicTerms": [
+   {
+    "name": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027"
+   }
+  ],
+  "batches": [
+   "أ",
+   "ب"
+  ],
+  "categories": [],
+  "defaultAcademicYear": "2026-2027",
+  "courses": [
+   {
+    "course": "رياضيات /1",
+    "required": 1
+   },
+   {
+    "course": "فنون /1",
+    "required": 0
+   }
+  ]
+ },
+ "enrollment.enrollment_detail": {
+  "id": "EDU-ENR-DRAFT",
+  "courses": []
  }
 }

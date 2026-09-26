@@ -9,28 +9,63 @@ import '../widgets/kit.dart';
 import '../widgets/paged_list.dart';
 import '../models/json.dart';
 import '../widgets/bidi_text.dart';
+import '../api/accounts_api.dart';
+import '../widgets/teacher_kit.dart';
+import 'staff/enrollment_form.dart';
 
 /// التسجيل الدراسي: أي طالب سُجّل في أي صف وفصل.
-class EnrollmentScreen extends StatelessWidget {
+class EnrollmentScreen extends StatefulWidget {
   const EnrollmentScreen({super.key});
+
+  @override
+  State<EnrollmentScreen> createState() => _EnrollmentScreenState();
+}
+
+class _EnrollmentScreenState extends State<EnrollmentScreen> {
+  final _listKey = GlobalKey<PagedListState<EnrollmentRow>>();
+
+  void _reload() => _listKey.currentState?.reload();
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final api = context.read<Api>();
-    return PagedList<EnrollmentRow>(
-      emptyTitle: s.noEnrolments,
-      errorTitle: s.cannotLoadEnrolments,
-      fetch: (page, _) => api.listEnrollments(page: page),
-      itemBuilder: (context, e) => _EnrollmentCard(row: e),
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: PagedList<EnrollmentRow>(
+            key: _listKey,
+            emptyTitle: s.noEnrolments,
+            errorTitle: s.cannotLoadEnrolments,
+            fetch: (page, _) => api.listEnrollments(page: page),
+            itemBuilder: (context, e) =>
+                _EnrollmentCard(row: e, onChanged: _reload),
+          ),
+        ),
+        Positioned(
+          bottom: 18,
+          left: 18,
+          child: FilledButton.icon(
+            onPressed: () async {
+              final saved = await Navigator.of(context).push<bool>(
+                MaterialPageRoute(builder: (_) => const EnrollmentFormScreen()),
+              );
+              if (saved == true) _reload();
+            },
+            icon: const Icon(Icons.add_rounded),
+            label: Text(L('تسجيل جديد', 'New enrolment').of(context)),
+          ),
+        ),
+      ],
     );
   }
 }
 
 class _EnrollmentCard extends StatelessWidget {
-  const _EnrollmentCard({required this.row});
+  const _EnrollmentCard({required this.row, required this.onChanged});
 
   final EnrollmentRow row;
+  final VoidCallback onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -44,8 +79,13 @@ class _EnrollmentCard extends StatelessWidget {
     return AppCard(
       radius: 17,
       padding: const EdgeInsets.all(14),
-      onTap: () =>
-          showAppSheet<void>(context, child: _EnrollmentSheet(row: row)),
+      onTap: () async {
+        final changed = await showAppSheet<bool>(
+          context,
+          child: _EnrollmentSheet(row: row),
+        );
+        if (changed == true) onChanged();
+      },
       child: Row(
         children: [
           Monogram(monogram(row.studentName), size: 40, fontSize: 12.5),
@@ -96,6 +136,11 @@ class _EnrollmentSheet extends StatefulWidget {
 }
 
 class _EnrollmentSheetState extends State<_EnrollmentSheet> {
+  Future<void> _act(Future<Map<String, dynamic>> Function() op) async {
+    final res = await runAction(context, op);
+    if (res != null && mounted) Navigator.of(context).pop(true);
+  }
+
   late final Future<Map<String, dynamic>> _future = context
       .read<Api>()
       .enrollmentDetail(widget.row.id);
@@ -150,6 +195,62 @@ class _EnrollmentSheetState extends State<_EnrollmentSheet> {
                     _Line(
                       label: s.status,
                       value: r.status.isEmpty ? s.draft : r.status,
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        if (r.isDraft)
+                          FilledButton.icon(
+                            onPressed: () => _act(
+                              () => context.read<Api>().submitEnrollment(r.id),
+                            ),
+                            icon: const Icon(Icons.verified_rounded, size: 18),
+                            label: Text(
+                              L('اعتماد التسجيل', 'Confirm').of(context),
+                            ),
+                          ),
+                        if (!r.isCancelled)
+                          OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: c.danger,
+                            ),
+                            onPressed: () async {
+                              final ok = await confirmAction(
+                                context,
+                                title: r.isDraft
+                                    ? L(
+                                        'حذف المسودة؟',
+                                        'Delete the draft?',
+                                      ).of(context)
+                                    : L(
+                                        'إلغاء التسجيل؟',
+                                        'Cancel the enrolment?',
+                                      ).of(context),
+                                body: L(
+                                  'لا يُلغى تسجيل عليه فواتير — تُلغى الفواتير أولاً.',
+                                  'An enrolment with invoices cannot be cancelled until they are.',
+                                ).of(context),
+                                confirm: L('متابعة', 'Continue').of(context),
+                                danger: true,
+                              );
+                              if (ok) {
+                                await _act(
+                                  () => context.read<Api>().cancelEnrollment(
+                                    r.id,
+                                  ),
+                                );
+                              }
+                            },
+                            icon: const Icon(Icons.cancel_outlined, size: 18),
+                            label: Text(
+                              r.isDraft
+                                  ? L('حذف المسودة', 'Delete draft').of(context)
+                                  : L('إلغاء التسجيل', 'Cancel').of(context),
+                            ),
+                          ),
+                      ],
                     ),
                     if (courses.isNotEmpty) ...[
                       const SizedBox(height: 12),

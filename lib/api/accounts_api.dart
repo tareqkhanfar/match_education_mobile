@@ -399,4 +399,33 @@ extension AccountsApi on Api {
       'applicant': applicant,
     }),
   );
+
+  // ----------------------------------------------------------- التسجيل الدراسي
+
+  Future<Map<String, dynamic>> enrollmentFormOptions({String? program}) async =>
+      asMap(
+        await client.get<dynamic>('enrollment.form_options', {
+          'program': ?program,
+        }),
+      );
+
+  Future<Map<String, dynamic>> saveEnrollment(
+    Map<String, dynamic> payload,
+  ) async => asMap(
+    await client.post<dynamic>('enrollment.save_enrollment', {
+      'payload': payload,
+    }),
+  );
+
+  Future<Map<String, dynamic>> submitEnrollment(String id) async => asMap(
+    await client.post<dynamic>('enrollment.submit_enrollment', {
+      'enrollment': id,
+    }),
+  );
+
+  Future<Map<String, dynamic>> cancelEnrollment(String id) async => asMap(
+    await client.post<dynamic>('enrollment.cancel_enrollment', {
+      'enrollment': id,
+    }),
+  );
 }
