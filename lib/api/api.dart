@@ -538,68 +538,7 @@ class Api {
         'student': student,
       });
 
-  // ---------------------------------------------------------- activities
-
-  /// الأنشطة والرحلات المتاحة لهذا المستخدم.
-  Future<List<ActivityRow>> listActivities({
-    String? activityType,
-    String? status,
-    String? search,
-    int page = 1,
-    int pageSize = 25,
-  }) async {
-    final data = await client.get<dynamic>('activities.list_activities', {
-      'activity_type': ?activityType,
-      'status': ?status,
-      'search': ?search,
-      'page': page,
-      'page_size': pageSize,
-    });
-    final items = data is Map ? data['items'] as List? : data as List?;
-    return items
-            ?.map((e) => ActivityRow.fromJson(e as Map<String, dynamic>))
-            .toList() ??
-        const [];
-  }
-
-  /// تسجيل طالب في نشاط. الطالب يسجّل نفسه، وولي الأمر يمرّر `student`.
-  Future<void> registerActivity(String activity, {String? student}) =>
-      client.post<dynamic>('activities.register', {
-        'activity': activity,
-        'student': ?student,
-      });
-
-  /// إلغاء التسجيل. `enrolment` هو معرّف التسجيل لا النشاط.
-  Future<void> withdrawActivity(String enrolment) =>
-      client.post<dynamic>('activities.withdraw', {'enrolment': enrolment});
-
-  /// موافقة ولي الأمر على مشاركة ابنه.
-  Future<void> giveConsent(
-    String enrolment, {
-    bool granted = true,
-    String? notes,
-  }) => client.post<dynamic>('activities.give_consent', {
-    'enrolment': enrolment,
-    'granted': granted ? 1 : 0,
-    'notes': ?notes,
-  });
-
-  /// المشاركون في نشاط — للكادر.
-  /// قوائم نموذج النشاط: الأنواع، والشعب والصفوف المتاحة لهذا المستخدم،
-  /// ولمن يحقّ له فتح النشاط.
-  Future<Map<String, dynamic>> activityFormOptions() =>
-      client.get<Map<String, dynamic>>('activities.form_options');
-
-  /// إنشاء نشاط أو تعديله.
-  Future<Map<String, dynamic>> saveActivity(Map<String, dynamic> payload) =>
-      client.post<Map<String, dynamic>>('activities.save_activity', {
-        'payload': payload,
-      });
-
-  Future<Map<String, dynamic>> activityParticipants(String activity) =>
-      client.get<Map<String, dynamic>>('activities.participants', {
-        'activity': activity,
-      });
+  // الأنشطة: `ActivitiesApi` في activities_screen.dart.
 
   // ------------------------------------------------------------ resources
 

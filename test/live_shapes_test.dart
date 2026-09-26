@@ -123,16 +123,16 @@ void main() {
 
   // ---------------------------------------------------------- الأقسام الجديدة
 
-  test('activities.list_activities rows map onto ActivityRow', () {
+  test('activities carry counts and the viewer\'s own enrolments', () {
     final items = (fx['activities'] as Map)['items'] as List;
     if (items.isEmpty) return;
-    final a = ActivityRow.fromJson(items.first as Map<String, dynamic>);
-    expect(a.id, isNotEmpty);
-    expect(a.title, isNotEmpty);
-    // التسميات العربية تأتي جاهزة من الباك اند.
-    expect(a.typeLabel, isNotEmpty);
-    expect(a.statusLabel, isNotEmpty);
-    expect(a.whenLabel, isNotEmpty);
+    final a = items.first as Map<String, dynamic>;
+    expect(a['id'], isNotEmpty);
+    // «registered» عدد لا منطقي، وتسجيلات المستخدم في my_enrolments.
+    expect(a['registered'], isA<int>());
+    expect(a['my_enrolments'], isA<List>());
+    expect(a['type_label'], isNotEmpty);
+    expect(a['status_label'], isNotEmpty);
   });
 
   test('resources are grouped by course, with url or files', () {

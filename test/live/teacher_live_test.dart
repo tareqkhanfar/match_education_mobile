@@ -24,6 +24,7 @@ import 'package:match_education/screens/staff/drive_screen.dart';
 import 'package:match_education/screens/staff/resource_form_screen.dart';
 import 'package:match_education/screens/staff/results_screens.dart';
 import 'package:match_education/screens/staff/specialist_forms_screen.dart';
+import 'package:match_education/screens/activities_screen.dart';
 import 'package:match_education/screens/conversation_screens.dart';
 import 'package:match_education/screens/staff/subjects_screen.dart';
 import 'package:match_education/screens/teacher/grade_calculation_screen.dart';
@@ -1230,6 +1231,72 @@ void main() {
     test('her subjects only', () async {
       final rows = await ok(api.subjects());
       expect(rows.map((r) => r.str('id')), [course]);
+    });
+  });
+
+  group('activities', () {
+    test('create for her section, record attendance, not on others', () async {
+      final made = await ok(
+        api.saveActivityRecord({
+          'title': 'نشاط اختبار التطبيق',
+          'activity_type': 'Club',
+          'status': 'Open',
+          'start_date': _iso(DateTime.now().add(const Duration(days: 20))),
+          'target_audience': 'Student Group',
+          'student_group': section,
+          'capacity': 5,
+        }),
+      );
+      final id = made.str('id');
+      String? enrolment;
+      try {
+        // «المدرسة كاملة» للإدارة وحدها.
+        await expectLater(
+          api.saveActivityRecord({
+            'id': id,
+            'title': 'نشاط اختبار التطبيق',
+            'start_date': _iso(DateTime.now().add(const Duration(days: 20))),
+            'target_audience': 'All',
+          }),
+          throwsA(isA<ApiError>()),
+        );
+        final joined = await ok(api.joinActivity(id, student: student));
+        enrolment = joined.str('id');
+        final p = await ok(api.participantsOf(id));
+        expect(p.objs('rows').single.str('student'), student);
+        final marked = await ok(
+          api.markActivityAttendance([
+            {'id': enrolment, 'attended': 1},
+          ]),
+        );
+        expect(marked.integer('updated'), 1);
+        final after = await ok(api.participantsOf(id));
+        expect(after.objs('rows').single.flag('attended'), isTrue);
+
+        // Someone else's activity: refused.
+        final others = await ok(api.participantsOf('MS-ACT-2026-00002'));
+        if (others.objs('rows').isNotEmpty) {
+          final row = others.objs('rows').first;
+          await expectLater(
+            api.markActivityAttendance([
+              {'id': row.str('id'), 'attended': row.flag('attended') ? 1 : 0},
+            ]),
+            throwsA(isA<ApiError>()),
+          );
+        }
+      } finally {
+        if (enrolment != null) await ok(api.leaveActivity(enrolment));
+        await ok(
+          api.saveActivityRecord({
+            'id': id,
+            'title': 'نشاط اختبار التطبيق',
+            'status': 'Cancelled',
+            'start_date': _iso(DateTime.now().add(const Duration(days: 20))),
+            'target_audience': 'Student Group',
+            'student_group': section,
+          }),
+        );
+      }
     });
   });
 

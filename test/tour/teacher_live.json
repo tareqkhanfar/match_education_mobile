@@ -9434,5 +9434,185 @@
    "المتابعة اليومية",
    "التواصل"
   ]
+ },
+ "activities.list_activities?page_size=50": {
+  "items": [
+   {
+    "id": "MS-ACT-2026-00002",
+    "title": "رحلة علمية إلى متحف العلوم",
+    "type": "Trip",
+    "type_label": "رحلة",
+    "status": "Open",
+    "status_label": "التسجيل مفتوح",
+    "start_date": "2026-10-03",
+    "end_date": "2026-10-03",
+    "from_time": "08:00",
+    "to_time": "14:00",
+    "location": "متحف العلوم — رام الله",
+    "capacity": 40,
+    "fee": 25.0,
+    "supervisor": null,
+    "audience": "Program",
+    "program": "توجيهي علمي",
+    "student_group": null,
+    "requires_consent": true,
+    "registration_deadline": "2026-09-29",
+    "description": "<p>رحلة علمية لطلبة التوجيهي العلمي تتضمن جولة في أقسام الفيزياء والفلك وورشة تجارب عملية.</p>",
+    "registered": 2,
+    "waitlisted": 0,
+    "seats_left": 38,
+    "full": false,
+    "open": true,
+    "upcoming": true,
+    "my_enrolments": []
+   },
+   {
+    "id": "MS-ACT-2026-00003",
+    "title": "نادي الروبوت",
+    "type": "Club",
+    "type_label": "نادي",
+    "status": "Open",
+    "status_label": "التسجيل مفتوح",
+    "start_date": "2026-09-26",
+    "end_date": "2026-12-12",
+    "from_time": "13:30",
+    "to_time": "15:00",
+    "location": "مختبر الحاسوب",
+    "capacity": 20,
+    "fee": 0.0,
+    "supervisor": null,
+    "audience": "All",
+    "program": null,
+    "student_group": null,
+    "requires_consent": false,
+    "registration_deadline": "2026-09-25",
+    "description": "<p>لقاء أسبوعي لتصميم وبرمجة روبوتات بسيطة باستخدام أردوينو.</p>",
+    "registered": 1,
+    "waitlisted": 0,
+    "seats_left": 19,
+    "full": false,
+    "open": false,
+    "upcoming": true,
+    "my_enrolments": []
+   }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 50
+ },
+ "activities.form_options": {
+  "types": [
+   {
+    "code": "Club",
+    "label": "نادي"
+   },
+   {
+    "code": "Trip",
+    "label": "رحلة"
+   },
+   {
+    "code": "Competition",
+    "label": "مسابقة"
+   },
+   {
+    "code": "Workshop",
+    "label": "ورشة عمل"
+   },
+   {
+    "code": "Community Service",
+    "label": "خدمة مجتمعية"
+   },
+   {
+    "code": "Sports",
+    "label": "نشاط رياضي"
+   },
+   {
+    "code": "Other",
+    "label": "أخرى"
+   }
+  ],
+  "statuses": [
+   {
+    "code": "Planned",
+    "label": "قيد التخطيط"
+   },
+   {
+    "code": "Open",
+    "label": "التسجيل مفتوح"
+   },
+   {
+    "code": "Closed",
+    "label": "التسجيل مغلق"
+   },
+   {
+    "code": "Completed",
+    "label": "منتهية"
+   },
+   {
+    "code": "Cancelled",
+    "label": "ملغاة"
+   }
+  ],
+  "programs": [
+   "توجيهي علمي"
+  ],
+  "groups": [
+   {
+    "id": "توجيهي - ب",
+    "name": "توجيهي - ب"
+   },
+   {
+    "id": "توجيهي - أ",
+    "name": "توجيهي - أ"
+   }
+  ],
+  "supervisors": [
+   {
+    "id": "أ. سارة درويش",
+    "name": "معلم تجريبي"
+   }
+  ],
+  "audiences": [
+   "Student Group",
+   "Program"
+  ]
+ },
+ "activities.participants?activity=MS-ACT-2026-00002": {
+  "activity": {
+   "id": "MS-ACT-2026-00002",
+   "title": "رحلة علمية إلى متحف العلوم",
+   "capacity": 40,
+   "requires_consent": true,
+   "start_date": "2026-10-03"
+  },
+  "rows": [
+   {
+    "id": "MS-AEN-2026-00004",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "status": "Confirmed",
+    "status_label": "مؤكد",
+    "consent_status": "Granted",
+    "consent_label": "تمت الموافقة",
+    "attended": false,
+    "enrolled_on": "2026-09-23 12:36:52.748216",
+    "notes": "موافق على مشاركة ابني في الرحلة."
+   },
+   {
+    "id": "MS-AEN-2026-00006",
+    "student": "EDU-STU-2026-00352",
+    "student_name": "آدم سامر النجار",
+    "status": "Registered",
+    "status_label": "مُسجّل",
+    "consent_status": "Pending",
+    "consent_label": "بانتظار الموافقة",
+    "attended": false,
+    "enrolled_on": "2026-09-23 21:34:56.036864",
+    "notes": null
+   }
+  ],
+  "confirmed": 2,
+  "waitlisted": 0,
+  "awaiting_consent": 1
  }
 }

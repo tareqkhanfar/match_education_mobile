@@ -15,6 +15,7 @@ import 'package:match_education/api/client.dart';
 import 'package:match_education/api/logger.dart';
 import 'package:match_education/api/teacher_api.dart';
 import 'package:match_education/models/json.dart';
+import 'package:match_education/screens/activities_screen.dart';
 import 'package:match_education/screens/staff/subjects_screen.dart';
 
 const _pw = String.fromEnvironment('ADMIN_PW');
@@ -109,6 +110,27 @@ void main() {
         if (id != null) await ok(api.deleteSubject(id));
       }
       expect(await ok(api.subjects(search: name)), isEmpty);
+    });
+  });
+
+  group('activities', () {
+    test('the office creates for the whole school and deletes', () async {
+      final made = await ok(
+        api.saveActivityRecord({
+          'title': 'نشاط اختبار التطبيق',
+          'activity_type': 'Other',
+          'status': 'Planned',
+          'start_date': '2026-12-01',
+          'target_audience': 'All',
+        }),
+      );
+      await ok(api.deleteActivity(made.str('id')));
+      // And whatever the teacher's run left behind.
+      final left = await ok(api.activities(search: 'نشاط اختبار التطبيق'));
+      for (final a in left) {
+        await ok(api.deleteActivity(a.str('id')));
+      }
+      expect(await ok(api.activities(search: 'نشاط اختبار التطبيق')), isEmpty);
     });
   });
 }
