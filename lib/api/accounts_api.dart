@@ -83,4 +83,57 @@ extension AccountsApi on Api {
 
   Future<void> deleteStaff(String name) =>
       client.post<dynamic>('staff.delete_staff', {'name': name});
+
+  // ------------------------------------------------------- اعتماد النتائج
+
+  /// `{rows: [{student_group, name, expected, submitted, approved, published,
+  /// returned, ready, is_published, subjects: [{id, course, status,
+  /// status_label, instructor, submitted_on, reopened_on, reopen_reason,
+  /// changed_count}]}], academic_term}`.
+  Future<Map<String, dynamic>> termOverview() async =>
+      asMap(await client.get<dynamic>('gradeflow.term_overview'));
+
+  Future<Map<String, dynamic>> reviewTerm(
+    String submission,
+    String action, {
+    String? notes,
+  }) async => asMap(
+    await client.post<dynamic>('gradeflow.review_term', {
+      'submission': submission,
+      'action': action,
+      'notes': ?notes,
+    }),
+  );
+
+  Future<Map<String, dynamic>> publishTerm(
+    String studentGroup, {
+    bool force = false,
+  }) async => asMap(
+    await client.post<dynamic>('gradeflow.publish_term', {
+      'student_group': studentGroup,
+      if (force) 'force': 1,
+    }),
+  );
+
+  Future<Map<String, dynamic>> unpublishTerm(
+    String studentGroup,
+    String reason,
+  ) async => asMap(
+    await client.post<dynamic>('gradeflow.unpublish_term', {
+      'student_group': studentGroup,
+      'reason': reason,
+    }),
+  );
+
+  Future<Map<String, dynamic>> reopenForAppeal(
+    String studentGroup,
+    String course,
+    String reason,
+  ) async => asMap(
+    await client.post<dynamic>('grade_appeals.reopen_for_appeal', {
+      'student_group': studentGroup,
+      'course': course,
+      'reason': reason,
+    }),
+  );
 }

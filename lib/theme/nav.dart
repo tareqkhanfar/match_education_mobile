@@ -55,6 +55,7 @@ enum AppScreen {
   help,
   issueAccounts,
   secretaries,
+  termReview,
   statement,
   familyFinance,
   profile,
@@ -99,6 +100,7 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'help' => AppScreen.help,
   'issue-accounts' => AppScreen.issueAccounts,
   'secretaries' => AppScreen.secretaries,
+  'term-review' => AppScreen.termReview,
   'statement' => AppScreen.statement,
   'family-finance' => AppScreen.familyFinance,
   'menu' => AppScreen.menu,
@@ -780,6 +782,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           AppScreen.marksRecord,
         ),
         MenuEntry(
+          L('اعتماد ونشر النتائج', 'Review and publish'),
+          Icons.verified_rounded,
+          AppScreen.termReview,
+        ),
+        MenuEntry(
           L('العلامات النهائية', 'Final marks'),
           Icons.workspace_premium_rounded,
           AppScreen.finals,
@@ -1027,6 +1034,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           L('علامات الطلبة', 'Students\' marks'),
           Icons.fact_check_rounded,
           AppScreen.marksRecord,
+        ),
+        MenuEntry(
+          L('اعتماد ونشر النتائج', 'Review and publish'),
+          Icons.verified_rounded,
+          AppScreen.termReview,
         ),
         MenuEntry(
           L('العلامات النهائية', 'Final marks'),
@@ -1375,6 +1387,10 @@ const screenMeta = <AppScreen, ScreenMeta>{
   AppScreen.secretaries: ScreenMeta(
     L('السكرتارية', 'Secretaries'),
     L('ملفاتهم وحساباتهم', 'Their files and accounts'),
+  ),
+  AppScreen.termReview: ScreenMeta(
+    L('اعتماد ونشر النتائج', 'Review and publish'),
+    L('مراجعة علامات الفصل ونشرها', "Check the term's marks and publish them"),
   ),
   AppScreen.help: ScreenMeta(
     L('مركز المساعدة', 'Help centre'),

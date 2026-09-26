@@ -11035,5 +11035,71 @@
    "lastLogin": "2026-09-25 18:02:11",
    "mustChange": false
   }
+ },
+ "gradeflow.term_overview": {
+  "rows": [
+   {
+    "student_group": "12-أ",
+    "name": "الصف الثاني عشر - أ",
+    "expected": 6,
+    "submitted": 3,
+    "approved": 1,
+    "published": 0,
+    "returned": 1,
+    "ready": false,
+    "is_published": false,
+    "subjects": [
+     {
+      "id": "MS-TS-0001",
+      "course": "رياضيات /12",
+      "status": "Submitted",
+      "status_label": "مرحّلة",
+      "instructor": "أ. سارة درويش",
+      "submitted_on": "2026-09-20 10:00:00",
+      "reopened_on": "",
+      "reopened_by": null,
+      "reopen_reason": null,
+      "changed_count": 0
+     },
+     {
+      "id": "MS-TS-0002",
+      "course": "فيزياء /12",
+      "status": "Approved",
+      "status_label": "معتمدة",
+      "instructor": "أ. أنس شاهين",
+      "submitted_on": "2026-09-19 09:00:00",
+      "reopened_on": "",
+      "reopened_by": null,
+      "reopen_reason": null,
+      "changed_count": 0
+     },
+     {
+      "id": "MS-TS-0003",
+      "course": "كيمياء /12",
+      "status": "Returned",
+      "status_label": "معادة للمعلم",
+      "instructor": "أ. رانيا سمير",
+      "submitted_on": "2026-09-18 12:00:00",
+      "reopened_on": "",
+      "reopened_by": null,
+      "reopen_reason": null,
+      "changed_count": 0
+     }
+    ]
+   },
+   {
+    "student_group": "11-ب",
+    "name": "الصف الحادي عشر - ب",
+    "expected": 5,
+    "submitted": 5,
+    "approved": 0,
+    "published": 5,
+    "returned": 0,
+    "ready": true,
+    "is_published": true,
+    "subjects": []
+   }
+  ],
+  "academic_term": "2026-2027 (الفصل الاول)"
  }
 }
