@@ -8258,5 +8258,2684 @@
   "total": 352,
   "page": 1,
   "page_size": 20
+ },
+ "academic_context.holidays": {
+  "list": "الجمعة-السبت",
+  "listName": "الجمعة-السبت",
+  "range": {
+   "from": "2026-08-01",
+   "to": "2027-07-31"
+  },
+  "weeklyOff": "Saturday",
+  "canEdit": true,
+  "holidays": [
+   {
+    "id": "nm62gsq16a",
+    "date": "2026-08-01",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "f0kh80s8m5",
+    "date": "2026-08-03",
+    "description": "عطلة",
+    "weeklyOff": false,
+    "past": true
+   },
+   {
+    "id": "nm6thvql01",
+    "date": "2026-08-07",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm65gbs953",
+    "date": "2026-08-08",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "op7506tg0h",
+    "date": "2026-08-10",
+    "description": "عطلة",
+    "weeklyOff": false,
+    "past": true
+   },
+   {
+    "id": "vc1lu045d5",
+    "date": "2026-08-12",
+    "description": "عيد استقلال",
+    "weeklyOff": false,
+    "past": true
+   },
+   {
+    "id": "nm63626k83",
+    "date": "2026-08-14",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6ntacm57",
+    "date": "2026-08-15",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "ke0l96uk7i",
+    "date": "2026-08-19",
+    "description": "عيد استقلال",
+    "weeklyOff": false,
+    "past": true
+   },
+   {
+    "id": "nm6jhanb58",
+    "date": "2026-08-21",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm60nuo5gu",
+    "date": "2026-08-22",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6i5g5pgh",
+    "date": "2026-08-28",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6ce1hviq",
+    "date": "2026-08-29",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6injgccv",
+    "date": "2026-09-04",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6i4o3doq",
+    "date": "2026-09-05",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6f0v43oi",
+    "date": "2026-09-11",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6ss077qq",
+    "date": "2026-09-12",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6kqcj5a5",
+    "date": "2026-09-18",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6nubk1hr",
+    "date": "2026-09-19",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6tkheol6",
+    "date": "2026-09-25",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6331m9ps",
+    "date": "2026-09-26",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm62q4s09g",
+    "date": "2026-10-02",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6bbp18pu",
+    "date": "2026-10-03",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6m2fthjd",
+    "date": "2026-10-09",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6oq8epfh",
+    "date": "2026-10-10",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6s1cqb6j",
+    "date": "2026-10-16",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6j1v2ajk",
+    "date": "2026-10-17",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6206lol1",
+    "date": "2026-10-23",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ufunp1o",
+    "date": "2026-10-24",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6qvgkona",
+    "date": "2026-10-30",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6cd9fmq9",
+    "date": "2026-10-31",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6olhn8jt",
+    "date": "2026-11-06",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm66i7lsms",
+    "date": "2026-11-07",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6pa1gt8c",
+    "date": "2026-11-13",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm65sakp40",
+    "date": "2026-11-14",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ctg3mj8",
+    "date": "2026-11-20",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm65aq82u1",
+    "date": "2026-11-21",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm672o570p",
+    "date": "2026-11-27",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6i1p66la",
+    "date": "2026-11-28",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ch0abtm",
+    "date": "2026-12-04",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm65njipkm",
+    "date": "2026-12-05",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6khiaeh8",
+    "date": "2026-12-11",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm68n62i9i",
+    "date": "2026-12-12",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6mk8kk01",
+    "date": "2026-12-18",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6nbebbgk",
+    "date": "2026-12-19",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6o51jaru",
+    "date": "2026-12-25",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6hfo4gf8",
+    "date": "2026-12-26",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ipb77dm",
+    "date": "2027-01-01",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6cihqv9i",
+    "date": "2027-01-02",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6eg5jhaf",
+    "date": "2027-01-08",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6bgra256",
+    "date": "2027-01-09",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm675u3k1p",
+    "date": "2027-01-15",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6k2iu1t9",
+    "date": "2027-01-16",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6316cnh9",
+    "date": "2027-01-22",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6r2mftsr",
+    "date": "2027-01-23",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm61b97rnc",
+    "date": "2027-01-29",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6tccpruu",
+    "date": "2027-01-30",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6uh4ghs6",
+    "date": "2027-02-05",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm602b5v0d",
+    "date": "2027-02-06",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm688g6sb2",
+    "date": "2027-02-12",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm676ucpnq",
+    "date": "2027-02-13",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6l56r23m",
+    "date": "2027-02-19",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6rs05s1p",
+    "date": "2027-02-20",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6q7q5gt7",
+    "date": "2027-02-26",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6jfll1t3",
+    "date": "2027-02-27",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm67nki1kg",
+    "date": "2027-03-05",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6s8p86jp",
+    "date": "2027-03-06",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6lg0b7c3",
+    "date": "2027-03-12",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6teorrrh",
+    "date": "2027-03-13",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6vn0peas",
+    "date": "2027-03-19",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6k0l19p6",
+    "date": "2027-03-20",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6diflo19",
+    "date": "2027-03-26",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ehk1tt1",
+    "date": "2027-03-27",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6kqhtf0b",
+    "date": "2027-04-02",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6egpd1cj",
+    "date": "2027-04-03",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6su47gqb",
+    "date": "2027-04-09",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6375hcnc",
+    "date": "2027-04-10",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm62k5bnj1",
+    "date": "2027-04-16",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6b1vo9gb",
+    "date": "2027-04-17",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ko81u4o",
+    "date": "2027-04-23",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6kl4nela",
+    "date": "2027-04-24",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6nbamhca",
+    "date": "2027-04-30",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6baks89s",
+    "date": "2027-05-01",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6h8fk9f9",
+    "date": "2027-05-07",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6k6k0odi",
+    "date": "2027-05-08",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6910n4ju",
+    "date": "2027-05-14",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm64163a49",
+    "date": "2027-05-15",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6l78cuok",
+    "date": "2027-05-21",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6p25bc3d",
+    "date": "2027-05-22",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6erdrna1",
+    "date": "2027-05-28",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6rve0aig",
+    "date": "2027-05-29",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6sdogtke",
+    "date": "2027-06-04",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6dc0ft1t",
+    "date": "2027-06-05",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm607530p1",
+    "date": "2027-06-11",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6c7gd5iq",
+    "date": "2027-06-12",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ju34pjh",
+    "date": "2027-06-18",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6mjl84tt",
+    "date": "2027-06-19",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6gs9dsdm",
+    "date": "2027-06-25",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6lp4vs4l",
+    "date": "2027-06-26",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6g559ri8",
+    "date": "2027-07-02",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm67mmhh07",
+    "date": "2027-07-03",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6b0vqstr",
+    "date": "2027-07-09",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6upu0n9v",
+    "date": "2027-07-10",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6f0kd20j",
+    "date": "2027-07-16",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6r6k400q",
+    "date": "2027-07-17",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6nbds171",
+    "date": "2027-07-23",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm67rlje46",
+    "date": "2027-07-24",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6sc2djbc",
+    "date": "2027-07-30",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm64fqmdnm",
+    "date": "2027-07-31",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   }
+  ]
+ },
+ "academic_context.upcoming_holidays?days=60": {
+  "holidays": [
+   {
+    "date": "2026-09-26",
+    "reason": "Saturday",
+    "inDays": 0,
+    "isToday": true
+   },
+   {
+    "date": "2026-10-02",
+    "reason": "Friday",
+    "inDays": 6,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-03",
+    "reason": "Saturday",
+    "inDays": 7,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-09",
+    "reason": "Friday",
+    "inDays": 13,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-10",
+    "reason": "Saturday",
+    "inDays": 14,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-16",
+    "reason": "Friday",
+    "inDays": 20,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-17",
+    "reason": "Saturday",
+    "inDays": 21,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-23",
+    "reason": "Friday",
+    "inDays": 27,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-24",
+    "reason": "Saturday",
+    "inDays": 28,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-30",
+    "reason": "Friday",
+    "inDays": 34,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-31",
+    "reason": "Saturday",
+    "inDays": 35,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-06",
+    "reason": "Friday",
+    "inDays": 41,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-07",
+    "reason": "Saturday",
+    "inDays": 42,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-13",
+    "reason": "Friday",
+    "inDays": 48,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-14",
+    "reason": "Saturday",
+    "inDays": 49,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-20",
+    "reason": "Friday",
+    "inDays": 55,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-21",
+    "reason": "Saturday",
+    "inDays": 56,
+    "isToday": false
+   }
+  ],
+  "today": "2026-09-26",
+  "todayIsHoliday": true,
+  "todayReason": "Saturday"
+ },
+ "activities.form_options": {
+  "types": [
+   {
+    "code": "Club",
+    "label": "نادي"
+   },
+   {
+    "code": "Trip",
+    "label": "رحلة"
+   },
+   {
+    "code": "Competition",
+    "label": "مسابقة"
+   },
+   {
+    "code": "Workshop",
+    "label": "ورشة عمل"
+   },
+   {
+    "code": "Community Service",
+    "label": "خدمة مجتمعية"
+   },
+   {
+    "code": "Sports",
+    "label": "نشاط رياضي"
+   },
+   {
+    "code": "Other",
+    "label": "أخرى"
+   }
+  ],
+  "statuses": [
+   {
+    "code": "Planned",
+    "label": "قيد التخطيط"
+   },
+   {
+    "code": "Open",
+    "label": "التسجيل مفتوح"
+   },
+   {
+    "code": "Closed",
+    "label": "التسجيل مغلق"
+   },
+   {
+    "code": "Completed",
+    "label": "منتهية"
+   },
+   {
+    "code": "Cancelled",
+    "label": "ملغاة"
+   }
+  ],
+  "programs": [
+   "الصف العاشر",
+   "الصف التاسع",
+   "توجيهي علمي",
+   "الصف الثامن",
+   "الصف الثالث",
+   "الصف الأول",
+   "الصف الثاني عشر",
+   "الصف الحادي عشر",
+   "الصف السابع",
+   "الصف السادس",
+   "الصف الخامس",
+   "الصف الرابع",
+   "الصف الثاني"
+  ],
+  "groups": [
+   {
+    "id": "توجيهي - أ",
+    "name": "توجيهي - أ"
+   },
+   {
+    "id": "توجيهي - ب",
+    "name": "توجيهي - ب"
+   }
+  ],
+  "supervisors": [
+   {
+    "id": "انس احمد",
+    "name": "انس احمد"
+   },
+   {
+    "id": "أ. أحمد العبد الله",
+    "name": "أ. أحمد العبد الله"
+   },
+   {
+    "id": "أ.ليث نمر",
+    "name": "أ.ليث نمر"
+   },
+   {
+    "id": "أ. رانيا سمير",
+    "name": "أ. رانيا سمير"
+   },
+   {
+    "id": "أ. هالة القدسي",
+    "name": "أ. هالة القدسي"
+   },
+   {
+    "id": "أ. اختبار قسم",
+    "name": "أ. اختبار قسم"
+   },
+   {
+    "id": "أ. سلمى الجديدة",
+    "name": "أ. سلمى الجديدة"
+   },
+   {
+    "id": "أ. نور الهدى",
+    "name": "أ. نور الهدى"
+   },
+   {
+    "id": "أ. اختبار",
+    "name": "أ. اختبار"
+   },
+   {
+    "id": "أ. سارة درويش",
+    "name": "معلم تجريبي"
+   },
+   {
+    "id": "أ. أنس شاهين",
+    "name": "أ. أنس شاهين"
+   },
+   {
+    "id": "أ. لينا حمدان",
+    "name": "أ. لينا حمدان"
+   },
+   {
+    "id": "أ. بشار قاسم",
+    "name": "أ. بشار قاسم"
+   },
+   {
+    "id": "أ. دانا أبو راس",
+    "name": "أ. دانا أبو راس"
+   },
+   {
+    "id": "أ. كريم الحلبي",
+    "name": "أ. كريم الحلبي"
+   },
+   {
+    "id": "أ. رزان زيدان",
+    "name": "أ. رزان زيدان"
+   },
+   {
+    "id": "أ. خالد المصري",
+    "name": "أ. خالد المصري"
+   },
+   {
+    "id": "أ. سلمى النجار",
+    "name": "أ. سلمى النجار"
+   },
+   {
+    "id": "أ. يوسف الخطيب",
+    "name": "أ. يوسف الخطيب"
+   },
+   {
+    "id": "أ. فاطمة السعدي",
+    "name": "أ. فاطمة السعدي"
+   }
+  ],
+  "audiences": [
+   "All",
+   "Program",
+   "Student Group"
+  ]
+ },
+ "activities.list_activities?page_size=50": {
+  "items": [
+   {
+    "id": "MS-ACT-2026-00002",
+    "title": "رحلة علمية إلى متحف العلوم",
+    "type": "Trip",
+    "type_label": "رحلة",
+    "status": "Open",
+    "status_label": "التسجيل مفتوح",
+    "start_date": "2026-10-03",
+    "end_date": "2026-10-03",
+    "from_time": "08:00",
+    "to_time": "14:00",
+    "location": "متحف العلوم — رام الله",
+    "capacity": 40,
+    "fee": 25.0,
+    "supervisor": null,
+    "audience": "Program",
+    "program": "توجيهي علمي",
+    "student_group": null,
+    "requires_consent": true,
+    "registration_deadline": "2026-09-29",
+    "description": "<p>رحلة علمية لطلبة التوجيهي العلمي تتضمن جولة في أقسام الفيزياء والفلك وورشة تجارب عملية.</p>",
+    "registered": 2,
+    "waitlisted": 0,
+    "seats_left": 38,
+    "full": false,
+    "open": true,
+    "upcoming": true,
+    "my_enrolments": []
+   },
+   {
+    "id": "MS-ACT-2026-00003",
+    "title": "نادي الروبوت",
+    "type": "Club",
+    "type_label": "نادي",
+    "status": "Open",
+    "status_label": "التسجيل مفتوح",
+    "start_date": "2026-09-26",
+    "end_date": "2026-12-12",
+    "from_time": "13:30",
+    "to_time": "15:00",
+    "location": "مختبر الحاسوب",
+    "capacity": 20,
+    "fee": 0.0,
+    "supervisor": null,
+    "audience": "All",
+    "program": null,
+    "student_group": null,
+    "requires_consent": false,
+    "registration_deadline": "2026-09-25",
+    "description": "<p>لقاء أسبوعي لتصميم وبرمجة روبوتات بسيطة باستخدام أردوينو.</p>",
+    "registered": 1,
+    "waitlisted": 0,
+    "seats_left": 19,
+    "full": false,
+    "open": false,
+    "upcoming": true,
+    "my_enrolments": []
+   }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 50
+ },
+ "assessment_plan.get_quarters": {
+  "academicTerm": "2026-2027 (الفصل الاول)",
+  "termName": "الفصل الاول",
+  "quarters": [
+   {
+    "name": "الربع الأول",
+    "totalMarks": 40.0,
+    "from": "",
+    "to": "",
+    "idx": 1
+   },
+   {
+    "name": "الربع الثاني",
+    "totalMarks": 60.0,
+    "from": "",
+    "to": "",
+    "idx": 2
+   }
+  ],
+  "total": 100.0,
+  "canEdit": true
+ },
+ "assignments.list_assignments": [
+  {
+   "id": "MS-ASG-2026-00014",
+   "title": "اختبار التطبيق — مسودة معدّلة (تُحذف)",
+   "subject": "رياضيات /12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - أ",
+   "due": "2026-12-31",
+   "assigned_on": "2026-09-25",
+   "max": 10.0,
+   "submitted": 0,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": "أ. سارة درويش",
+   "description": "<p>مسودة من اختبار التطبيق</p>"
+  },
+  {
+   "id": "MS-ASG-2026-00015",
+   "title": "اختبار التطبيق — مسودة معدّلة (تُحذف)",
+   "subject": "رياضيات /12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - أ",
+   "due": "2026-12-31",
+   "assigned_on": "2026-09-25",
+   "max": 10.0,
+   "submitted": 0,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": "أ. سارة درويش",
+   "description": "<p>مسودة من اختبار التطبيق</p>"
+  },
+  {
+   "id": "MS-ASG-2026-00011",
+   "title": "تقرير تجربة قياس التسارع",
+   "subject": "الفيزياء - 12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - أ",
+   "due": "2026-09-28",
+   "assigned_on": "2026-09-22",
+   "max": 20.0,
+   "submitted": 0,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": "أ. أحمد العبد الله",
+   "description": "<p>اكتب تقريراً عن تجربة قياس تسارع الجاذبية الأرضية: الأدوات، الخطوات، النتائج، ومصادر الخطأ.</p>"
+  },
+  {
+   "id": "MS-ASG-2026-00013",
+   "title": "تقرير تجربة قياس التسارع",
+   "subject": "الفيزياء - 12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - ب",
+   "due": "2026-09-28",
+   "assigned_on": "2026-09-22",
+   "max": 20.0,
+   "submitted": 0,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": null,
+   "description": "<p>اكتب تقريراً عن تجربة قياس تسارع الجاذبية الأرضية: الأدوات، الخطوات، النتائج، ومصادر الخطأ.</p>"
+  },
+  {
+   "id": "MS-ASG-2026-00010",
+   "title": "حل تمارين الاشتقاق — الوحدة الأولى",
+   "subject": "رياضيات /12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - أ",
+   "due": "2026-09-17",
+   "assigned_on": "2026-09-13",
+   "max": 20.0,
+   "submitted": 1,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": "أ. سارة درويش",
+   "description": "<p>حلّ التمارين 1–12 من صفحة 34 في كتاب الرياضيات، مع كتابة خطوات الحل كاملة.</p>"
+  },
+  {
+   "id": "MS-ASG-2026-00012",
+   "title": "حل تمارين الاشتقاق — الوحدة الأولى",
+   "subject": "رياضيات /12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - ب",
+   "due": "2026-09-17",
+   "assigned_on": "2026-09-13",
+   "max": 20.0,
+   "submitted": 1,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": "أ. سارة درويش",
+   "description": "<p>حلّ التمارين 1–12 من صفحة 34 في كتاب الرياضيات، مع كتابة خطوات الحل كاملة.</p>"
+  },
+  {
+   "id": "MS-ASG-2026-00009",
+   "title": "واجب الدرس الاول",
+   "subject": "تربية الاسلامية /12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - أ",
+   "due": "2026-09-04",
+   "assigned_on": "2026-09-03",
+   "max": 100.0,
+   "submitted": 1,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": "أ. أنس شاهين",
+   "description": ""
+  }
+ ],
+ "attendance.my_groups": [
+  {
+   "name": "توجيهي - أ",
+   "student_group_name": "توجيهي - أ",
+   "program": "توجيهي علمي",
+   "batch": "أ",
+   "academic_year": "2026-2027",
+   "students": 1
+  },
+  {
+   "name": "توجيهي - ب",
+   "student_group_name": "توجيهي - ب",
+   "program": "توجيهي علمي",
+   "batch": "ب",
+   "academic_year": "2026-2027",
+   "students": 1
+  }
+ ],
+ "certificates.available_documents": {
+  "student": null,
+  "documents": []
+ },
+ "drive.list_items": {
+  "folder": null,
+  "breadcrumb": [],
+  "folders": [],
+  "files": [],
+  "usage": {
+   "used": 0,
+   "quota": 2147483648,
+   "percent": 0.0,
+   "files": 0,
+   "folders": 0
+  },
+  "searching": false
+ },
+ "drive.shared_with_me": {
+  "files": []
+ },
+ "evaluations.list_forms": {
+  "forms": [
+   {
+    "id": "K12-EVF-2026-00007",
+    "title": "سلوك الطالب في الحصة",
+    "form_type": "سلوك",
+    "scale_type": "مقياس",
+    "description": "متابعة أسبوعية",
+    "is_active": true,
+    "program": null,
+    "student_group": null,
+    "course": null,
+    "criteria_count": 3,
+    "entry_count": 1,
+    "modified": "2026-09-25 15:02:41.975218",
+    "can_edit": true
+   },
+   {
+    "id": "K12-EVF-2026-00008",
+    "title": "مهارات حل المسائل",
+    "form_type": "مهارات",
+    "scale_type": "علامة رقمية",
+    "description": null,
+    "is_active": true,
+    "program": null,
+    "student_group": null,
+    "course": null,
+    "criteria_count": 2,
+    "entry_count": 1,
+    "modified": "2026-09-25 15:02:42.306957",
+    "can_edit": true
+   }
+  ],
+  "form_types": [
+   "سلوك",
+   "مهارات",
+   "روضة",
+   "تقرير تقدم",
+   "مشاركة صفية",
+   "أخرى"
+  ],
+  "scale_types": [
+   "مقياس",
+   "علامة رقمية",
+   "نعم/لا",
+   "نص"
+  ],
+  "presets": {
+   "مقياس": [
+    {
+     "label": "دائماً",
+     "score": 3,
+     "tone": "success"
+    },
+    {
+     "label": "أحياناً",
+     "score": 2,
+     "tone": "warning"
+    },
+    {
+     "label": "نادراً",
+     "score": 1,
+     "tone": "warning"
+    },
+    {
+     "label": "أبداً",
+     "score": 0,
+     "tone": "danger"
+    }
+   ],
+   "نعم/لا": [
+    {
+     "label": "نعم",
+     "score": 1,
+     "tone": "success"
+    },
+    {
+     "label": "لا",
+     "score": 0,
+     "tone": "danger"
+    }
+   ],
+   "تقدم": [
+    {
+     "label": "متميّز",
+     "score": 4,
+     "tone": "success"
+    },
+    {
+     "label": "جيد",
+     "score": 3,
+     "tone": "info"
+    },
+    {
+     "label": "مقبول",
+     "score": 2,
+     "tone": "warning"
+    },
+    {
+     "label": "يحتاج دعماً",
+     "score": 1,
+     "tone": "danger"
+    }
+   ]
+  }
+ },
+ "forms.categories": {
+  "categories": [
+   {
+    "key": "nursing",
+    "label": "التمريض",
+    "forms": 0,
+    "teachersMayFill": true,
+    "teachersMayDesign": false
+   },
+   {
+    "key": "counselling",
+    "label": "الإرشاد",
+    "forms": 4,
+    "teachersMayFill": true,
+    "teachersMayDesign": false
+   },
+   {
+    "key": "special_needs",
+    "label": "الاحتياجات الخاصة",
+    "forms": 0,
+    "teachersMayFill": true,
+    "teachersMayDesign": false
+   },
+   {
+    "key": "learning_difficulties",
+    "label": "صعوبات التعلم",
+    "forms": 0,
+    "teachersMayFill": true,
+    "teachersMayDesign": false
+   },
+   {
+    "key": "speech_language",
+    "label": "النطق واللغة",
+    "forms": 0,
+    "teachersMayFill": true,
+    "teachersMayDesign": false
+   }
+  ],
+  "fieldTypes": [
+   {
+    "value": "Section",
+    "label": "قسم"
+   },
+   {
+    "value": "Heading",
+    "label": "عنوان"
+   },
+   {
+    "value": "Data",
+    "label": "نص قصير"
+   },
+   {
+    "value": "Long Text",
+    "label": "نص طويل"
+   },
+   {
+    "value": "Number",
+    "label": "رقم"
+   },
+   {
+    "value": "Date",
+    "label": "تاريخ"
+   },
+   {
+    "value": "Time",
+    "label": "وقت"
+   },
+   {
+    "value": "Datetime",
+    "label": "تاريخ ووقت"
+   },
+   {
+    "value": "Select",
+    "label": "قائمة اختيار"
+   },
+   {
+    "value": "Multi Select",
+    "label": "اختيار متعدد"
+   },
+   {
+    "value": "Checkbox",
+    "label": "مربع اختيار"
+   },
+   {
+    "value": "Rating",
+    "label": "تقييم"
+   },
+   {
+    "value": "Table",
+    "label": "جدول"
+   },
+   {
+    "value": "Attach",
+    "label": "مرفق"
+   },
+   {
+    "value": "Student Table",
+    "label": "جدول طلاب"
+   },
+   {
+    "value": "Text Block",
+    "label": "نص ثابت"
+   }
+  ],
+  "icons": [
+   {
+    "value": "target",
+    "label": "هدف"
+   },
+   {
+    "value": "flag",
+    "label": "راية"
+   },
+   {
+    "value": "presentation",
+    "label": "عرض / حصة"
+   },
+   {
+    "value": "gear",
+    "label": "أساليب / إعدادات"
+   },
+   {
+    "value": "users",
+    "label": "مجموعة"
+   },
+   {
+    "value": "user",
+    "label": "شخص"
+   },
+   {
+    "value": "note",
+    "label": "ملاحظة / قلم"
+   },
+   {
+    "value": "bulb",
+    "label": "فكرة"
+   },
+   {
+    "value": "clipboard",
+    "label": "قائمة مهام"
+   },
+   {
+    "value": "calendar",
+    "label": "تقويم"
+   },
+   {
+    "value": "book",
+    "label": "كتاب"
+   },
+   {
+    "value": "clock",
+    "label": "ساعة"
+   },
+   {
+    "value": "heart",
+    "label": "قلب"
+   },
+   {
+    "value": "star",
+    "label": "نجمة"
+   },
+   {
+    "value": "check",
+    "label": "صح"
+   },
+   {
+    "value": "info",
+    "label": "معلومة"
+   },
+   {
+    "value": "pin",
+    "label": "مكان"
+   },
+   {
+    "value": "list",
+    "label": "قائمة"
+   },
+   {
+    "value": "activity",
+    "label": "نشاط / نبض"
+   },
+   {
+    "value": "message",
+    "label": "رسالة"
+   },
+   {
+    "value": "school",
+    "label": "تعليم"
+   },
+   {
+    "value": "health",
+    "label": "صحة"
+   },
+   {
+    "value": "home",
+    "label": "أسرة / منزل"
+   },
+   {
+    "value": "phone",
+    "label": "هاتف"
+   }
+  ],
+  "tones": [
+   {
+    "value": "violet",
+    "label": "بنفسجي",
+    "color": "#6f5db5",
+    "background": "#f4f1fa"
+   },
+   {
+    "value": "green",
+    "label": "أخضر",
+    "color": "#3e8a58",
+    "background": "#eff6ef"
+   },
+   {
+    "value": "blue",
+    "label": "أزرق",
+    "color": "#3a73a4",
+    "background": "#edf3f9"
+   },
+   {
+    "value": "orange",
+    "label": "برتقالي",
+    "color": "#bb7428",
+    "background": "#fbf2e7"
+   },
+   {
+    "value": "pink",
+    "label": "وردي",
+    "color": "#bf5268",
+    "background": "#fbeef0"
+   },
+   {
+    "value": "teal",
+    "label": "فيروزي",
+    "color": "#2c8780",
+    "background": "#eaf5f3"
+   },
+   {
+    "value": "yellow",
+    "label": "أصفر",
+    "color": "#a3821b",
+    "background": "#fbf6e5"
+   },
+   {
+    "value": "gray",
+    "label": "رمادي",
+    "color": "#586078",
+    "background": "#f3f4f7"
+   }
+  ],
+  "entryFor": [
+   {
+    "value": "Student",
+    "label": "طالب"
+   },
+   {
+    "value": "Section",
+    "label": "شعبة"
+   },
+   {
+    "value": "General",
+    "label": "عام"
+   }
+  ]
+ },
+ "gradebook.get_entry_sheet?course=الفيزياء - 12&student_group=توجيهي - أ": {
+  "student_group": "توجيهي - أ",
+  "course": "الفيزياء - 12",
+  "program": "توجيهي علمي",
+  "academic_year": "2026-2027",
+  "academic_term": "2026-2027 (الفصل الاول)",
+  "component_name": null,
+  "scheme": null,
+  "components": [],
+  "rows": [
+   {
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "roll_number": 1,
+    "entry_id": null,
+    "score": null,
+    "max_score": null,
+    "remarks": null,
+    "entries": [
+     {
+      "id": "MS-GRD-2026-00268",
+      "component_name": "امتحان الشهر الأول",
+      "component_type": "Exam",
+      "type_label": "امتحان",
+      "score": 46.0,
+      "max_score": 50.0,
+      "is_bonus": false,
+      "excluded": false
+     },
+     {
+      "id": "MS-GRD-2026-00267",
+      "component_name": "الواجبات",
+      "component_type": "Homework",
+      "type_label": "واجب",
+      "score": 8.5,
+      "max_score": 10.0,
+      "is_bonus": false,
+      "excluded": false
+     },
+     {
+      "id": "MS-GRD-2026-00266",
+      "component_name": "اختبار قصير (1)",
+      "component_type": "Quiz",
+      "type_label": "اختبار قصير",
+      "score": 17.5,
+      "max_score": 20.0,
+      "is_bonus": false,
+      "excluded": false
+     }
+    ]
+   }
+  ],
+  "entered": 0,
+  "total": 1,
+  "publishedCount": 3,
+  "draftCount": 0,
+  "columns": [],
+  "parents": [],
+  "quarter_totals": []
+ },
+ "gradebook.subject_overview?course=الفيزياء - 12&student_group=توجيهي - أ": {
+  "student_group": "توجيهي - أ",
+  "course": "الفيزياء - 12",
+  "academic_year": "2026-2027",
+  "academic_term": "2026-2027 (الفصل الاول)",
+  "components": [
+   {
+    "name": "اختبار قصير (1)",
+    "max": 20.0,
+    "weight": 0.0
+   },
+   {
+    "name": "الواجبات",
+    "max": 10.0,
+    "weight": 0.0
+   },
+   {
+    "name": "امتحان الشهر الأول",
+    "max": 50.0,
+    "weight": 0.0
+   }
+  ],
+  "rows": [
+   {
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "entries": 3,
+    "marks": {
+     "اختبار قصير (1)": {
+      "score": 17.5,
+      "max": 20.0,
+      "published": true
+     },
+     "الواجبات": {
+      "score": 8.5,
+      "max": 10.0,
+      "published": true
+     },
+     "امتحان الشهر الأول": {
+      "score": 46.0,
+      "max": 50.0,
+      "published": true
+     }
+    },
+    "percentage": 89.1,
+    "bonus": 0,
+    "final": 89.1,
+    "covered": 40.0,
+    "grade": "B+",
+    "label": "جيد جداً مرتفع",
+    "emoji": "😃"
+   }
+  ],
+  "stats": {
+   "students": 1,
+   "graded": 1,
+   "unmarked": 0,
+   "average": 89.1,
+   "highest": 89.1,
+   "lowest": 89.1,
+   "passing": 1,
+   "at_risk": 0
+  }
+ },
+ "quizzes.list_quizzes?page_size=100": {
+  "items": [
+   {
+    "id": "MS-QZ-2026-00008",
+    "title": "اختبار التطبيق — مسودة معدّلة (تُحذف)",
+    "course": "رياضيات /12",
+    "student_group": "توجيهي - أ",
+    "status": "Draft",
+    "status_label": "مسودة",
+    "opens_on": "",
+    "closes_on": "",
+    "time_limit": 12,
+    "attempts_allowed": 1,
+    "total_marks": 4.0,
+    "pass_mark": 50.0,
+    "questions": 3,
+    "instructor": "أ. سارة درويش",
+    "open": false,
+    "submissions": 0,
+    "my_attempts": [],
+    "attempts_left": 1,
+    "best": null
+   },
+   {
+    "id": "MS-QZ-2026-00007",
+    "title": "اختبار قصير: الذرة والجدول الدوري",
+    "course": "كيماء / 12",
+    "student_group": "توجيهي - ب",
+    "status": "Published",
+    "status_label": "منشور",
+    "opens_on": "2026-09-20 12:35:51",
+    "closes_on": "2026-10-05 12:35:51",
+    "time_limit": 15,
+    "attempts_allowed": 1,
+    "total_marks": 5.0,
+    "pass_mark": 50.0,
+    "questions": 3,
+    "instructor": "انس احمد",
+    "open": true,
+    "submissions": 0,
+    "my_attempts": [],
+    "attempts_left": 1,
+    "best": null
+   },
+   {
+    "id": "MS-QZ-2026-00006",
+    "title": "اختبار قصير: المشتقات",
+    "course": "رياضيات /12",
+    "student_group": "توجيهي - ب",
+    "status": "Published",
+    "status_label": "منشور",
+    "opens_on": "2026-09-20 12:35:51",
+    "closes_on": "2026-10-05 12:35:51",
+    "time_limit": 15,
+    "attempts_allowed": 1,
+    "total_marks": 6.0,
+    "pass_mark": 50.0,
+    "questions": 4,
+    "instructor": "أ. سارة درويش",
+    "open": true,
+    "submissions": 1,
+    "my_attempts": [],
+    "attempts_left": 1,
+    "best": null
+   },
+   {
+    "id": "MS-QZ-2026-00005",
+    "title": "اختبار قصير: الذرة والجدول الدوري",
+    "course": "كيماء / 12",
+    "student_group": "توجيهي - أ",
+    "status": "Published",
+    "status_label": "منشور",
+    "opens_on": "2026-09-20 12:35:51",
+    "closes_on": "2026-10-05 12:35:51",
+    "time_limit": 15,
+    "attempts_allowed": 1,
+    "total_marks": 5.0,
+    "pass_mark": 50.0,
+    "questions": 3,
+    "instructor": null,
+    "open": true,
+    "submissions": 0,
+    "my_attempts": [],
+    "attempts_left": 1,
+    "best": null
+   },
+   {
+    "id": "MS-QZ-2026-00004",
+    "title": "اختبار قصير: المشتقات",
+    "course": "رياضيات /12",
+    "student_group": "توجيهي - أ",
+    "status": "Published",
+    "status_label": "منشور",
+    "opens_on": "2026-09-20 12:35:50",
+    "closes_on": "2026-10-05 12:35:50",
+    "time_limit": 15,
+    "attempts_allowed": 1,
+    "total_marks": 6.0,
+    "pass_mark": 50.0,
+    "questions": 4,
+    "instructor": "أ. سارة درويش",
+    "open": true,
+    "submissions": 1,
+    "my_attempts": [],
+    "attempts_left": 1,
+    "best": null
+   }
+  ],
+  "total": 5,
+  "page": 1,
+  "page_size": 100
+ },
+ "resources.list_books?page=1&page_size=25": {
+  "items": [
+   {
+    "id": "K12-BOK-2026-00008",
+    "title": "English for Beginners",
+    "author": "J. Smith",
+    "isbn": "9789957001004",
+    "category": "لغة إنجليزية",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 12",
+    "total_copies": 7,
+    "available_copies": 6,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00002",
+    "title": "tareq kha",
+    "author": "tareq",
+    "isbn": "",
+    "category": "",
+    "language": "Arabic",
+    "publisher": "",
+    "published_year": 0,
+    "shelf": "",
+    "total_copies": 1,
+    "available_copies": 0,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00009",
+    "title": "أطلس العالم المصور",
+    "author": "دار المعرفة",
+    "isbn": "9789957001005",
+    "category": "مراجع",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 5",
+    "total_copies": 3,
+    "available_copies": 2,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00015",
+    "title": "الحاسوب للمبتدئين",
+    "author": "م. لينا النجار",
+    "isbn": "9789957001011",
+    "category": "حاسوب",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 11",
+    "total_copies": 6,
+    "available_copies": 5,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00005",
+    "title": "الرياضيات للصف الأول",
+    "author": "د. سامي حمدان",
+    "isbn": "9789957001001",
+    "category": "رياضيات",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 11",
+    "total_copies": 6,
+    "available_copies": 5,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00006",
+    "title": "العلوم العامة",
+    "author": "د. رانيا سمير",
+    "isbn": "9789957001002",
+    "category": "علوم",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 2",
+    "total_copies": 5,
+    "available_copies": 5,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00013",
+    "title": "الكيمياء الحديثة",
+    "author": "د. سارة درويش",
+    "isbn": "9789957001009",
+    "category": "كيمياء",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 12",
+    "total_copies": 4,
+    "available_copies": 3,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00014",
+    "title": "تاريخ فلسطين",
+    "author": "أ. كريم شاهين",
+    "isbn": "9789957001010",
+    "category": "اجتماعيات",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 2",
+    "total_copies": 5,
+    "available_copies": 5,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00011",
+    "title": "حكايات من التراث",
+    "author": "أ. نور الهدى",
+    "isbn": "9789957001007",
+    "category": "أدب",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 4",
+    "total_copies": 6,
+    "available_copies": 3,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00016",
+    "title": "رحلة في الفضاء",
+    "author": "دار العلوم",
+    "isbn": "9789957001012",
+    "category": "علوم",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 12",
+    "total_copies": 3,
+    "available_copies": 3,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00007",
+    "title": "قواعد اللغة العربية",
+    "author": "أ. هالة القدسي",
+    "isbn": "9789957001003",
+    "category": "لغة عربية",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 1",
+    "total_copies": 8,
+    "available_copies": 7,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00003",
+    "title": "كتاب اختبار",
+    "author": null,
+    "isbn": null,
+    "category": null,
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": null,
+    "total_copies": 1,
+    "available_copies": 0,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00004",
+    "title": "كتاب السكرتارية",
+    "author": null,
+    "isbn": null,
+    "category": null,
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": null,
+    "total_copies": 1,
+    "available_copies": 0,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00012",
+    "title": "مبادئ الفيزياء",
+    "author": "د. أحمد العبد الله",
+    "isbn": "9789957001008",
+    "category": "فيزياء",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 3",
+    "total_copies": 5,
+    "available_copies": 5,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00001",
+    "title": "مقدمة في الرياضيات",
+    "author": "د. سامي",
+    "isbn": null,
+    "category": "رياضيات",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": null,
+    "total_copies": 2,
+    "available_copies": 2,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00010",
+    "title": "موسوعة الحيوانات",
+    "author": "دار الفراشة",
+    "isbn": "9789957001006",
+    "category": "علوم",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 4",
+    "total_copies": 4,
+    "available_copies": 2,
+    "cover_image": null
+   }
+  ],
+  "total": 16,
+  "page": 1,
+  "page_size": 25
+ },
+ "resources.list_loans?page=1": {
+  "items": [
+   {
+    "id": "MS-LON-2026-00028",
+    "book": "K12-BOK-2026-00002",
+    "book_title": "tareq kha",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "status": "مُعارة",
+    "status_raw": "Issued",
+    "issue_date": "2026-09-18",
+    "due_date": "2026-10-02",
+    "return_date": "",
+    "notes": ""
+   },
+   {
+    "id": "MS-LON-2026-00027",
+    "book": "K12-BOK-2026-00001",
+    "book_title": "مقدمة في الرياضيات",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "status": "أُعيدت",
+    "status_raw": "Returned",
+    "issue_date": "2026-08-29",
+    "due_date": "2026-09-12",
+    "return_date": "2026-09-23",
+    "notes": ""
+   },
+   {
+    "id": "MS-LON-2026-00029",
+    "book": "K12-BOK-2026-00001",
+    "book_title": "مقدمة في الرياضيات",
+    "student": "EDU-STU-2026-00352",
+    "student_name": "آدم سامر النجار",
+    "status": "أُعيدت",
+    "status_raw": "Returned",
+    "issue_date": "2026-08-29",
+    "due_date": "2026-09-12",
+    "return_date": "2026-09-23",
+    "notes": ""
+   }
+  ],
+  "total": 3,
+  "page": 1,
+  "page_size": 25,
+  "summary": {
+   "Issued": 1,
+   "Returned": 2
+  }
+ },
+ "resources.list_routes": [
+  {
+   "id": "K12-RTE-2026-00004",
+   "route_name": "الخط الجنوبي - بيتونيا",
+   "vehicle_number": "85-7912",
+   "driver_name": "أبو أحمد",
+   "driver_phone": "0599111333",
+   "capacity": 25,
+   "assigned": 4,
+   "seats_left": 21,
+   "departure_time": "7:00:00",
+   "return_time": "14:30:00",
+   "active": true,
+   "monthly_fee": 110.0,
+   "stops": []
+  },
+  {
+   "id": "K12-RTE-2026-00005",
+   "route_name": "الخط الشرقي - الطيرة",
+   "vehicle_number": "14-1488",
+   "driver_name": "أبو خالد",
+   "driver_phone": "0599111444",
+   "capacity": 28,
+   "assigned": 10,
+   "seats_left": 18,
+   "departure_time": "7:00:00",
+   "return_time": "14:30:00",
+   "active": true,
+   "monthly_fee": 130.0,
+   "stops": []
+  },
+  {
+   "id": "K12-RTE-2026-00003",
+   "route_name": "الخط الشمالي - بيرزيت",
+   "vehicle_number": "79-2424",
+   "driver_name": "أبو محمد",
+   "driver_phone": "0599111222",
+   "capacity": 30,
+   "assigned": 7,
+   "seats_left": 23,
+   "departure_time": "7:00:00",
+   "return_time": "14:30:00",
+   "active": true,
+   "monthly_fee": 120.0,
+   "stops": []
+  },
+  {
+   "id": "K12-RTE-2026-00006",
+   "route_name": "الخط الغربي - عين مصباح",
+   "vehicle_number": "21-4582",
+   "driver_name": "أبو يوسف",
+   "driver_phone": "0599111555",
+   "capacity": 22,
+   "assigned": 11,
+   "seats_left": 11,
+   "departure_time": "7:00:00",
+   "return_time": "14:30:00",
+   "active": true,
+   "monthly_fee": 100.0,
+   "stops": []
+  },
+  {
+   "id": "K12-RTE-2026-00002",
+   "route_name": "خط اختبار",
+   "vehicle_number": null,
+   "driver_name": null,
+   "driver_phone": null,
+   "capacity": 5,
+   "assigned": 5,
+   "seats_left": 0,
+   "departure_time": "",
+   "return_time": "",
+   "active": true,
+   "monthly_fee": 0.0,
+   "stops": []
+  },
+  {
+   "id": "K12-RTE-2026-00001",
+   "route_name": "خط رام الله",
+   "vehicle_number": "1234",
+   "driver_name": "أبو محمد",
+   "driver_phone": null,
+   "capacity": 1,
+   "assigned": 1,
+   "seats_left": 0,
+   "departure_time": "",
+   "return_time": "",
+   "active": true,
+   "monthly_fee": 0.0,
+   "stops": [
+    "المنارة",
+    "الإرسال"
+   ]
+  }
+ ],
+ "resources.list_transport_assignments?page=1": {
+  "items": [
+   {
+    "id": "MS-TRA-2026-00038",
+    "student": "EDU-STU-2026-00352",
+    "student_name": "آدم سامر النجار",
+    "route": "K12-RTE-2026-00006",
+    "route_name": "الخط الغربي - عين مصباح",
+    "stop": "دوار المنارة",
+    "active": true,
+    "start_date": "2026-09-01",
+    "end_date": "",
+    "notes": null
+   },
+   {
+    "id": "MS-TRA-2026-00037",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "route": "K12-RTE-2026-00006",
+    "route_name": "الخط الغربي - عين مصباح",
+    "stop": "دوار المنارة",
+    "active": true,
+    "start_date": "2026-09-01",
+    "end_date": "",
+    "notes": null
+   }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 50
+ },
+ "resources_hub.list_resources": {
+  "subjects": [],
+  "total": 0,
+  "types": [
+   {
+    "code": "Document",
+    "label": "مستند",
+    "icon": "file-text"
+   },
+   {
+    "code": "Video",
+    "label": "فيديو",
+    "icon": "video"
+   },
+   {
+    "code": "Presentation",
+    "label": "عرض تقديمي",
+    "icon": "presentation"
+   },
+   {
+    "code": "Worksheet",
+    "label": "ورقة عمل",
+    "icon": "clipboard-list"
+   },
+   {
+    "code": "Link",
+    "label": "رابط",
+    "icon": "link"
+   },
+   {
+    "code": "Audio",
+    "label": "ملف صوتي",
+    "icon": "headphones"
+   },
+   {
+    "code": "Other",
+    "label": "أخرى",
+    "icon": "file"
+   }
+  ]
+ },
+ "surveys.list_surveys": [
+  {
+   "id": "MS-SRV-2026-00005",
+   "title": "رأيك في الأنشطة اللامنهجية",
+   "audience": "Students",
+   "audience_label": "الطلاب",
+   "status": "Open",
+   "status_label": "مفتوح",
+   "anonymous": true,
+   "opens_on": "2026-09-21",
+   "closes_on": "2026-10-13",
+   "intro": "<p>رأيك يهمنا ويساعدنا على التحسين.</p>",
+   "responses": 0,
+   "answered": false,
+   "open": true
+  },
+  {
+   "id": "MS-SRV-2026-00004",
+   "title": "استبيان رضا أولياء الأمور عن الفصل الأول",
+   "audience": "Parents",
+   "audience_label": "أولياء الأمور",
+   "status": "Open",
+   "status_label": "مفتوح",
+   "anonymous": true,
+   "opens_on": "2026-09-21",
+   "closes_on": "2026-10-13",
+   "intro": "<p>رأيك يهمنا ويساعدنا على التحسين.</p>",
+   "responses": 0,
+   "answered": false,
+   "open": true
+  }
+ ],
+ "wellbeing.list_behaviour?page=1&page_size=100": {
+  "items": [
+   {
+    "id": "MS-BHV-2026-00080",
+    "student": "EDU-STU-2026-00352",
+    "student_name": "آدم سامر النجار",
+    "date": "2026-09-20",
+    "type": "سلبي",
+    "type_raw": "Negative",
+    "points": -1,
+    "category": "Late Arrival",
+    "student_group": "توجيهي - ب",
+    "description": "تأخر عن الحصة الأولى 10 دقائق",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": null,
+    "can_edit": true
+   },
+   {
+    "id": "MS-BHV-2026-00076",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "date": "2026-09-20",
+    "type": "سلبي",
+    "type_raw": "Negative",
+    "points": -1,
+    "category": "Late Arrival",
+    "student_group": "توجيهي - أ",
+    "description": "تأخر عن الحصة الأولى 10 دقائق",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": "أ. أحمد العبد الله",
+    "can_edit": true
+   },
+   {
+    "id": "MS-BHV-2026-00079",
+    "student": "EDU-STU-2026-00352",
+    "student_name": "آدم سامر النجار",
+    "date": "2026-09-17",
+    "type": "إيجابي",
+    "type_raw": "Positive",
+    "points": 5,
+    "category": "Academic Excellence",
+    "student_group": "توجيهي - ب",
+    "description": "علامة كاملة في الاختبار القصير",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": null,
+    "can_edit": true
+   },
+   {
+    "id": "MS-BHV-2026-00075",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "date": "2026-09-17",
+    "type": "إيجابي",
+    "type_raw": "Positive",
+    "points": 5,
+    "category": "Academic Excellence",
+    "student_group": "توجيهي - أ",
+    "description": "علامة كاملة في الاختبار القصير",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": null,
+    "can_edit": true
+   },
+   {
+    "id": "MS-BHV-2026-00078",
+    "student": "EDU-STU-2026-00352",
+    "student_name": "آدم سامر النجار",
+    "date": "2026-09-12",
+    "type": "إيجابي",
+    "type_raw": "Positive",
+    "points": 3,
+    "category": "Helpfulness",
+    "student_group": "توجيهي - ب",
+    "description": "ساعد زملاءه في تجهيز مختبر الكيمياء",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": null,
+    "can_edit": true
+   },
+   {
+    "id": "MS-BHV-2026-00074",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "date": "2026-09-12",
+    "type": "إيجابي",
+    "type_raw": "Positive",
+    "points": 3,
+    "category": "Helpfulness",
+    "student_group": "توجيهي - أ",
+    "description": "ساعد زملاءه في تجهيز مختبر الكيمياء",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": "أ. أنس شاهين",
+    "can_edit": true
+   },
+   {
+    "id": "MS-BHV-2026-00077",
+    "student": "EDU-STU-2026-00352",
+    "student_name": "آدم سامر النجار",
+    "date": "2026-09-08",
+    "type": "إيجابي",
+    "type_raw": "Positive",
+    "points": 5,
+    "category": "Participation",
+    "student_group": "توجيهي - ب",
+    "description": "مشاركة فاعلة في نقاش الحصة",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": null,
+    "can_edit": true
+   },
+   {
+    "id": "MS-BHV-2026-00073",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "date": "2026-09-08",
+    "type": "إيجابي",
+    "type_raw": "Positive",
+    "points": 5,
+    "category": "Participation",
+    "student_group": "توجيهي - أ",
+    "description": "مشاركة فاعلة في نقاش الحصة",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": "أ. أحمد العبد الله",
+    "can_edit": true
+   }
+  ],
+  "total": 8,
+  "page": 1,
+  "page_size": 100,
+  "summary": {
+   "positive": 6,
+   "negative": 2,
+   "net_points": 24
+  }
+ },
+ "attendance.attendance_report?student_group=توجيهي - أ": {
+  "summary": {
+   "present": 14,
+   "absent": 0,
+   "excused": 2,
+   "leave": 2,
+   "total": 14,
+   "recorded": 16,
+   "rate": 100.0
+  },
+  "rows": [
+   {
+    "date": "2026-09-01",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-02",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-03",
+    "total": 0,
+    "present": 0,
+    "absent": 0,
+    "excused": 1.0,
+    "rate": 0.0
+   },
+   {
+    "date": "2026-09-06",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-07",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-08",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-09",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-10",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-13",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-14",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-15",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-16",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-17",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-20",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-21",
+    "total": 0,
+    "present": 0,
+    "absent": 0,
+    "excused": 1.0,
+    "rate": 0.0
+   },
+   {
+    "date": "2026-09-22",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   }
+  ],
+  "chronic_absentees": []
+ },
+ "attendance.get_group_sheet?date=2026-09-26&student_group=توجيهي - أ": {
+  "student_group": "توجيهي - أ",
+  "date": "2026-09-26",
+  "students": [
+   {
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "roll_number": 1,
+    "status": null,
+    "reason": "",
+    "status_label": null,
+    "attendance_id": null,
+    "submitted": false
+   }
+  ],
+  "marked": 0,
+  "total": 1
  }
 }

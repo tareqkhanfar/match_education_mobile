@@ -744,20 +744,17 @@ Widget buildAppScreen(
     AppScreen.schedule => const ScheduleScreen(),
     AppScreen.attendance => const AttendanceScreen(),
     // المعلّم يرصد العلامات؛ الطالب ووليّ الأمر يقرآنها.
+    // الطاقم يرصد العلامات ويتابعها؛ الطالب ووليّ الأمر يقرآنها.
     AppScreen.grades =>
-      role == Role.teacher ? const TeacherMarksScreen() : const GradesScreen(),
+      staff ? const TeacherMarksScreen() : const GradesScreen(),
     AppScreen.assignments =>
-      role == Role.teacher
-          ? const TeacherAssignmentsScreen()
-          : const AssignmentsScreen(),
+      staff ? const TeacherAssignmentsScreen() : const AssignmentsScreen(),
     AppScreen.fees =>
       isBackOffice(role) ? const StaffFeesScreen() : const FeesScreen(),
     AppScreen.chat => const ChatScreen(),
     AppScreen.alerts => const AlertsScreen(),
     AppScreen.quizzes =>
-      role == Role.teacher
-          ? const TeacherQuizzesScreen()
-          : const QuizzesScreen(),
+      staff ? const TeacherQuizzesScreen() : const QuizzesScreen(),
     AppScreen.reports => const ReportsScreen(),
     AppScreen.wellbeing => const WellbeingScreen(),
     AppScreen.activities => const ActivitiesScreen(),
@@ -765,6 +762,8 @@ Widget buildAppScreen(
     AppScreen.surveys => const SurveysScreen(),
     AppScreen.certificates => const CertificatesScreen(),
     AppScreen.people => const PeopleScreen(),
+    AppScreen.teachers => const PeopleScreen(initialTab: 1),
+    AppScreen.guardians => const PeopleScreen(initialTab: 2),
     AppScreen.classes =>
       role == Role.teacher
           ? const TeacherClassesScreen()
