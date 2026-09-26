@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
@@ -14,6 +14,7 @@ import '../../widgets/server_file.dart';
 import '../../widgets/teacher_kit.dart';
 import 'assignment_form_screen.dart';
 import '../../widgets/class_picker.dart';
+import '../../widgets/bidi_text.dart';
 
 /// واجبات المعلّم: ما وضعه هو، مع تقدّم التسليم في كل منها.
 class TeacherAssignmentsScreen extends StatefulWidget {

@@ -1,5 +1,5 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:image_picker/image_picker.dart';
 
 import '../api/client.dart';
@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../models/json.dart';
 import '../theme/tokens.dart';
 import 'kit.dart';
+import 'bidi_text.dart';
 
 /// الامتدادات التي يقبلها الخادم — نسخة من `ALLOWED_EXTENSIONS` في
 /// `assignments.py`، ليُرفض الملف هنا قبل رحلة رفع فاشلة.

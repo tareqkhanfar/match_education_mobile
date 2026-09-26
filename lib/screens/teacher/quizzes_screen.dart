@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
@@ -11,6 +11,7 @@ import '../../theme/tokens.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/period_sheet.dart';
 import '../../widgets/teacher_kit.dart';
+import '../../widgets/bidi_text.dart';
 
 /// الاختبارات الإلكترونية للمعلّم: ينشئها، ويتابع نتائج شعبه، ويصحّح
 /// الإجابات القصيرة التي لا يقرّرها النظام.

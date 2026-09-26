@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -11,6 +11,7 @@ import '../../widgets/kit.dart';
 import '../../widgets/record_attachments.dart';
 import '../../widgets/teacher_kit.dart';
 import 'evaluations_screen.dart';
+import '../../widgets/bidi_text.dart';
 
 /// ملف الطالب للطاقم — نظير صفحة الطالب في الويب، بأقسامها كلها.
 ///

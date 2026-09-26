@@ -1333,7 +1333,13 @@ class Strings {
   String seatsLeft(int left, int total) =>
       isArabic ? 'متبقٍ $left من $total' : '$left of $total left';
   String inDays(int n) => isArabic
-      ? (n == 1 ? 'غداً' : 'بعد $n يوم')
+      ? (n == 1
+            ? 'غداً'
+            : n == 2
+            ? 'بعد يومين'
+            : n <= 10
+            ? 'بعد $n أيام'
+            : 'بعد $n يوماً')
       : (n == 1 ? 'Tomorrow' : 'In $n days');
   String sessionEndsIn(int minutes) => isArabic
       ? 'تنتهي جلستك بعد $minutes دقيقة'
@@ -1507,6 +1513,14 @@ const printTypeLabels = <String, L>{
 /// زيارة العيادة ونتيجتها، حالة الإعارة والتسجيل في النشاط، صلة القرابة…).
 /// يُعرض مقابلها بلغة الشاشة، والرمز نفسه إن لم يكن معروفاً.
 const serverCodeLabels = <String, L>{
+  // العطلة الأسبوعية يسمّيها الخادم باسم اليوم بالإنجليزية.
+  'Sunday': L('الأحد', 'Sunday'),
+  'Monday': L('الإثنين', 'Monday'),
+  'Tuesday': L('الثلاثاء', 'Tuesday'),
+  'Wednesday': L('الأربعاء', 'Wednesday'),
+  'Thursday': L('الخميس', 'Thursday'),
+  'Friday': L('الجمعة', 'Friday'),
+  'Saturday': L('السبت', 'Saturday'),
   // السلوك
   'Positive': L('إيجابي', 'Positive'),
   'Negative': L('سلبي', 'Negative'),

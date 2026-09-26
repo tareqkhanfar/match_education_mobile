@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
 import '../api/client.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
+import 'bidi_text.dart';
 
 /// The prototype's shared visual vocabulary: pills, cards, KPI tiles, section
 /// headers, sheets and toasts. Sizes, radii and weights are transcribed from

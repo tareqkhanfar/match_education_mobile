@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -11,6 +11,7 @@ import '../widgets/mail_actions.dart';
 import '../widgets/moderation.dart';
 import 'mail_compose_screen.dart';
 import '../widgets/teacher_kit.dart';
+import '../widgets/bidi_text.dart';
 
 /// شاشة قراءة كاملة — لا نافذة منبثقة، كما يفعل عميل البريد.
 class MailReadScreen extends StatefulWidget {

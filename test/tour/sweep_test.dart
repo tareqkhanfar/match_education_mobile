@@ -22,7 +22,7 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({});
   });
 
-  for (final role in [Role.teacher, Role.admin]) {
+  for (final role in [Role.teacher, Role.admin, Role.student, Role.parent]) {
     final screens = <AppScreen>{
       for (final t in tabsByRole[role]!) t.screen,
       for (final g in menuGroupsByRole[role]!)
@@ -32,11 +32,18 @@ void main() {
       testWidgets('${role.name}: ${screen.name}', (tester) async {
         phone(tester);
         final server = FakeServer(
-          fixtures: role == Role.admin ? adminLive : teacherLive,
+          fixtures: switch (role) {
+            Role.admin || Role.secretary => adminLive,
+            Role.student => studentLive,
+            Role.parent => parentLive,
+            Role.teacher => teacherLive,
+          },
         );
-        final (api, app) = role == Role.admin
-            ? await admin(server)
-            : await teacher(server);
+        final (api, app) = switch (role) {
+          Role.admin || Role.secretary => await admin(server),
+          Role.teacher => await teacher(server),
+          _ => await family(server),
+        };
         await tester.pumpWidget(
           host(
             api,

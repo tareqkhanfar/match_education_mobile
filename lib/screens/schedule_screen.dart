@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -10,6 +10,7 @@ import '../widgets/kit.dart';
 import 'home_screen.dart' show lessonStatus;
 import 'lesson_plan_sheet.dart';
 import '../models/json.dart';
+import '../widgets/bidi_text.dart';
 
 /// The week's timetable: a row of day chips, then that day's lessons as cards
 /// with a tinted time chip — the prototype's `isSchedule` branch.

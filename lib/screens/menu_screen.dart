@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -9,6 +9,7 @@ import '../theme/nav.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../models/json.dart';
+import '../widgets/bidi_text.dart';
 
 /// القائمة: بطاقة المستخدم، بحث، ما يُستعمل فعلاً، ثم أقسام مطويّة.
 ///

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -8,6 +8,7 @@ import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../models/json.dart';
+import '../widgets/bidi_text.dart';
 
 /// Fees: a gradient hero carrying the outstanding balance and a pay action,
 /// then the invoices — the prototype's `isFees` branch.

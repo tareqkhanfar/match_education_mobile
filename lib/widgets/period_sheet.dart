@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/client.dart';
@@ -7,6 +7,7 @@ import '../models/period.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import 'kit.dart';
+import 'bidi_text.dart';
 
 /// اختيار العام والفصل اللذين يعمل فيهما المستخدم.
 ///

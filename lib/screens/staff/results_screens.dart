@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
@@ -14,6 +14,7 @@ import '../../widgets/server_file.dart';
 import '../../widgets/teacher_kit.dart';
 import '../finals_screen.dart';
 import '../../widgets/class_picker.dart';
+import '../../widgets/bidi_text.dart';
 
 extension ResultsApi on Api {
   /// نتائج ربع لشعبة: `{courses, students: [{studentName, subjects, total,

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -11,6 +11,7 @@ import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/teacher_kit.dart';
+import '../widgets/bidi_text.dart';
 
 extension StudentQuizApi on Api {
   /// اختبارات صفّ الطالب مع محاولاته: `my_attempts`, `attempts_left`, `best`.
@@ -86,10 +87,11 @@ class _QuizzesScreenState extends State<QuizzesScreen> {
         builder: (_) => QuizRoomScreen(paper: paper),
       ),
     );
-    if (mounted)
+    if (mounted) {
       setState(() {
         _future = _load();
       });
+    }
   }
 
   @override

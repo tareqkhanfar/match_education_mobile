@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -9,6 +9,7 @@ import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/server_file.dart';
+import '../widgets/bidi_text.dart';
 
 /// صفحة الواجب للطالب ووليّ الأمر.
 ///

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -12,6 +12,7 @@ import '../widgets/kit.dart';
 import '../widgets/teacher_kit.dart';
 import 'staff/office_hours_screen.dart';
 import 'appointment_book_screen.dart';
+import '../widgets/bidi_text.dart';
 
 /// المواعيد والساعات المكتبية.
 class AppointmentsScreen extends StatefulWidget {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -10,6 +10,7 @@ import '../widgets/kit.dart';
 import '../widgets/mail_actions.dart';
 import 'mail_compose_screen.dart';
 import 'mail_read_screen.dart';
+import '../widgets/bidi_text.dart';
 
 /// المراسلات — صندوق بريد كامل، لا شاشة محادثات.
 ///

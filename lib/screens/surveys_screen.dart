@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/bidi_text.dart';
 
 /// الاستبيانات: قائمة ثم نموذج إجابة يدعم أنواع الأسئلة التي يرسلها
 /// `surveys.get_survey` — تقييم بالنجوم، اختيار، نعم/لا، ونص.

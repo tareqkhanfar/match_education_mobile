@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
@@ -13,6 +13,7 @@ import '../../widgets/kit.dart';
 import '../../widgets/period_sheet.dart';
 import '../../widgets/teacher_kit.dart';
 import '../../widgets/class_picker.dart';
+import '../../widgets/bidi_text.dart';
 
 /// فئات السلوك كما في خيارات الحقل على الخادم. السجل الواحد قد يحمل أكثر من
 /// فئة (متأخر *و* بلا واجب)، فتُخزَّن مفصولة بفواصل.

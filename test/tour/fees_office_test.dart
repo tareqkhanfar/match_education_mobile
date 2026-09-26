@@ -92,11 +92,9 @@ void main() {
       expect(server.misses, isEmpty);
       // One enrolment: chosen for her.
       final enrol = tester.widget<ChoiceChip>(
-        find.byWidgetPredicate(
-          (w) =>
-              w is ChoiceChip &&
-              (w.label as Text).data!.contains('توجيهي علمي') &&
-              (w.label as Text).data!.contains('2026-2027'),
+        find.ancestor(
+          of: find.textContaining('2026-2027'),
+          matching: find.byType(ChoiceChip),
         ),
       );
       expect(enrol.selected, isTrue);

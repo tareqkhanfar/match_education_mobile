@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../l10n/strings.dart';
 import '../state/app_lock.dart';
 import '../theme/tokens.dart';
+import '../widgets/bidi_text.dart';
 
 /// شاشة القفل: تحجب الواجهة حتى يتحقّق صاحب الجهاز.
 ///

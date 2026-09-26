@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart';
 
 import '../api/client.dart';
@@ -6,6 +6,7 @@ import '../l10n/strings.dart';
 import '../models/json.dart';
 import '../theme/tokens.dart';
 import 'kit.dart';
+import 'bidi_text.dart';
 
 /// أدوات مشتركة لشاشات المعلّم: صفحة تُفتح فوق الغلاف، وتنفيذ عملية على
 /// الخادم مع رسالتها، وتأكيد، وحقل إدخال بنفس شكل بقية التطبيق.

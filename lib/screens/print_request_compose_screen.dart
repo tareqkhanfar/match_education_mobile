@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +8,7 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/bidi_text.dart';
 
 /// تقديم طلب طباعة أو تعديله.
 class PrintRequestComposeScreen extends StatefulWidget {

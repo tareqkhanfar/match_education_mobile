@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -13,6 +13,7 @@ import '../widgets/period_sheet.dart';
 import '../widgets/teacher_kit.dart';
 import 'teacher/exam_form_screen.dart';
 import '../widgets/class_picker.dart';
+import '../widgets/bidi_text.dart';
 
 /// جدول الامتحانات لكل الأدوار.
 ///

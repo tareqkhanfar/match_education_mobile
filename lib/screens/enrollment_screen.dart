@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -8,6 +8,7 @@ import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/paged_list.dart';
 import '../models/json.dart';
+import '../widgets/bidi_text.dart';
 
 /// التسجيل الدراسي: أي طالب سُجّل في أي صف وفصل.
 class EnrollmentScreen extends StatelessWidget {

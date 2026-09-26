@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
@@ -11,6 +11,7 @@ import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import 'assignment_detail_screen.dart';
 import '../models/json.dart';
+import '../widgets/bidi_text.dart';
 
 /// Assignments, with the prototype's three tabs. What each tab means depends
 /// on the persona: a student sees their own work, a teacher sees the class's
@@ -284,11 +285,10 @@ class _AssignmentCard extends StatelessWidget {
               Pill(status.label, tone: status.tone),
             ],
           ),
-          if (assignment.description != null &&
-              assignment.description!.trim().isNotEmpty) ...[
+          if (stripHtml(assignment.description ?? '').trim().isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(
-              assignment.description!.trim(),
+              stripHtml(assignment.description ?? '').trim(),
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 12.5, height: 1.7, color: c.muted),

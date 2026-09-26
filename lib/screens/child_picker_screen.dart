@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../l10n/strings.dart';
@@ -6,6 +6,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/bidi_text.dart';
 
 /// أول ما يراه وليّ الأمر: أبناؤه، ويختار من يفتح ملفه.
 ///

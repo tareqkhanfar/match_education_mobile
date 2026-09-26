@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -10,6 +10,7 @@ import '../models/models.dart';
 import '../theme/tokens.dart';
 import 'kit.dart';
 import 'paged_list.dart';
+import 'bidi_text.dart';
 
 /// طالب مختار: المعرّف والاسم والصف والشعبة.
 typedef PickedStudent = ({String id, String name, String grade});

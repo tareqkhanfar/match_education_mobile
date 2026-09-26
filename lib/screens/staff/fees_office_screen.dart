@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
@@ -11,6 +11,7 @@ import '../../widgets/kit.dart';
 import '../../widgets/student_picker.dart';
 import '../../widgets/teacher_kit.dart';
 import '../statement_screen.dart';
+import '../../widgets/bidi_text.dart';
 
 extension OfficeFeesApi on Api {
   /// `{items, total, summary, filter_options}` — تشمل المسودات للإدارة.

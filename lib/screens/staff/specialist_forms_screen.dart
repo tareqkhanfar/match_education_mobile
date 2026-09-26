@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:printing/printing.dart';
 import 'package:provider/provider.dart';
 
@@ -15,6 +15,7 @@ import '../../state/app_state.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/teacher_kit.dart';
+import '../../widgets/bidi_text.dart';
 
 extension FormsApi on Api {
   Future<Map<String, dynamic>> formCategories() async =>

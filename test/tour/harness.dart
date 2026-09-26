@@ -29,6 +29,14 @@ final Map<String, dynamic> teacherLive =
     jsonDecode(File('test/tour/teacher_live.json').readAsStringSync())
         as Map<String, dynamic>;
 
+/// The store review accounts' real answers from test3.
+final Map<String, dynamic> studentLive =
+    jsonDecode(File('test/tour/student_live.json').readAsStringSync())
+        as Map<String, dynamic>;
+final Map<String, dynamic> parentLive =
+    jsonDecode(File('test/tour/parent_live.json').readAsStringSync())
+        as Map<String, dynamic>;
+
 /// The principal's real answers from test3 (admin@match-edu.ps).
 final Map<String, dynamic> adminLive =
     jsonDecode(File('test/tour/admin_live.json').readAsStringSync())
@@ -225,6 +233,18 @@ Future<(Api, AppState)> admin(FakeServer server) async {
   final app = AppState(api: api);
   await app.signIn('admin@match-edu.ps', 'x');
   await app.loadPeriod();
+  return (api, app);
+}
+
+/// A signed-in pupil or parent; [server] should replay the matching fixtures.
+Future<(Api, AppState)> family(FakeServer server) async {
+  final api = server.api();
+  final app = AppState(api: api);
+  await app.signIn('family', 'x');
+  await app.loadPeriod();
+  // The app asks a parent of several children to pick one before the shell
+  // opens; the first is what that picker would offer on top.
+  if (app.children.length > 1) await app.setActiveChild(app.children.first.id);
   return (api, app);
 }
 

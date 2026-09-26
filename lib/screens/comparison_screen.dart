@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -8,6 +8,7 @@ import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../models/json.dart';
+import '../widgets/bidi_text.dart';
 
 /// موقع الطالب من شعبته، مادةً مادة.
 ///
@@ -128,8 +129,10 @@ class _ComparisonScreenState extends State<ComparisonScreen> {
                         Expanded(
                           child: _Big(
                             label: s.classAverage,
-                            value:
-                                '${(o['class_average'] as num? ?? 0).round()}%',
+                            // عيّنة الشعبة أصغر من أن تُقارن: «—» لا «0%».
+                            value: o['class_average'] is num
+                                ? '${(o['class_average'] as num).round()}%'
+                                : '—',
                           ),
                         ),
                       ],
@@ -296,11 +299,12 @@ class _Bars extends StatelessWidget {
           color: c.primary,
         ),
         const SizedBox(height: 7),
-        _Bar(
-          label: s.classAverage,
-          value: subject.classAverage ?? 0,
-          color: c.muted,
-        ),
+        if (subject.classAverage != null)
+          _Bar(
+            label: s.classAverage,
+            value: subject.classAverage!,
+            color: c.muted,
+          ),
         if (subject.classHigh != null) ...[
           const SizedBox(height: 7),
           _Bar(label: s.classHigh, value: subject.classHigh!, color: c.success),

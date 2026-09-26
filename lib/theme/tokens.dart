@@ -111,6 +111,10 @@ class AppColors extends ThemeExtension<AppColors> {
     Tone.muted => (secondary, muted),
   };
 
+  /// لون مصمت للأشرطة والتعبئة: كالنص إلا «الدافئ»، فنصّه بنّي داكن للقراءة
+  /// على خلفية فاتحة ويبدو شريطه أسود.
+  Color solid(Tone tone) => tone == Tone.warm ? warm : this.tone(tone).$2;
+
   @override
   AppColors copyWith() => this;
 

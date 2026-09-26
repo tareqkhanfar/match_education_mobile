@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
 import 'kit.dart';
+import 'bidi_text.dart';
 
 /// ما يمكن فعله برسالة واحدة.
 ///

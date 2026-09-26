@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -11,6 +11,7 @@ import '../widgets/kit.dart';
 import '../widgets/moderation.dart';
 import 'community_compose_screen.dart';
 import 'community_post_screen.dart';
+import '../widgets/bidi_text.dart';
 
 /// خلاصة المدرسة — إنجازات الصف وأخباره.
 ///

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
@@ -8,6 +8,7 @@ import '../../state/app_state.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/teacher_kit.dart';
+import '../../widgets/bidi_text.dart';
 
 extension GradeRulesApi on Api {
   /// `{rules, modes: [{value, label}]}`.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
@@ -10,6 +10,7 @@ import '../../theme/tokens.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/teacher_kit.dart';
 import '../../widgets/class_picker.dart';
+import '../../widgets/bidi_text.dart';
 
 /// سجل الحضور للطاقم — نظير صفحة الحضور في الويب.
 ///
@@ -185,8 +186,8 @@ class _AttendanceRegisterState extends State<AttendanceRegister> {
         .firstOrNull;
     if (holiday != null) {
       return L(
-        'اليوم عطلة — ${_holidayName(context, holiday.str('reason'))}. لا يمكن تسجيل الحضور.',
-        'The school is closed — ${_holidayName(context, holiday.str('reason'))}.',
+        'اليوم عطلة — ${codeLabel(context, holiday.str('reason'))}. لا يمكن تسجيل الحضور.',
+        'The school is closed — ${codeLabel(context, holiday.str('reason'))}.',
       ).of(context);
     }
     if (iso.compareTo(isoDate(DateTime.now())) > 0) {
@@ -436,20 +437,6 @@ class _AttendanceRegisterState extends State<AttendanceRegister> {
     );
   }
 }
-
-const _dayNames = {
-  'Sunday': 'الأحد',
-  'Monday': 'الإثنين',
-  'Tuesday': 'الثلاثاء',
-  'Wednesday': 'الأربعاء',
-  'Thursday': 'الخميس',
-  'Friday': 'الجمعة',
-  'Saturday': 'السبت',
-};
-
-/// العطلة الأسبوعية يسمّيها الخادم باسم اليوم بالإنجليزية.
-String _holidayName(BuildContext context, String reason) =>
-    Strings.of(context).isArabic ? (_dayNames[reason] ?? reason) : reason;
 
 IconData _icon(String status) => switch (status) {
   'Present' => Icons.check_rounded,

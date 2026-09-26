@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -8,6 +8,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/bidi_text.dart';
 
 /// Alerts and warnings. Families see the alerts raised about them; staff see
 /// the school-wide register. The prototype's `isAlerts` card, either way.

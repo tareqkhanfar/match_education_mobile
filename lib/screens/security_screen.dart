@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -6,6 +6,7 @@ import '../api/client.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/bidi_text.dart';
 
 /// أمان الحساب: الجلسات المفتوحة وسجل الدخول، مع إمكانية إنهاء الجلسات
 /// الأخرى عند الشكّ في وصول غير مصرّح.

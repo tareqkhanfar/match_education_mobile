@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -12,6 +12,7 @@ import '../widgets/class_picker.dart';
 import '../widgets/kit.dart';
 import '../widgets/teacher_kit.dart';
 import 'shell.dart';
+import '../widgets/bidi_text.dart';
 
 extension ClassHubApi on Api {
   /// كل ما يمكن فعله من داخل شعبة، مع العدّادات:
@@ -241,10 +242,11 @@ class _ClassHubScreenState extends State<ClassHubScreen> {
       ),
     );
     // العدّادات قد تغيّرت (واجب جديد، منشور…).
-    if (mounted)
+    if (mounted) {
       setState(() {
         _future = _load();
       });
+    }
   }
 
   @override

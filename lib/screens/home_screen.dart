@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -9,6 +9,7 @@ import '../state/app_state.dart';
 import '../theme/nav.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/bidi_text.dart';
 
 /// Home — the prototype's variant A ("نسخة أ · بطاقات"): a 2×2 KPI grid, a
 /// scrolling row of quick actions, the day timeline, then "يحتاج انتباهك".

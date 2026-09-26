@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -12,6 +12,7 @@ import '../widgets/period_sheet.dart';
 import '../widgets/server_file.dart';
 import '../widgets/teacher_kit.dart';
 import 'staff/resource_form_screen.dart';
+import '../widgets/bidi_text.dart';
 
 /// مصادر المواد: فيديوهات وأوراق عمل ومستندات، مجمّعة حسب المادة كما
 /// يرجعها `resources_hub.list_resources`.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -8,6 +8,7 @@ import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../state/saved_credentials.dart';
+import '../widgets/bidi_text.dart';
 
 /// تغيير كلمة المرور.
 ///

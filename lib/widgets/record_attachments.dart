@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -11,6 +11,7 @@ import 'attach_picker.dart';
 import 'kit.dart';
 import 'server_file.dart';
 import 'teacher_kit.dart';
+import 'bidi_text.dart';
 
 /// مستندات سجلّ واحد (شهادة ميلاد، صورة هوية، كتاب انتقال، تقرير طبي…).
 ///

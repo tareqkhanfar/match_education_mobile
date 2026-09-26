@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -15,6 +15,7 @@ import 'blocked_users_screen.dart';
 import 'change_password_screen.dart';
 import 'server_settings_sheet.dart';
 import '../models/json.dart';
+import '../widgets/bidi_text.dart';
 
 /// كل إعدادات التطبيق في مكان واحد.
 ///

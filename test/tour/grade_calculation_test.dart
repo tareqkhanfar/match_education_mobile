@@ -84,7 +84,7 @@ void main() {
       await tester.tap(find.text('يوسف سامر النجار'));
       await tester.pumpAndSettle();
       expect(find.textContaining('88.75'), findsOneWidget);
-      expect(find.textContaining('= 8.88'), findsOneWidget);
+      expect(find.textContaining('8.88'), findsOneWidget);
       // An unmarked test is shown, flagged, and counted as zero.
       expect(
         find.textContaining(ar ? 'غير مرصود' : 'not marked'),

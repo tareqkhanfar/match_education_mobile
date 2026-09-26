@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -9,6 +9,7 @@ import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/moderation.dart';
 import 'community_compose_screen.dart';
+import '../widgets/bidi_text.dart';
 
 /// منشور واحد بتعليقاته.
 ///

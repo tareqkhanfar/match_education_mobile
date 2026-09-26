@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/bidi_text.dart';
 
 /// التقويم الدراسي: العطل القادمة أولاً، ثم عطل العام كاملاً.
 ///
@@ -86,7 +87,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         child: Text(
                           d.todayReason.isEmpty
                               ? s.todayIsHoliday
-                              : s.todayHoliday(d.todayReason),
+                              : s.todayHoliday(
+                                  codeLabel(context, d.todayReason),
+                                ),
                           style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w800,
@@ -190,7 +193,9 @@ class _UpcomingCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  (holiday['reason'] ?? s.holiday) as String,
+                  holiday['reason'] == null
+                      ? s.holiday
+                      : codeLabel(context, holiday['reason'] as String),
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,

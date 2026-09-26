@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import 'grades_screen.dart' show bandFor, bandLabel, toneForScore;
+import '../widgets/bidi_text.dart';
 
 /// العلامات النهائية: نتيجة كل فصل والمعدل التراكمي، من
 /// `gradebook.academic_record` — نفس ما تعرضه شاشة الويب.

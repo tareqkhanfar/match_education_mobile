@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -10,6 +10,7 @@ import '../widgets/kit.dart';
 import '../widgets/teacher_kit.dart';
 import 'conversation_screens.dart';
 import 'staff/announcement_form_screen.dart';
+import '../widgets/bidi_text.dart';
 
 /// Messages and announcements: a search field, the school's latest
 /// announcement in a warm card, then the conversation list — the prototype's

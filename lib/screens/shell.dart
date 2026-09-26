@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -63,6 +63,7 @@ import 'teacher/performance_screen.dart';
 import 'teacher/quizzes_screen.dart';
 import 'teacher/term_screen.dart';
 import '../models/json.dart';
+import '../widgets/bidi_text.dart';
 
 /// The signed-in shell: header, scrolling body and the five-tab bar, matching
 /// the prototype's `inApp` branch.

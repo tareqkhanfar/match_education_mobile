@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
@@ -12,6 +12,7 @@ import '../../theme/tokens.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/teacher_kit.dart';
 import '../exams_screen.dart' show examDay, examTypeLabel, hexColour;
+import '../../widgets/bidi_text.dart';
 
 /// جدولة امتحان أو تعديل موعده — نظير `ExamDialog` في الويب.
 ///

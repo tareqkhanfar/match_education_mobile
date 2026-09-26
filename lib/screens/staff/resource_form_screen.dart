@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
@@ -9,6 +9,7 @@ import '../../models/models.dart' show stripHtml;
 import '../../widgets/attach_picker.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/teacher_kit.dart';
+import '../../widgets/bidi_text.dart';
 
 extension ResourceApi on Api {
   /// `{courses, types: [{code, label}], groups: [{id, name}]}` — ما يدرّسه المستخدم.

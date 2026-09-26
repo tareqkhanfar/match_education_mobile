@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../state/app_state.dart';
@@ -9,6 +9,7 @@ import '../widgets/developer_credit.dart';
 import '../widgets/kit.dart';
 import 'server_settings_sheet.dart';
 import '../state/saved_credentials.dart';
+import '../widgets/bidi_text.dart';
 
 /// The sign-in screen, transcribed from the prototype's `isLogin` branch: a
 /// dark sidebar-coloured panel with two blurred colour orbs, the brand mark,

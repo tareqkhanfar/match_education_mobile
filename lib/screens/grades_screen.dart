@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../models/json.dart';
+import '../widgets/bidi_text.dart';
 
 /// Grades: a ring showing the overall average and the standing in the section,
 /// then one card per subject with a tinted bar — the prototype's `isGrades`.
@@ -437,7 +438,7 @@ class _SubjectCardState extends State<_SubjectCard> {
     final s = Strings.of(context);
     final subject = widget.subject;
     final tone = toneForScore(subject.percentage);
-    final (_, fg) = c.tone(tone);
+
     final marks = subject.components;
 
     return AppCard(
@@ -472,7 +473,7 @@ class _SubjectCardState extends State<_SubjectCard> {
             ],
           ),
           const SizedBox(height: 10),
-          Meter(value: subject.percentage / 100, color: fg),
+          Meter(value: subject.percentage / 100, color: c.solid(tone)),
           const SizedBox(height: 9),
           Row(
             children: [

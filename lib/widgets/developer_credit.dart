@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import 'kit.dart';
+import 'bidi_text.dart';
 
 /// رقم التواصل مع الجهة المطوّرة، كما يُكتب ويُعرض.
 const String kDeveloperPhone = '00970593081003';

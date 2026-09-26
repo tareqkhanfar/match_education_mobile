@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -13,6 +13,7 @@ import '../widgets/kit.dart';
 import '../widgets/paged_list.dart';
 import '../widgets/server_file.dart';
 import '../widgets/teacher_kit.dart';
+import '../widgets/bidi_text.dart';
 
 extension MessagingApi on Api {
   /// كل من يحقّ للمستخدم مراسلته: `{people, groups, courses, policy}`.

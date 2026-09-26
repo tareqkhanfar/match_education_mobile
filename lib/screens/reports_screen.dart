@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -9,6 +9,7 @@ import '../theme/tokens.dart';
 import '../widgets/class_picker.dart';
 import '../widgets/kit.dart';
 import '../widgets/teacher_kit.dart';
+import '../widgets/bidi_text.dart';
 
 extension ReportsApi on Api {
   /// التقارير في نداء واحد: `{academic, attendance, financial, academic_year}`.

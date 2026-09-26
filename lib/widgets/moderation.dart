@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -6,6 +6,7 @@ import '../api/api.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import 'kit.dart';
+import 'bidi_text.dart';
 
 /// الإبلاغ عن محتوى وحظر كاتبه، من أي شاشة تعرض ما يكتبه الناس.
 ///

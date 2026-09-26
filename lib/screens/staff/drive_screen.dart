@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
@@ -13,6 +13,7 @@ import '../../widgets/attach_picker.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/server_file.dart';
 import '../../widgets/teacher_kit.dart';
+import '../../widgets/bidi_text.dart';
 
 extension DriveApi on Api {
   Future<Map<String, dynamic>> driveItems({

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
@@ -12,6 +12,7 @@ import '../widgets/teacher_kit.dart';
 import 'teacher/class_log_screen.dart';
 import 'teacher/lesson_plan_form_screen.dart';
 import '../models/json.dart';
+import '../widgets/bidi_text.dart';
 
 /// ما أعدّه المعلّم لحصة، وما جرى فيها.
 ///

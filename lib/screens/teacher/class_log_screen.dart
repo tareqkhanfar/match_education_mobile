@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
@@ -15,6 +15,7 @@ import '../../widgets/server_file.dart';
 import '../../widgets/teacher_kit.dart';
 import '../exams_screen.dart' show examDay;
 import '../../widgets/class_picker.dart';
+import '../../widgets/bidi_text.dart';
 
 /// دفتر الحصص للطاقم: حصص اليوم أولاً، وأيّها وُثّق، ثم السجلات.
 ///

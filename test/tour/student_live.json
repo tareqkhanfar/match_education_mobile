@@ -1,0 +1,4380 @@
+{
+ "auth.me": {
+  "user": "st1270351@match-edu.ps",
+  "email": "st1270351@match-edu.ps",
+  "role": "student",
+  "name": "يوسف سامر النجار",
+  "image": "/files/EDU-STU-2026-00351-Capture.PNG",
+  "language": "en",
+  "mustChangePassword": false,
+  "scope": {
+   "student": "EDU-STU-2026-00351",
+   "instructor": null,
+   "guardian": null,
+   "students": [
+    "EDU-STU-2026-00351"
+   ],
+   "children": [
+    {
+     "id": "EDU-STU-2026-00351",
+     "name": "يوسف سامر النجار",
+     "image": "/files/EDU-STU-2026-00351-Capture.PNG",
+     "number": "123456789",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ"
+    }
+   ]
+  },
+  "context": {
+   "academic_year": "2026-2027",
+   "academic_term": "2026-2027 (الفصل الاول)"
+  }
+ },
+ "academic_context.get_context": {
+  "school": {
+   "name": "Education Portal",
+   "logo": "",
+   "email": "",
+   "phone": ""
+  },
+  "academicYear": "2026-2027",
+  "academicTerm": "2026-2027 (الفصل الاول)",
+  "years": [
+   {
+    "name": "2026-2027",
+    "from": "2026-09-01",
+    "to": "2027-08-30",
+    "closed": false
+   },
+   {
+    "name": "2025-2026",
+    "from": "2025-09-03",
+    "to": "2026-08-30",
+    "closed": true
+   }
+  ],
+  "terms": [
+   {
+    "name": "2025-2026 (الفصل الثاني)",
+    "label": "الفصل الثاني",
+    "academicYear": "2025-2026",
+    "from": "2026-03-03",
+    "to": "2026-08-30",
+    "closed": true
+   },
+   {
+    "name": "2026-2027 (الفصل الاول)",
+    "label": "الفصل الاول",
+    "academicYear": "2026-2027",
+    "from": "2026-09-01",
+    "to": "2027-02-28",
+    "closed": false
+   },
+   {
+    "name": "2026-2027 (الفصل الثاني)",
+    "label": "الفصل الثاني",
+    "academicYear": "2026-2027",
+    "from": "2027-03-01",
+    "to": "2027-08-30",
+    "closed": false
+   }
+  ],
+  "closed": false,
+  "canWrite": true,
+  "readOnlyReason": null,
+  "today": "2026-09-26",
+  "todayIsHoliday": true,
+  "todayHolidayReason": "Saturday"
+ },
+ "academic_context.holidays": {
+  "list": "الجمعة-السبت",
+  "listName": "الجمعة-السبت",
+  "range": {
+   "from": "2026-08-01",
+   "to": "2027-07-31"
+  },
+  "weeklyOff": "Saturday",
+  "canEdit": false,
+  "holidays": [
+   {
+    "id": "nm62gsq16a",
+    "date": "2026-08-01",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "f0kh80s8m5",
+    "date": "2026-08-03",
+    "description": "عطلة",
+    "weeklyOff": false,
+    "past": true
+   },
+   {
+    "id": "nm6thvql01",
+    "date": "2026-08-07",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm65gbs953",
+    "date": "2026-08-08",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "op7506tg0h",
+    "date": "2026-08-10",
+    "description": "عطلة",
+    "weeklyOff": false,
+    "past": true
+   },
+   {
+    "id": "vc1lu045d5",
+    "date": "2026-08-12",
+    "description": "عيد استقلال",
+    "weeklyOff": false,
+    "past": true
+   },
+   {
+    "id": "nm63626k83",
+    "date": "2026-08-14",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6ntacm57",
+    "date": "2026-08-15",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "ke0l96uk7i",
+    "date": "2026-08-19",
+    "description": "عيد استقلال",
+    "weeklyOff": false,
+    "past": true
+   },
+   {
+    "id": "nm6jhanb58",
+    "date": "2026-08-21",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm60nuo5gu",
+    "date": "2026-08-22",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6i5g5pgh",
+    "date": "2026-08-28",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6ce1hviq",
+    "date": "2026-08-29",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6injgccv",
+    "date": "2026-09-04",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6i4o3doq",
+    "date": "2026-09-05",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6f0v43oi",
+    "date": "2026-09-11",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6ss077qq",
+    "date": "2026-09-12",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6kqcj5a5",
+    "date": "2026-09-18",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6nubk1hr",
+    "date": "2026-09-19",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6tkheol6",
+    "date": "2026-09-25",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": true
+   },
+   {
+    "id": "nm6331m9ps",
+    "date": "2026-09-26",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm62q4s09g",
+    "date": "2026-10-02",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6bbp18pu",
+    "date": "2026-10-03",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6m2fthjd",
+    "date": "2026-10-09",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6oq8epfh",
+    "date": "2026-10-10",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6s1cqb6j",
+    "date": "2026-10-16",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6j1v2ajk",
+    "date": "2026-10-17",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6206lol1",
+    "date": "2026-10-23",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ufunp1o",
+    "date": "2026-10-24",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6qvgkona",
+    "date": "2026-10-30",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6cd9fmq9",
+    "date": "2026-10-31",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6olhn8jt",
+    "date": "2026-11-06",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm66i7lsms",
+    "date": "2026-11-07",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6pa1gt8c",
+    "date": "2026-11-13",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm65sakp40",
+    "date": "2026-11-14",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ctg3mj8",
+    "date": "2026-11-20",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm65aq82u1",
+    "date": "2026-11-21",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm672o570p",
+    "date": "2026-11-27",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6i1p66la",
+    "date": "2026-11-28",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ch0abtm",
+    "date": "2026-12-04",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm65njipkm",
+    "date": "2026-12-05",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6khiaeh8",
+    "date": "2026-12-11",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm68n62i9i",
+    "date": "2026-12-12",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6mk8kk01",
+    "date": "2026-12-18",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6nbebbgk",
+    "date": "2026-12-19",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6o51jaru",
+    "date": "2026-12-25",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6hfo4gf8",
+    "date": "2026-12-26",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ipb77dm",
+    "date": "2027-01-01",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6cihqv9i",
+    "date": "2027-01-02",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6eg5jhaf",
+    "date": "2027-01-08",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6bgra256",
+    "date": "2027-01-09",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm675u3k1p",
+    "date": "2027-01-15",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6k2iu1t9",
+    "date": "2027-01-16",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6316cnh9",
+    "date": "2027-01-22",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6r2mftsr",
+    "date": "2027-01-23",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm61b97rnc",
+    "date": "2027-01-29",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6tccpruu",
+    "date": "2027-01-30",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6uh4ghs6",
+    "date": "2027-02-05",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm602b5v0d",
+    "date": "2027-02-06",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm688g6sb2",
+    "date": "2027-02-12",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm676ucpnq",
+    "date": "2027-02-13",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6l56r23m",
+    "date": "2027-02-19",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6rs05s1p",
+    "date": "2027-02-20",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6q7q5gt7",
+    "date": "2027-02-26",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6jfll1t3",
+    "date": "2027-02-27",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm67nki1kg",
+    "date": "2027-03-05",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6s8p86jp",
+    "date": "2027-03-06",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6lg0b7c3",
+    "date": "2027-03-12",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6teorrrh",
+    "date": "2027-03-13",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6vn0peas",
+    "date": "2027-03-19",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6k0l19p6",
+    "date": "2027-03-20",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6diflo19",
+    "date": "2027-03-26",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ehk1tt1",
+    "date": "2027-03-27",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6kqhtf0b",
+    "date": "2027-04-02",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6egpd1cj",
+    "date": "2027-04-03",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6su47gqb",
+    "date": "2027-04-09",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6375hcnc",
+    "date": "2027-04-10",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm62k5bnj1",
+    "date": "2027-04-16",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6b1vo9gb",
+    "date": "2027-04-17",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ko81u4o",
+    "date": "2027-04-23",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6kl4nela",
+    "date": "2027-04-24",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6nbamhca",
+    "date": "2027-04-30",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6baks89s",
+    "date": "2027-05-01",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6h8fk9f9",
+    "date": "2027-05-07",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6k6k0odi",
+    "date": "2027-05-08",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6910n4ju",
+    "date": "2027-05-14",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm64163a49",
+    "date": "2027-05-15",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6l78cuok",
+    "date": "2027-05-21",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6p25bc3d",
+    "date": "2027-05-22",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6erdrna1",
+    "date": "2027-05-28",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6rve0aig",
+    "date": "2027-05-29",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6sdogtke",
+    "date": "2027-06-04",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6dc0ft1t",
+    "date": "2027-06-05",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm607530p1",
+    "date": "2027-06-11",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6c7gd5iq",
+    "date": "2027-06-12",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6ju34pjh",
+    "date": "2027-06-18",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6mjl84tt",
+    "date": "2027-06-19",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6gs9dsdm",
+    "date": "2027-06-25",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6lp4vs4l",
+    "date": "2027-06-26",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6g559ri8",
+    "date": "2027-07-02",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm67mmhh07",
+    "date": "2027-07-03",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6b0vqstr",
+    "date": "2027-07-09",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6upu0n9v",
+    "date": "2027-07-10",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6f0kd20j",
+    "date": "2027-07-16",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6r6k400q",
+    "date": "2027-07-17",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6nbds171",
+    "date": "2027-07-23",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm67rlje46",
+    "date": "2027-07-24",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm6sc2djbc",
+    "date": "2027-07-30",
+    "description": "Friday",
+    "weeklyOff": true,
+    "past": false
+   },
+   {
+    "id": "nm64fqmdnm",
+    "date": "2027-07-31",
+    "description": "Saturday",
+    "weeklyOff": true,
+    "past": false
+   }
+  ]
+ },
+ "academic_context.upcoming_holidays?days=60": {
+  "holidays": [
+   {
+    "date": "2026-09-26",
+    "reason": "Saturday",
+    "inDays": 0,
+    "isToday": true
+   },
+   {
+    "date": "2026-10-02",
+    "reason": "Friday",
+    "inDays": 6,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-03",
+    "reason": "Saturday",
+    "inDays": 7,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-09",
+    "reason": "Friday",
+    "inDays": 13,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-10",
+    "reason": "Saturday",
+    "inDays": 14,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-16",
+    "reason": "Friday",
+    "inDays": 20,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-17",
+    "reason": "Saturday",
+    "inDays": 21,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-23",
+    "reason": "Friday",
+    "inDays": 27,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-24",
+    "reason": "Saturday",
+    "inDays": 28,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-30",
+    "reason": "Friday",
+    "inDays": 34,
+    "isToday": false
+   },
+   {
+    "date": "2026-10-31",
+    "reason": "Saturday",
+    "inDays": 35,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-06",
+    "reason": "Friday",
+    "inDays": 41,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-07",
+    "reason": "Saturday",
+    "inDays": 42,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-13",
+    "reason": "Friday",
+    "inDays": 48,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-14",
+    "reason": "Saturday",
+    "inDays": 49,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-20",
+    "reason": "Friday",
+    "inDays": 55,
+    "isToday": false
+   },
+   {
+    "date": "2026-11-21",
+    "reason": "Saturday",
+    "inDays": 56,
+    "isToday": false
+   }
+  ],
+  "today": "2026-09-26",
+  "todayIsHoliday": true,
+  "todayReason": "Saturday"
+ },
+ "academics.timetable?student=EDU-STU-2026-00351&week_start=2026-09-20": {
+  "week_start": "2026-09-20",
+  "week_end": "2026-09-26",
+  "days": {
+   "الأحد": [
+    {
+     "id": "EDU-CSH-2026-00966",
+     "date": "2026-09-20",
+     "from_time": "08:00",
+     "to_time": "08:45",
+     "period_order": 1,
+     "subject": "الفيزياء - 12",
+     "teacher": "أ. أحمد العبد الله",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "الفيزياء - 12 by أ. أحمد العبد الله",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00965",
+     "date": "2026-09-20",
+     "from_time": "08:50",
+     "to_time": "09:35",
+     "period_order": 2,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00964",
+     "date": "2026-09-20",
+     "from_time": "09:40",
+     "to_time": "10:25",
+     "period_order": 3,
+     "subject": "تربية الاسلامية /12",
+     "teacher": "أ. أنس شاهين",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "تربية الاسلامية /12 by أ. أنس شاهين",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00963",
+     "date": "2026-09-20",
+     "from_time": "10:45",
+     "to_time": "11:30",
+     "period_order": 5,
+     "subject": "كيماء / 12",
+     "teacher": "أ. رانيا سمير",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "كيماء / 12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00962",
+     "date": "2026-09-20",
+     "from_time": "11:35",
+     "to_time": "12:20",
+     "period_order": 6,
+     "subject": "عربي /12",
+     "teacher": "أ. خالد المصري",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "عربي /12 by أ. خالد المصري",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00961",
+     "date": "2026-09-20",
+     "from_time": "12:25",
+     "to_time": "13:10",
+     "period_order": 7,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00960",
+     "date": "2026-09-20",
+     "from_time": "13:15",
+     "to_time": "14:00",
+     "period_order": 8,
+     "subject": "الفيزياء - 12",
+     "teacher": "أ. أحمد العبد الله",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "الفيزياء - 12 by أ. أحمد العبد الله",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    }
+   ],
+   "الاثنين": [
+    {
+     "id": "EDU-CSH-2026-00973",
+     "date": "2026-09-21",
+     "from_time": "08:00",
+     "to_time": "08:45",
+     "period_order": 1,
+     "subject": "تربية الاسلامية /12",
+     "teacher": "أ. أنس شاهين",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "تربية الاسلامية /12 by أ. أنس شاهين",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00972",
+     "date": "2026-09-21",
+     "from_time": "08:50",
+     "to_time": "09:35",
+     "period_order": 2,
+     "subject": "الفيزياء - 12",
+     "teacher": "أ. أحمد العبد الله",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "الفيزياء - 12 by أ. أحمد العبد الله",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00971",
+     "date": "2026-09-21",
+     "from_time": "09:40",
+     "to_time": "10:25",
+     "period_order": 3,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00970",
+     "date": "2026-09-21",
+     "from_time": "10:45",
+     "to_time": "11:30",
+     "period_order": 5,
+     "subject": "عربي /12",
+     "teacher": "أ. خالد المصري",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "عربي /12 by أ. خالد المصري",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00969",
+     "date": "2026-09-21",
+     "from_time": "11:35",
+     "to_time": "12:20",
+     "period_order": 6,
+     "subject": "كيماء / 12",
+     "teacher": "أ. رانيا سمير",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "كيماء / 12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00968",
+     "date": "2026-09-21",
+     "from_time": "12:25",
+     "to_time": "13:10",
+     "period_order": 7,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00002",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00967",
+     "date": "2026-09-21",
+     "from_time": "13:15",
+     "to_time": "14:00",
+     "period_order": 8,
+     "subject": "تربية الاسلامية /12",
+     "teacher": "أ. أنس شاهين",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00002",
+     "title": "تربية الاسلامية /12 by أ. أنس شاهين",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    }
+   ],
+   "الثلاثاء": [
+    {
+     "id": "EDU-CSH-2026-00980",
+     "date": "2026-09-22",
+     "from_time": "08:00",
+     "to_time": "08:45",
+     "period_order": 1,
+     "subject": "كيماء / 12",
+     "teacher": "أ. رانيا سمير",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "كيماء / 12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00979",
+     "date": "2026-09-22",
+     "from_time": "08:50",
+     "to_time": "09:35",
+     "period_order": 2,
+     "subject": "عربي /12",
+     "teacher": "أ. خالد المصري",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00002",
+     "title": "عربي /12 by أ. خالد المصري",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00978",
+     "date": "2026-09-22",
+     "from_time": "09:40",
+     "to_time": "10:25",
+     "period_order": 3,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00002",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00977",
+     "date": "2026-09-22",
+     "from_time": "10:45",
+     "to_time": "11:30",
+     "period_order": 5,
+     "subject": "تربية الاسلامية /12",
+     "teacher": "أ. أنس شاهين",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "تربية الاسلامية /12 by أ. أنس شاهين",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00976",
+     "date": "2026-09-22",
+     "from_time": "11:35",
+     "to_time": "12:20",
+     "period_order": 6,
+     "subject": "الفيزياء - 12",
+     "teacher": "أ. أحمد العبد الله",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "الفيزياء - 12 by أ. أحمد العبد الله",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00975",
+     "date": "2026-09-22",
+     "from_time": "12:25",
+     "to_time": "13:10",
+     "period_order": 7,
+     "subject": "عربي /12",
+     "teacher": "أ. خالد المصري",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00003",
+     "title": "عربي /12 by أ. خالد المصري",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00974",
+     "date": "2026-09-22",
+     "from_time": "13:15",
+     "to_time": "14:00",
+     "period_order": 8,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00003",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    }
+   ],
+   "الأربعاء": [
+    {
+     "id": "EDU-CSH-2026-00987",
+     "date": "2026-09-23",
+     "from_time": "08:00",
+     "to_time": "08:45",
+     "period_order": 1,
+     "subject": "عربي /12",
+     "teacher": "أ. خالد المصري",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "عربي /12 by أ. خالد المصري",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00986",
+     "date": "2026-09-23",
+     "from_time": "08:50",
+     "to_time": "09:35",
+     "period_order": 2,
+     "subject": "تربية الاسلامية /12",
+     "teacher": "أ. أنس شاهين",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "تربية الاسلامية /12 by أ. أنس شاهين",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00985",
+     "date": "2026-09-23",
+     "from_time": "09:40",
+     "to_time": "10:25",
+     "period_order": 3,
+     "subject": "كيماء / 12",
+     "teacher": "أ. رانيا سمير",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "كيماء / 12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00984",
+     "date": "2026-09-23",
+     "from_time": "10:45",
+     "to_time": "11:30",
+     "period_order": 5,
+     "subject": "الفيزياء - 12",
+     "teacher": "أ. أحمد العبد الله",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "الفيزياء - 12 by أ. أحمد العبد الله",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00983",
+     "date": "2026-09-23",
+     "from_time": "11:35",
+     "to_time": "12:20",
+     "period_order": 6,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00982",
+     "date": "2026-09-23",
+     "from_time": "12:25",
+     "to_time": "13:10",
+     "period_order": 7,
+     "subject": "تربية الاسلامية /12",
+     "teacher": "أ. أنس شاهين",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00004",
+     "title": "تربية الاسلامية /12 by أ. أنس شاهين",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00981",
+     "date": "2026-09-23",
+     "from_time": "13:15",
+     "to_time": "14:00",
+     "period_order": 8,
+     "subject": "كيماء / 12",
+     "teacher": "أ. رانيا سمير",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00004",
+     "title": "كيماء / 12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    }
+   ],
+   "الخميس": [
+    {
+     "id": "EDU-CSH-2026-00993",
+     "date": "2026-09-24",
+     "from_time": "08:00",
+     "to_time": "08:45",
+     "period_order": 1,
+     "subject": "رياضيات /12",
+     "teacher": "معلم تجريبي",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "رياضيات /12 by أ. بشار قاسم",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00992",
+     "date": "2026-09-24",
+     "from_time": "08:50",
+     "to_time": "09:35",
+     "period_order": 2,
+     "subject": "كيماء / 12",
+     "teacher": "أ. رانيا سمير",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "كيماء / 12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00991",
+     "date": "2026-09-24",
+     "from_time": "09:40",
+     "to_time": "10:25",
+     "period_order": 3,
+     "subject": "الفيزياء - 12",
+     "teacher": "أ. أحمد العبد الله",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "الفيزياء - 12 by أ. أحمد العبد الله",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00990",
+     "date": "2026-09-24",
+     "from_time": "10:45",
+     "to_time": "11:30",
+     "period_order": 5,
+     "subject": "تربية الاسلامية /12",
+     "teacher": "أ. أنس شاهين",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "تربية الاسلامية /12 by أ. أنس شاهين",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00989",
+     "date": "2026-09-24",
+     "from_time": "11:35",
+     "to_time": "12:20",
+     "period_order": 6,
+     "subject": "عربي /12",
+     "teacher": "أ. خالد المصري",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "عربي /12 by أ. خالد المصري",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    },
+    {
+     "id": "EDU-CSH-2026-00988",
+     "date": "2026-09-24",
+     "from_time": "12:25",
+     "to_time": "13:10",
+     "period_order": 7,
+     "subject": "كيماء / 12",
+     "teacher": "أ. رانيا سمير",
+     "student_group": "توجيهي - أ",
+     "class_name": "توجيهي - أ",
+     "program": "توجيهي علمي",
+     "batch": "أ",
+     "room": "HTL-ROOM-2026-00001",
+     "title": "كيماء / 12 by أ. رانيا سمير",
+     "color": "#EDF6FD",
+     "cancelled": false,
+     "cancelReason": null,
+     "has_plan": false,
+     "plan_published": false,
+     "has_homework": false,
+     "plan_title": null
+    }
+   ]
+  },
+  "periods": [
+   {
+    "order": 1,
+    "from": "08:00",
+    "to": "08:45",
+    "varies": false,
+    "times": [
+     {
+      "from": "08:00",
+      "to": "08:45",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 2,
+    "from": "08:50",
+    "to": "09:35",
+    "varies": false,
+    "times": [
+     {
+      "from": "08:50",
+      "to": "09:35",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 3,
+    "from": "09:40",
+    "to": "10:25",
+    "varies": false,
+    "times": [
+     {
+      "from": "09:40",
+      "to": "10:25",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 5,
+    "from": "10:45",
+    "to": "11:30",
+    "varies": false,
+    "times": [
+     {
+      "from": "10:45",
+      "to": "11:30",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 6,
+    "from": "11:35",
+    "to": "12:20",
+    "varies": false,
+    "times": [
+     {
+      "from": "11:35",
+      "to": "12:20",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 7,
+    "from": "12:25",
+    "to": "13:10",
+    "varies": false,
+    "times": [
+     {
+      "from": "12:25",
+      "to": "13:10",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   },
+   {
+    "order": 8,
+    "from": "13:15",
+    "to": "14:00",
+    "varies": false,
+    "times": [
+     {
+      "from": "13:15",
+      "to": "14:00",
+      "student_group": "توجيهي - أ"
+     }
+    ],
+    "extra": false
+   }
+  ]
+ },
+ "activities.list_activities?page_size=50": {
+  "items": [
+   {
+    "id": "MS-ACT-2026-00002",
+    "title": "رحلة علمية إلى متحف العلوم",
+    "type": "Trip",
+    "type_label": "رحلة",
+    "status": "Open",
+    "status_label": "التسجيل مفتوح",
+    "start_date": "2026-10-03",
+    "end_date": "2026-10-03",
+    "from_time": "08:00",
+    "to_time": "14:00",
+    "location": "متحف العلوم — رام الله",
+    "capacity": 40,
+    "fee": 25.0,
+    "supervisor": null,
+    "audience": "Program",
+    "program": "توجيهي علمي",
+    "student_group": null,
+    "requires_consent": true,
+    "registration_deadline": "2026-09-29",
+    "description": "<p>رحلة علمية لطلبة التوجيهي العلمي تتضمن جولة في أقسام الفيزياء والفلك وورشة تجارب عملية.</p>",
+    "registered": 2,
+    "waitlisted": 0,
+    "seats_left": 38,
+    "full": false,
+    "open": true,
+    "upcoming": true,
+    "my_enrolments": [
+     {
+      "id": "MS-AEN-2026-00004",
+      "student": "EDU-STU-2026-00351",
+      "student_name": "يوسف سامر النجار",
+      "status": "Confirmed",
+      "status_label": "مؤكد",
+      "consent_status": "Granted",
+      "consent_label": "تمت الموافقة"
+     }
+    ]
+   },
+   {
+    "id": "MS-ACT-2026-00003",
+    "title": "نادي الروبوت",
+    "type": "Club",
+    "type_label": "نادي",
+    "status": "Open",
+    "status_label": "التسجيل مفتوح",
+    "start_date": "2026-09-26",
+    "end_date": "2026-12-12",
+    "from_time": "13:30",
+    "to_time": "15:00",
+    "location": "مختبر الحاسوب",
+    "capacity": 20,
+    "fee": 0.0,
+    "supervisor": null,
+    "audience": "All",
+    "program": null,
+    "student_group": null,
+    "requires_consent": false,
+    "registration_deadline": "2026-09-25",
+    "description": "<p>لقاء أسبوعي لتصميم وبرمجة روبوتات بسيطة باستخدام أردوينو.</p>",
+    "registered": 1,
+    "waitlisted": 0,
+    "seats_left": 19,
+    "full": false,
+    "open": false,
+    "upcoming": true,
+    "my_enrolments": []
+   }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 50
+ },
+ "alerts.my_alerts": {
+  "alerts": [],
+  "count": 0
+ },
+ "appointments.list_appointments?scope=all": {
+  "appointments": [
+   {
+    "id": "K12-APT-2026-00001",
+    "staff_user": "t1260001-2@match-edu.ps",
+    "staff_name": "أ. أنس شاهين",
+    "status": "Completed",
+    "status_label": "تم",
+    "status_tone": "muted",
+    "date": "2026-09-06",
+    "day_label": "الأحد",
+    "from_time": "10:15",
+    "to_time": "10:30",
+    "requested_by": "st1270351@match-edu.ps",
+    "requester_name": "يوسف سامر النجار",
+    "requester_role": "student",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "student_group": null,
+    "subject": "تست",
+    "notes": "تست",
+    "location": "غرفة المعلمين",
+    "decline_reason": null,
+    "decided_on": "2026-09-03 01:38:37.702892",
+    "mine": true,
+    "is_staff": false,
+    "can_decide": false,
+    "can_cancel": false
+   }
+  ],
+  "counts": {
+   "awaiting_me": 0,
+   "upcoming": 0,
+   "mine_open": 0
+  }
+ },
+ "assignments.list_assignments?student=EDU-STU-2026-00351": [
+  {
+   "id": "MS-ASG-2026-00011",
+   "title": "تقرير تجربة قياس التسارع",
+   "subject": "الفيزياء - 12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - أ",
+   "due": "2026-09-28",
+   "assigned_on": "2026-09-22",
+   "max": 20.0,
+   "submitted": 0,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": "أ. أحمد العبد الله",
+   "description": "<p>اكتب تقريراً عن تجربة قياس تسارع الجاذبية الأرضية: الأدوات، الخطوات، النتائج، ومصادر الخطأ.</p>",
+   "my_submission": null
+  },
+  {
+   "id": "MS-ASG-2026-00010",
+   "title": "حل تمارين الاشتقاق — الوحدة الأولى",
+   "subject": "رياضيات /12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - أ",
+   "due": "2026-09-17",
+   "assigned_on": "2026-09-13",
+   "max": 20.0,
+   "submitted": 1,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": "أ. سارة درويش",
+   "description": "<p>حلّ التمارين 1–12 من صفحة 34 في كتاب الرياضيات، مع كتابة خطوات الحل كاملة.</p>",
+   "my_submission": {
+    "id": "MS-SUB-2026-00012",
+    "status": "مُصحّح",
+    "status_raw": "Graded",
+    "score": 18.0,
+    "submitted_on": "2026-09-23 12:36:49.346784",
+    "feedback": "عمل ممتاز وخطوات واضحة. انتبه لإشارة المشتقة في السؤال 9."
+   }
+  },
+  {
+   "id": "MS-ASG-2026-00009",
+   "title": "واجب الدرس الاول",
+   "subject": "تربية الاسلامية /12",
+   "grade": "توجيهي علمي",
+   "student_group": "توجيهي - أ",
+   "due": "2026-09-04",
+   "assigned_on": "2026-09-03",
+   "max": 100.0,
+   "submitted": 1,
+   "total": 1,
+   "status": "مفتوح",
+   "status_raw": "Open",
+   "instructor": "أ. أنس شاهين",
+   "description": "",
+   "my_submission": {
+    "id": "MS-SUB-2026-00011",
+    "status": "مُصحّح",
+    "status_raw": "Graded",
+    "score": 50.0,
+    "submitted_on": "2026-09-03 01:41:58.272081",
+    "feedback": null
+   }
+  }
+ ],
+ "attendance.attendance_report?student=EDU-STU-2026-00351": {
+  "summary": {
+   "present": 14,
+   "absent": 0,
+   "excused": 2,
+   "leave": 2,
+   "total": 14,
+   "recorded": 16,
+   "rate": 100.0
+  },
+  "rows": [
+   {
+    "date": "2026-09-01",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-02",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-03",
+    "total": 0,
+    "present": 0,
+    "absent": 0,
+    "excused": 1.0,
+    "rate": 0.0
+   },
+   {
+    "date": "2026-09-06",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-07",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-08",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-09",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-10",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-13",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-14",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-15",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-16",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-17",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-20",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   },
+   {
+    "date": "2026-09-21",
+    "total": 0,
+    "present": 0,
+    "absent": 0,
+    "excused": 1.0,
+    "rate": 0.0
+   },
+   {
+    "date": "2026-09-22",
+    "total": 1.0,
+    "present": 1.0,
+    "absent": 0,
+    "excused": 0,
+    "rate": 100.0
+   }
+  ],
+  "chronic_absentees": []
+ },
+ "certificates.available_documents?student=EDU-STU-2026-00351": {
+  "student": "EDU-STU-2026-00351",
+  "student_name": "يوسف سامر النجار",
+  "documents": [
+   {
+    "kind": "enrolment",
+    "label": "شهادة قيد",
+    "description": "إثبات أن الطالب مُسجّل في المدرسة هذا العام",
+    "available": true,
+    "reason": null
+   },
+   {
+    "kind": "transcript",
+    "label": "كشف علامات",
+    "description": "كشف كامل بالعلامات لكل سنة وفصل مع المعدل التراكمي",
+    "available": false,
+    "reason": "بانتظار نشر النتائج من الإدارة"
+   },
+   {
+    "kind": "conduct",
+    "label": "شهادة حسن سيرة وسلوك",
+    "description": "شهادة سلوك مبنية على السجل السلوكي والحضور",
+    "available": true,
+    "reason": null
+   },
+   {
+    "kind": "graduation",
+    "label": "شهادة تخرج",
+    "description": "تُصدر من الإدارة بعد إتمام متطلبات الصف النهائي",
+    "available": false,
+    "reason": "تُصدر من الإدارة بعد نشر النتائج"
+   }
+  ]
+ },
+ "class_log.list_logs?limit=40": {
+  "logs": [],
+  "total": 0
+ },
+ "communication.inbox?student=EDU-STU-2026-00351": [
+  {
+   "id": "MS-MSG-2026-00721",
+   "thread": "MS-MSG-2026-00721",
+   "subject": "استفسار عن تقرير التجربة",
+   "preview": "أستاذ، هل يمكن أن يكون التقرير مكتوباً بخط اليد ثم تصويره ورفعه؟ شكراً.",
+   "from": "أ. أحمد العبد الله",
+   "from_user": "t1260001@match-edu.ps",
+   "role": "معلم",
+   "time": "2026-09-23 12:35:53.721443",
+   "unread": false,
+   "unread_count": 0,
+   "outgoing": true,
+   "about_student": null
+  },
+  {
+   "id": "MS-MSG-2026-00720",
+   "thread": "MS-MSG-2026-00720",
+   "subject": "ملف مراجعة الوحدة الأولى",
+   "preview": "مرحباً، تجد في قسم «المصادر» ملف مراجعة الوحدة الأولى. حاول حلّ الأسئلة قبل حصة الأحد. بالتوفيق.",
+   "from": "مدير المدرسة",
+   "from_user": "admin@match-edu.ps",
+   "role": "إدارة",
+   "time": "2026-09-23 12:35:53.635326",
+   "unread": false,
+   "unread_count": 0,
+   "outgoing": false,
+   "about_student": null
+  },
+  {
+   "id": "MS-MSG-2026-00714",
+   "thread": "MS-MSG-2026-00714",
+   "subject": "تست",
+   "preview": "تست",
+   "from": "Administrator",
+   "from_user": "Administrator",
+   "role": "إدارة",
+   "time": "2026-09-14 17:13:49.822843",
+   "unread": false,
+   "unread_count": 0,
+   "outgoing": false,
+   "about_student": null
+  },
+  {
+   "id": "MS-MSG-2026-00713",
+   "thread": "MS-MSG-2026-00712",
+   "subject": "ردّ",
+   "preview": "شكراً",
+   "from": "Administrator",
+   "from_user": "Administrator",
+   "role": "إدارة",
+   "time": "2026-09-03 01:15:08.520291",
+   "unread": false,
+   "unread_count": 0,
+   "outgoing": true,
+   "about_student": null
+  }
+ ],
+ "communication.list_announcements?limit=25": [
+  {
+   "id": "MS-ANN-2026-00011",
+   "title": "جدول مراجعة قبل امتحانات منتصف الفصل — توجيهي - أ",
+   "body": "<p>أعزائي الطلبة، أرفقنا جدول حصص المراجعة قبل امتحانات منتصف الفصل. يرجى إحضار الكتب والدفاتر.</p>",
+   "date": "2026-09-23",
+   "expires_on": "2026-10-23",
+   "type": "إعلان",
+   "type_raw": "Announcement",
+   "audience": "توجيهي - أ"
+  },
+  {
+   "id": "MS-ANN-2026-00009",
+   "title": "اجتماع أولياء أمور طلبة التوجيهي",
+   "body": "<p>ندعوكم لحضور اجتماع أولياء أمور طلبة التوجيهي يوم الخميس القادم الساعة 12:30 ظهراً في قاعة المدرسة، لمناقشة خطة الفصل الدراسي ومواعيد الامتحانات.</p>",
+   "date": "2026-09-22",
+   "expires_on": "2026-10-23",
+   "type": "حدث",
+   "type_raw": "Event",
+   "audience": "توجيهي علمي"
+  },
+  {
+   "id": "MS-ANN-2026-00010",
+   "title": "تذكير: الزي المدرسي الشتوي",
+   "body": "<p>نذكّر الطلبة بالالتزام بالزي المدرسي الشتوي ابتداءً من الأسبوع القادم.</p>",
+   "date": "2026-09-21",
+   "expires_on": "2026-10-23",
+   "type": "إعلان",
+   "type_raw": "Announcement",
+   "audience": "الجميع"
+  },
+  {
+   "id": "MS-ANN-2026-00008",
+   "title": "بدء التسجيل في الأنشطة اللامنهجية",
+   "body": "<p>يسرّنا الإعلان عن فتح باب التسجيل في الأنشطة اللامنهجية للفصل الأول: نادي الروبوت، الرحلة العلمية، وفريق كرة السلة. التسجيل من قسم «الأنشطة» في التطبيق.</p>",
+   "date": "2026-09-18",
+   "expires_on": "2026-10-23",
+   "type": "إعلان",
+   "type_raw": "Announcement",
+   "audience": "الجميع"
+  }
+ ],
+ "community.channels": {
+  "channels": [
+   {
+    "key": "",
+    "label": "الكل",
+    "count": 2,
+    "kind": "all"
+   },
+   {
+    "key": "__general__",
+    "label": "عام المدرسة",
+    "count": 2,
+    "kind": "general"
+   },
+   {
+    "key": "الفيزياء - 12",
+    "label": "الفيزياء - 12",
+    "count": 0,
+    "kind": "course"
+   },
+   {
+    "key": "تربية الاسلامية /12",
+    "label": "تربية الاسلامية /12",
+    "count": 0,
+    "kind": "course"
+   },
+   {
+    "key": "رياضيات /12",
+    "label": "رياضيات /12",
+    "count": 0,
+    "kind": "course"
+   },
+   {
+    "key": "عربي /12",
+    "label": "عربي /12",
+    "count": 0,
+    "kind": "course"
+   },
+   {
+    "key": "كيماء / 12",
+    "label": "كيماء / 12",
+    "count": 0,
+    "kind": "course"
+   }
+  ]
+ },
+ "community.feed?limit=30": {
+  "posts": [
+   {
+    "id": "MS-PST-2026-00010",
+    "title": "نصائح للاستعداد لامتحان الرياضيات",
+    "body": "<p>راجعوا أمثلة الكتاب ثم حلّوا التمارين الإضافية في الصفحة 52. سأكون متاحاً للأسئلة يوم الأحد بعد الحصة السادسة.</p>",
+    "post_type": "General",
+    "type_label": "عام",
+    "audience": "Class",
+    "audience_label": "شعبة محدّدة",
+    "student_group": "توجيهي - أ",
+    "course": null,
+    "course_name": null,
+    "class_name": "توجيهي - أ",
+    "student": null,
+    "student_name": null,
+    "program": null,
+    "audience_students": [],
+    "author_name": "مدير المدرسة",
+    "posted_on": "2026-09-23 12:36:50.507509",
+    "is_published": true,
+    "allow_comments": true,
+    "pinned": false,
+    "like_count": 2,
+    "comment_count": 2,
+    "liked_by_me": true,
+    "can_edit": false,
+    "photos": []
+   },
+   {
+    "id": "MS-PST-2026-00009",
+    "title": "مشاريع الطلبة في معرض العلوم",
+    "body": "<p>فخورون بطلبتنا الذين عرضوا مشاريعهم في معرض العلوم هذا الأسبوع. شكراً لكل من ساهم وشارك!</p>",
+    "post_type": "Achievement",
+    "type_label": "إنجاز",
+    "audience": "Class",
+    "audience_label": "شعبة محدّدة",
+    "student_group": "توجيهي - أ",
+    "course": null,
+    "course_name": null,
+    "class_name": "توجيهي - أ",
+    "student": null,
+    "student_name": null,
+    "program": null,
+    "audience_students": [],
+    "author_name": "أ. أحمد العبد الله",
+    "posted_on": "2026-09-23 12:36:21.210242",
+    "is_published": true,
+    "allow_comments": true,
+    "pinned": false,
+    "like_count": 0,
+    "comment_count": 0,
+    "liked_by_me": false,
+    "can_edit": false,
+    "photos": []
+   }
+  ],
+  "can_post": false
+ },
+ "comparison.overall_comparison?student=EDU-STU-2026-00351": {
+  "student": "EDU-STU-2026-00351",
+  "student_name": "يوسف سامر النجار",
+  "academic_term": "2026-2027 (الفصل الاول)",
+  "academic_year": "2026-2027",
+  "subjects": [
+   {
+    "course": "رياضيات /12",
+    "course_name": "رياضيات /12",
+    "student_percent": 86.4,
+    "class_average": null,
+    "class_high": null,
+    "gap": null,
+    "band": "unknown",
+    "band_label": "لا توجد مقارنة كافية",
+    "tone": "muted",
+    "sample": 1,
+    "assessments": 4,
+    "rank": null,
+    "of": 1,
+    "percentile": null
+   },
+   {
+    "course": "عربي /12",
+    "course_name": "عربي /12",
+    "student_percent": 89.7,
+    "class_average": null,
+    "class_high": null,
+    "gap": null,
+    "band": "unknown",
+    "band_label": "لا توجد مقارنة كافية",
+    "tone": "muted",
+    "sample": 1,
+    "assessments": 3,
+    "rank": null,
+    "of": 1,
+    "percentile": null
+   },
+   {
+    "course": "كيماء / 12",
+    "course_name": "كيماء / 12",
+    "student_percent": 85.2,
+    "class_average": null,
+    "class_high": null,
+    "gap": null,
+    "band": "unknown",
+    "band_label": "لا توجد مقارنة كافية",
+    "tone": "muted",
+    "sample": 1,
+    "assessments": 3,
+    "rank": null,
+    "of": 1,
+    "percentile": null
+   },
+   {
+    "course": "تربية الاسلامية /12",
+    "course_name": "تربية الاسلامية /12",
+    "student_percent": 86.8,
+    "class_average": null,
+    "class_high": null,
+    "gap": null,
+    "band": "unknown",
+    "band_label": "لا توجد مقارنة كافية",
+    "tone": "muted",
+    "sample": 1,
+    "assessments": 3,
+    "rank": null,
+    "of": 1,
+    "percentile": null
+   },
+   {
+    "course": "الفيزياء - 12",
+    "course_name": "الفيزياء - 12",
+    "student_percent": 88.2,
+    "class_average": null,
+    "class_high": null,
+    "gap": null,
+    "band": "unknown",
+    "band_label": "لا توجد مقارنة كافية",
+    "tone": "muted",
+    "sample": 1,
+    "assessments": 3,
+    "rank": null,
+    "of": 1,
+    "percentile": null
+   }
+  ],
+  "overall": {
+   "student_percent": 87.3,
+   "class_average": null,
+   "subjects": 5,
+   "above": 0,
+   "below": 0,
+   "strongest": null,
+   "weakest": null
+  },
+  "min_sample": 3
+ },
+ "drive.class_files": {
+  "files": []
+ },
+ "evaluations.student_evaluations?student=EDU-STU-2026-00351": {
+  "entries": []
+ },
+ "exams.schedule": {
+  "exams": [
+   {
+    "id": "EDU-ASP-2026-00021",
+    "title": "امتحان منتصف الفصل — الرياضيات",
+    "course": "رياضيات /12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - أ",
+    "date": "2026-09-29",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Midterm",
+    "exam_type_label": "امتحان نصفي",
+    "colour": "#0ea5e9",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 3
+   },
+   {
+    "id": "EDU-ASP-2026-00022",
+    "title": "امتحان منتصف الفصل — الفيزياء",
+    "course": "الفيزياء - 12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - أ",
+    "date": "2026-10-01",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Midterm",
+    "exam_type_label": "امتحان نصفي",
+    "colour": "#0ea5e9",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 5
+   },
+   {
+    "id": "EDU-ASP-2026-00023",
+    "title": "اختبار قصير — اللغة العربية",
+    "course": "عربي /12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - أ",
+    "date": "2026-10-04",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Quiz",
+    "exam_type_label": "اختبار قصير",
+    "colour": "#8b5cf6",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 8
+   },
+   {
+    "id": "EDU-ASP-2026-00024",
+    "title": "امتحان عملي — الكيمياء",
+    "course": "كيماء / 12",
+    "program": "توجيهي علمي",
+    "student_group": "توجيهي - أ",
+    "date": "2026-10-06",
+    "from_time": "14:00",
+    "to_time": "15:30",
+    "duration": 90,
+    "room": null,
+    "room_name": null,
+    "examiner": null,
+    "examiner_name": null,
+    "supervisor": null,
+    "supervisor_name": null,
+    "max": 50.0,
+    "exam_type": "Practical",
+    "exam_type_label": "امتحان عملي",
+    "colour": "#10b981",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027",
+    "upcoming": true,
+    "days_away": 10
+   }
+  ],
+  "upcoming": 4,
+  "past": 0,
+  "types": [
+   {
+    "code": "Quiz",
+    "label": "اختبار قصير",
+    "colour": "#8b5cf6"
+   },
+   {
+    "code": "Midterm",
+    "label": "امتحان نصفي",
+    "colour": "#0ea5e9"
+   },
+   {
+    "code": "Final",
+    "label": "امتحان نهائي",
+    "colour": "#ef4444"
+   },
+   {
+    "code": "Practical",
+    "label": "امتحان عملي",
+    "colour": "#10b981"
+   },
+   {
+    "code": "Oral",
+    "label": "امتحان شفوي",
+    "colour": "#f59e0b"
+   },
+   {
+    "code": "Makeup",
+    "label": "امتحان إعادة",
+    "colour": "#64748b"
+   }
+  ]
+ },
+ "fees.list_fees?student=EDU-STU-2026-00351": {
+  "items": [
+   {
+    "id": "ACC-SINV-2026-00067",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "grade": "توجيهي علمي",
+    "date": "2026-09-14",
+    "due_date": "2026-10-14",
+    "total": 6600.0,
+    "paid": 1000.0,
+    "outstanding": 5600.0,
+    "status": "partial",
+    "status_label": "جزئي",
+    "term": "2026-2027 (الفصل الاول)",
+    "year": "2026-2027",
+    "currency": "ILS",
+    "docstatus": 1,
+    "enrollment": "EDU-ENR-2026-00351",
+    "overdue": false
+   }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 25,
+  "summary": {
+   "total": 6600.0,
+   "collected": 1000.0,
+   "outstanding": 5600.0,
+   "count": 1,
+   "collection_rate": 15.15
+  },
+  "filter_options": null
+ },
+ "gallery.list_albums": {
+  "albums": [
+   {
+    "id": "MS-ALB-2026-00001",
+    "title": "معرض العلوم السنوي",
+    "student_group": "توجيهي - أ",
+    "class_name": "توجيهي - أ",
+    "event_date": "2026-09-19",
+    "description": "صور من معرض العلوم السنوي الذي شارك فيه طلبة الشعبة بمشاريعهم.",
+    "cover_image": "/files/science_fair_351_1.jpg",
+    "photo_count": 4,
+    "is_published": true,
+    "academic_year": "2026-2027",
+    "academic_term": "2026-2027 (الفصل الاول)"
+   }
+  ],
+  "can_manage": false
+ },
+ "gradebook.academic_record?student=EDU-STU-2026-00351": {
+  "student": "EDU-STU-2026-00351",
+  "student_name": "يوسف سامر النجار",
+  "image": "/files/EDU-STU-2026-00351-Capture.PNG",
+  "periods": [
+   {
+    "academic_year": "2026-2027",
+    "academic_term": "2026-2027 (الفصل الاول)",
+    "subjects": [
+     {
+      "course": "الفيزياء - 12",
+      "components": [
+       {
+        "id": "MS-GRD-2026-00266",
+        "component_name": "اختبار قصير (1)",
+        "component_type": "Quiz",
+        "type_label": "اختبار قصير",
+        "score": 17.5,
+        "max_score": 20.0,
+        "weight": 0.0,
+        "percentage": 87.5,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B+",
+        "label": "جيد جداً مرتفع",
+        "emoji": "😃"
+       },
+       {
+        "id": "MS-GRD-2026-00267",
+        "component_name": "الواجبات",
+        "component_type": "Homework",
+        "type_label": "واجب",
+        "score": 8.5,
+        "max_score": 10.0,
+        "weight": 0.0,
+        "percentage": 85.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B+",
+        "label": "جيد جداً مرتفع",
+        "emoji": "😃"
+       },
+       {
+        "id": "MS-GRD-2026-00268",
+        "component_name": "امتحان الشهر الأول",
+        "component_type": "Exam",
+        "type_label": "امتحان",
+        "score": 46.0,
+        "max_score": 50.0,
+        "weight": 0.0,
+        "percentage": 92.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "A",
+        "label": "ممتاز",
+        "emoji": "🎉"
+       }
+      ],
+      "section_average": null,
+      "grade_average": null,
+      "section_name": null,
+      "percentage": 89.1,
+      "bonus": 0,
+      "final": 89.1,
+      "covered": 40.0,
+      "grade": "B+",
+      "label": "جيد جداً مرتفع",
+      "emoji": "😃"
+     },
+     {
+      "course": "تربية الاسلامية /12",
+      "components": [
+       {
+        "id": "MS-GRD-2026-00269",
+        "component_name": "اختبار قصير (1)",
+        "component_type": "Quiz",
+        "type_label": "اختبار قصير",
+        "score": 16.5,
+        "max_score": 20.0,
+        "weight": 0.0,
+        "percentage": 82.5,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B",
+        "label": "جيد جداً",
+        "emoji": "🙂"
+       },
+       {
+        "id": "MS-GRD-2026-00270",
+        "component_name": "الواجبات",
+        "component_type": "Homework",
+        "type_label": "واجب",
+        "score": 9.0,
+        "max_score": 10.0,
+        "weight": 0.0,
+        "percentage": 90.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "A",
+        "label": "ممتاز",
+        "emoji": "🎉"
+       },
+       {
+        "id": "MS-GRD-2026-00271",
+        "component_name": "امتحان الشهر الأول",
+        "component_type": "Exam",
+        "type_label": "امتحان",
+        "score": 44.0,
+        "max_score": 50.0,
+        "weight": 0.0,
+        "percentage": 88.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B+",
+        "label": "جيد جداً مرتفع",
+        "emoji": "😃"
+       }
+      ],
+      "section_average": null,
+      "grade_average": null,
+      "section_name": null,
+      "percentage": 87.1,
+      "bonus": 0,
+      "final": 87.1,
+      "covered": 40.0,
+      "grade": "B+",
+      "label": "جيد جداً مرتفع",
+      "emoji": "😃"
+     },
+     {
+      "course": "رياضيات /12",
+      "components": [
+       {
+        "id": "MS-GRD-2026-00275",
+        "component_name": "اختبار قصير (1)",
+        "component_type": "Quiz",
+        "type_label": "اختبار قصير",
+        "score": 18.0,
+        "max_score": 20.0,
+        "weight": 0.0,
+        "percentage": 90.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "A",
+        "label": "ممتاز",
+        "emoji": "🎉"
+       },
+       {
+        "id": "MS-GRD-2026-00276",
+        "component_name": "الواجبات",
+        "component_type": "Homework",
+        "type_label": "واجب",
+        "score": 8.5,
+        "max_score": 10.0,
+        "weight": 0.0,
+        "percentage": 85.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B+",
+        "label": "جيد جداً مرتفع",
+        "emoji": "😃"
+       },
+       {
+        "id": "MS-GRD-2026-00277",
+        "component_name": "امتحان الشهر الأول",
+        "component_type": "Exam",
+        "type_label": "امتحان",
+        "score": 41.5,
+        "max_score": 50.0,
+        "weight": 0.0,
+        "percentage": 83.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B",
+        "label": "جيد جداً",
+        "emoji": "🙂"
+       },
+       {
+        "id": "MS-GRD-2026-00296",
+        "component_name": "اختبار قصير (2)",
+        "component_type": "Quiz",
+        "type_label": "اختبار قصير",
+        "score": 17.5,
+        "max_score": 20.0,
+        "weight": 0.0,
+        "percentage": 87.5,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B+",
+        "label": "جيد جداً مرتفع",
+        "emoji": "😃"
+       }
+      ],
+      "section_average": null,
+      "grade_average": null,
+      "section_name": null,
+      "final": 34.0,
+      "percentage": 34.0,
+      "bonus": 0.0,
+      "covered": 100.0,
+      "marks": 33.98,
+      "totalMarks": 100.0,
+      "quarters": [
+       {
+        "quarter": "الربع الأول",
+        "totalMarks": 40.0,
+        "percent": 84.95,
+        "marks": 33.98,
+        "categories": [
+         {
+          "category": "الاختبارات القصيرة",
+          "weight": 10.0,
+          "percent": 88.75,
+          "earned": 8.88,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "اختبار قصير (1)",
+            "score": 18.0,
+            "maxScore": 20.0,
+            "percent": 90.0,
+            "missing": false
+           },
+           {
+            "name": "اختبار قصير (2)",
+            "score": 17.5,
+            "maxScore": 20.0,
+            "percent": 87.5,
+            "missing": false
+           }
+          ],
+          "dropped": []
+         },
+         {
+          "category": "الواجبات والمشاركة",
+          "weight": 10.0,
+          "percent": 85.0,
+          "earned": 8.5,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "الواجبات",
+            "score": 8.5,
+            "maxScore": 10.0,
+            "percent": 85.0,
+            "missing": false
+           }
+          ],
+          "dropped": []
+         },
+         {
+          "category": "امتحان الشهر",
+          "weight": 20.0,
+          "percent": 83.0,
+          "earned": 16.6,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "امتحان الشهر الأول",
+            "score": 41.5,
+            "maxScore": 50.0,
+            "percent": 83.0,
+            "missing": false
+           }
+          ],
+          "dropped": []
+         }
+        ]
+       },
+       {
+        "quarter": "الربع الثاني",
+        "totalMarks": 60.0,
+        "percent": 0.0,
+        "marks": 0.0,
+        "categories": [
+         {
+          "category": "اختبارات الربع الثاني",
+          "weight": 15.0,
+          "percent": 0.0,
+          "earned": 0.0,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "اختبار قصير (3)",
+            "score": 0.0,
+            "maxScore": 20.0,
+            "percent": 0.0,
+            "missing": true
+           }
+          ],
+          "dropped": []
+         },
+         {
+          "category": "المشروع",
+          "weight": 15.0,
+          "percent": 0.0,
+          "earned": 0.0,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "مشروع الوحدة",
+            "score": 0.0,
+            "maxScore": 20.0,
+            "percent": 0.0,
+            "missing": true
+           }
+          ],
+          "dropped": []
+         },
+         {
+          "category": "الامتحان النهائي",
+          "weight": 30.0,
+          "percent": 0.0,
+          "earned": 0.0,
+          "rule": "all",
+          "ruleLabel": "احتساب الجميع",
+          "ruleN": 0,
+          "counted": [
+           {
+            "name": "ورقة الامتحان النهائي",
+            "score": 0.0,
+            "maxScore": 100.0,
+            "percent": 0.0,
+            "missing": true
+           }
+          ],
+          "dropped": []
+         }
+        ]
+       }
+      ],
+      "grade": "F",
+      "label": "راسب",
+      "emoji": "❌"
+     },
+     {
+      "course": "عربي /12",
+      "components": [
+       {
+        "id": "MS-GRD-2026-00278",
+        "component_name": "اختبار قصير (1)",
+        "component_type": "Quiz",
+        "type_label": "اختبار قصير",
+        "score": 18.0,
+        "max_score": 20.0,
+        "weight": 0.0,
+        "percentage": 90.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "A",
+        "label": "ممتاز",
+        "emoji": "🎉"
+       },
+       {
+        "id": "MS-GRD-2026-00279",
+        "component_name": "الواجبات",
+        "component_type": "Homework",
+        "type_label": "واجب",
+        "score": 9.5,
+        "max_score": 10.0,
+        "weight": 0.0,
+        "percentage": 95.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "A+",
+        "label": "ممتاز مرتفع",
+        "emoji": "🌟"
+       },
+       {
+        "id": "MS-GRD-2026-00280",
+        "component_name": "امتحان الشهر الأول",
+        "component_type": "Exam",
+        "type_label": "امتحان",
+        "score": 42.0,
+        "max_score": 50.0,
+        "weight": 0.0,
+        "percentage": 84.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B",
+        "label": "جيد جداً",
+        "emoji": "🙂"
+       }
+      ],
+      "section_average": null,
+      "grade_average": null,
+      "section_name": null,
+      "percentage": 88.2,
+      "bonus": 0,
+      "final": 88.2,
+      "covered": 40.0,
+      "grade": "B+",
+      "label": "جيد جداً مرتفع",
+      "emoji": "😃"
+     },
+     {
+      "course": "كيماء / 12",
+      "components": [
+       {
+        "id": "MS-GRD-2026-00272",
+        "component_name": "اختبار قصير (1)",
+        "component_type": "Quiz",
+        "type_label": "اختبار قصير",
+        "score": 16.5,
+        "max_score": 20.0,
+        "weight": 0.0,
+        "percentage": 82.5,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B",
+        "label": "جيد جداً",
+        "emoji": "🙂"
+       },
+       {
+        "id": "MS-GRD-2026-00273",
+        "component_name": "الواجبات",
+        "component_type": "Homework",
+        "type_label": "واجب",
+        "score": 9.0,
+        "max_score": 10.0,
+        "weight": 0.0,
+        "percentage": 90.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "A",
+        "label": "ممتاز",
+        "emoji": "🎉"
+       },
+       {
+        "id": "MS-GRD-2026-00274",
+        "component_name": "امتحان الشهر الأول",
+        "component_type": "Exam",
+        "type_label": "امتحان",
+        "score": 41.5,
+        "max_score": 50.0,
+        "weight": 0.0,
+        "percentage": 83.0,
+        "is_bonus": false,
+        "remarks": null,
+        "class_average": null,
+        "grade": "B",
+        "label": "جيد جداً",
+        "emoji": "🙂"
+       }
+      ],
+      "section_average": null,
+      "grade_average": null,
+      "section_name": null,
+      "percentage": 84.6,
+      "bonus": 0,
+      "final": 84.6,
+      "covered": 40.0,
+      "grade": "B",
+      "label": "جيد جداً",
+      "emoji": "🙂"
+     }
+    ],
+    "overall": null,
+    "overall_grade": null,
+    "published": false,
+    "shows_overall": false
+   }
+  ],
+  "cumulative": null,
+  "cumulative_grade": null,
+  "shows_cumulative": false
+ },
+ "gradebook.class_standing?student=EDU-STU-2026-00351": {
+  "available": false,
+  "reason": "class_too_small"
+ },
+ "gradebook.term_grades?student=EDU-STU-2026-00351": {
+  "student": "EDU-STU-2026-00351",
+  "student_name": "يوسف سامر النجار",
+  "image": "/files/EDU-STU-2026-00351-Capture.PNG",
+  "academic_year": "2026-2027",
+  "academic_term": null,
+  "subjects": [
+   {
+    "course": "الفيزياء - 12",
+    "components": [
+     {
+      "id": "MS-GRD-2026-00266",
+      "component_name": "اختبار قصير (1)",
+      "component_type": "Quiz",
+      "type_label": "اختبار قصير",
+      "score": 17.5,
+      "max_score": 20.0,
+      "weight": 0.0,
+      "percentage": 87.5,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "B+",
+      "label": "جيد جداً مرتفع",
+      "emoji": "😃"
+     },
+     {
+      "id": "MS-GRD-2026-00267",
+      "component_name": "الواجبات",
+      "component_type": "Homework",
+      "type_label": "واجب",
+      "score": 8.5,
+      "max_score": 10.0,
+      "weight": 0.0,
+      "percentage": 85.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "B+",
+      "label": "جيد جداً مرتفع",
+      "emoji": "😃"
+     },
+     {
+      "id": "MS-GRD-2026-00268",
+      "component_name": "امتحان الشهر الأول",
+      "component_type": "Exam",
+      "type_label": "امتحان",
+      "score": 46.0,
+      "max_score": 50.0,
+      "weight": 0.0,
+      "percentage": 92.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "A",
+      "label": "ممتاز",
+      "emoji": "🎉"
+     }
+    ],
+    "section_average": null,
+    "grade_average": null,
+    "section_name": null,
+    "percentage": 89.1,
+    "bonus": 0,
+    "final": 89.1,
+    "covered": 40.0,
+    "grade": "B+",
+    "label": "جيد جداً مرتفع",
+    "emoji": "😃"
+   },
+   {
+    "course": "تربية الاسلامية /12",
+    "components": [
+     {
+      "id": "MS-GRD-2026-00269",
+      "component_name": "اختبار قصير (1)",
+      "component_type": "Quiz",
+      "type_label": "اختبار قصير",
+      "score": 16.5,
+      "max_score": 20.0,
+      "weight": 0.0,
+      "percentage": 82.5,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "B",
+      "label": "جيد جداً",
+      "emoji": "🙂"
+     },
+     {
+      "id": "MS-GRD-2026-00270",
+      "component_name": "الواجبات",
+      "component_type": "Homework",
+      "type_label": "واجب",
+      "score": 9.0,
+      "max_score": 10.0,
+      "weight": 0.0,
+      "percentage": 90.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "A",
+      "label": "ممتاز",
+      "emoji": "🎉"
+     },
+     {
+      "id": "MS-GRD-2026-00271",
+      "component_name": "امتحان الشهر الأول",
+      "component_type": "Exam",
+      "type_label": "امتحان",
+      "score": 44.0,
+      "max_score": 50.0,
+      "weight": 0.0,
+      "percentage": 88.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "B+",
+      "label": "جيد جداً مرتفع",
+      "emoji": "😃"
+     }
+    ],
+    "section_average": null,
+    "grade_average": null,
+    "section_name": null,
+    "percentage": 87.1,
+    "bonus": 0,
+    "final": 87.1,
+    "covered": 40.0,
+    "grade": "B+",
+    "label": "جيد جداً مرتفع",
+    "emoji": "😃"
+   },
+   {
+    "course": "رياضيات /12",
+    "components": [
+     {
+      "id": "MS-GRD-2026-00275",
+      "component_name": "اختبار قصير (1)",
+      "component_type": "Quiz",
+      "type_label": "اختبار قصير",
+      "score": 18.0,
+      "max_score": 20.0,
+      "weight": 0.0,
+      "percentage": 90.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "A",
+      "label": "ممتاز",
+      "emoji": "🎉"
+     },
+     {
+      "id": "MS-GRD-2026-00276",
+      "component_name": "الواجبات",
+      "component_type": "Homework",
+      "type_label": "واجب",
+      "score": 8.5,
+      "max_score": 10.0,
+      "weight": 0.0,
+      "percentage": 85.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "B+",
+      "label": "جيد جداً مرتفع",
+      "emoji": "😃"
+     },
+     {
+      "id": "MS-GRD-2026-00277",
+      "component_name": "امتحان الشهر الأول",
+      "component_type": "Exam",
+      "type_label": "امتحان",
+      "score": 41.5,
+      "max_score": 50.0,
+      "weight": 0.0,
+      "percentage": 83.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "B",
+      "label": "جيد جداً",
+      "emoji": "🙂"
+     },
+     {
+      "id": "MS-GRD-2026-00296",
+      "component_name": "اختبار قصير (2)",
+      "component_type": "Quiz",
+      "type_label": "اختبار قصير",
+      "score": 17.5,
+      "max_score": 20.0,
+      "weight": 0.0,
+      "percentage": 87.5,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "B+",
+      "label": "جيد جداً مرتفع",
+      "emoji": "😃"
+     }
+    ],
+    "section_average": null,
+    "grade_average": null,
+    "section_name": null,
+    "final": 34.0,
+    "percentage": 34.0,
+    "bonus": 0.0,
+    "covered": 100.0,
+    "marks": 33.98,
+    "totalMarks": 100.0,
+    "quarters": [
+     {
+      "quarter": "الربع الأول",
+      "totalMarks": 40.0,
+      "percent": 84.95,
+      "marks": 33.98,
+      "categories": [
+       {
+        "category": "الاختبارات القصيرة",
+        "weight": 10.0,
+        "percent": 88.75,
+        "earned": 8.88,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "اختبار قصير (1)",
+          "score": 18.0,
+          "maxScore": 20.0,
+          "percent": 90.0,
+          "missing": false
+         },
+         {
+          "name": "اختبار قصير (2)",
+          "score": 17.5,
+          "maxScore": 20.0,
+          "percent": 87.5,
+          "missing": false
+         }
+        ],
+        "dropped": []
+       },
+       {
+        "category": "الواجبات والمشاركة",
+        "weight": 10.0,
+        "percent": 85.0,
+        "earned": 8.5,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "الواجبات",
+          "score": 8.5,
+          "maxScore": 10.0,
+          "percent": 85.0,
+          "missing": false
+         }
+        ],
+        "dropped": []
+       },
+       {
+        "category": "امتحان الشهر",
+        "weight": 20.0,
+        "percent": 83.0,
+        "earned": 16.6,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "امتحان الشهر الأول",
+          "score": 41.5,
+          "maxScore": 50.0,
+          "percent": 83.0,
+          "missing": false
+         }
+        ],
+        "dropped": []
+       }
+      ]
+     },
+     {
+      "quarter": "الربع الثاني",
+      "totalMarks": 60.0,
+      "percent": 0.0,
+      "marks": 0.0,
+      "categories": [
+       {
+        "category": "اختبارات الربع الثاني",
+        "weight": 15.0,
+        "percent": 0.0,
+        "earned": 0.0,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "اختبار قصير (3)",
+          "score": 0.0,
+          "maxScore": 20.0,
+          "percent": 0.0,
+          "missing": true
+         }
+        ],
+        "dropped": []
+       },
+       {
+        "category": "المشروع",
+        "weight": 15.0,
+        "percent": 0.0,
+        "earned": 0.0,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "مشروع الوحدة",
+          "score": 0.0,
+          "maxScore": 20.0,
+          "percent": 0.0,
+          "missing": true
+         }
+        ],
+        "dropped": []
+       },
+       {
+        "category": "الامتحان النهائي",
+        "weight": 30.0,
+        "percent": 0.0,
+        "earned": 0.0,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "ورقة الامتحان النهائي",
+          "score": 0.0,
+          "maxScore": 100.0,
+          "percent": 0.0,
+          "missing": true
+         }
+        ],
+        "dropped": []
+       }
+      ]
+     }
+    ],
+    "grade": "F",
+    "label": "راسب",
+    "emoji": "❌"
+   },
+   {
+    "course": "عربي /12",
+    "components": [
+     {
+      "id": "MS-GRD-2026-00278",
+      "component_name": "اختبار قصير (1)",
+      "component_type": "Quiz",
+      "type_label": "اختبار قصير",
+      "score": 18.0,
+      "max_score": 20.0,
+      "weight": 0.0,
+      "percentage": 90.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "A",
+      "label": "ممتاز",
+      "emoji": "🎉"
+     },
+     {
+      "id": "MS-GRD-2026-00279",
+      "component_name": "الواجبات",
+      "component_type": "Homework",
+      "type_label": "واجب",
+      "score": 9.5,
+      "max_score": 10.0,
+      "weight": 0.0,
+      "percentage": 95.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "A+",
+      "label": "ممتاز مرتفع",
+      "emoji": "🌟"
+     },
+     {
+      "id": "MS-GRD-2026-00280",
+      "component_name": "امتحان الشهر الأول",
+      "component_type": "Exam",
+      "type_label": "امتحان",
+      "score": 42.0,
+      "max_score": 50.0,
+      "weight": 0.0,
+      "percentage": 84.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "B",
+      "label": "جيد جداً",
+      "emoji": "🙂"
+     }
+    ],
+    "section_average": null,
+    "grade_average": null,
+    "section_name": null,
+    "percentage": 88.2,
+    "bonus": 0,
+    "final": 88.2,
+    "covered": 40.0,
+    "grade": "B+",
+    "label": "جيد جداً مرتفع",
+    "emoji": "😃"
+   },
+   {
+    "course": "كيماء / 12",
+    "components": [
+     {
+      "id": "MS-GRD-2026-00272",
+      "component_name": "اختبار قصير (1)",
+      "component_type": "Quiz",
+      "type_label": "اختبار قصير",
+      "score": 16.5,
+      "max_score": 20.0,
+      "weight": 0.0,
+      "percentage": 82.5,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "B",
+      "label": "جيد جداً",
+      "emoji": "🙂"
+     },
+     {
+      "id": "MS-GRD-2026-00273",
+      "component_name": "الواجبات",
+      "component_type": "Homework",
+      "type_label": "واجب",
+      "score": 9.0,
+      "max_score": 10.0,
+      "weight": 0.0,
+      "percentage": 90.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "A",
+      "label": "ممتاز",
+      "emoji": "🎉"
+     },
+     {
+      "id": "MS-GRD-2026-00274",
+      "component_name": "امتحان الشهر الأول",
+      "component_type": "Exam",
+      "type_label": "امتحان",
+      "score": 41.5,
+      "max_score": 50.0,
+      "weight": 0.0,
+      "percentage": 83.0,
+      "is_bonus": false,
+      "remarks": null,
+      "class_average": null,
+      "grade": "B",
+      "label": "جيد جداً",
+      "emoji": "🙂"
+     }
+    ],
+    "section_average": null,
+    "grade_average": null,
+    "section_name": null,
+    "percentage": 84.6,
+    "bonus": 0,
+    "final": 84.6,
+    "covered": 40.0,
+    "grade": "B",
+    "label": "جيد جداً",
+    "emoji": "🙂"
+   }
+  ],
+  "subject_count": 5,
+  "published": false,
+  "shows_overall": false,
+  "overall": null,
+  "overall_grade": null,
+  "overall_hidden_reason": "not_published"
+ },
+ "mail.folders": {
+  "unread": 1,
+  "counts": {
+   "inbox": 2,
+   "starred": 0,
+   "archive": 0,
+   "trash": 0,
+   "sent": 2,
+   "drafts": 0,
+   "scheduled": 0
+  },
+  "folders": [
+   {
+    "key": "inbox",
+    "label": "الوارد",
+    "count": 2
+   },
+   {
+    "key": "sent",
+    "label": "الصادر",
+    "count": 2
+   },
+   {
+    "key": "scheduled",
+    "label": "المجدولة",
+    "count": 0
+   },
+   {
+    "key": "drafts",
+    "label": "المسودات",
+    "count": 0
+   },
+   {
+    "key": "archive",
+    "label": "الأرشيف",
+    "count": 0
+   },
+   {
+    "key": "starred",
+    "label": "المميّزة",
+    "count": 0
+   },
+   {
+    "key": "trash",
+    "label": "المحذوفات",
+    "count": 0
+   }
+  ]
+ },
+ "mail.list_messages?folder=inbox&limit=50": {
+  "messages": [
+   {
+    "id": "MS-MSG-2026-00720",
+    "subject": "ملف مراجعة الوحدة الأولى",
+    "thread": "MS-MSG-2026-00720",
+    "sender": "admin@match-edu.ps",
+    "sender_name": "مدير المدرسة",
+    "sent_on": "2026-09-23 12:35:53.635326",
+    "is_draft": false,
+    "reply_to": null,
+    "about_student": null,
+    "recipients": [
+     {
+      "user": "st1270351@match-edu.ps",
+      "name": "يوسف سامر النجار",
+      "kind": "to"
+     }
+    ],
+    "audience_key": null,
+    "audience_label": null,
+    "audience_count": 0,
+    "attachments": [],
+    "outgoing": false,
+    "no_reply": false,
+    "copy_guardians": false,
+    "scheduled_for": "",
+    "is_scheduled": false,
+    "send_failed_reason": null,
+    "preview": "مرحباً، تجد في قسم «المصادر» ملف مراجعة الوحدة الأولى. حاول حلّ الأسئلة قبل حصة الأحد. بالتوفيق.",
+    "is_read": false,
+    "is_starred": false,
+    "is_archived": false,
+    "is_deleted": false,
+    "my_kind": "to"
+   },
+   {
+    "id": "MS-MSG-2026-00714",
+    "subject": "تست",
+    "thread": "MS-MSG-2026-00714",
+    "sender": "Administrator",
+    "sender_name": "Administrator",
+    "sent_on": "2026-09-14 17:13:49.822843",
+    "is_draft": false,
+    "reply_to": null,
+    "about_student": null,
+    "recipients": [
+     {
+      "user": "st1270351@match-edu.ps",
+      "name": "يوسف سامر النجار",
+      "kind": "to"
+     }
+    ],
+    "audience_key": null,
+    "audience_label": null,
+    "audience_count": 0,
+    "attachments": [],
+    "outgoing": false,
+    "no_reply": false,
+    "copy_guardians": false,
+    "scheduled_for": "",
+    "is_scheduled": false,
+    "send_failed_reason": null,
+    "preview": "تست",
+    "is_read": true,
+    "is_starred": false,
+    "is_archived": false,
+    "is_deleted": false,
+    "my_kind": "to"
+   }
+  ],
+  "folder": "inbox",
+  "folder_label": "الوارد",
+  "total": 2
+ },
+ "quizzes.list_quizzes?student=EDU-STU-2026-00351": {
+  "items": [
+   {
+    "id": "MS-QZ-2026-00005",
+    "title": "اختبار قصير: الذرة والجدول الدوري",
+    "course": "كيماء / 12",
+    "student_group": "توجيهي - أ",
+    "status": "Published",
+    "status_label": "منشور",
+    "opens_on": "2026-09-20 12:35:51",
+    "closes_on": "2026-10-05 12:35:51",
+    "time_limit": 15,
+    "attempts_allowed": 1,
+    "total_marks": 5.0,
+    "pass_mark": 50.0,
+    "questions": 3,
+    "instructor": null,
+    "open": true,
+    "submissions": 0,
+    "my_attempts": [],
+    "attempts_left": 1,
+    "best": null
+   },
+   {
+    "id": "MS-QZ-2026-00004",
+    "title": "اختبار قصير: المشتقات",
+    "course": "رياضيات /12",
+    "student_group": "توجيهي - أ",
+    "status": "Published",
+    "status_label": "منشور",
+    "opens_on": "2026-09-20 12:35:50",
+    "closes_on": "2026-10-05 12:35:50",
+    "time_limit": 15,
+    "attempts_allowed": 1,
+    "total_marks": 6.0,
+    "pass_mark": 50.0,
+    "questions": 4,
+    "instructor": "أ. سارة درويش",
+    "open": true,
+    "submissions": 0,
+    "my_attempts": [
+     {
+      "id": "MS-QAT-2026-00005",
+      "status": "Graded",
+      "status_label": "مُصحّح",
+      "score": 5.0,
+      "percentage": 83.3,
+      "passed": true,
+      "attempt": 1
+     }
+    ],
+    "attempts_left": 0,
+    "best": 83.3
+   }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 20
+ },
+ "resources.list_books?page=1&page_size=25": {
+  "items": [
+   {
+    "id": "K12-BOK-2026-00008",
+    "title": "English for Beginners",
+    "author": "J. Smith",
+    "isbn": "9789957001004",
+    "category": "لغة إنجليزية",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 12",
+    "total_copies": 7,
+    "available_copies": 6,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00002",
+    "title": "tareq kha",
+    "author": "tareq",
+    "isbn": "",
+    "category": "",
+    "language": "Arabic",
+    "publisher": "",
+    "published_year": 0,
+    "shelf": "",
+    "total_copies": 1,
+    "available_copies": 0,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00009",
+    "title": "أطلس العالم المصور",
+    "author": "دار المعرفة",
+    "isbn": "9789957001005",
+    "category": "مراجع",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 5",
+    "total_copies": 3,
+    "available_copies": 2,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00015",
+    "title": "الحاسوب للمبتدئين",
+    "author": "م. لينا النجار",
+    "isbn": "9789957001011",
+    "category": "حاسوب",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 11",
+    "total_copies": 6,
+    "available_copies": 5,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00005",
+    "title": "الرياضيات للصف الأول",
+    "author": "د. سامي حمدان",
+    "isbn": "9789957001001",
+    "category": "رياضيات",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 11",
+    "total_copies": 6,
+    "available_copies": 5,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00006",
+    "title": "العلوم العامة",
+    "author": "د. رانيا سمير",
+    "isbn": "9789957001002",
+    "category": "علوم",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 2",
+    "total_copies": 5,
+    "available_copies": 5,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00013",
+    "title": "الكيمياء الحديثة",
+    "author": "د. سارة درويش",
+    "isbn": "9789957001009",
+    "category": "كيمياء",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 12",
+    "total_copies": 4,
+    "available_copies": 3,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00014",
+    "title": "تاريخ فلسطين",
+    "author": "أ. كريم شاهين",
+    "isbn": "9789957001010",
+    "category": "اجتماعيات",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 2",
+    "total_copies": 5,
+    "available_copies": 5,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00011",
+    "title": "حكايات من التراث",
+    "author": "أ. نور الهدى",
+    "isbn": "9789957001007",
+    "category": "أدب",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 4",
+    "total_copies": 6,
+    "available_copies": 3,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00016",
+    "title": "رحلة في الفضاء",
+    "author": "دار العلوم",
+    "isbn": "9789957001012",
+    "category": "علوم",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 12",
+    "total_copies": 3,
+    "available_copies": 3,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00007",
+    "title": "قواعد اللغة العربية",
+    "author": "أ. هالة القدسي",
+    "isbn": "9789957001003",
+    "category": "لغة عربية",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 1",
+    "total_copies": 8,
+    "available_copies": 7,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00003",
+    "title": "كتاب اختبار",
+    "author": null,
+    "isbn": null,
+    "category": null,
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": null,
+    "total_copies": 1,
+    "available_copies": 0,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00004",
+    "title": "كتاب السكرتارية",
+    "author": null,
+    "isbn": null,
+    "category": null,
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": null,
+    "total_copies": 1,
+    "available_copies": 0,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00012",
+    "title": "مبادئ الفيزياء",
+    "author": "د. أحمد العبد الله",
+    "isbn": "9789957001008",
+    "category": "فيزياء",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 3",
+    "total_copies": 5,
+    "available_copies": 5,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00001",
+    "title": "مقدمة في الرياضيات",
+    "author": "د. سامي",
+    "isbn": null,
+    "category": "رياضيات",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": null,
+    "total_copies": 2,
+    "available_copies": 2,
+    "cover_image": null
+   },
+   {
+    "id": "K12-BOK-2026-00010",
+    "title": "موسوعة الحيوانات",
+    "author": "دار الفراشة",
+    "isbn": "9789957001006",
+    "category": "علوم",
+    "language": "Arabic",
+    "publisher": null,
+    "published_year": 0,
+    "shelf": "رف 4",
+    "total_copies": 4,
+    "available_copies": 2,
+    "cover_image": null
+   }
+  ],
+  "total": 16,
+  "page": 1,
+  "page_size": 25
+ },
+ "resources.list_loans?page=1&student=EDU-STU-2026-00351": {
+  "items": [
+   {
+    "id": "MS-LON-2026-00028",
+    "book": "K12-BOK-2026-00002",
+    "book_title": "tareq kha",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "status": "مُعارة",
+    "status_raw": "Issued",
+    "issue_date": "2026-09-18",
+    "due_date": "2026-10-02",
+    "return_date": "",
+    "notes": ""
+   },
+   {
+    "id": "MS-LON-2026-00027",
+    "book": "K12-BOK-2026-00001",
+    "book_title": "مقدمة في الرياضيات",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "status": "أُعيدت",
+    "status_raw": "Returned",
+    "issue_date": "2026-08-29",
+    "due_date": "2026-09-12",
+    "return_date": "2026-09-23",
+    "notes": ""
+   }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 25,
+  "summary": {
+   "Issued": 1,
+   "Returned": 1
+  }
+ },
+ "resources.list_routes": [
+  {
+   "id": "K12-RTE-2026-00004",
+   "route_name": "الخط الجنوبي - بيتونيا",
+   "vehicle_number": "85-7912",
+   "driver_name": "أبو أحمد",
+   "driver_phone": "0599111333",
+   "capacity": 25,
+   "assigned": 4,
+   "seats_left": 21,
+   "departure_time": "7:00:00",
+   "return_time": "14:30:00",
+   "active": true,
+   "monthly_fee": 110.0,
+   "stops": []
+  },
+  {
+   "id": "K12-RTE-2026-00005",
+   "route_name": "الخط الشرقي - الطيرة",
+   "vehicle_number": "14-1488",
+   "driver_name": "أبو خالد",
+   "driver_phone": "0599111444",
+   "capacity": 28,
+   "assigned": 10,
+   "seats_left": 18,
+   "departure_time": "7:00:00",
+   "return_time": "14:30:00",
+   "active": true,
+   "monthly_fee": 130.0,
+   "stops": []
+  },
+  {
+   "id": "K12-RTE-2026-00003",
+   "route_name": "الخط الشمالي - بيرزيت",
+   "vehicle_number": "79-2424",
+   "driver_name": "أبو محمد",
+   "driver_phone": "0599111222",
+   "capacity": 30,
+   "assigned": 7,
+   "seats_left": 23,
+   "departure_time": "7:00:00",
+   "return_time": "14:30:00",
+   "active": true,
+   "monthly_fee": 120.0,
+   "stops": []
+  },
+  {
+   "id": "K12-RTE-2026-00006",
+   "route_name": "الخط الغربي - عين مصباح",
+   "vehicle_number": "21-4582",
+   "driver_name": "أبو يوسف",
+   "driver_phone": "0599111555",
+   "capacity": 22,
+   "assigned": 11,
+   "seats_left": 11,
+   "departure_time": "7:00:00",
+   "return_time": "14:30:00",
+   "active": true,
+   "monthly_fee": 100.0,
+   "stops": []
+  },
+  {
+   "id": "K12-RTE-2026-00002",
+   "route_name": "خط اختبار",
+   "vehicle_number": null,
+   "driver_name": null,
+   "driver_phone": null,
+   "capacity": 5,
+   "assigned": 5,
+   "seats_left": 0,
+   "departure_time": "",
+   "return_time": "",
+   "active": true,
+   "monthly_fee": 0.0,
+   "stops": []
+  },
+  {
+   "id": "K12-RTE-2026-00001",
+   "route_name": "خط رام الله",
+   "vehicle_number": "1234",
+   "driver_name": "أبو محمد",
+   "driver_phone": null,
+   "capacity": 1,
+   "assigned": 1,
+   "seats_left": 0,
+   "departure_time": "",
+   "return_time": "",
+   "active": true,
+   "monthly_fee": 0.0,
+   "stops": [
+    "المنارة",
+    "الإرسال"
+   ]
+  }
+ ],
+ "resources.list_transport_assignments?page=1&student=EDU-STU-2026-00351": {
+  "items": [
+   {
+    "id": "MS-TRA-2026-00037",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "route": "K12-RTE-2026-00006",
+    "route_name": "الخط الغربي - عين مصباح",
+    "stop": "دوار المنارة",
+    "active": true,
+    "start_date": "2026-09-01",
+    "end_date": "",
+    "notes": null
+   }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 50
+ },
+ "resources_hub.list_resources?student=EDU-STU-2026-00351": {
+  "subjects": [],
+  "total": 0,
+  "types": [
+   {
+    "code": "Document",
+    "label": "مستند",
+    "icon": "file-text"
+   },
+   {
+    "code": "Video",
+    "label": "فيديو",
+    "icon": "video"
+   },
+   {
+    "code": "Presentation",
+    "label": "عرض تقديمي",
+    "icon": "presentation"
+   },
+   {
+    "code": "Worksheet",
+    "label": "ورقة عمل",
+    "icon": "clipboard-list"
+   },
+   {
+    "code": "Link",
+    "label": "رابط",
+    "icon": "link"
+   },
+   {
+    "code": "Audio",
+    "label": "ملف صوتي",
+    "icon": "headphones"
+   },
+   {
+    "code": "Other",
+    "label": "أخرى",
+    "icon": "file"
+   }
+  ]
+ },
+ "surveys.list_surveys": [
+  {
+   "id": "MS-SRV-2026-00005",
+   "title": "رأيك في الأنشطة اللامنهجية",
+   "audience": "Students",
+   "audience_label": "الطلاب",
+   "status": "Open",
+   "status_label": "مفتوح",
+   "anonymous": true,
+   "opens_on": "2026-09-21",
+   "closes_on": "2026-10-13",
+   "intro": "<p>رأيك يهمنا ويساعدنا على التحسين.</p>",
+   "responses": 0,
+   "answered": false,
+   "open": true
+  }
+ ],
+ "wellbeing.list_behaviour?filters={\"student\":\"EDU-STU-2026-00351\"}&page=1&page_size=25": {
+  "items": [
+   {
+    "id": "MS-BHV-2026-00076",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "date": "2026-09-20",
+    "type": "سلبي",
+    "type_raw": "Negative",
+    "points": -1,
+    "category": "Late Arrival",
+    "student_group": "توجيهي - أ",
+    "description": "تأخر عن الحصة الأولى 10 دقائق",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": "أ. أحمد العبد الله",
+    "can_edit": false
+   },
+   {
+    "id": "MS-BHV-2026-00075",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "date": "2026-09-17",
+    "type": "إيجابي",
+    "type_raw": "Positive",
+    "points": 5,
+    "category": "Academic Excellence",
+    "student_group": "توجيهي - أ",
+    "description": "علامة كاملة في الاختبار القصير",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": null,
+    "can_edit": false
+   },
+   {
+    "id": "MS-BHV-2026-00074",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "date": "2026-09-12",
+    "type": "إيجابي",
+    "type_raw": "Positive",
+    "points": 3,
+    "category": "Helpfulness",
+    "student_group": "توجيهي - أ",
+    "description": "ساعد زملاءه في تجهيز مختبر الكيمياء",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": "أ. أنس شاهين",
+    "can_edit": false
+   },
+   {
+    "id": "MS-BHV-2026-00073",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "date": "2026-09-08",
+    "type": "إيجابي",
+    "type_raw": "Positive",
+    "points": 5,
+    "category": "Participation",
+    "student_group": "توجيهي - أ",
+    "description": "مشاركة فاعلة في نقاش الحصة",
+    "action_taken": null,
+    "parent_notified": true,
+    "reported_by": "أ. أحمد العبد الله",
+    "can_edit": false
+   }
+  ],
+  "total": 4,
+  "page": 1,
+  "page_size": 25,
+  "summary": {
+   "positive": 3,
+   "negative": 1,
+   "net_points": 12
+  }
+ }
+}
