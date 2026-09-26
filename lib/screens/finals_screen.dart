@@ -6,6 +6,7 @@ import '../state/app_state.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../models/json.dart';
 import 'grades_screen.dart' show bandFor, bandLabel, toneForScore;
 import '../widgets/bidi_text.dart';
 
@@ -248,8 +249,13 @@ class _SubjectRow extends StatelessWidget {
                 ),
               ),
             ),
+            // On the certificate's own scale («170/200»); a percentage only
+            // for rows from before the scale existed.
             Num(
-              '${pct.round()}%',
+              subject['certificate_mark'] != null &&
+                      subject['certificate_max'] != null
+                  ? '${fmtNum(subject['certificate_mark'] as num)}/${fmtNum(subject['certificate_max'] as num)}'
+                  : '${pct.round()}%',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,

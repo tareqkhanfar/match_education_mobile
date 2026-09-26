@@ -192,15 +192,22 @@ class _StudentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final c = context.c;
+    // A student's file is for the office alone (the school's decision); the
+    // server refuses it to teachers too, so the card does not offer it.
+    final teacher = context.watch<AppState>().role == Role.teacher;
     return AppCard(
       radius: 17,
       padding: const EdgeInsets.all(14),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) =>
-              StudentDossierScreen(student: student.id, name: student.name),
-        ),
-      ),
+      onTap: teacher
+          ? null
+          : () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => StudentDossierScreen(
+                  student: student.id,
+                  name: student.name,
+                ),
+              ),
+            ),
       child: Row(
         children: [
           Monogram(student.initials, size: 42, fontSize: 13),

@@ -1078,6 +1078,22 @@ class Api {
     );
   }
 
+  /// The help centre: how-to videos and questions with answers, already
+  /// narrowed by the server to what this persona is meant to see.
+  Future<List<Map<String, dynamic>>> helpArticles() async {
+    final data = await client.get<Map<String, dynamic>>(
+      'help_center.list_articles',
+    );
+    return ((data['articles'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>();
+  }
+
+  Future<void> markHelpViewed(String name) async {
+    try {
+      await client.post<dynamic>('help_center.mark_viewed', {'name': name});
+    } catch (_) {}
+  }
+
   Future<Map<String, dynamic>> getPrintRequest(String request) =>
       client.get<Map<String, dynamic>>('print_requests.get_request', {
         'request': request,

@@ -23,10 +23,22 @@ class RecordAttachments extends StatefulWidget {
     super.key,
     required this.doctype,
     required this.name,
+    this.title,
+    this.emptyHint,
+    this.hideWhenEmpty = false,
   });
 
   final String doctype;
   final String name;
+
+  /// The heading; «المستندات» when not given.
+  final L? title;
+
+  /// What an editor is told when nothing is attached yet.
+  final L? emptyHint;
+
+  /// For readers: nothing at all rather than an empty box.
+  final bool hideWhenEmpty;
 
   @override
   State<RecordAttachments> createState() => _RecordAttachmentsState();
@@ -129,11 +141,14 @@ class _RecordAttachmentsState extends State<RecordAttachments> {
         final data = snap.data!;
         final files = data.objs('attachments');
         final canWrite = data.flag('canWrite');
+        if (files.isEmpty && !canWrite && widget.hideWhenEmpty) {
+          return const SizedBox.shrink();
+        }
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SectionLabel(
-              '${L('المستندات', 'Documents').of(context)} (${files.length})',
+              '${(widget.title ?? L('المستندات', 'Documents')).of(context)} (${files.length})',
               trailing: canWrite
                   ? TextButton.icon(
                       onPressed: _busy ? null : () => _upload(data),
@@ -153,10 +168,12 @@ class _RecordAttachmentsState extends State<RecordAttachments> {
                 padding: const EdgeInsets.all(14),
                 child: Text(
                   canWrite
-                      ? L(
-                          'لا مستندات بعد. ارفع شهادة الميلاد أو صورة الهوية أو أي وثيقة.',
-                          'No documents yet. Upload a birth certificate, ID or any document.',
-                        ).of(context)
+                      ? (widget.emptyHint ??
+                                L(
+                                  'لا مستندات بعد. ارفع شهادة الميلاد أو صورة الهوية أو أي وثيقة.',
+                                  'No documents yet. Upload a birth certificate, ID or any document.',
+                                ))
+                            .of(context)
                       : L(
                           'لا مستندات مرفقة.',
                           'No documents attached.',

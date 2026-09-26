@@ -133,6 +133,26 @@ class _GradesScreenState extends State<GradesScreen> {
                             style: TextStyle(fontSize: 11.5, color: c.muted),
                           ),
                         ],
+                        if (data.showsOverall &&
+                            data.overallTotalLabel != null) ...[
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              Text(
+                                L('المجموع: ', 'Total: ').of(context),
+                                style: TextStyle(fontSize: 12, color: c.muted),
+                              ),
+                              Num(
+                                data.overallTotalLabel!,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: c.fg,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                         if (data.standingLabel != null) ...[
                           const SizedBox(height: 4),
                           Text(
@@ -877,8 +897,14 @@ class _GradesData {
           (row['percentage'] as num?)?.toDouble() ??
           (row['final'] as num?)?.toDouble() ??
           0;
-      final score = (row['score'] as num?)?.toDouble();
-      final max = (row['max'] as num?)?.toDouble();
+      // The certificate scale first: a subject printed out of 200 reads
+      // «170/200», and weighs double in the overall.
+      final score =
+          (row['certificate_mark'] as num?)?.toDouble() ??
+          (row['score'] as num?)?.toDouble();
+      final max =
+          (row['certificate_max'] as num?)?.toDouble() ??
+          (row['max'] as num?)?.toDouble();
       return _SubjectRow(
         name: (row['course'] ?? row['subject'] ?? row['name']) as String? ?? '',
         percentage: percentage,
@@ -910,6 +936,14 @@ class _GradesData {
 
   String? get academicYear => grades['academic_year'] as String?;
   String? get academicTerm => grades['academic_term'] as String?;
+
+  /// «612 / 700» — the sum of certificate marks over their maxima.
+  String? get overallTotalLabel {
+    final total = grades['overall_total'] as num?;
+    final outOf = grades['overall_out_of'] as num?;
+    if (total == null || outOf == null || outOf == 0) return null;
+    return '${fmtNum(total)} / ${fmtNum(outOf)}';
+  }
 
   double get overallPercentage {
     // The live payload calls it `overall` (with `overall_precise` alongside).

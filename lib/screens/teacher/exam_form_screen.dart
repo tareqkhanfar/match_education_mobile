@@ -37,6 +37,19 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
   late final _exam = widget.exam;
   late final _groups = widget.options.objs('groups');
   late final _courses = widget.options.strs('courses');
+
+  /// A teacher's subjects per section (null for the office, which sees all):
+  /// only the subjects taken in the chosen section are offered — English for
+  /// grade 11 on a grade 12 section is refused on save.
+  List<String> get _groupCourses {
+    final byGroup = widget.options['coursesByGroup'];
+    if (_group != null && byGroup is Map) {
+      final list = byGroup[_group];
+      if (list is List && list.isNotEmpty) return list.cast<String>();
+    }
+    return _courses;
+  }
+
   late final _rooms = widget.options.objs('rooms');
   late final _types = widget.options.objs('types');
 
@@ -379,7 +392,16 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
                   ),
                   selected: _group == g.str('id'),
                   onSelected: (_) {
-                    setState(() => _group = g.str('id'));
+                    setState(() {
+                      _group = g.str('id');
+                      final allowed = _groupCourses;
+                      if (_course != null && !allowed.contains(_course)) {
+                        _course = null;
+                      }
+                      if (_course == null && allowed.length == 1) {
+                        _course = allowed.first;
+                      }
+                    });
                     _scheduleCheck();
                   },
                 ),
@@ -398,7 +420,7 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
             spacing: 6,
             runSpacing: 6,
             children: [
-              for (final course in _courses)
+              for (final course in _groupCourses)
                 ChoiceChip(
                   label: Text(course),
                   selected: _course == course,

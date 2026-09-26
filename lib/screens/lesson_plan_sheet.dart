@@ -8,6 +8,7 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../widgets/record_attachments.dart';
 import '../widgets/teacher_kit.dart';
 import 'teacher/class_log_screen.dart';
 import 'teacher/lesson_plan_form_screen.dart';
@@ -247,6 +248,19 @@ class _LessonPlanSheetState extends State<LessonPlanSheet> {
                       _Section(label: label, body: body),
                       const SizedBox(height: 12),
                     ],
+                  if (((plan['id'] as String?) ?? '').isNotEmpty) ...[
+                    RecordAttachments(
+                      doctype: 'MS Lesson Plan',
+                      name: plan['id'] as String,
+                      title: L('ملفات مرفقة', 'Attached files'),
+                      emptyHint: L(
+                        'ورقة عمل، عرض تقديمي، صور… تظهر للطلاب مع التحضير عند نشره.',
+                        'Worksheets, slides, photos… shown to pupils once published.',
+                      ),
+                      hideWhenEmpty: true,
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   if (canEdit) ...[
                     if (plan['is_published'] != true)
                       Padding(

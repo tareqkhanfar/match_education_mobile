@@ -148,7 +148,9 @@ void main() {
     });
   }
 
-  testWidgets('my students opens the full file', (tester) async {
+  // The school's decision (2026-09-26): a student's file is for the office
+  // alone. A teacher keeps «طلابي» as a list; the card opens nothing.
+  testWidgets('a teacher cannot open a student\'s file', (tester) async {
     phone(tester);
     final server = FakeServer();
     final (api, app) = await teacher(server);
@@ -156,6 +158,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('يوسف سامر النجار').first);
     await tester.pumpAndSettle();
-    expect(find.byType(StudentDossierScreen), findsOneWidget);
+    expect(find.byType(StudentDossierScreen), findsNothing);
   });
 }

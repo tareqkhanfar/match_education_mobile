@@ -9,6 +9,9 @@ import '../../models/models.dart' show stripHtml;
 import '../../theme/tokens.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/teacher_kit.dart';
+import '../../api/staff_api.dart';
+import '../../widgets/attach_picker.dart';
+import '../../widgets/record_attachments.dart';
 import '../../widgets/bidi_text.dart';
 
 /// تحضير حصة واحدة: ما ينوي المعلّم فعله فيها.
@@ -44,6 +47,8 @@ class _LessonPlanFormScreenState extends State<LessonPlanFormScreen> {
   late final _notes = TextEditingController(text: _plan?.str('notes') ?? '');
   late bool _published = _plan == null || _plan.flag('is_published');
   bool _saving = false;
+  // Files picked before the plan's first save; uploaded once it has an id.
+  final List<PickedFile> _pending = [];
 
   @override
   void dispose() {
@@ -83,6 +88,25 @@ class _LessonPlanFormScreenState extends State<LessonPlanFormScreen> {
       () => api.saveLessonPlan(payload),
       success: L('تم حفظ التحضير', 'Lesson plan saved').of(context),
     );
+    if (!mounted) return;
+    final id = (res?['id'] as String?) ?? '';
+    if (res != null && _pending.isNotEmpty && id.isNotEmpty) {
+      for (final f in _pending) {
+        try {
+          await api.uploadRecordAttachment('MS Lesson Plan', id, f.path);
+        } catch (_) {
+          if (mounted) {
+            showAppToast(
+              context,
+              L(
+                'تعذّر رفع ${f.name}',
+                'Could not upload ${f.name}',
+              ).of(context),
+            );
+          }
+        }
+      }
+    }
     if (!mounted) return;
     setState(() => _saving = false);
     if (res != null) Navigator.of(context).pop(true);
@@ -162,6 +186,64 @@ class _LessonPlanFormScreenState extends State<LessonPlanFormScreen> {
               'Links, separated by commas',
             ).of(context),
           ),
+          const SizedBox(height: 6),
+          if (((_plan?['id'] as String?) ?? '').isNotEmpty)
+            RecordAttachments(
+              doctype: 'MS Lesson Plan',
+              name: _plan!['id'] as String,
+              title: L('ملفات مرفقة', 'Attached files'),
+              emptyHint: L(
+                'ورقة عمل، عرض تقديمي، صور… تظهر للطلاب مع التحضير عند نشره.',
+                'Worksheets, slides, photos… shown to pupils once published.',
+              ),
+            )
+          else ...[
+            FieldLabel(L('ملفات مرفقة', 'Attached files').of(context)),
+            for (final f in _pending)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: AppCard(
+                  radius: 12,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 9,
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.attach_file_rounded, size: 18),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          f.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.close_rounded, size: 18),
+                        onPressed: () => setState(() => _pending.remove(f)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            OutlinedButton.icon(
+              onPressed: () async {
+                final picked = await pickAttachments(context);
+                if (picked.isNotEmpty && mounted) {
+                  setState(() => _pending.addAll(picked));
+                }
+              },
+              icon: const Icon(Icons.upload_file_rounded),
+              label: Text(
+                L(
+                  'إرفاق ملف (يُرفع عند الحفظ)',
+                  'Attach a file (uploaded on save)',
+                ).of(context),
+              ),
+            ),
+          ],
+          const SizedBox(height: 6),
           FieldLabel(L('ملاحظات خاصة بك', 'Private notes').of(context)),
           AppTextField(
             controller: _notes,

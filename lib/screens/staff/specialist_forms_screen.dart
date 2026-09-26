@@ -79,6 +79,7 @@ const _categoryIcons = {
   'special_needs': Icons.accessible_rounded,
   'learning_difficulties': Icons.menu_book_rounded,
   'speech_language': Icons.record_voice_over_rounded,
+  'school': Icons.school_rounded,
 };
 
 const _categoryEn = {
@@ -87,6 +88,7 @@ const _categoryEn = {
   'special_needs': 'Special needs',
   'learning_difficulties': 'Learning difficulties',
   'speech_language': 'Speech and language',
+  'school': 'School forms',
 };
 
 String _categoryLabel(BuildContext context, String key, String ar) =>
@@ -715,12 +717,21 @@ class _SpecialistFormsScreenState extends State<SpecialistFormsScreen> {
             return const Skeleton(height: 48, radius: 12);
           }
           final list = ss.data?.objs('students') ?? const [];
+          // School forms are filled for any pupil; the others only for the
+          // pupils the office listed under «الطلاب الخاضعون».
+          final open = ss.data?['openToAll'] == true;
           if (list.isEmpty) {
             return Text(
-              L(
-                'لا طلاب ينطبق عليهم هذا النموذج — تحدّدهم الإدارة من «الطلاب الخاضعون».',
-                'This form applies to no pupils yet — the office sets them.',
-              ).of(context),
+              (open
+                      ? L(
+                          'لا نتائج — ابحث باسم آخر أو برقم الطالب.',
+                          'No match — try another name or number.',
+                        )
+                      : L(
+                          'لا طلاب ينطبق عليهم هذا النموذج — تحدّدهم الإدارة من «الطلاب الخاضعون».',
+                          'This form applies to no pupils yet — the office sets them.',
+                        ))
+                  .of(context),
               style: TextStyle(fontSize: 12, color: c.muted),
             );
           }

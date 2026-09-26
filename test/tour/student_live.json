@@ -4376,5 +4376,43 @@
    "negative": 1,
    "net_points": 12
   }
+ },
+ "help_center.list_articles": {
+  "articles": [
+   {
+    "name": "h1",
+    "title": "كيف أرصد العلامات؟",
+    "kind": "Video",
+    "topic": "العلامات",
+    "audience": [
+     "teacher"
+    ],
+    "body": "<p>من «رصد العلامات» اختر الشعبة والمادة.</p>",
+    "videoFile": "",
+    "videoUrl": "https://www.youtube.com/watch?v=BJCA3lV-m30",
+    "embedUrl": "https://www.youtube.com/embed/BJCA3lV-m30",
+    "isPublished": 1,
+    "sortOrder": 0,
+    "views": 3,
+    "modified": "2026-09-26 16:26:26"
+   },
+   {
+    "name": "h2",
+    "title": "نسيت كلمة المرور، ماذا أفعل؟",
+    "kind": "Question",
+    "topic": "الحساب",
+    "audience": [],
+    "body": "<ol><li>تواصل مع إدارة المدرسة.</li><li>ستصلك كلمة مرور جديدة.</li></ol>",
+    "videoFile": "",
+    "videoUrl": "",
+    "embedUrl": "",
+    "isPublished": 1,
+    "sortOrder": 1,
+    "views": 0,
+    "modified": "2026-09-26 16:27:43"
+   }
+  ],
+  "canEdit": false,
+  "persona": "teacher"
  }
 }

@@ -42,6 +42,7 @@ import 'mail_screen.dart';
 import 'menu_screen.dart';
 import 'people_screen.dart';
 import 'print_requests_screen.dart';
+import 'help_screen.dart';
 import 'statement_screen.dart';
 import 'family_finance_screen.dart';
 import 'quizzes_screen.dart';
@@ -668,6 +669,7 @@ class _NotificationTile extends StatelessWidget {
       'assignment' => Icons.assignment_rounded,
       'fee' || 'fees' || 'payment' => Icons.payments_rounded,
       'announcement' => Icons.campaign_rounded,
+      'print' => Icons.print_rounded,
       _ => Icons.notifications_rounded,
     };
     final (bg, fg) = c.tone(tone);
@@ -795,6 +797,7 @@ Widget buildAppScreen(
     AppScreen.community => const CommunityScreen(),
     AppScreen.gallery => const GalleryScreen(),
     AppScreen.printRequests => const PrintRequestsScreen(),
+    AppScreen.help => const HelpScreen(),
     AppScreen.statement => const StatementScreen(),
     AppScreen.familyFinance => FamilyFinanceScreen(onNavigate: onNavigate),
     AppScreen.profile => const ProfileScreen(),
