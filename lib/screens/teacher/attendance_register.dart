@@ -9,6 +9,7 @@ import '../../state/app_state.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/teacher_kit.dart';
+import '../../widgets/class_picker.dart';
 
 /// سجل الحضور للطاقم — نظير صفحة الحضور في الويب.
 ///
@@ -234,7 +235,13 @@ class _AttendanceRegisterState extends State<AttendanceRegister> {
         }
         if (_group == null) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted && _group == null) _select(groups.first.str('name'));
+            if (!mounted || _group != null) return;
+            final focus = ClassFocus.of(context);
+            _select(
+              groups.any((g) => g.str('name') == focus)
+                  ? focus!
+                  : groups.first.str('name'),
+            );
           });
           return const Center(child: CircularProgressIndicator());
         }

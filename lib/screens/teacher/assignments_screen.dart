@@ -13,6 +13,7 @@ import '../../widgets/period_sheet.dart';
 import '../../widgets/server_file.dart';
 import '../../widgets/teacher_kit.dart';
 import 'assignment_form_screen.dart';
+import '../../widgets/class_picker.dart';
 
 /// واجبات المعلّم: ما وضعه هو، مع تقدّم التسليم في كل منها.
 class TeacherAssignmentsScreen extends StatefulWidget {
@@ -25,7 +26,7 @@ class TeacherAssignmentsScreen extends StatefulWidget {
 
 class _TeacherAssignmentsScreenState extends State<TeacherAssignmentsScreen> {
   late Future<List<Map<String, dynamic>>> _future = _load();
-  String? _group;
+  late String? _group = ClassFocus.of(context);
 
   Future<List<Map<String, dynamic>>> _load() =>
       context.read<Api>().teacherAssignments();
@@ -93,6 +94,7 @@ class _TeacherAssignmentsScreenState extends State<TeacherAssignmentsScreen> {
           final all = snap.data ?? const [];
           final groups = {
             for (final a in all) a.str('student_group'),
+            ?_group,
           }.where((g) => g.isNotEmpty).toList()..sort();
           final shown = _group == null
               ? all

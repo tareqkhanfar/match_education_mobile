@@ -13,6 +13,7 @@ import '../../widgets/kit.dart';
 import '../../widgets/server_file.dart';
 import '../../widgets/teacher_kit.dart';
 import '../finals_screen.dart';
+import '../../widgets/class_picker.dart';
 
 extension ResultsApi on Api {
   /// نتائج ربع لشعبة: `{courses, students: [{studentName, subjects, total,
@@ -192,7 +193,7 @@ class QuarterResultsScreen extends StatefulWidget {
 class _QuarterResultsScreenState extends State<QuarterResultsScreen> {
   late final Future<(List<Map<String, dynamic>>, Map<String, dynamic>)> _meta =
       _loadMeta();
-  String? _group;
+  late String? _group = ClassFocus.of(context);
   String? _quarter;
   String? _course;
   String _search = '';

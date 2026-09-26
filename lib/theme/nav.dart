@@ -519,6 +519,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         AppScreen.classLog,
       ),
       MenuEntry(
+        L('شعبي', 'My sections'),
+        Icons.class_rounded,
+        AppScreen.classes,
+      ),
+      MenuEntry(
         L('طلابي', 'My students'),
         Icons.groups_rounded,
         AppScreen.people,
@@ -1121,3 +1126,15 @@ class NavStack {
     return true;
   }
 }
+
+/// عناوين تخصّ المعلّم حيث تختلف الصفحة عنده عن صفحة الإدارة.
+const teacherScreenMeta = <AppScreen, ScreenMeta>{
+  AppScreen.classes: ScreenMeta(
+    L('شعبي', 'My sections'),
+    L('كل ما يخصّ كل شعبة في مكان واحد', 'Everything for each section'),
+  ),
+  AppScreen.subjects: ScreenMeta(
+    L('موادي', 'My subjects'),
+    L('المواد التي أدرّسها وصفوفها', 'The subjects I teach'),
+  ),
+};

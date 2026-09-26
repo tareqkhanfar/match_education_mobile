@@ -18,6 +18,7 @@ import 'certificates_screen.dart';
 import 'chat_screen.dart';
 import 'enrollment_screen.dart';
 import 'exams_screen.dart';
+import 'class_hub_screen.dart';
 import 'classes_screen.dart';
 import 'fees_screen.dart';
 import 'grades_screen.dart';
@@ -131,7 +132,9 @@ class _AppShellState extends State<AppShell> {
     // القائمة هي شاشة الهبوط، والرئيسية تبويب داخلها. كلتاهما تُصدَّران
     // بترويسة شخصية: الاسم والصورة والفصل الحالي، لا عنوان شاشة جافّ.
     final personal = _screen == AppScreen.home || _screen == AppScreen.menu;
-    final meta = screenMeta[_screen];
+    final meta =
+        (role == Role.teacher ? teacherScreenMeta[_screen] : null) ??
+        screenMeta[_screen];
 
     // التسميات ثنائية اللغة: تُحلّ وفق لغة الشاشة الحالية.
     final title = personal
@@ -278,73 +281,8 @@ class _ScreenHostState extends State<_ScreenHost> {
     if (!_built.contains(widget.screen)) _built.add(widget.screen);
   }
 
-  Widget _build(AppScreen screen) => switch (screen) {
-    AppScreen.home => HomeScreen(onNavigate: widget.onNavigate),
-    AppScreen.schedule => const ScheduleScreen(),
-    AppScreen.attendance => const AttendanceScreen(),
-    // المعلّم يرصد العلامات؛ الطالب ووليّ الأمر يقرآنها.
-    AppScreen.grades =>
-      widget.role == Role.teacher
-          ? const TeacherMarksScreen()
-          : const GradesScreen(),
-    AppScreen.assignments =>
-      widget.role == Role.teacher
-          ? const TeacherAssignmentsScreen()
-          : const AssignmentsScreen(),
-    AppScreen.fees => const FeesScreen(),
-    AppScreen.chat => const ChatScreen(),
-    AppScreen.alerts => const AlertsScreen(),
-    AppScreen.quizzes =>
-      widget.role == Role.teacher
-          ? const TeacherQuizzesScreen()
-          : const QuizzesScreen(),
-    AppScreen.reports => const ReportsScreen(),
-    AppScreen.wellbeing => const WellbeingScreen(),
-    AppScreen.activities => const ActivitiesScreen(),
-    AppScreen.resources => const ResourcesScreen(),
-    AppScreen.surveys => const SurveysScreen(),
-    AppScreen.certificates => const CertificatesScreen(),
-    AppScreen.people => const PeopleScreen(),
-    AppScreen.classes => const ClassesScreen(),
-    AppScreen.admissions => const AdmissionsScreen(),
-    AppScreen.exams => const ExamsScreen(),
-    AppScreen.enrollment => const EnrollmentScreen(),
-    AppScreen.finals =>
-      _staff ? const StaffFinalsScreen() : const FinalsScreen(),
-    AppScreen.library => const LibraryScreen(),
-    AppScreen.transport => const TransportScreen(),
-    AppScreen.calendar => const CalendarScreen(),
-    AppScreen.security => const SecurityScreen(),
-    AppScreen.mail => const MailScreen(),
-    AppScreen.evaluations =>
-      _staff ? const StaffEvaluationsScreen() : const EvaluationsScreen(),
-    AppScreen.classLog =>
-      _staff ? const TeacherClassLogScreen() : const ClassLogScreen(),
-    AppScreen.appointments => const AppointmentsScreen(),
-    AppScreen.term => const TeacherTermScreen(),
-    AppScreen.marksRecord => const MarksRecordScreen(),
-    AppScreen.quarterResults => const QuarterResultsScreen(),
-    AppScreen.specialistForms => const SpecialistFormsHub(),
-    AppScreen.appraisal => const PerformanceFileScreen(),
-    AppScreen.drive => const DriveScreen(),
-    AppScreen.subjects => const SubjectsScreen(),
-    AppScreen.comparison => const ComparisonScreen(),
-    AppScreen.classFiles => const ClassFilesScreen(),
-    AppScreen.community => const CommunityScreen(),
-    AppScreen.gallery => const GalleryScreen(),
-    AppScreen.printRequests => const PrintRequestsScreen(),
-    AppScreen.statement => const StatementScreen(),
-    AppScreen.familyFinance => FamilyFinanceScreen(
-      onNavigate: widget.onNavigate,
-    ),
-    AppScreen.profile => const ProfileScreen(),
-    AppScreen.settings => SettingsScreen(onOpen: widget.onNavigate),
-    AppScreen.menu => MenuScreen(onNavigate: widget.onNavigate),
-  };
-
-  /// الطاقم يكتب (المعلّم والإدارة والسكرتاريا)، والأسرة تقرأ.
-  bool get _staff =>
-      const {Role.teacher, Role.admin, Role.secretary}.contains(widget.role);
+  Widget _build(AppScreen screen) =>
+      buildAppScreen(screen, widget.role, widget.onNavigate);
 
   @override
   Widget build(BuildContext context) {
@@ -787,4 +725,77 @@ class _NotificationTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// الشاشة التي تمثّل [screen] لهذا الدور. تستخدمها الواجهة الرئيسية، وتفتحها
+/// صفحات أخرى مستقلّةً (مثل مركز الشعبة) داخل [TeacherPage].
+Widget buildAppScreen(
+  AppScreen screen,
+  Role role,
+  ValueChanged<AppScreen?> onNavigate,
+) {
+  // الطاقم يكتب (المعلّم والإدارة والسكرتاريا)، والأسرة تقرأ.
+  final staff = const {Role.teacher, Role.admin, Role.secretary}.contains(role);
+  return switch (screen) {
+    AppScreen.home => HomeScreen(onNavigate: onNavigate),
+    AppScreen.schedule => const ScheduleScreen(),
+    AppScreen.attendance => const AttendanceScreen(),
+    // المعلّم يرصد العلامات؛ الطالب ووليّ الأمر يقرآنها.
+    AppScreen.grades =>
+      role == Role.teacher ? const TeacherMarksScreen() : const GradesScreen(),
+    AppScreen.assignments =>
+      role == Role.teacher
+          ? const TeacherAssignmentsScreen()
+          : const AssignmentsScreen(),
+    AppScreen.fees => const FeesScreen(),
+    AppScreen.chat => const ChatScreen(),
+    AppScreen.alerts => const AlertsScreen(),
+    AppScreen.quizzes =>
+      role == Role.teacher
+          ? const TeacherQuizzesScreen()
+          : const QuizzesScreen(),
+    AppScreen.reports => const ReportsScreen(),
+    AppScreen.wellbeing => const WellbeingScreen(),
+    AppScreen.activities => const ActivitiesScreen(),
+    AppScreen.resources => const ResourcesScreen(),
+    AppScreen.surveys => const SurveysScreen(),
+    AppScreen.certificates => const CertificatesScreen(),
+    AppScreen.people => const PeopleScreen(),
+    AppScreen.classes =>
+      role == Role.teacher
+          ? const TeacherClassesScreen()
+          : const ClassesScreen(),
+    AppScreen.admissions => const AdmissionsScreen(),
+    AppScreen.exams => const ExamsScreen(),
+    AppScreen.enrollment => const EnrollmentScreen(),
+    AppScreen.finals =>
+      staff ? const StaffFinalsScreen() : const FinalsScreen(),
+    AppScreen.library => const LibraryScreen(),
+    AppScreen.transport => const TransportScreen(),
+    AppScreen.calendar => const CalendarScreen(),
+    AppScreen.security => const SecurityScreen(),
+    AppScreen.mail => const MailScreen(),
+    AppScreen.evaluations =>
+      staff ? const StaffEvaluationsScreen() : const EvaluationsScreen(),
+    AppScreen.classLog =>
+      staff ? const TeacherClassLogScreen() : const ClassLogScreen(),
+    AppScreen.appointments => const AppointmentsScreen(),
+    AppScreen.term => const TeacherTermScreen(),
+    AppScreen.marksRecord => const MarksRecordScreen(),
+    AppScreen.quarterResults => const QuarterResultsScreen(),
+    AppScreen.specialistForms => const SpecialistFormsHub(),
+    AppScreen.appraisal => const PerformanceFileScreen(),
+    AppScreen.drive => const DriveScreen(),
+    AppScreen.subjects => const SubjectsScreen(),
+    AppScreen.comparison => const ComparisonScreen(),
+    AppScreen.classFiles => const ClassFilesScreen(),
+    AppScreen.community => const CommunityScreen(),
+    AppScreen.gallery => const GalleryScreen(),
+    AppScreen.printRequests => const PrintRequestsScreen(),
+    AppScreen.statement => const StatementScreen(),
+    AppScreen.familyFinance => FamilyFinanceScreen(onNavigate: onNavigate),
+    AppScreen.profile => const ProfileScreen(),
+    AppScreen.settings => SettingsScreen(onOpen: onNavigate),
+    AppScreen.menu => MenuScreen(onNavigate: onNavigate),
+  };
 }

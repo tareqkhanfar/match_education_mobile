@@ -9205,5 +9205,234 @@
    "outgoing": true,
    "about_student": null
   }
- ]
+ ],
+ "connections.for_class?student_group=توجيهي - أ": {
+  "student_group": "توجيهي - أ",
+  "name": "توجيهي - أ",
+  "program": "توجيهي علمي",
+  "batch": "أ",
+  "students": 1,
+  "courses": [
+   {
+    "id": "رياضيات /12",
+    "name": "رياضيات /12"
+   }
+  ],
+  "connections": [
+   {
+    "key": "students",
+    "label": "طلاب الشعبة",
+    "icon": "Users",
+    "group": "الشعبة",
+    "route": "/app/students",
+    "count": null,
+    "action": false
+   },
+   {
+    "key": "timetable",
+    "label": "الجدول الدراسي",
+    "icon": "CalendarDays",
+    "group": "الشعبة",
+    "route": "/app/timetable",
+    "count": 34,
+    "action": false
+   },
+   {
+    "key": "attendance",
+    "label": "الحضور والغياب",
+    "icon": "ClipboardCheck",
+    "group": "المتابعة اليومية",
+    "route": "/app/attendance",
+    "count": null,
+    "action": false
+   },
+   {
+    "key": "gradebook",
+    "label": "رصد العلامات",
+    "icon": "BookOpenCheck",
+    "group": "العلامات",
+    "route": "/app/gradebook",
+    "count": null,
+    "action": false
+   },
+   {
+    "key": "record",
+    "label": "علامات الطلبة",
+    "icon": "Award",
+    "group": "العلامات",
+    "route": "/app/record",
+    "count": null,
+    "action": false
+   },
+   {
+    "key": "finals",
+    "label": "العلامات النهائية",
+    "icon": "Award",
+    "group": "العلامات",
+    "route": "/app/finals",
+    "count": null,
+    "action": false
+   },
+   {
+    "key": "assessment-plan",
+    "label": "خطة التقييم",
+    "icon": "Layers",
+    "group": "العلامات",
+    "route": "/app/assessment-plan",
+    "count": null,
+    "action": false
+   },
+   {
+    "key": "quarter-results",
+    "label": "شهادات الأرباع",
+    "icon": "FileText",
+    "group": "العلامات",
+    "route": "/app/quarter-results",
+    "count": null,
+    "action": false
+   },
+   {
+    "key": "exams",
+    "label": "الامتحانات",
+    "icon": "FileSpreadsheet",
+    "group": "التدريس",
+    "route": "/app/exams",
+    "count": 4,
+    "action": true
+   },
+   {
+    "key": "assignments",
+    "label": "الواجبات",
+    "icon": "NotebookPen",
+    "group": "التدريس",
+    "route": "/app/assignments",
+    "count": 5,
+    "action": true
+   },
+   {
+    "key": "quizzes",
+    "label": "الاختبارات الإلكترونية",
+    "icon": "FileQuestion",
+    "group": "التدريس",
+    "route": "/app/quizzes",
+    "count": 3,
+    "action": true
+   },
+   {
+    "key": "resources",
+    "label": "مصادر المواد",
+    "icon": "BookMarked",
+    "group": "التدريس",
+    "route": "/app/resources",
+    "count": 0,
+    "action": true
+   },
+   {
+    "key": "files",
+    "label": "نشر ملف للشعبة",
+    "icon": "FolderOpen",
+    "group": "التدريس",
+    "route": "/app/files",
+    "count": 0,
+    "action": true
+   },
+   {
+    "key": "print-requests",
+    "label": "طلب طباعة",
+    "icon": "Printer",
+    "group": "التدريس",
+    "route": "/app/print-requests",
+    "count": 0,
+    "action": true
+   },
+   {
+    "key": "mail",
+    "label": "مراسلة الشعبة",
+    "icon": "Mail",
+    "group": "التواصل",
+    "route": "/app/mail",
+    "count": null,
+    "action": true
+   },
+   {
+    "key": "community",
+    "label": "منشور للشعبة",
+    "icon": "Users2",
+    "group": "التواصل",
+    "route": "/app/community",
+    "count": 2,
+    "action": true
+   },
+   {
+    "key": "gallery",
+    "label": "معرض الصور",
+    "icon": "Images",
+    "group": "التواصل",
+    "route": "/app/classes",
+    "count": 1,
+    "action": true
+   },
+   {
+    "key": "surveys",
+    "label": "الاستبيانات",
+    "icon": "ClipboardList",
+    "group": "التواصل",
+    "route": "/app/surveys",
+    "count": 0,
+    "action": true
+   },
+   {
+    "key": "behaviour",
+    "label": "السلوك والانضباط",
+    "icon": "ShieldAlert",
+    "group": "المتابعة اليومية",
+    "route": "/app/behaviour",
+    "count": 4,
+    "action": true
+   },
+   {
+    "key": "evaluations",
+    "label": "نماذج التقييم",
+    "icon": "ClipboardList",
+    "group": "العلامات",
+    "route": "/app/evaluations",
+    "count": 2,
+    "action": true
+   },
+   {
+    "key": "class-log",
+    "label": "دفتر الحصص",
+    "icon": "BookOpen",
+    "group": "التدريس",
+    "route": "/app/class-log",
+    "count": 0,
+    "action": true
+   },
+   {
+    "key": "activities",
+    "label": "الأنشطة والرحلات",
+    "icon": "Ticket",
+    "group": "المتابعة اليومية",
+    "route": "/app/activities",
+    "count": 0,
+    "action": false
+   },
+   {
+    "key": "reports",
+    "label": "تقارير الشعبة",
+    "icon": "BarChart3",
+    "group": "المتابعة اليومية",
+    "route": "/app/reports",
+    "count": null,
+    "action": false
+   }
+  ],
+  "groups": [
+   "الشعبة",
+   "التدريس",
+   "العلامات",
+   "المتابعة اليومية",
+   "التواصل"
+  ]
+ }
 }

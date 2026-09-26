@@ -12,6 +12,7 @@ import '../widgets/kit.dart';
 import '../widgets/period_sheet.dart';
 import '../widgets/teacher_kit.dart';
 import 'teacher/exam_form_screen.dart';
+import '../widgets/class_picker.dart';
 
 /// جدول الامتحانات لكل الأدوار.
 ///
@@ -44,7 +45,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
   late Future<_ExamsData> _future = _load();
   int _tab = 0;
   String? _type;
-  String? _group;
+  late String? _group = ClassFocus.of(context);
 
   Future<_ExamsData> _load() async {
     final api = context.read<Api>();
@@ -164,8 +165,10 @@ class _ExamsScreenState extends State<ExamsScreen> {
             final days = e.intOr('days_away');
             return days != null && days <= 7;
           }).length;
-          final groups = {for (final e in all) e.str('student_group')}.toList()
-            ..sort();
+          final groups = {
+            for (final e in all) e.str('student_group'),
+            ?_group,
+          }.toList()..sort();
 
           final visible = all.where((e) {
             if (e.flag('upcoming') != (_tab == 0)) return false;

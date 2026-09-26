@@ -81,7 +81,12 @@ class _ClassSubjectPickerState extends State<ClassSubjectPicker> {
       if (taught.isNotEmpty) _subjects[r.str('name')] = taught;
     }
     final names = rows.map((r) => r.str('name')).toList();
-    final group = names.contains(_lastGroup) ? _lastGroup : names.firstOrNull;
+    final focus = ClassFocus.of(context);
+    final group = names.contains(focus)
+        ? focus
+        : names.contains(_lastGroup)
+        ? _lastGroup
+        : names.firstOrNull;
     if (group != null) await _selectGroup(rows, group, keepCourse: true);
     return rows;
   }
@@ -272,4 +277,20 @@ class _Caption extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// شعبة «مركّزة»: صفحة تُفتح من مركز الشعبة تُلفّ بهذا فتبدأ عليها بدل أن
+/// يبحث المعلّم عن الشعبة نفسها مرة أخرى. الشاشات داخل الواجهة الرئيسية بلا
+/// تركيز فتبقى كما هي.
+class ClassFocus extends InheritedWidget {
+  const ClassFocus({super.key, required this.group, required super.child});
+
+  final String group;
+
+  /// يُقرأ في `initState` أيضاً (بلا ارتباط)، فالتركيز لا يتغيّر بعد الفتح.
+  static String? of(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ClassFocus>()?.group;
+
+  @override
+  bool updateShouldNotify(ClassFocus old) => group != old.group;
 }

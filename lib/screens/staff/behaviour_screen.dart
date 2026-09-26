@@ -12,6 +12,7 @@ import '../../theme/tokens.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/period_sheet.dart';
 import '../../widgets/teacher_kit.dart';
+import '../../widgets/class_picker.dart';
 
 /// فئات السلوك كما في خيارات الحقل على الخادم. السجل الواحد قد يحمل أكثر من
 /// فئة (متأخر *و* بلا واجب)، فتُخزَّن مفصولة بفواصل.
@@ -84,7 +85,7 @@ class _StaffBehaviourListState extends State<StaffBehaviourList> {
   late final Future<List<Map<String, dynamic>>> _classes = context
       .read<Api>()
       .teacherClasses();
-  String? _group;
+  late String? _group = ClassFocus.of(context);
   String? _type;
   String? _category;
   String _search = '';

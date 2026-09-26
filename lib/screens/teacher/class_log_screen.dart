@@ -14,6 +14,7 @@ import '../../widgets/period_sheet.dart';
 import '../../widgets/server_file.dart';
 import '../../widgets/teacher_kit.dart';
 import '../exams_screen.dart' show examDay;
+import '../../widgets/class_picker.dart';
 
 /// دفتر الحصص للطاقم: حصص اليوم أولاً، وأيّها وُثّق، ثم السجلات.
 ///
@@ -34,7 +35,7 @@ class _Data {
 }
 
 class _TeacherClassLogScreenState extends State<TeacherClassLogScreen> {
-  String? _group;
+  late String? _group = ClassFocus.of(context);
   DateTime _day = DateTime.now();
   late Future<_Data> _future = _load();
 
