@@ -8130,5 +8130,186 @@
     "owner_name": "معلم تجريبي"
    }
   ]
+ },
+ "assessment_plan.get_rules?course=رياضيات /12&student_group=توجيهي - أ": {
+  "rules": [],
+  "modes": [
+   {
+    "value": "all",
+    "label": "احتساب الجميع"
+   },
+   {
+    "value": "best",
+    "label": "أعلى N"
+   },
+   {
+    "value": "drop_lowest",
+    "label": "استبعاد الأدنى"
+   }
+  ]
+ },
+ "assessment_plan.compute_marks?course=رياضيات /12&student_group=توجيهي - أ": {
+  "students": [
+   {
+    "student": "EDU-STU-2026-00351",
+    "studentName": "يوسف سامر النجار",
+    "quarters": [
+     {
+      "quarter": "الربع الأول",
+      "totalMarks": 40.0,
+      "percent": 84.95,
+      "marks": 33.98,
+      "categories": [
+       {
+        "category": "الاختبارات القصيرة",
+        "weight": 10.0,
+        "percent": 88.75,
+        "earned": 8.88,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "اختبار قصير (1)",
+          "score": 18.0,
+          "maxScore": 20.0,
+          "percent": 90.0,
+          "missing": false
+         },
+         {
+          "name": "اختبار قصير (2)",
+          "score": 17.5,
+          "maxScore": 20.0,
+          "percent": 87.5,
+          "missing": false
+         }
+        ],
+        "dropped": []
+       },
+       {
+        "category": "الواجبات والمشاركة",
+        "weight": 10.0,
+        "percent": 85.0,
+        "earned": 8.5,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "الواجبات",
+          "score": 8.5,
+          "maxScore": 10.0,
+          "percent": 85.0,
+          "missing": false
+         }
+        ],
+        "dropped": []
+       },
+       {
+        "category": "امتحان الشهر",
+        "weight": 20.0,
+        "percent": 83.0,
+        "earned": 16.6,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "امتحان الشهر الأول",
+          "score": 41.5,
+          "maxScore": 50.0,
+          "percent": 83.0,
+          "missing": false
+         }
+        ],
+        "dropped": []
+       }
+      ]
+     },
+     {
+      "quarter": "الربع الثاني",
+      "totalMarks": 60.0,
+      "percent": 0.0,
+      "marks": 0.0,
+      "categories": [
+       {
+        "category": "اختبارات الربع الثاني",
+        "weight": 15.0,
+        "percent": 0.0,
+        "earned": 0.0,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "اختبار قصير (3)",
+          "score": 0.0,
+          "maxScore": 20.0,
+          "percent": 0.0,
+          "missing": true
+         }
+        ],
+        "dropped": []
+       },
+       {
+        "category": "المشروع",
+        "weight": 15.0,
+        "percent": 0.0,
+        "earned": 0.0,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "مشروع الوحدة",
+          "score": 0.0,
+          "maxScore": 20.0,
+          "percent": 0.0,
+          "missing": true
+         }
+        ],
+        "dropped": []
+       },
+       {
+        "category": "الامتحان النهائي",
+        "weight": 30.0,
+        "percent": 0.0,
+        "earned": 0.0,
+        "rule": "all",
+        "ruleLabel": "احتساب الجميع",
+        "ruleN": 0,
+        "counted": [
+         {
+          "name": "ورقة الامتحان النهائي",
+          "score": 0.0,
+          "maxScore": 100.0,
+          "percent": 0.0,
+          "missing": true
+         }
+        ],
+        "dropped": []
+       }
+      ]
+     }
+    ],
+    "marks": 33.98,
+    "totalMarks": 100.0,
+    "percent": 33.98
+   }
+  ],
+  "quarters": [
+   {
+    "name": "الربع الأول",
+    "totalMarks": 40.0
+   },
+   {
+    "name": "الربع الثاني",
+    "totalMarks": 60.0
+   }
+  ],
+  "rules": [],
+  "course": "رياضيات /12",
+  "studentGroup": "توجيهي - أ",
+  "academicTerm": "2026-2027 (الفصل الاول)"
  }
 }

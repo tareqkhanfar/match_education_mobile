@@ -24,6 +24,7 @@ import 'package:match_education/screens/staff/drive_screen.dart';
 import 'package:match_education/screens/staff/resource_form_screen.dart';
 import 'package:match_education/screens/staff/results_screens.dart';
 import 'package:match_education/screens/staff/specialist_forms_screen.dart';
+import 'package:match_education/screens/teacher/grade_calculation_screen.dart';
 import 'package:match_education/screens/teacher/term_screen.dart';
 import 'package:match_education/models/json.dart';
 
@@ -1192,6 +1193,49 @@ void main() {
         if (fileId != null) await ok(api.deleteDriveItem(fileId, 'file'));
         await ok(api.deleteDriveItem(folder, 'folder'));
       }
+    });
+  });
+
+  group('grade calculation', () {
+    test('best-of rule changes the count, then back to all', () async {
+      final before = await ok(api.computedMarks(section, course));
+      Map<String, dynamic> quizzes(Map<String, dynamic> m) => m
+          .objs('students')
+          .first
+          .objs('quarters')
+          .first
+          .objs('categories')
+          .firstWhere((c) => c.str('category') == 'الاختبارات القصيرة');
+      final cat = quizzes(before);
+      expect(cat.str('rule'), 'all');
+      final vars = {
+        'student_group': section,
+        'course': course,
+        'category': 'الاختبارات القصيرة',
+        'quarter': 'الربع الأول',
+      };
+      try {
+        await ok(
+          api.saveGradeRule({...vars, 'count_mode': 'best', 'count_n': 1}),
+        );
+        final after = quizzes(await ok(api.computedMarks(section, course)));
+        expect(after.str('rule'), 'best');
+        expect(after.objs('counted'), hasLength(1));
+        expect(after.objs('dropped'), hasLength(1));
+        // «أعلى 1» يحتسب الأفضل: لا تقلّ النسبة عن احتساب الجميع.
+        expect(
+          after.dbl('percent'),
+          greaterThanOrEqualTo(cat.dbl('percent')),
+        );
+      } finally {
+        await ok(
+          api.saveGradeRule({...vars, 'count_mode': 'all', 'count_n': 0}),
+        );
+      }
+      expect(
+        quizzes(await ok(api.computedMarks(section, course))).str('rule'),
+        'all',
+      );
     });
   });
 

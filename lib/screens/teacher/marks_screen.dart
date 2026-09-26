@@ -12,6 +12,7 @@ import '../../widgets/kit.dart';
 import '../../widgets/period_sheet.dart';
 import '../../widgets/teacher_kit.dart';
 import 'assessment_plan_screen.dart';
+import 'grade_calculation_screen.dart';
 
 /// ورقة العلامات للمعلّم.
 ///
@@ -327,6 +328,21 @@ class _TeacherMarksScreenState extends State<TeacherMarksScreen> {
                 child: _ImportSheet(choice: choice, sheet: sheet),
               );
               if (done == true && mounted) _reload();
+            },
+          ),
+          ToolButton(
+            icon: Icons.calculate_rounded,
+            label: L('طريقة الاحتساب', 'How it counts').of(context),
+            tone: Tone.primary,
+            onTap: () async {
+              await pushPage<void>(
+                context,
+                GradeCalculationScreen(
+                  group: choice.group,
+                  course: choice.course!,
+                ),
+              );
+              if (mounted) _reload();
             },
           ),
           ToolButton(
