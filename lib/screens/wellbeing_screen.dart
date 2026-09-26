@@ -10,6 +10,8 @@ import '../widgets/kit.dart';
 import 'staff/behaviour_screen.dart';
 import '../models/json.dart';
 import '../widgets/bidi_text.dart';
+import '../widgets/student_picker.dart';
+import 'staff/health_office.dart';
 
 /// السلوك والصحة.
 ///
@@ -427,6 +429,20 @@ class _HealthViewState extends State<HealthView> {
     return api.listHealthRecords();
   }
 
+  /// The office edits a pupil's health file on its own page.
+  Future<void> _openFile(String student, String name) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => HealthFileScreen(student: student, name: name),
+      ),
+    );
+    if (mounted) {
+      setState(() {
+        _future = _load();
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
@@ -464,11 +480,43 @@ class _HealthViewState extends State<HealthView> {
                 title: s.noHealthFiles,
               );
             }
-            return ListView.separated(
-              padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
+            final office = isBackOffice(context.read<AppState>().role);
+            final list = ListView.separated(
+              padding: EdgeInsets.fromLTRB(18, 0, 18, office ? 92 : 22),
               itemCount: data.length,
               separatorBuilder: (_, _) => const SizedBox(height: 11),
-              itemBuilder: (context, i) => _HealthCard(record: data[i]),
+              itemBuilder: (context, i) => _HealthCard(
+                record: data[i],
+                onTap: office
+                    ? () => _openFile(data[i].student, data[i].studentName)
+                    : null,
+              ),
+            );
+            if (!office) return list;
+            return Stack(
+              children: [
+                Positioned.fill(child: list),
+                Positioned(
+                  bottom: 18,
+                  left: 18,
+                  child: FilledButton.icon(
+                    onPressed: () async {
+                      final p = await pickStudent(
+                        context,
+                        title: L(
+                          'الملف الصحي لأي طالب؟',
+                          'Whose health file?',
+                        ).of(context),
+                      );
+                      if (p != null) await _openFile(p.id, p.name);
+                    },
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(
+                      L('ملف صحي لطالب', "A pupil's health file").of(context),
+                    ),
+                  ),
+                ),
+              ],
             );
           }
 
@@ -504,10 +552,11 @@ class _HealthViewState extends State<HealthView> {
 }
 
 class _HealthCard extends StatelessWidget {
-  const _HealthCard({required this.record, this.expanded = false});
+  const _HealthCard({required this.record, this.expanded = false, this.onTap});
 
   final HealthRecord record;
   final bool expanded;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -516,6 +565,7 @@ class _HealthCard extends StatelessWidget {
     return AppCard(
       radius: 17,
       padding: const EdgeInsets.all(15),
+      onTap: onTap,
       // ملف فيه حساسية أو مرض مزمن يُبرَز، فهو ما يحتاجه المعلم قبل رحلة.
       borderColor: record.hasFlags ? c.warm : null,
       child: Column(

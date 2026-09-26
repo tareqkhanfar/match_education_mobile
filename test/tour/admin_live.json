@@ -11369,5 +11369,56 @@
     "name": "الصف الثاني عشر - أ"
    }
   ]
+ },
+ "wellbeing.list_health_records": {
+  "items": [
+   {
+    "id": "HR-0001",
+    "student": "EDU-STU-2026-00351",
+    "student_name": "يوسف سامر النجار",
+    "blood_group": "O+",
+    "chronic_conditions": "ربو",
+    "allergies": "الفول السوداني",
+    "medications": "",
+    "special_needs": "",
+    "visits": 2
+   }
+  ],
+  "total": 1
+ },
+ "wellbeing.get_health_record": {
+  "student": "EDU-STU-2026-00351",
+  "student_name": "يوسف سامر النجار",
+  "record": {
+   "name": "HR-0001",
+   "student": "EDU-STU-2026-00351",
+   "student_name": "يوسف سامر النجار",
+   "blood_group": "O+",
+   "height_cm": 150.0,
+   "weight_kg": 42.0,
+   "chronic_conditions": "ربو",
+   "allergies": "الفول السوداني",
+   "medications": null,
+   "special_needs": null,
+   "immunisations": null,
+   "last_checkup": "2026-09-01",
+   "emergency_contact_name": "سامر",
+   "emergency_contact_phone": "0599111222",
+   "physician_name": null,
+   "physician_phone": null,
+   "notes": null
+  },
+  "visits": [
+   {
+    "id": "VIS-1",
+    "date": "2026-09-20",
+    "type": "مرض",
+    "type_raw": "Illness",
+    "complaint": "صداع",
+    "treatment": "راحة",
+    "outcome": "عاد للصف",
+    "parent_notified": true
+   }
+  ]
  }
 }
