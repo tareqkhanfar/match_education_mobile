@@ -50,8 +50,6 @@ extension MessagingApi on Api {
   );
 }
 
-/// «2026-08-05 22:55:29.91» ← «2026-08-05 22:55».
-String shortStamp(String raw) => raw.length > 16 ? raw.substring(0, 16) : raw;
 
 /// أولياء الأمور لا يرفعون ملفات (نداء الرفع للطاقم والطلاب فقط).
 bool canAttach(Role role) => role != Role.parent;

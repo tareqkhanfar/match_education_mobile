@@ -1017,7 +1017,7 @@ class Api {
       'limit': limit,
     });
     final items = d is Map
-        ? (d['recipients'] ?? d['items']) as List?
+        ? (d['results'] ?? d['recipients'] ?? d['items']) as List?
         : d as List?;
     return items
             ?.map((e) => ContactRef.fromJson(e as Map<String, dynamic>))
@@ -1314,14 +1314,5 @@ class Api {
 
   // ------------------------------------------------------------- reports
 
-  Future<Map<String, dynamic>> reportsOverview() =>
-      client.get<Map<String, dynamic>>('reports.overview');
-
-  Future<Map<String, dynamic>> attendanceSummary({int months = 6}) =>
-      client.get<Map<String, dynamic>>('reports.attendance_summary', {
-        'months': months,
-      });
-
-  Future<Map<String, dynamic>> academicReport() =>
-      client.get<Map<String, dynamic>>('reports.academic_report');
+  // التقارير: `ReportsApi` في reports_screen.dart.
 }

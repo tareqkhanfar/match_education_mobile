@@ -1,13 +1,58 @@
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../api/api.dart';
 import '../api/client.dart';
 import '../l10n/strings.dart';
+import '../models/json.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
+import '../widgets/attach_picker.dart';
 import '../widgets/kit.dart';
+import '../widgets/teacher_kit.dart';
+
+extension MailExtrasApi on Api {
+  /// `{recipients: [{user, name, kind, copy, enabled}], total, groups,
+  /// disabled}` — كما سيوسّعها الإرسال نفسه.
+  Future<Map<String, dynamic>> previewMailRecipients(
+    Map<String, dynamic> payload,
+  ) async => asMap(
+    await client.post<dynamic>('mail.preview_recipients', {'payload': payload}),
+  );
+
+  /// سحب رسالة مجدولة؛ تعود مسودة.
+  Future<Map<String, dynamic>> cancelScheduledMail(String message) async =>
+      asMap(
+        await client.post<dynamic>('mail.cancel_schedule', {
+          'message': message,
+        }),
+      );
+
+  /// قوالبي وقوالب الزملاء المشتركة: `{templates, placeholders}`.
+  Future<Map<String, dynamic>> mailTemplates() async =>
+      asMap(await client.get<dynamic>('mail.list_templates'));
+
+  Future<Map<String, dynamic>> saveMailTemplate(
+    Map<String, dynamic> payload,
+  ) async => asMap(
+    await client.post<dynamic>('mail.save_template', {'payload': payload}),
+  );
+
+  Future<Map<String, dynamic>> deleteMailTemplate(String template) async =>
+      asMap(
+        await client.post<dynamic>('mail.delete_template', {
+          'template': template,
+        }),
+      );
+
+  /// القالب بعد تعويض رموزه: `{subject, body, title}`.
+  Future<Map<String, dynamic>> applyMailTemplate(String template) async =>
+      asMap(
+        await client.post<dynamic>('mail.apply_template', {
+          'template': template,
+        }),
+      );
+}
 
 /// إنشاء رسالة.
 ///
@@ -30,7 +75,6 @@ class MailComposeScreen extends StatefulWidget {
 class _MailComposeScreenState extends State<MailComposeScreen> {
   final _subject = TextEditingController();
   final _body = TextEditingController();
-  final _picker = ImagePicker();
 
   late final Future<
     ({List<MailAudience> audiences, List<Map<String, dynamic>> groups})
@@ -40,7 +84,15 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
   MailAudience? _audience;
   final Set<String> _groups = {};
   final List<ContactRef> _to = [];
+  final List<ContactRef> _cc = [];
+  final List<ContactRef> _bcc = [];
   final List<Map<String, dynamic>> _attachments = [];
+  bool _showCc = false;
+  bool _noReply = false;
+  bool _copyGuardians = false;
+
+  /// موعد الإرسال المؤجّل؛ null للإرسال الآن.
+  DateTime? _schedule;
 
   bool _sending = false;
   bool _uploading = false;
@@ -54,6 +106,24 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
       _subject.text = d.subject ?? '';
       _body.text = d.plainBody;
       _attachments.addAll(d.attachments);
+      for (final r in d.recipients) {
+        final ref = ContactRef(
+          user: r.str('user'),
+          name: r.str('name', r.str('user')),
+        );
+        switch (r.str('kind')) {
+          case 'cc':
+            _cc.add(ref);
+          case 'bcc':
+            _bcc.add(ref);
+          default:
+            if (d.audienceKey == null) _to.add(ref);
+        }
+      }
+      _showCc = _cc.isNotEmpty || _bcc.isNotEmpty;
+      _noReply = d.noReply;
+      _copyGuardians = d.copyGuardians;
+      _schedule = DateTime.tryParse(d.scheduledFor ?? '');
     } else if (r != null) {
       _subject.text = (r.subject?.isNotEmpty ?? false)
           ? 'رد: ${r.subject}'
@@ -71,23 +141,89 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
   }
 
   Future<void> _attach() async {
+    final api = context.read<Api>();
+    final picked = await pickAttachments(context);
+    if (picked.isEmpty || !mounted) return;
     setState(() => _uploading = true);
-    try {
-      final shot = await _picker.pickImage(
-        source: ImageSource.gallery,
-        imageQuality: 85,
-      );
-      if (shot == null) return;
-      if (!mounted) return;
-      final r = await context.read<Api>().uploadMailAttachment(shot.path);
-      if (mounted) setState(() => _attachments.add(r));
-    } on ApiError catch (e) {
-      if (mounted) showAppToast(context, e.displayIn(context.isArabic));
-    } catch (_) {
-      if (mounted) showAppToast(context, context.str.uploadFailed);
-    } finally {
-      if (mounted) setState(() => _uploading = false);
+    final done = await uploadPicked(
+      context,
+      picked,
+      (path) async => asMap(await api.uploadMailAttachment(path)),
+    );
+    if (!mounted) return;
+    setState(() {
+      _uploading = false;
+      _attachments.addAll([for (final f in done) f.toJson()]);
+    });
+  }
+
+  /// من سيصله فعلاً — يحسبه الخادم بالدالة نفسها التي يرسل بها.
+  Future<void> _preview() async {
+    final api = context.read<Api>();
+    final res = await runAction(
+      context,
+      () => api.previewMailRecipients(_payload(draft: false)),
+    );
+    if (res == null || !mounted) return;
+    await showAppSheet<void>(context, child: _PreviewSheet(result: res));
+  }
+
+  Future<void> _templates() async {
+    final picked = await showAppSheet<Map<String, dynamic>>(
+      context,
+      child: _TemplatesSheet(
+        subject: _subject.text.trim(),
+        body: _body.text.trim(),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    final api = context.read<Api>();
+    final applied = await runAction(
+      context,
+      () => api.applyMailTemplate(picked.str('name')),
+    );
+    if (applied == null || !mounted) return;
+    setState(() {
+      if (applied.str('subject').isNotEmpty) {
+        _subject.text = applied.str('subject');
+      }
+      _body.text = stripHtml(applied.str('body')).trim();
+    });
+  }
+
+  Future<void> _pickSchedule() async {
+    final now = DateTime.now();
+    final day = await showDatePicker(
+      context: context,
+      initialDate: _schedule ?? now,
+      firstDate: now,
+      lastDate: now.add(const Duration(days: 365)),
+    );
+    if (day == null || !mounted) return;
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(
+        _schedule ?? now.add(const Duration(hours: 1)),
+      ),
+    );
+    if (time == null) return;
+    final at = DateTime(day.year, day.month, day.day, time.hour, time.minute);
+    if (!at.isAfter(DateTime.now())) {
+      if (mounted) {
+        showAppToast(
+          context,
+          L('اختر وقتاً في المستقبل', 'Pick a time in the future').of(context),
+        );
+      }
+      return;
     }
+    setState(() => _schedule = at);
+  }
+
+  String get _scheduleText {
+    final d = _schedule!;
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${isoDate(d)} ${two(d.hour)}:${two(d.minute)}';
   }
 
   Map<String, dynamic> _payload({required bool draft}) => {
@@ -95,12 +231,16 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
     'is_draft': draft ? 1 : 0,
     'subject': _subject.text.trim(),
     'body': '<p>${_body.text.trim()}</p>',
-    // إما جمهور، أو أشخاص — لا نخلط بينهما.
+    // جمهور وأشخاص بالاسم معاً؛ الخادم يوحّدهم بلا تكرار.
     if (_audience != null) 'audience': _audience!.key,
     if (_audience != null && _groups.isNotEmpty)
       'audience_groups': _groups.toList(),
-    if (_audience == null && _to.isNotEmpty)
-      'to': _to.map((c) => c.user).toList(),
+    'to': _to.map((c) => c.user).toList(),
+    'cc': _cc.map((c) => c.user).toList(),
+    'bcc': _bcc.map((c) => c.user).toList(),
+    'no_reply': _noReply ? 1 : 0,
+    'copy_guardians': _copyGuardians ? 1 : 0,
+    if (!draft && _schedule != null) 'scheduled_for': '$_scheduleText:00',
     if (_attachments.isNotEmpty) 'attachments': _attachments,
     if (widget.replyTo != null) 'reply_to': widget.replyTo!.id,
     if (widget.replyTo?.aboutStudent != null)
@@ -114,6 +254,13 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
         showAppToast(context, s.recipientsRequired);
         return;
       }
+      if (_subject.text.trim().isEmpty) {
+        showAppToast(
+          context,
+          L('عنوان الرسالة مطلوب', 'A subject is required').of(context),
+        );
+        return;
+      }
       if (_body.text.trim().isEmpty) {
         showAppToast(context, s.bodyRequired);
         return;
@@ -125,7 +272,14 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
       await context.read<Api>().saveMessage(_payload(draft: draft));
       if (!mounted) return;
       Navigator.of(context).pop(true);
-      showAppToast(context, draft ? s.draftSaved : s.messageSent);
+      showAppToast(
+        context,
+        draft
+            ? s.draftSaved
+            : _schedule != null
+            ? L('تمت جدولة الرسالة', 'Message scheduled').of(context)
+            : s.messageSent,
+      );
     } on ApiError catch (e) {
       if (mounted) {
         setState(() => _sending = false);
@@ -204,7 +358,6 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
                         onTap: () => setState(() {
                           _audience = _audience?.key == a.key ? null : a;
                           _groups.clear();
-                          if (_audience != null) _to.clear();
                         }),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
@@ -275,12 +428,64 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
             ],
             const SizedBox(height: 16),
           ],
-          if (_audience == null) ...[
-            Text(s.to, style: TextStyle(fontSize: 12.5, color: c.muted)),
+          Text(
+            _audience == null
+                ? s.to
+                : L(
+                    'وأشخاص بالاسم (اختياري)',
+                    'And named people (optional)',
+                  ).of(context),
+            style: TextStyle(fontSize: 12.5, color: c.muted),
+          ),
+          const SizedBox(height: 9),
+          _RecipientPicker(selected: _to, onChanged: () => setState(() {})),
+          if (_showCc) ...[
+            const SizedBox(height: 12),
+            Text(
+              L('نسخة', 'Cc').of(context),
+              style: TextStyle(fontSize: 12.5, color: c.muted),
+            ),
             const SizedBox(height: 9),
-            _RecipientPicker(selected: _to, onChanged: () => setState(() {})),
-            const SizedBox(height: 16),
-          ],
+            _RecipientPicker(selected: _cc, onChanged: () => setState(() {})),
+            const SizedBox(height: 12),
+            Text(
+              L('نسخة مخفية', 'Bcc').of(context),
+              style: TextStyle(fontSize: 12.5, color: c.muted),
+            ),
+            const SizedBox(height: 9),
+            _RecipientPicker(selected: _bcc, onChanged: () => setState(() {})),
+            const SizedBox(height: 4),
+            Text(
+              L(
+                'المستلمون في «نسخة مخفية» لا يظهرون لبقية المستلمين.',
+                'Bcc recipients are hidden from everyone else.',
+              ).of(context),
+              style: TextStyle(fontSize: 11, color: c.muted),
+            ),
+          ] else
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                onPressed: () => setState(() => _showCc = true),
+                child: Text(L('+ نسخة / نسخة مخفية', '+ Cc / Bcc').of(context)),
+              ),
+            ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  s.subject,
+                  style: TextStyle(fontSize: 12.5, color: c.muted),
+                ),
+              ),
+              TextButton.icon(
+                onPressed: _templates,
+                icon: const Icon(Icons.bookmarks_rounded, size: 17),
+                label: Text(L('القوالب', 'Templates').of(context)),
+              ),
+            ],
+          ),
           _Input(controller: _subject, hint: s.subject),
           const SizedBox(height: 11),
           _Input(controller: _body, hint: s.messageBody, lines: 8),
@@ -344,9 +549,60 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
               ),
             ),
           ],
-          const SizedBox(height: 20),
+          const SizedBox(height: 14),
+          SwitchRow(
+            title: L('نسخة لأولياء الأمور', 'Copy the guardians').of(context),
+            subtitle: L(
+              'يُضاف وليّ أمر كل طالب مستلم تلقائياً.',
+              "Each pupil recipient's guardians are added.",
+            ).of(context),
+            value: _copyGuardians,
+            onChanged: (v) => setState(() => _copyGuardians = v),
+          ),
+          SwitchRow(
+            title: L('بلا ردود', 'No replies').of(context),
+            subtitle: L(
+              'إعلان للقراءة فقط؛ لا يستطيع المستلمون الرد.',
+              'Read-only notice; recipients cannot reply.',
+            ).of(context),
+            value: _noReply,
+            onChanged: (v) => setState(() => _noReply = v),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: PickerBox(
+                  icon: Icons.schedule_send_rounded,
+                  text: _schedule == null
+                      ? L('إرسال الآن', 'Send now').of(context)
+                      : L(
+                          'يُرسل في $_scheduleText',
+                          'Sends at $_scheduleText',
+                        ).of(context),
+                  placeholder: _schedule == null,
+                  onTap: _pickSchedule,
+                ),
+              ),
+              if (_schedule != null)
+                IconButton(
+                  tooltip: L('إلغاء الجدولة', 'Send now instead').of(context),
+                  onPressed: () => setState(() => _schedule = null),
+                  icon: Icon(Icons.close_rounded, color: c.muted),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: _sending ? null : _preview,
+            icon: const Icon(Icons.groups_rounded, size: 18),
+            label: Text(L('من سيصله؟', 'Who will get it?').of(context)),
+          ),
+          const SizedBox(height: 14),
           PrimaryButton(
-            label: s.send,
+            label: _schedule == null
+                ? s.send
+                : L('جدولة الإرسال', 'Schedule').of(context),
             icon: Icons.send_rounded,
             loading: _sending,
             onPressed: () => _submit(draft: false),
@@ -574,6 +830,332 @@ class _RecipientPickerState extends State<_RecipientPicker> {
             ),
         ],
       ],
+    );
+  }
+}
+
+/// من سيصله فعلاً، مجمّعين حسب النوع.
+class _PreviewSheet extends StatelessWidget {
+  const _PreviewSheet({required this.result});
+
+  final Map<String, dynamic> result;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final rows = result.objs('recipients');
+    String kind(String k) => switch (k) {
+      'student' => L('طالب', 'Pupil'),
+      'guardian' => L('وليّ أمر', 'Guardian'),
+      _ => L('موظف', 'Staff'),
+    }.of(context);
+    String copy(String k) => switch (k) {
+      'cc' => L(' · نسخة', ' · cc'),
+      'bcc' => L(' · مخفية', ' · bcc'),
+      _ => L('', ''),
+    }.of(context);
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.8,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SheetHeader(
+            title: L(
+              '${result.integer('total')} مستلماً',
+              '${result.integer('total')} recipients',
+            ).of(context),
+          ),
+          if (rows.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Text(
+                L(
+                  'لن تصل الرسالة إلى أحد بهذا التحديد.',
+                  'Nobody would receive this message.',
+                ).of(context),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: c.danger),
+              ),
+            )
+          else ...[
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final g in result.objs('groups'))
+                  Pill(
+                    '${kind(g.str('kind'))}: ${g.integer('count')}',
+                    tone: Tone.primary,
+                  ),
+                if (result.integer('disabled') > 0)
+                  Pill(
+                    L(
+                      '${result.integer('disabled')} حساب معطّل',
+                      '${result.integer('disabled')} disabled',
+                    ).of(context),
+                    tone: Tone.warm,
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Flexible(
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: rows.length,
+                itemBuilder: (context, i) {
+                  final r = rows[i];
+                  return ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      r.str('name'),
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: r.flag('enabled') ? c.fg : c.muted,
+                      ),
+                    ),
+                    subtitle: Text(
+                      '${kind(r.str('kind'))}${copy(r.str('copy'))}'
+                      '${r.flag('enabled') ? '' : L(' · معطّل', ' · disabled').of(context)}',
+                      style: TextStyle(fontSize: 11, color: c.muted),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+  }
+}
+
+/// قوالب الرسائل: اختيار قالب يملأ الموضوع والنص، أو حفظ الحالية قالباً.
+/// يعيد القالب المختار.
+class _TemplatesSheet extends StatefulWidget {
+  const _TemplatesSheet({required this.subject, required this.body});
+
+  final String subject;
+  final String body;
+
+  @override
+  State<_TemplatesSheet> createState() => _TemplatesSheetState();
+}
+
+class _TemplatesSheetState extends State<_TemplatesSheet> {
+  late Future<Map<String, dynamic>> _future = context
+      .read<Api>()
+      .mailTemplates();
+  final _title = TextEditingController();
+  bool _saving = false;
+  bool _shared = false;
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _title.dispose();
+    super.dispose();
+  }
+
+  void _reload() => setState(() {
+    _future = context.read<Api>().mailTemplates();
+  });
+
+  Future<void> _keep() async {
+    if (_title.text.trim().isEmpty) {
+      showAppToast(
+        context,
+        L('اسم القالب مطلوب', 'A name is required').of(context),
+      );
+      return;
+    }
+    setState(() => _busy = true);
+    final api = context.read<Api>();
+    final res = await runAction(
+      context,
+      () => api.saveMailTemplate({
+        'title': _title.text.trim(),
+        'subject': widget.subject,
+        'body': widget.body.isEmpty ? '' : textToHtml(widget.body),
+        'is_shared': _shared ? 1 : 0,
+      }),
+    );
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      if (res != null) {
+        _saving = false;
+        _title.clear();
+      }
+    });
+    if (res != null) _reload();
+  }
+
+  Future<void> _delete(Map<String, dynamic> t) async {
+    final ok = await confirmAction(
+      context,
+      title: L(
+        'حذف القالب «${t.str('title')}»؟',
+        'Delete “${t.str('title')}”?',
+      ).of(context),
+      body: L(
+        'لن يؤثر ذلك على الرسائل المُرسلة.',
+        'Sent messages are not affected.',
+      ).of(context),
+      confirm: L('حذف', 'Delete').of(context),
+      danger: true,
+    );
+    if (!ok || !mounted) return;
+    final api = context.read<Api>();
+    final res = await runAction(
+      context,
+      () => api.deleteMailTemplate(t.str('name')),
+    );
+    if (res != null && mounted) _reload();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+      ),
+      child: FutureBuilder<Map<String, dynamic>>(
+        future: _future,
+        builder: (context, snap) {
+          final templates = snap.data?.objs('templates') ?? const [];
+          final tokens = [
+            for (final p in snap.data?.objs('placeholders') ?? const [])
+              p.str('token'),
+          ];
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SheetHeader(title: L('قوالب الرسائل', 'Templates').of(context)),
+              if (snap.connectionState == ConnectionState.waiting &&
+                  !snap.hasData)
+                const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else if (snap.hasError)
+                ErrorView(
+                  error: snap.error,
+                  title: L('تعذّر التحميل', 'Could not load').of(context),
+                  onRetry: _reload,
+                )
+              else if (templates.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(
+                    L(
+                      'لا توجد قوالب بعد — احفظ رسالتك الحالية قالباً.',
+                      'No templates yet — save this message as one.',
+                    ).of(context),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: c.muted),
+                  ),
+                )
+              else
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      for (final t in templates)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          onTap: () => Navigator.of(context).pop(t),
+                          title: Text(
+                            t.str('title'),
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w800,
+                              color: c.fg,
+                            ),
+                          ),
+                          subtitle: Text(
+                            [
+                              t.str('category'),
+                              if (!t.flag('mine'))
+                                L(
+                                  'من ${t.str('owner_name')}',
+                                  'from ${t.str('owner_name')}',
+                                ).of(context),
+                              if (t.str('subject').isNotEmpty) t.str('subject'),
+                            ].where((x) => x.isNotEmpty).join(' · '),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 11.5, color: c.muted),
+                          ),
+                          trailing: t.flag('mine')
+                              ? IconButton(
+                                  tooltip: L('حذف', 'Delete').of(context),
+                                  onPressed: () => _delete(t),
+                                  icon: Icon(
+                                    Icons.delete_outline_rounded,
+                                    color: c.danger,
+                                  ),
+                                )
+                              : null,
+                        ),
+                    ],
+                  ),
+                ),
+              const Divider(),
+              if (_saving) ...[
+                FieldLabel(L('اسم القالب', 'Template name').of(context)),
+                AppTextField(
+                  controller: _title,
+                  hint: L(
+                    'مثال: إشعار غياب',
+                    'e.g. Absence notice',
+                  ).of(context),
+                ),
+                SwitchRow(
+                  title: L(
+                    'مشاركته مع الزملاء (للقراءة فقط)',
+                    'Share with colleagues (read-only)',
+                  ).of(context),
+                  value: _shared,
+                  onChanged: (v) => setState(() => _shared = v),
+                ),
+                PrimaryButton(
+                  label: L('حفظ القالب', 'Save template').of(context),
+                  loading: _busy,
+                  onPressed: _busy ? null : _keep,
+                ),
+              ] else
+                TextButton(
+                  onPressed: () => setState(() => _saving = true),
+                  child: Text(
+                    L(
+                      '+ حفظ الرسالة الحالية قالباً',
+                      '+ Save this message as a template',
+                    ).of(context),
+                  ),
+                ),
+              if (tokens.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6, bottom: 8),
+                  child: Text(
+                    L(
+                      'رموز تُستبدل تلقائياً: ${tokens.join('، ')}',
+                      'Filled in automatically: ${tokens.join(', ')}',
+                    ).of(context),
+                    style: TextStyle(fontSize: 11, color: c.muted),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
     );
   }
 }

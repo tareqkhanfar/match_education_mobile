@@ -9614,5 +9614,751 @@
   "confirmed": 2,
   "waitlisted": 0,
   "awaiting_consent": 1
+ },
+ "community.channels": {
+  "channels": [
+   {
+    "key": "",
+    "label": "الكل",
+    "count": 4,
+    "kind": "all"
+   },
+   {
+    "key": "__general__",
+    "label": "عام المدرسة",
+    "count": 4,
+    "kind": "general"
+   },
+   {
+    "key": "رياضيات /12",
+    "label": "رياضيات /12",
+    "count": 0,
+    "kind": "course"
+   }
+  ]
+ },
+ "community.feed?limit=30": {
+  "posts": [
+   {
+    "id": "MS-PST-2026-00012",
+    "title": "نصائح للاستعداد لامتحان الرياضيات",
+    "body": "<p>راجعوا أمثلة الكتاب ثم حلّوا التمارين الإضافية في الصفحة 52. سأكون متاحاً للأسئلة يوم الأحد بعد الحصة السادسة.</p>",
+    "post_type": "General",
+    "type_label": "عام",
+    "audience": "Class",
+    "audience_label": "شعبة محدّدة",
+    "student_group": "توجيهي - ب",
+    "course": null,
+    "course_name": null,
+    "class_name": "توجيهي - ب",
+    "student": null,
+    "student_name": null,
+    "program": null,
+    "audience_students": [],
+    "author_name": "مدير المدرسة",
+    "posted_on": "2026-09-23 12:36:51.200824",
+    "is_published": true,
+    "allow_comments": true,
+    "pinned": false,
+    "like_count": 1,
+    "comment_count": 2,
+    "liked_by_me": false,
+    "can_edit": false,
+    "photos": []
+   },
+   {
+    "id": "MS-PST-2026-00011",
+    "title": "مشاريع الطلبة في معرض العلوم",
+    "body": "<p>فخورون بطلبتنا الذين عرضوا مشاريعهم في معرض العلوم هذا الأسبوع. شكراً لكل من ساهم وشارك!</p>",
+    "post_type": "Achievement",
+    "type_label": "إنجاز",
+    "audience": "Class",
+    "audience_label": "شعبة محدّدة",
+    "student_group": "توجيهي - ب",
+    "course": null,
+    "course_name": null,
+    "class_name": "توجيهي - ب",
+    "student": null,
+    "student_name": null,
+    "program": null,
+    "audience_students": [],
+    "author_name": "مدير المدرسة",
+    "posted_on": "2026-09-23 12:36:50.807761",
+    "is_published": true,
+    "allow_comments": true,
+    "pinned": false,
+    "like_count": 1,
+    "comment_count": 3,
+    "liked_by_me": false,
+    "can_edit": false,
+    "photos": []
+   },
+   {
+    "id": "MS-PST-2026-00010",
+    "title": "نصائح للاستعداد لامتحان الرياضيات",
+    "body": "<p>راجعوا أمثلة الكتاب ثم حلّوا التمارين الإضافية في الصفحة 52. سأكون متاحاً للأسئلة يوم الأحد بعد الحصة السادسة.</p>",
+    "post_type": "General",
+    "type_label": "عام",
+    "audience": "Class",
+    "audience_label": "شعبة محدّدة",
+    "student_group": "توجيهي - أ",
+    "course": null,
+    "course_name": null,
+    "class_name": "توجيهي - أ",
+    "student": null,
+    "student_name": null,
+    "program": null,
+    "audience_students": [],
+    "author_name": "مدير المدرسة",
+    "posted_on": "2026-09-23 12:36:50.507509",
+    "is_published": true,
+    "allow_comments": true,
+    "pinned": false,
+    "like_count": 2,
+    "comment_count": 2,
+    "liked_by_me": false,
+    "can_edit": false,
+    "photos": []
+   },
+   {
+    "id": "MS-PST-2026-00009",
+    "title": "مشاريع الطلبة في معرض العلوم",
+    "body": "<p>فخورون بطلبتنا الذين عرضوا مشاريعهم في معرض العلوم هذا الأسبوع. شكراً لكل من ساهم وشارك!</p>",
+    "post_type": "Achievement",
+    "type_label": "إنجاز",
+    "audience": "Class",
+    "audience_label": "شعبة محدّدة",
+    "student_group": "توجيهي - أ",
+    "course": null,
+    "course_name": null,
+    "class_name": "توجيهي - أ",
+    "student": null,
+    "student_name": null,
+    "program": null,
+    "audience_students": [],
+    "author_name": "أ. أحمد العبد الله",
+    "posted_on": "2026-09-23 12:36:21.210242",
+    "is_published": true,
+    "allow_comments": true,
+    "pinned": false,
+    "like_count": 0,
+    "comment_count": 0,
+    "liked_by_me": false,
+    "can_edit": false,
+    "photos": []
+   }
+  ],
+  "can_post": true
+ },
+ "mail.folders": {
+  "unread": 2,
+  "counts": {
+   "inbox": 2,
+   "starred": 0,
+   "archive": 0,
+   "trash": 0,
+   "sent": 358,
+   "drafts": 0,
+   "scheduled": 0
+  },
+  "folders": [
+   {
+    "key": "inbox",
+    "label": "الوارد",
+    "count": 2
+   },
+   {
+    "key": "sent",
+    "label": "الصادر",
+    "count": 358
+   },
+   {
+    "key": "scheduled",
+    "label": "المجدولة",
+    "count": 0
+   },
+   {
+    "key": "drafts",
+    "label": "المسودات",
+    "count": 0
+   },
+   {
+    "key": "archive",
+    "label": "الأرشيف",
+    "count": 0
+   },
+   {
+    "key": "starred",
+    "label": "المميّزة",
+    "count": 0
+   },
+   {
+    "key": "trash",
+    "label": "المحذوفات",
+    "count": 0
+   }
+  ]
+ },
+ "mail.list_messages?folder=inbox&limit=50": {
+  "messages": [
+   {
+    "id": "MS-MSG-2026-00707",
+    "subject": "test",
+    "thread": "MS-MSG-2026-00707",
+    "sender": "Administrator",
+    "sender_name": "Administrator",
+    "sent_on": "2026-08-30 23:23:39.339865",
+    "is_draft": false,
+    "reply_to": null,
+    "about_student": null,
+    "recipients": [
+     {
+      "user": "teacher@match-edu.ps",
+      "name": "معلم تجريبي",
+      "kind": "to"
+     },
+     {
+      "user": "t1260001@match-edu.ps",
+      "name": "أ. أحمد العبد الله",
+      "kind": "to"
+     }
+    ],
+    "audience_key": "all_teachers",
+    "audience_label": "جميع المعلمين",
+    "audience_count": 2,
+    "attachments": [],
+    "outgoing": false,
+    "no_reply": true,
+    "copy_guardians": true,
+    "scheduled_for": "",
+    "is_scheduled": false,
+    "send_failed_reason": null,
+    "preview": "test",
+    "is_read": false,
+    "is_starred": false,
+    "is_archived": false,
+    "is_deleted": false,
+    "my_kind": "to"
+   },
+   {
+    "id": "MS-MSG-2026-00705",
+    "subject": "فثسف",
+    "thread": "MS-MSG-2026-00705",
+    "sender": "Administrator",
+    "sender_name": "Administrator",
+    "sent_on": "2026-08-29 16:51:36.513062",
+    "is_draft": false,
+    "reply_to": null,
+    "about_student": null,
+    "recipients": [
+     {
+      "user": "teacher@match-edu.ps",
+      "name": "معلم تجريبي",
+      "kind": "to"
+     },
+     {
+      "user": "t1260001@match-edu.ps",
+      "name": "أ. أحمد العبد الله",
+      "kind": "to"
+     }
+    ],
+    "audience_key": "all_teachers",
+    "audience_label": "جميع المعلمين",
+    "audience_count": 2,
+    "attachments": [],
+    "outgoing": false,
+    "no_reply": false,
+    "copy_guardians": false,
+    "scheduled_for": "",
+    "is_scheduled": false,
+    "send_failed_reason": null,
+    "preview": "فثسف",
+    "is_read": false,
+    "is_starred": false,
+    "is_archived": false,
+    "is_deleted": false,
+    "my_kind": "to"
+   }
+  ],
+  "folder": "inbox",
+  "folder_label": "الوارد",
+  "total": 2
+ },
+ "surveys.list_surveys": [],
+ "gallery.list_albums": {
+  "albums": [
+   {
+    "id": "MS-ALB-2026-00002",
+    "title": "معرض العلوم السنوي",
+    "student_group": "توجيهي - ب",
+    "class_name": "توجيهي - ب",
+    "event_date": "2026-09-19",
+    "description": "صور من معرض العلوم السنوي الذي شارك فيه طلبة الشعبة بمشاريعهم.",
+    "cover_image": "/files/science_fair_352_1.jpg",
+    "photo_count": 4,
+    "is_published": true,
+    "academic_year": "2026-2027",
+    "academic_term": "2026-2027 (الفصل الاول)"
+   },
+   {
+    "id": "MS-ALB-2026-00001",
+    "title": "معرض العلوم السنوي",
+    "student_group": "توجيهي - أ",
+    "class_name": "توجيهي - أ",
+    "event_date": "2026-09-19",
+    "description": "صور من معرض العلوم السنوي الذي شارك فيه طلبة الشعبة بمشاريعهم.",
+    "cover_image": "/files/science_fair_351_1.jpg",
+    "photo_count": 4,
+    "is_published": true,
+    "academic_year": "2026-2027",
+    "academic_term": "2026-2027 (الفصل الاول)"
+   }
+  ],
+  "can_manage": false
+ },
+ "print_requests.list_requests": {
+  "requests": [],
+  "counts": {
+   "Submitted": 0,
+   "In Progress": 0,
+   "Ready": 0,
+   "Collected": 0,
+   "Rejected": 0
+  },
+  "statuses": [
+   {
+    "value": "Submitted",
+    "label": "بانتظار الطباعة",
+    "tone": "muted"
+   },
+   {
+    "value": "In Progress",
+    "label": "قيد الطباعة",
+    "tone": "warning"
+   },
+   {
+    "value": "Ready",
+    "label": "جاهز للاستلام",
+    "tone": "success"
+   },
+   {
+    "value": "Collected",
+    "label": "تم الاستلام",
+    "tone": "muted"
+   },
+   {
+    "value": "Rejected",
+    "label": "مرفوض",
+    "tone": "danger"
+   }
+  ],
+  "types": [
+   {
+    "value": "Exam",
+    "label": "امتحان"
+   },
+   {
+    "value": "Worksheet",
+    "label": "ورقة عمل"
+   },
+   {
+    "value": "Homework",
+    "label": "واجب"
+   },
+   {
+    "value": "Handout",
+    "label": "نشرة"
+   },
+   {
+    "value": "Other",
+    "label": "أخرى"
+   }
+  ]
+ },
+ "reports.overview": {
+  "academic": {
+   "by_subject": [
+    {
+     "subject": "اللغة العربية",
+     "average": 71.4,
+     "results": 18
+    },
+    {
+     "subject": "اللغة الإنجليزية",
+     "average": 68.9,
+     "results": 18
+    },
+    {
+     "subject": "الرياضيات",
+     "average": 62.9,
+     "results": 18
+    }
+   ],
+   "by_grade": [
+    {
+     "grade": "الصف الأول",
+     "average": 67.7,
+     "students": 18
+    }
+   ],
+   "top_students": [
+    {
+     "student": "EDU-STU-2026-00029",
+     "student_name": "رزان عمر أبو راس 29",
+     "average": 82.3
+    },
+    {
+     "student": "EDU-STU-2026-00011",
+     "student_name": "سارة سامي السعدي 11",
+     "average": 79.7
+    },
+    {
+     "student": "EDU-STU-2026-00014",
+     "student_name": "يوسف كريم شاهين 14",
+     "average": 76.0
+    },
+    {
+     "student": "EDU-STU-2026-00020",
+     "student_name": "بشار أحمد المصري 20",
+     "average": 75.7
+    },
+    {
+     "student": "EDU-STU-2026-00024",
+     "student_name": "أحمد أحمد العبد الله 24",
+     "average": 73.7
+    },
+    {
+     "student": "EDU-STU-2026-00027",
+     "student_name": "سلمى سامي حمدان 27",
+     "average": 70.0
+    },
+    {
+     "student": "EDU-STU-2026-00030",
+     "student_name": "كريم كريم الحلبي 30",
+     "average": 69.7
+    },
+    {
+     "student": "EDU-STU-2026-00032",
+     "student_name": "بشار أحمد المصري 32",
+     "average": 69.0
+    },
+    {
+     "student": "EDU-STU-2026-00004",
+     "student_name": "خالد أحمد قاسم 4",
+     "average": 68.0
+    },
+    {
+     "student": "EDU-STU-2026-00007",
+     "student_name": "دانا سامي زيدان 7",
+     "average": 67.3
+    }
+   ]
+  },
+  "attendance": {
+   "monthly": [
+    {
+     "month": "حزيران",
+     "rate": 86.7,
+     "present": 104.0,
+     "absent": 16.0
+    },
+    {
+     "month": "تموز",
+     "rate": 88.0,
+     "present": 132.0,
+     "absent": 18.0
+    },
+    {
+     "month": "آب",
+     "rate": 84.8,
+     "present": 56.0,
+     "absent": 10.0
+    },
+    {
+     "month": "أيلول",
+     "rate": 85.3,
+     "present": 29.0,
+     "absent": 5.0
+    }
+   ],
+   "by_group": [
+    {
+     "student_group": "الصف الأول - أ",
+     "rate": 85.7,
+     "total": 154
+    },
+    {
+     "student_group": "الصف الأول - ب",
+     "rate": 86.7,
+     "total": 90
+    },
+    {
+     "student_group": "الصف الأول - ج",
+     "rate": 90.0,
+     "total": 90
+    },
+    {
+     "student_group": "توجيهي - أ",
+     "rate": 87.5,
+     "total": 16
+    },
+    {
+     "student_group": "توجيهي - ب",
+     "rate": 93.8,
+     "total": 16
+    },
+    {
+     "student_group": "توجيهي علمي شعبة أ",
+     "rate": 25.0,
+     "total": 4
+    }
+   ],
+   "overall": 86.8
+  },
+  "financial": null,
+  "academic_year": "2026-2027"
+ },
+ "reports.attendance_summary?months=6": {
+  "monthly": [
+   {
+    "month": "حزيران",
+    "rate": 86.7,
+    "present": 104.0,
+    "absent": 16.0
+   },
+   {
+    "month": "تموز",
+    "rate": 88.0,
+    "present": 132.0,
+    "absent": 18.0
+   },
+   {
+    "month": "آب",
+    "rate": 84.8,
+    "present": 56.0,
+    "absent": 10.0
+   },
+   {
+    "month": "أيلول",
+    "rate": 85.3,
+    "present": 29.0,
+    "absent": 5.0
+   }
+  ],
+  "by_group": [
+   {
+    "student_group": "الصف الأول - أ",
+    "rate": 85.7,
+    "total": 154
+   },
+   {
+    "student_group": "الصف الأول - ب",
+    "rate": 86.7,
+    "total": 90
+   },
+   {
+    "student_group": "الصف الأول - ج",
+    "rate": 90.0,
+    "total": 90
+   },
+   {
+    "student_group": "توجيهي - أ",
+    "rate": 87.5,
+    "total": 16
+   },
+   {
+    "student_group": "توجيهي - ب",
+    "rate": 93.8,
+    "total": 16
+   },
+   {
+    "student_group": "توجيهي علمي شعبة أ",
+    "rate": 25.0,
+    "total": 4
+   }
+  ],
+  "overall": 86.8
+ },
+ "reports.academic_report": {
+  "by_subject": [
+   {
+    "subject": "اللغة العربية",
+    "average": 71.4,
+    "results": 18
+   },
+   {
+    "subject": "اللغة الإنجليزية",
+    "average": 68.9,
+    "results": 18
+   },
+   {
+    "subject": "الرياضيات",
+    "average": 62.9,
+    "results": 18
+   }
+  ],
+  "by_grade": [
+   {
+    "grade": "الصف الأول",
+    "average": 67.7,
+    "students": 18
+   }
+  ],
+  "top_students": [
+   {
+    "student": "EDU-STU-2026-00029",
+    "student_name": "رزان عمر أبو راس 29",
+    "average": 82.3
+   },
+   {
+    "student": "EDU-STU-2026-00011",
+    "student_name": "سارة سامي السعدي 11",
+    "average": 79.7
+   },
+   {
+    "student": "EDU-STU-2026-00014",
+    "student_name": "يوسف كريم شاهين 14",
+    "average": 76.0
+   },
+   {
+    "student": "EDU-STU-2026-00020",
+    "student_name": "بشار أحمد المصري 20",
+    "average": 75.7
+   },
+   {
+    "student": "EDU-STU-2026-00024",
+    "student_name": "أحمد أحمد العبد الله 24",
+    "average": 73.7
+   },
+   {
+    "student": "EDU-STU-2026-00027",
+    "student_name": "سلمى سامي حمدان 27",
+    "average": 70.0
+   },
+   {
+    "student": "EDU-STU-2026-00030",
+    "student_name": "كريم كريم الحلبي 30",
+    "average": 69.7
+   },
+   {
+    "student": "EDU-STU-2026-00032",
+    "student_name": "بشار أحمد المصري 32",
+    "average": 69.0
+   },
+   {
+    "student": "EDU-STU-2026-00004",
+    "student_name": "خالد أحمد قاسم 4",
+    "average": 68.0
+   },
+   {
+    "student": "EDU-STU-2026-00007",
+    "student_name": "دانا سامي زيدان 7",
+    "average": 67.3
+   }
+  ]
+ },
+ "mail_policy.my_audiences": {
+  "audiences": [
+   {
+    "key": "my_class_guardians",
+    "label": "أولياء أمور صفوفي",
+    "scope": "mine",
+    "kind": "parent"
+   },
+   {
+    "key": "my_class_students",
+    "label": "طلاب صفوفي",
+    "scope": "mine",
+    "kind": "student"
+   },
+   {
+    "key": "all_teachers",
+    "label": "جميع المعلمين",
+    "scope": "all",
+    "kind": "teacher"
+   },
+   {
+    "key": "office",
+    "label": "إدارة المدرسة",
+    "scope": "all",
+    "kind": "office"
+   }
+  ],
+  "groups": [
+   {
+    "id": "الصف الأول - أ",
+    "label": "الصف الأول - أ"
+   },
+   {
+    "id": "الصف الأول - ب",
+    "label": "الصف الأول - ب"
+   },
+   {
+    "id": "الصف الأول - ج",
+    "label": "الصف الأول - ج"
+   },
+   {
+    "id": "الصف الثاني عشر - أ",
+    "label": "الصف الثاني عشر - أ"
+   },
+   {
+    "id": "الصف الحادي عشر - ب",
+    "label": "الصف الحادي عشر - ب"
+   },
+   {
+    "id": "الصف العاشر - ج",
+    "label": "الصف العاشر - ج"
+   },
+   {
+    "id": "توجيهي - أ",
+    "label": "توجيهي - أ"
+   },
+   {
+    "id": "توجيهي - ب",
+    "label": "توجيهي - ب"
+   },
+   {
+    "id": "توجيهي علمي شعبة أ",
+    "label": "توجيهي علمي شعبة أ"
+   }
+  ]
+ },
+ "mail.search_recipients?limit=25&q=سكر": {
+  "results": [
+   {
+    "user": "secretary@match-edu.ps",
+    "name": "سكرتارية المدرسة",
+    "email": "secretary@match-edu.ps",
+    "record": null,
+    "national_id": null,
+    "kind": null,
+    "image": null
+   }
+  ]
+ },
+ "mail.list_templates": {
+  "templates": [],
+  "placeholders": [
+   {
+    "token": "{اسم_الطالب}",
+    "field": "student_name"
+   },
+   {
+    "token": "{اسم_الصف}",
+    "field": "group_name"
+   },
+   {
+    "token": "{اسم_المادة}",
+    "field": "course_name"
+   },
+   {
+    "token": "{اسم_المرسل}",
+    "field": "sender_name"
+   },
+   {
+    "token": "{التاريخ}",
+    "field": "today"
+   }
+  ]
  }
 }

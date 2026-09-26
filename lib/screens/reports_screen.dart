@@ -3,11 +3,50 @@ import 'package:provider/provider.dart';
 
 import '../api/api.dart';
 import '../l10n/strings.dart';
+import '../models/json.dart';
+import '../models/models.dart';
 import '../theme/tokens.dart';
+import '../widgets/class_picker.dart';
 import '../widgets/kit.dart';
+import '../widgets/teacher_kit.dart';
 
-/// Reports: KPI tiles, a monthly attendance bar chart and per-subject
-/// performance bars — the prototype's `isReports` branch.
+extension ReportsApi on Api {
+  /// التقارير في نداء واحد: `{academic, attendance, financial, academic_year}`.
+  /// المعلّم يرى شعبه فقط، والمالية للإدارة (`financial` تصل null لغيرها).
+  Future<Map<String, dynamic>> reportsOverview() async =>
+      asMap(await client.get<dynamic>('reports.overview'));
+}
+
+/// الأشهر كما يكتبها الخادم (بالأسماء الشامية) ← الإنجليزية.
+const _months = {
+  'كانون الثاني': 'Jan',
+  'شباط': 'Feb',
+  'آذار': 'Mar',
+  'نيسان': 'Apr',
+  'أيار': 'May',
+  'حزيران': 'Jun',
+  'تموز': 'Jul',
+  'آب': 'Aug',
+  'أيلول': 'Sep',
+  'تشرين الأول': 'Oct',
+  'تشرين الثاني': 'Nov',
+  'كانون الأول': 'Dec',
+};
+
+String _month(BuildContext context, String m) =>
+    Strings.of(context).isArabic ? m : (_months[m] ?? m);
+
+/// لون الشريط حسب النسبة: أخضر ثم برتقالي ثم أحمر.
+Color _rateColor(BuildContext context, double rate) {
+  final c = context.c;
+  return rate >= 85
+      ? c.success
+      : rate >= 70
+      ? c.warm
+      : c.danger;
+}
+
+/// التقارير: الأداء الأكاديمي والحضور، والتحصيل المالي للإدارة.
 class ReportsScreen extends StatefulWidget {
   const ReportsScreen({super.key});
 
@@ -16,356 +55,455 @@ class ReportsScreen extends StatefulWidget {
 }
 
 class _ReportsScreenState extends State<ReportsScreen> {
-  late Future<_ReportsData> _future;
-  bool _loaded = false;
-
-  // التحميل يقرأ `Strings.of(context)`، وهي تسجّل اعتماداً على
-  // `Localizations` فلا تجوز قبل اكتمال `initState`. و`didChangeDependencies`
-  // تعمل بعدها وقبل أول `build`، فهي موضع التحميل الأول.
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_loaded) return;
-    _loaded = true;
-    _future = _load();
-  }
-
-  Future<_ReportsData> _load() async {
-    final api = context.read<Api>();
-    // نلتقط النصوص قبل الانتظار: context بعد await غير آمن.
-    final strings = Strings.of(context);
-    // Each panel comes from its own endpoint; one failing should not blank the
-    // whole screen, so they are gathered independently.
-    final overview = await api.reportsOverview();
-    Map<String, dynamic> attendance = const {};
-    Map<String, dynamic> academic = const {};
-    try {
-      attendance = await api.attendanceSummary();
-    } catch (_) {
-      /* panel omitted below */
-    }
-    try {
-      academic = await api.academicReport();
-    } catch (_) {
-      /* panel omitted below */
-    }
-    return _ReportsData(
-      overview: overview,
-      attendance: attendance,
-      academic: academic,
-      s: strings,
-    );
-  }
+  late Future<Map<String, dynamic>> _future = context
+      .read<Api>()
+      .reportsOverview();
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
-    return FutureBuilder<_ReportsData>(
+    final focus = ClassFocus.of(context);
+    return FutureBuilder<Map<String, dynamic>>(
       future: _future,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
+      builder: (context, snap) {
+        if (snap.connectionState == ConnectionState.waiting) {
           return ListView(
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
             children: const [
-              Row(
-                children: [
-                  Expanded(child: Skeleton(height: 92, radius: 19)),
-                  SizedBox(width: 11),
-                  Expanded(child: Skeleton(height: 92, radius: 19)),
-                ],
-              ),
+              Skeleton(height: 92, radius: 19),
               SizedBox(height: 13),
               Skeleton(height: 200, radius: 20),
-              SizedBox(height: 13),
-              Skeleton(height: 180, radius: 20),
             ],
           );
         }
-        if (snapshot.hasError) {
-          final error = snapshot.error;
+        if (snap.hasError) {
           return ErrorView(
-            error: error,
+            error: snap.error,
             title: s.cannotLoadReports,
-            onRetry: () => setState(() {
-              _future = _load();
-            }),
+            onRetry: () =>
+                setState(() => _future = context.read<Api>().reportsOverview()),
           );
         }
-
-        final data = snapshot.data!;
-        final kpis = data.kpis;
-        final trend = data.attendanceTrend;
-        final performance = data.performance;
-
-        return ListView(
-          padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
-          children: [
-            if (kpis.isNotEmpty)
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 11,
-                crossAxisSpacing: 11,
-                childAspectRatio: 1.75,
-                children: [
-                  for (final kpi in kpis)
-                    AppCard(
-                      radius: 19,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 15,
-                        vertical: 14,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            kpi.$1,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: context.c.muted,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Num(
-                            kpi.$2,
-                            style: TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w800,
-                              color: context.c.fg,
-                            ),
-                          ),
-                        ],
-                      ),
+        final d = snap.data!;
+        final academic = d.obj('academic');
+        final attendance = d.obj('attendance');
+        final financial = d['financial'] is Map ? d.obj('financial') : null;
+        final subjects = academic.objs('by_subject');
+        final average = subjects.isEmpty
+            ? 0
+            : subjects.fold<double>(0, (a, r) => a + r.dbl('average')) /
+                  subjects.length;
+        return RefreshIndicator(
+          onRefresh: () async {
+            setState(() => _future = context.read<Api>().reportsOverview());
+            await _future;
+          },
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
+            children: [
+              if (d.str('academic_year').isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    L(
+                      'العام الدراسي ${ltr(d.str('academic_year'))}',
+                      'Academic year ${d.str('academic_year')}',
+                    ).of(context),
+                    style: TextStyle(fontSize: 12, color: context.c.muted),
+                  ),
+                ),
+              StatRow(
+                tiles: [
+                  StatTile(
+                    value: '${average.round()}%',
+                    label: L('المعدل العام', 'Average').of(context),
+                  ),
+                  StatTile(
+                    value: '${fmtNum(attendance.dbl('overall'))}%',
+                    label: L('نسبة الحضور', 'Attendance').of(context),
+                    tone: Tone.success,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              StatRow(
+                tiles: [
+                  StatTile(
+                    value: '${subjects.length}',
+                    label: L('مواد مقيّمة', 'Subjects marked').of(context),
+                    tone: Tone.info,
+                  ),
+                  if (financial != null)
+                    StatTile(
+                      value:
+                          '${fmtNum(financial.obj('totals').dbl('collection_rate'))}%',
+                      label: L('نسبة التحصيل', 'Collected').of(context),
+                      tone: Tone.warm,
+                    )
+                  else
+                    StatTile(
+                      value: '${academic.objs('top_students').length}',
+                      label: L('في قائمة الأوائل', 'Top pupils').of(context),
+                      tone: Tone.warm,
                     ),
                 ],
               ),
-            if (trend.isNotEmpty) ...[
-              const SizedBox(height: 13),
-              _BarChartCard(title: s.attendanceByMonth, bars: trend),
+              SectionLabel(L('الأداء حسب المادة', 'By subject').of(context)),
+              _BarsCard(
+                empty: L('لا توجد نتائج مسجّلة', 'No results yet').of(context),
+                rows: [
+                  for (final r in subjects)
+                    (
+                      r.str('subject'),
+                      r.dbl('average'),
+                      '${r.integer('results')}',
+                    ),
+                ],
+              ),
+              if (academic.objs('by_grade').isNotEmpty) ...[
+                SectionLabel(L('الأداء حسب الصف', 'By grade').of(context)),
+                _BarsCard(
+                  empty: '',
+                  rows: [
+                    for (final r in academic.objs('by_grade'))
+                      (r.str('grade'), r.dbl('average'), ''),
+                  ],
+                ),
+              ],
+              SectionLabel(
+                L('نسبة الحضور الشهرية', 'Attendance by month').of(context),
+              ),
+              _MonthlyCard(
+                months: [
+                  for (final m in attendance.objs('monthly'))
+                    (_month(context, m.str('month')), m.dbl('rate')),
+                ],
+              ),
+              SectionLabel(L('الأوائل', 'Top pupils').of(context)),
+              _BarsCard(
+                empty: L(
+                  'لا توجد نتائج كافية',
+                  'Not enough results',
+                ).of(context),
+                numbered: true,
+                rows: [
+                  for (final r in academic.objs('top_students'))
+                    (r.str('student_name'), r.dbl('average'), ''),
+                ],
+              ),
+              SectionLabel(
+                L('الحضور حسب الشعبة', 'Attendance by section').of(context),
+              ),
+              _BarsCard(
+                empty: L('لا توجد بيانات', 'No data').of(context),
+                highlight: focus,
+                rows: [
+                  for (final g in attendance.objs('by_group'))
+                    (
+                      g.str('student_group'),
+                      g.dbl('rate'),
+                      L(
+                        '${g.integer('total')} سجل',
+                        '${g.integer('total')} records',
+                      ).of(context),
+                    ),
+                ],
+              ),
+              if (financial != null) ..._finance(financial),
             ],
-            if (performance.isNotEmpty) ...[
-              const SizedBox(height: 13),
-              _PerformanceCard(rows: performance),
-            ],
-            if (kpis.isEmpty && trend.isEmpty && performance.isEmpty)
-              EmptyState(icon: Icons.analytics_rounded, title: s.notEnoughData),
-          ],
+          ),
         );
       },
     );
   }
-}
 
-/// Vertical bars, scaled against the largest value present.
-class _BarChartCard extends StatelessWidget {
-  const _BarChartCard({required this.title, required this.bars});
-
-  final String title;
-  final List<(String, double)> bars;
-
-  @override
-  Widget build(BuildContext context) {
+  List<Widget> _finance(Map<String, dynamic> f) {
     final c = context.c;
-    final maxValue = bars
-        .map((b) => b.$2)
-        .fold<double>(0, (a, b) => a > b ? a : b);
-    return AppCard(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w800,
-              color: c.fg,
-            ),
+    final totals = f.obj('totals');
+    return [
+      SectionLabel(L('التحصيل المالي', 'Collection').of(context)),
+      StatRow(
+        tiles: [
+          StatTile(
+            value: money(totals.dbl('total')),
+            label: L('المطلوب', 'Billed').of(context),
           ),
-          const SizedBox(height: 16),
-          SizedBox(
-            height: 130,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                for (final bar in bars)
+          StatTile(
+            value: money(totals.dbl('collected')),
+            label: L('المُحصّل', 'Collected').of(context),
+            tone: Tone.success,
+          ),
+          StatTile(
+            value: money(totals.dbl('outstanding')),
+            label: L('المتبقي', 'Outstanding').of(context),
+            tone: Tone.danger,
+          ),
+        ],
+      ),
+      const SizedBox(height: 10),
+      AppCard(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final m in f.objs('monthly')) ...[
+              Row(
+                children: [
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4.5),
+                    child: Text(
+                      _month(context, m.str('month')),
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: c.fg,
+                      ),
+                    ),
+                  ),
+                  Num(
+                    '${money(m.dbl('collected'))} / ${money(m.dbl('expected'))}',
+                    style: TextStyle(fontSize: 11.5, color: c.muted),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 5),
+              Meter(
+                value: m.dbl('expected') == 0
+                    ? 0
+                    : (m.dbl('collected') / m.dbl('expected'))
+                          .clamp(0, 1)
+                          .toDouble(),
+                color: c.success,
+              ),
+              const SizedBox(height: 10),
+            ],
+            if (f.objs('monthly').isEmpty)
+              Text(
+                L('لا توجد بيانات مالية', 'No billing data').of(context),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: c.muted),
+              ),
+          ],
+        ),
+      ),
+      SectionLabel(L('التحصيل حسب الصف', 'By grade').of(context)),
+      AppCard(
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            for (final (i, p) in f.objs('by_program').indexed) ...[
+              if (i > 0) Divider(height: 1, color: c.border),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  children: [
+                    Expanded(
                       child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Num(
-                            '${bar.$2.round()}%',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
-                              color: c.muted,
-                            ),
-                          ),
-                          const SizedBox(height: 7),
-                          // Scale to the tallest bar, leaving headroom so a
-                          // full-height bar still reads as a bar.
-                          Container(
-                            height: maxValue <= 0
-                                ? 4
-                                : (bar.$2 / maxValue * 84).clamp(4, 84),
-                            decoration: BoxDecoration(
-                              color: c.primary,
-                              borderRadius: const BorderRadius.vertical(
-                                top: Radius.circular(8),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 7),
                           Text(
-                            bar.$1,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 10.5, color: c.muted),
+                            p.str('program'),
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              color: c.fg,
+                            ),
+                          ),
+                          Text(
+                            L(
+                              '${p.integer('invoices')} فاتورة',
+                              '${p.integer('invoices')} invoices',
+                            ).of(context),
+                            style: TextStyle(fontSize: 11, color: c.muted),
                           ),
                         ],
                       ),
                     ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PerformanceCard extends StatelessWidget {
-  const _PerformanceCard({required this.rows});
-
-  final List<(String, double)> rows;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = Strings.of(context);
-    final c = context.c;
-    return AppCard(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            s.performanceBySubject,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w800,
-              color: c.fg,
-            ),
-          ),
-          const SizedBox(height: 12),
-          for (var i = 0; i < rows.length; i++) ...[
-            if (i > 0) const SizedBox(height: 11),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        rows[i].$1,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
-                          color: c.fg,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Num(
+                          money(p.dbl('collected')),
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w800,
+                            color: c.success,
+                          ),
                         ),
-                      ),
-                    ),
-                    Num(
-                      '${rows[i].$2.round()}%',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w700,
-                        color: c.muted,
-                      ),
+                        Num(
+                          money(p.dbl('outstanding')),
+                          style: TextStyle(fontSize: 11.5, color: c.danger),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-                const SizedBox(height: 6),
-                Meter(value: rows[i].$2 / 100, color: c.accent),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ];
+  }
+}
+
+/// صفوف أفقية: اسم ونسبة وشريط، مع شرح صغير اختياري.
+class _BarsCard extends StatelessWidget {
+  const _BarsCard({
+    required this.rows,
+    required this.empty,
+    this.numbered = false,
+    this.highlight,
+  });
+
+  final List<(String, double, String)> rows;
+  final String empty;
+  final bool numbered;
+  final String? highlight;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return AppCard(
+      padding: const EdgeInsets.all(14),
+      child: rows.isEmpty
+          ? Text(
+              empty,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: c.muted),
+            )
+          : Column(
+              children: [
+                for (final (i, (name, value, note)) in rows.indexed)
+                  Container(
+                    margin: EdgeInsets.only(top: i == 0 ? 0 : 10),
+                    padding: name == highlight
+                        ? const EdgeInsets.all(8)
+                        : EdgeInsets.zero,
+                    decoration: name == highlight
+                        ? BoxDecoration(
+                            color: c.primarySoft,
+                            borderRadius: BorderRadius.circular(12),
+                          )
+                        : null,
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            if (numbered) ...[
+                              Num(
+                                '${i + 1}',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w900,
+                                  color: c.primary,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
+                            Expanded(
+                              child: Text(
+                                name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: c.fg,
+                                ),
+                              ),
+                            ),
+                            if (note.isNotEmpty) ...[
+                              Text(
+                                note,
+                                style: TextStyle(fontSize: 11, color: c.muted),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
+                            Num(
+                              '${fmtNum(value)}%',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w800,
+                                color: c.fg,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        Meter(
+                          value: (value / 100).clamp(0, 1).toDouble(),
+                          color: _rateColor(context, value),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
-          ],
-        ],
-      ),
     );
   }
 }
 
-class _ReportsData {
-  _ReportsData({
-    required this.overview,
-    required this.attendance,
-    required this.academic,
-    required this.s,
-  });
+/// أعمدة الحضور الشهري.
+class _MonthlyCard extends StatelessWidget {
+  const _MonthlyCard({required this.months});
 
-  /// نصوص الواجهة: تسميات المؤشّرات تُبنى هنا.
-  final Strings s;
+  final List<(String, double)> months;
 
-  final Map<String, dynamic> overview;
-  final Map<String, dynamic> attendance;
-  final Map<String, dynamic> academic;
-
-  List<(String, String)> get kpis {
-    final kpi = (overview['kpi'] ?? overview) as Map<String, dynamic>;
-    num? value(String key) => kpi[key] as num?;
-    return [
-      if (value('students') != null)
-        (s.studentCount, '${value('students')!.round()}'),
-      if (value('teachers') != null)
-        (s.teachers, '${value('teachers')!.round()}'),
-      if (value('classes') != null)
-        (s.sectionsTab, '${value('classes')!.round()}'),
-      if (value('attendance_today') != null)
-        (s.attendanceToday, '${value('attendance_today')!.round()}%'),
-    ];
-  }
-
-  /// Month-by-month attendance, from either the reports or dashboard shape.
-  List<(String, double)> get attendanceTrend {
-    final raw =
-        (attendance['trend'] ??
-                attendance['rows'] ??
-                attendance['months'] ??
-                overview['attendance_trend'])
-            as List?;
-    if (raw == null) return const [];
-    return raw.cast<Map<String, dynamic>>().map((row) {
-      final label =
-          (row['month'] ?? row['label'] ?? row['date']) as String? ?? '';
-      final rate = (row['rate'] ?? row['present'] ?? row['value']) as num? ?? 0;
-      return (label, rate.toDouble());
-    }).toList();
-  }
-
-  List<(String, double)> get performance {
-    final raw =
-        (academic['performance'] ??
-                academic['courses'] ??
-                academic['subjects'] ??
-                overview['performance'])
-            as List?;
-    if (raw == null) return const [];
-    return raw.cast<Map<String, dynamic>>().map((row) {
-      final label =
-          (row['subject'] ?? row['course'] ?? row['label']) as String? ?? '';
-      final value =
-          (row['average'] ?? row['percentage'] ?? row['value']) as num? ?? 0;
-      return (label, value.toDouble());
-    }).toList();
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    if (months.isEmpty) {
+      return AppCard(
+        padding: const EdgeInsets.all(14),
+        child: Text(
+          L('لا توجد بيانات حضور', 'No attendance data').of(context),
+          textAlign: TextAlign.center,
+          style: TextStyle(color: c.muted),
+        ),
+      );
+    }
+    return AppCard(
+      padding: const EdgeInsets.fromLTRB(10, 14, 10, 10),
+      child: SizedBox(
+        height: 170,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            for (final (label, rate) in months)
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Num(
+                      '${rate.round()}%',
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w800,
+                        color: c.fg,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Container(
+                      height: 110 * (rate / 100).clamp(0.02, 1),
+                      margin: const EdgeInsets.symmetric(horizontal: 6),
+                      decoration: BoxDecoration(
+                        color: _rateColor(context, rate),
+                        borderRadius: BorderRadius.circular(7),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 10.5, color: c.muted),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
   }
 }

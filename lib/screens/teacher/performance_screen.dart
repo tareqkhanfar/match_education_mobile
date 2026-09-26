@@ -184,7 +184,7 @@ class _PerformanceFileScreenState extends State<PerformanceFileScreen> {
                         ),
                         Text(
                           [
-                            o.str('date'),
+                            if (o.str('date').isNotEmpty) ltr(o.str('date')),
                             o.str('course'),
                             o.str('student_group'),
                             o.str('rating'),
@@ -385,7 +385,7 @@ class _ObservationScreenState extends State<ObservationScreen> {
                           ),
                           Text(
                             [
-                              d.str('date'),
+                              if (d.str('date').isNotEmpty) ltr(d.str('date')),
                               d.str('course'),
                               d.str('student_group'),
                             ].where((x) => x.isNotEmpty).join(' · '),

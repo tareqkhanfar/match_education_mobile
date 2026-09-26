@@ -26,6 +26,7 @@ import 'package:match_education/screens/staff/results_screens.dart';
 import 'package:match_education/screens/staff/specialist_forms_screen.dart';
 import 'package:match_education/screens/activities_screen.dart';
 import 'package:match_education/screens/conversation_screens.dart';
+import 'package:match_education/screens/mail_compose_screen.dart';
 import 'package:match_education/screens/staff/subjects_screen.dart';
 import 'package:match_education/screens/teacher/grade_calculation_screen.dart';
 import 'package:match_education/screens/teacher/term_screen.dart';
@@ -1297,6 +1298,66 @@ void main() {
           }),
         );
       }
+    });
+  });
+
+  group('mail extras', () {
+    test('a template: save, apply with its placeholders, delete', () async {
+      await ok(
+        api.saveMailTemplate({
+          'title': 'قالب اختبار التطبيق',
+          'subject': 'تذكير {اسم_المرسل}',
+          'body': '<p>مرحباً</p>',
+        }),
+      );
+      final list = await ok(api.mailTemplates());
+      final t = list
+          .objs('templates')
+          .firstWhere((t) => t.str('title') == 'قالب اختبار التطبيق');
+      expect(t.flag('mine'), isTrue);
+      try {
+        final applied = await ok(api.applyMailTemplate(t.str('name')));
+        expect(applied.str('subject'), 'تذكير معلم تجريبي');
+      } finally {
+        await ok(api.deleteMailTemplate(t.str('name')));
+      }
+    });
+
+    test('preview resolves an audience plus a named person', () async {
+      final res = await ok(
+        api.previewMailRecipients({
+          'audience': 'my_class_guardians',
+          'to': ['secretary@match-edu.ps'],
+        }),
+      );
+      final users = res.objs('recipients').map((r) => r.str('user'));
+      expect(users, contains('secretary@match-edu.ps'));
+      expect(res.integer('total'), users.length);
+    });
+
+    test('a scheduled message pulled back becomes a draft', () async {
+      final at = DateTime.now().add(const Duration(days: 30));
+      final sent = await ok(
+        api.saveMessage({
+          'is_draft': 0,
+          'subject': 'اختبار التطبيق — مجدولة',
+          'body': '<p>لا تُرسل</p>',
+          'to': ['secretary@match-edu.ps'],
+          'scheduled_for': '${_iso(at)} 09:00:00',
+        }),
+      );
+      final id = sent.str('id');
+      expect(id, isNotEmpty);
+      try {
+        await ok(api.cancelScheduledMail(id));
+      } finally {
+        await ok(api.deleteDraft(id));
+      }
+    });
+
+    test('recipient search finds the office', () async {
+      final found = await ok(api.searchRecipients('سكر'));
+      expect(found.map((c) => c.user), contains('secretary@match-edu.ps'));
     });
   });
 

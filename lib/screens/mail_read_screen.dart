@@ -10,6 +10,7 @@ import '../widgets/server_file.dart';
 import '../widgets/mail_actions.dart';
 import '../widgets/moderation.dart';
 import 'mail_compose_screen.dart';
+import '../widgets/teacher_kit.dart';
 
 /// شاشة قراءة كاملة — لا نافذة منبثقة، كما يفعل عميل البريد.
 class MailReadScreen extends StatefulWidget {
@@ -49,6 +50,23 @@ class _MailReadScreenState extends State<MailReadScreen> {
   ///
   /// ما يُخرج الرسالة من مجلدها (أرشفة، إرجاع، حذف، استعادة) يُغلق القارئ
   /// ويعود إلى القائمة محدَّثة؛ وما سواه يبقى ويُحدّث الرسالة في مكانها.
+  /// سحب رسالة مجدولة قبل موعدها؛ تعود إلى المسودات لتُعدَّل.
+  Future<void> _unschedule(MailMessage m) async {
+    final ok = await confirmAction(
+      context,
+      title: L('سحب الرسالة المجدولة؟', 'Pull back this message?').of(context),
+      body: L(
+        'ستعود إلى المسودات ويمكنك تعديلها وإرسالها لاحقاً.',
+        'It returns to drafts, to edit and send later.',
+      ).of(context),
+      confirm: L('سحب', 'Pull back').of(context),
+    );
+    if (!ok || !mounted) return;
+    final api = context.read<Api>();
+    final res = await runAction(context, () => api.cancelScheduledMail(m.id));
+    if (res != null && mounted) Navigator.of(context).pop(true);
+  }
+
   Future<void> _act(MailMessage m, MailAction a) async {
     final changed = await runMailAction(context, m, a);
     if (!changed || !mounted) return;
@@ -235,7 +253,7 @@ class _MailReadScreenState extends State<MailReadScreen> {
                               const SizedBox(width: 9),
                               Expanded(
                                 child: Text(
-                                  '${s.scheduledFor} ${m.scheduledFor ?? ''}',
+                                  '${s.scheduledFor} ${ltr(shortStamp(m.scheduledFor ?? ''))}',
                                   style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w700,
@@ -243,6 +261,16 @@ class _MailReadScreenState extends State<MailReadScreen> {
                                   ),
                                 ),
                               ),
+                              if (m.outgoing)
+                                TextButton(
+                                  onPressed: () => _unschedule(m),
+                                  child: Text(
+                                    L(
+                                      'سحبها مسودة',
+                                      'Back to drafts',
+                                    ).of(context),
+                                  ),
+                                ),
                             ],
                           ),
                         ),
