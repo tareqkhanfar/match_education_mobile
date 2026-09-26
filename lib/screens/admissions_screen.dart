@@ -11,6 +11,9 @@ import '../widgets/kit.dart';
 import '../widgets/paged_list.dart';
 import '../models/json.dart';
 import '../widgets/bidi_text.dart';
+import '../api/accounts_api.dart';
+import '../widgets/teacher_kit.dart';
+import 'staff/applicant_form.dart';
 
 /// طلبات الالتحاق ومسار القبول.
 ///
@@ -52,7 +55,7 @@ class _AdmissionsScreenState extends State<AdmissionsScreen> {
     final c = context.c;
     final api = context.read<Api>();
 
-    return PagedList<ApplicantRow>(
+    final list = PagedList<ApplicantRow>(
       // GlobalKey ليتمكّن الكرت من طلب إعادة التحميل بعد تغيير الحالة.
       // ونعيد إنشاءه عند تبديل الفلتر حتى تبدأ القائمة من الصفحة الأولى.
       key: _listKey,
@@ -112,6 +115,25 @@ class _AdmissionsScreenState extends State<AdmissionsScreen> {
         applicant: a,
         onChanged: () => _listKey.currentState?.reload(),
       ),
+    );
+    return Stack(
+      children: [
+        Positioned.fill(child: list),
+        Positioned(
+          bottom: 18,
+          left: 18,
+          child: FilledButton.icon(
+            onPressed: () async {
+              final saved = await Navigator.of(context).push<bool>(
+                MaterialPageRoute(builder: (_) => const ApplicantFormScreen()),
+              );
+              if (saved == true) _listKey.currentState?.reload();
+            },
+            icon: const Icon(Icons.add_rounded),
+            label: Text(L('طلب جديد', 'New application').of(context)),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -312,6 +334,8 @@ class _ApplicantSheetState extends State<_ApplicantSheet> {
                 final d = snapshot.data ?? const <String, dynamic>{};
                 final moves = ((d['allowedMoves'] as List?) ?? const [])
                     .cast<String>();
+                final editable =
+                    d['status'] != 'Admitted' && d['student'] == null;
                 return ListView(
                   shrinkWrap: true,
                   children: [
@@ -332,6 +356,63 @@ class _ApplicantSheetState extends State<_ApplicantSheet> {
                       _Row(label: s.mobile, value: widget.applicant.mobile!),
                     if (widget.applicant.email != null)
                       _Row(label: s.email, value: widget.applicant.email!),
+                    if (editable) ...[
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () async {
+                                final saved = await Navigator.of(context)
+                                    .push<bool>(
+                                      MaterialPageRoute(
+                                        builder: (_) =>
+                                            ApplicantFormScreen(detail: d),
+                                      ),
+                                    );
+                                if (saved == true && context.mounted) {
+                                  Navigator.of(context).pop(true);
+                                }
+                              },
+                              icon: const Icon(Icons.edit_outlined, size: 18),
+                              label: Text(L('تعديل الطلب', 'Edit').of(context)),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: c.danger,
+                            ),
+                            onPressed: () async {
+                              final ok = await confirmAction(
+                                context,
+                                title: L(
+                                  'حذف الطلب؟',
+                                  'Delete the application?',
+                                ).of(context),
+                                confirm: L('حذف', 'Delete').of(context),
+                                danger: true,
+                              );
+                              if (!ok || !context.mounted) return;
+                              final res = await runAction(
+                                context,
+                                () => context.read<Api>().deleteApplicant(
+                                  widget.applicant.id,
+                                ),
+                              );
+                              if (res != null && context.mounted) {
+                                Navigator.of(context).pop(true);
+                              }
+                            },
+                            icon: const Icon(
+                              Icons.delete_outline_rounded,
+                              size: 18,
+                            ),
+                            label: Text(L('حذف', 'Delete').of(context)),
+                          ),
+                        ],
+                      ),
+                    ],
                     if (moves.isNotEmpty) ...[
                       const SizedBox(height: 14),
                       Text(

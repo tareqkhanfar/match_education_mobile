@@ -11519,5 +11519,51 @@
    "student_name": "يوسف سامر النجار",
    "roll_number": 1
   }
- ]
+ ],
+ "admissions.form_options": {
+  "relations": [
+   {
+    "value": "Father",
+    "label": "الأب"
+   },
+   {
+    "value": "Mother",
+    "label": "الأم"
+   }
+  ],
+  "programs": [
+   "الصف الأول",
+   "توجيهي علمي"
+  ],
+  "academicYears": [
+   "2026-2027"
+  ],
+  "academicTerms": [
+   {
+    "name": "2026-2027 (الفصل الاول)",
+    "academic_year": "2026-2027"
+   }
+  ],
+  "genders": [
+   "Female",
+   "Male"
+  ],
+  "studentCategories": [],
+  "studentAdmissions": [],
+  "countries": [
+   "Palestine"
+  ],
+  "bloodGroups": [
+   "A+",
+   "O+"
+  ],
+  "guardians": [
+   {
+    "name": "EDU-GRD-2026-00009",
+    "guardian_name": "سامر خليل النجار"
+   }
+  ],
+  "defaultAcademicYear": "2026-2027",
+  "statuses": []
+ }
 }

@@ -380,4 +380,23 @@ extension AccountsApi on Api {
       'students': jsonEncode(students),
     }),
   );
+
+  // ------------------------------------------------------------ طلبات الالتحاق
+
+  Future<Map<String, dynamic>> applicantFormOptions() async =>
+      asMap(await client.get<dynamic>('admissions.form_options'));
+
+  Future<Map<String, dynamic>> saveApplicant(
+    Map<String, dynamic> payload,
+  ) async => asMap(
+    await client.post<dynamic>('admissions.save_applicant', {
+      'payload': payload,
+    }),
+  );
+
+  Future<Map<String, dynamic>> deleteApplicant(String applicant) async => asMap(
+    await client.post<dynamic>('admissions.delete_applicant', {
+      'applicant': applicant,
+    }),
+  );
 }
