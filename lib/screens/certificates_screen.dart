@@ -8,6 +8,8 @@ import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/server_file.dart';
 import '../widgets/bidi_text.dart';
+import '../widgets/student_picker.dart';
+import '../models/models.dart' show isBackOffice;
 
 /// الشهادات والوثائق: شهادة قيد، كشف علامات، حسن سيرة وسلوك…
 ///
@@ -23,6 +25,10 @@ class CertificatesScreen extends StatefulWidget {
 class _CertificatesScreenState extends State<CertificatesScreen> {
   late Future<Map<String, dynamic>> _future;
   String? _loadedFor;
+
+  /// The office issues documents for any pupil: picked here, not from a
+  /// family's child switcher.
+  PickedStudent? _picked;
 
   @override
   void initState() {
@@ -42,8 +48,51 @@ class _CertificatesScreenState extends State<CertificatesScreen> {
 
   Future<Map<String, dynamic>> _load() {
     final app = context.read<AppState>();
-    return context.read<Api>().availableDocuments(student: app.viewedStudent);
+    final office = isBackOffice(app.role);
+    if (office && _picked == null) {
+      return Future.value(const <String, dynamic>{'documents': []});
+    }
+    return context.read<Api>().availableDocuments(
+      student: office ? _picked!.id : app.viewedStudent,
+    );
   }
+
+  Future<void> _pick() async {
+    final p = await pickStudent(
+      context,
+      title: L('وثائق لأي طالب؟', 'Documents for which pupil?').of(context),
+    );
+    if (p == null || !mounted) return;
+    setState(() {
+      _picked = p;
+      _future = _load();
+    });
+  }
+
+  Widget _pickerCard() => AppCard(
+    radius: 16,
+    padding: const EdgeInsets.all(13),
+    onTap: _pick,
+    child: Row(
+      children: [
+        Icon(Icons.person_search_rounded, color: context.c.primary),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            _picked == null
+                ? L('اختر الطالب', 'Choose the pupil').of(context)
+                : '${_picked!.name}${_picked!.grade.isEmpty ? '' : ' · ${_picked!.grade}'}',
+            style: TextStyle(
+              fontSize: 13.5,
+              fontWeight: FontWeight.w800,
+              color: context.c.fg,
+            ),
+          ),
+        ),
+        Icon(Icons.swap_horiz_rounded, color: context.c.muted),
+      ],
+    ),
+  );
 
   /// الوثائق يولّدها الخادم PDF لجلسة المستخدم. كانت تُفتح في المتصفّح،
   /// والمتصفّح لا يحمل جلسة التطبيق فيعود بصفحة الدخول بدل الوثيقة.
@@ -87,7 +136,24 @@ class _CertificatesScreenState extends State<CertificatesScreen> {
           final student = data['student'] as String? ?? '';
           final docs = ((data['documents'] as List?) ?? const [])
               .cast<Map<String, dynamic>>();
+          final office = isBackOffice(context.read<AppState>().role);
           if (docs.isEmpty) {
+            if (office) {
+              return ListView(
+                padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
+                children: [
+                  _pickerCard(),
+                  const SizedBox(height: 40),
+                  EmptyState(
+                    icon: Icons.workspace_premium_rounded,
+                    title: L(
+                      'اختر طالباً لإصدار وثائقه',
+                      'Choose a pupil to issue their documents',
+                    ).of(context),
+                  ),
+                ],
+              );
+            }
             return EmptyState(
               icon: Icons.workspace_premium_rounded,
               title: s.noDocuments,
@@ -97,6 +163,7 @@ class _CertificatesScreenState extends State<CertificatesScreen> {
           return ListView(
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
             children: [
+              if (office) ...[_pickerCard(), const SizedBox(height: 12)],
               if ((data['student_name'] as String?)?.isNotEmpty ?? false) ...[
                 Text(
                   data['student_name'] as String,

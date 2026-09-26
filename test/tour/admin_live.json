@@ -11201,5 +11201,25 @@
     "scale_max": 5
    }
   ]
+ },
+ "certificates.available_documents?student=EDU-STU-2026-00345": {
+  "student": "EDU-STU-2026-00345",
+  "student_name": "anas",
+  "documents": [
+   {
+    "kind": "enrolment",
+    "label": "شهادة قيد",
+    "description": "إثبات أن الطالب مُسجّل في المدرسة هذا العام",
+    "available": true,
+    "reason": null
+   },
+   {
+    "kind": "transcript",
+    "label": "كشف علامات",
+    "description": "كشف كامل بالعلامات",
+    "available": false,
+    "reason": "بانتظار نشر النتائج من الإدارة"
+   }
+  ]
  }
 }
