@@ -693,7 +693,7 @@ class _ConflictsPanel extends StatelessWidget {
                             x.str('student_group'),
                             if (x.str('from_time').isNotEmpty)
                               '\u200E${x.str('from_time')}–${x.str('to_time')}',
-                          ].join(' · '),
+                          ].join(' · ').bidi,
                           style: TextStyle(
                             fontSize: 11.5,
                             color: x.flag('overlapping') ? c.danger : c.muted,

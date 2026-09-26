@@ -123,7 +123,7 @@ String _details(Map<String, dynamic> f, [String? who]) => [
   if (f.str('extension').isNotEmpty) f.str('extension').toUpperCase(),
   ltr(humanSize(f.integer('file_size'))),
   if (f.str('modified').length >= 10) f.str('modified').substring(0, 10),
-].where((x) => x.isNotEmpty).join(' · ');
+].where((x) => x.isNotEmpty).join(' · ').bidi;
 
 String humanSize(int bytes) {
   if (bytes < 1024) return '$bytes B';

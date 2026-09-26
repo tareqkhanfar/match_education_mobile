@@ -372,7 +372,7 @@ class _LogCard extends StatelessWidget {
       if (log.str('from_time').isNotEmpty)
         '‎${log.str('from_time')}–${log.str('to_time')}',
       log.str('group_name', log.str('student_group')),
-    ].where((v) => v.isNotEmpty).join(' · ');
+    ].where((v) => v.isNotEmpty).join(' · ').bidi;
     return AppCard(
       padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
       child: Column(

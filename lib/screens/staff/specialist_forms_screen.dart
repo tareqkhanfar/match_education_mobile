@@ -913,7 +913,7 @@ class _SpecialistFormsScreenState extends State<SpecialistFormsScreen> {
                                 if (e.str('filledOn').length >= 10)
                                   e.str('filledOn').substring(0, 10),
                                 e.str('filledBy'),
-                              ].where((x) => x.isNotEmpty).join(' · '),
+                              ].where((x) => x.isNotEmpty).join(' · ').bidi,
                               style: TextStyle(fontSize: 11.5, color: c.muted),
                             ),
                           ],

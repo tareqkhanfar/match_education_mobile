@@ -11,6 +11,7 @@ import '../widgets/kit.dart';
 import '../widgets/teacher_kit.dart';
 import 'teacher/class_log_screen.dart';
 import 'teacher/lesson_plan_form_screen.dart';
+import '../models/json.dart';
 
 /// ما أعدّه المعلّم لحصة، وما جرى فيها.
 ///
@@ -281,7 +282,7 @@ class _LessonPlanSheetState extends State<LessonPlanSheet> {
     return [
       widget.slot.teacher,
       time,
-    ].where((v) => v != null && v.isNotEmpty).join(' · ');
+    ].where((v) => v != null && v.isNotEmpty).join(' · ').bidi;
   }
 }
 

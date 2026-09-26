@@ -382,7 +382,7 @@ class _AppointmentCard extends StatelessWidget {
                 [
                   a.date.length >= 10 ? a.date.substring(0, 10) : a.date,
                   a.timeLabel,
-                ].where((v) => v.isNotEmpty).join(' · '),
+                ].where((v) => v.isNotEmpty).join(' · ').bidi,
                 style: TextStyle(fontSize: 11.5, color: c.muted),
               ),
             ],

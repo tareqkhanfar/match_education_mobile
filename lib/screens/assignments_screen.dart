@@ -10,6 +10,7 @@ import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import 'assignment_detail_screen.dart';
+import '../models/json.dart';
 
 /// Assignments, with the prototype's three tabs. What each tab means depends
 /// on the persona: a student sees their own work, a teacher sees the class's
@@ -273,7 +274,7 @@ class _AssignmentCard extends StatelessWidget {
                       [
                         assignment.subject,
                         if (assignment.due.isNotEmpty) s.dueOn(assignment.due),
-                      ].where((v) => v.isNotEmpty).join(' · '),
+                      ].where((v) => v.isNotEmpty).join(' · ').bidi,
                       style: TextStyle(fontSize: 12, color: c.muted),
                     ),
                   ],

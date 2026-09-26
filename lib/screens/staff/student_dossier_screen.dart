@@ -178,7 +178,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
           subtitle: [
             r.str('plan'),
             r.str('academicTerm'),
-          ].where((x) => x.isNotEmpty).join(' · '),
+          ].where((x) => x.isNotEmpty).join(' · ').bidi,
           value: '${fmtNum(r.dblOr('score'))} / ${fmtNum(r.dblOr('maxScore'))}',
           percent: r.dblOr('percentage'),
           pill: r.strOr('grade'),
@@ -262,7 +262,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
           subtitle: [
             r.str('group'),
             if (r.str('reason').isNotEmpty) r.str('reason'),
-          ].where((x) => x.isNotEmpty).join(' · '),
+          ].where((x) => x.isNotEmpty).join(' · ').bidi,
           pill: codeLabel(context, r.strOr('status')),
           pillTone: switch (r.str('status')) {
             'Present' => Tone.success,
@@ -310,7 +310,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
             w.str('status'),
             if (w.str('submittedOn').length >= 10)
               w.str('submittedOn').substring(0, 10),
-          ].where((x) => x.isNotEmpty).join(' · '),
+          ].where((x) => x.isNotEmpty).join(' · ').bidi,
           value: w.dblOr('maxScore') == null || w.dbl('maxScore') == 0
               ? null
               : '${fmtNum(w.dblOr('score'))} / ${fmtNum(w.dblOr('maxScore'))}',
@@ -331,7 +331,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
             ).of(context),
             if (q.str('submittedOn').length >= 10)
               q.str('submittedOn').substring(0, 10),
-          ].join(' · '),
+          ].join(' · ').bidi,
           value: '${fmtNum(q.dblOr('score'))} / ${fmtNum(q.dblOr('total'))}',
           percent: q.dblOr('percentage'),
           pill: q.flag('passed')
@@ -378,7 +378,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
             r.str('reportedBy'),
             if (r.flag('parentNotified'))
               L('أُبلغ ولي الأمر', 'Parent notified').of(context),
-          ].where((x) => x.isNotEmpty).join(' · '),
+          ].where((x) => x.isNotEmpty).join(' · ').bidi,
           note: r.strOr('description'),
           pill: r.integer('points') > 0
               ? '\u200E+${r.integer('points')}'
@@ -439,7 +439,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
             codeLabel(context, v.strOr('outcome')),
             if (v.flag('parentNotified'))
               L('أُبلغ ولي الأمر', 'Parent notified').of(context),
-          ].where((x) => x.isNotEmpty).join(' · '),
+          ].where((x) => x.isNotEmpty).join(' · ').bidi,
           note: [
             v.str('complaint'),
             v.str('treatment'),
@@ -491,7 +491,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
                 'متأخر ${i.integer('overdueDays')} يوم',
                 '${i.integer('overdueDays')} days late',
               ).of(context),
-          ].join(' · '),
+          ].join(' · ').bidi,
           value:
               '${fmtNum(i.dblOr('outstanding'))} / ${fmtNum(i.dblOr('total'))}',
           pill: i.flag('draft')
@@ -526,7 +526,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
                 'أُرجع ${l.str('returned')}',
                 'Back ${l.str('returned')}',
               ).of(context),
-          ].join(' · '),
+          ].join(' · ').bidi,
           pill: l.flag('overdue')
               ? L('متأخر', 'Overdue').of(context)
               : codeLabel(context, l.strOr('status')),
@@ -541,7 +541,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
           subtitle: [
             t.str('stop'),
             [t.str('from'), t.str('to')].where((x) => x.isNotEmpty).join(' → '),
-          ].where((x) => x.isNotEmpty).join(' · '),
+          ].where((x) => x.isNotEmpty).join(' · ').bidi,
           pill: t.flag('active')
               ? L('نشط', 'Active').of(context)
               : L('منتهٍ', 'Ended').of(context),
@@ -559,7 +559,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
               'Consent: ${codeLabel(context, a.strOr('consent'))}',
             ).of(context),
             if (a.flag('attended')) L('حضر', 'Attended').of(context),
-          ].join(' · '),
+          ].join(' · ').bidi,
           pill: codeLabel(context, a.strOr('status')),
         ),
     ];
@@ -596,7 +596,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
               subtitle: [
                 x.str('instructor'),
                 x.str('room'),
-              ].where((v) => v.isNotEmpty).join(' · '),
+              ].where((v) => v.isNotEmpty).join(' · ').bidi,
               value: '‎${x.str('from')}–${x.str('to')}',
               pill: x.flag('cancelled')
                   ? L('ملغاة', 'Cancelled').of(context)
@@ -666,7 +666,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
                               if (g.str('phone').isNotEmpty)
                                 '‎${g.str('phone')}',
                               g.str('occupation'),
-                            ].where((x) => x.isNotEmpty).join(' · '),
+                            ].where((x) => x.isNotEmpty).join(' · ').bidi,
                             style: TextStyle(fontSize: 12, color: c.muted),
                           ),
                         ),
@@ -703,7 +703,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
           subtitle: [
             e.str('academicTerm', e.str('academicYear')),
             e.str('date'),
-          ].where((x) => x.isNotEmpty).join(' · '),
+          ].where((x) => x.isNotEmpty).join(' · ').bidi,
           pill: e.flag('submitted')
               ? L('معتمد', 'Confirmed').of(context)
               : L('مسودة', 'Draft').of(context),
@@ -718,7 +718,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
               a.str('severity'),
               a.str('raisedOn'),
               if (a.str('resolvedOn').isNotEmpty) '→ ${a.str('resolvedOn')}',
-            ].where((x) => x.isNotEmpty).join(' · '),
+            ].where((x) => x.isNotEmpty).join(' · ').bidi,
             pill: a.str('status'),
             pillTone: a.str('status').toLowerCase() == 'resolved'
                 ? Tone.success
@@ -780,7 +780,7 @@ class _Identity extends StatelessWidget {
                             'Section ${p.str('section')}',
                           ).of(context),
                         p.str('id'),
-                      ].where((x) => x.isNotEmpty).join(' · '),
+                      ].where((x) => x.isNotEmpty).join(' · ').bidi,
                       style: TextStyle(fontSize: 12, color: c.muted),
                     ),
                     const SizedBox(height: 6),

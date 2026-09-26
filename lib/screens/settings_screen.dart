@@ -14,6 +14,7 @@ import '../widgets/kit.dart';
 import 'blocked_users_screen.dart';
 import 'change_password_screen.dart';
 import 'server_settings_sheet.dart';
+import '../models/json.dart';
 
 /// كل إعدادات التطبيق في مكان واحد.
 ///
@@ -115,7 +116,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         s.roleLabel(app.role),
                         if (session?.academicYear?.isNotEmpty == true)
                           session!.academicYear!,
-                      ].where((v) => v.isNotEmpty).join(' · '),
+                      ].where((v) => v.isNotEmpty).join(' · ').bidi,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 12, color: c.muted),

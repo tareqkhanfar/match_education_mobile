@@ -201,7 +201,7 @@ class _RecordAttachmentsState extends State<RecordAttachments> {
                                 if (f.str('uploadedOn').length >= 10)
                                   f.str('uploadedOn').substring(0, 10),
                                 f.str('uploadedBy'),
-                              ].where((x) => x.isNotEmpty).join(' · '),
+                              ].where((x) => x.isNotEmpty).join(' · ').bidi,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(fontSize: 11.5, color: c.muted),

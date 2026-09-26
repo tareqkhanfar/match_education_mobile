@@ -50,7 +50,6 @@ extension MessagingApi on Api {
   );
 }
 
-
 /// أولياء الأمور لا يرفعون ملفات (نداء الرفع للطاقم والطلاب فقط).
 bool canAttach(Role role) => role != Role.parent;
 

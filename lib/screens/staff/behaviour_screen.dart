@@ -416,7 +416,7 @@ class _RecordCard extends StatelessWidget {
                     record.str('student_group'),
                     if (record.flag('parent_notified'))
                       L('أُبلغ ولي الأمر', 'Parent notified').of(context),
-                  ].where((x) => x.isNotEmpty).join(' · '),
+                  ].where((x) => x.isNotEmpty).join(' · ').bidi,
                   style: TextStyle(fontSize: 11, color: c.muted),
                 ),
               ],

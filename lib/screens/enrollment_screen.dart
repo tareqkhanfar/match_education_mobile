@@ -7,6 +7,7 @@ import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/paged_list.dart';
+import '../models/json.dart';
 
 /// التسجيل الدراسي: أي طالب سُجّل في أي صف وفصل.
 class EnrollmentScreen extends StatelessWidget {
@@ -68,7 +69,7 @@ class _EnrollmentCard extends StatelessWidget {
                   [
                     row.program,
                     row.academicTerm,
-                  ].where((v) => v != null && v.isNotEmpty).join(' · '),
+                  ].where((v) => v != null && v.isNotEmpty).join(' · ').bidi,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 11.5, color: c.muted),

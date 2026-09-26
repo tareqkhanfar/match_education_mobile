@@ -919,7 +919,7 @@ class _ActivityParticipantsScreenState
                                     r.str('consent_label'),
                                   ),
                                 if (r.str('notes').isNotEmpty) r.str('notes'),
-                              ].join(' · '),
+                              ].join(' · ').bidi,
                               style: TextStyle(fontSize: 11.5, color: c.muted),
                             ),
                             secondary: Text(

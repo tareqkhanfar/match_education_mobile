@@ -61,6 +61,7 @@ import 'teacher/marks_screen.dart';
 import 'teacher/performance_screen.dart';
 import 'teacher/quizzes_screen.dart';
 import 'teacher/term_screen.dart';
+import '../models/json.dart';
 
 /// The signed-in shell: header, scrolling body and the five-tab bar, matching
 /// the prototype's `inApp` branch.
@@ -206,13 +207,13 @@ class _AppShellState extends State<AppShell> {
       return [
         child?.name,
         term,
-      ].where((v) => v != null && v.isNotEmpty).join(' · ');
+      ].where((v) => v != null && v.isNotEmpty).join(' · ').bidi;
     }
     if (period != null && period.isNotEmpty) return period;
     return [
       session.academicYear,
       session.academicTerm,
-    ].whereType<String>().where((v) => v.isNotEmpty).join(' · ');
+    ].whereType<String>().where((v) => v.isNotEmpty).join(' · ').bidi;
   }
 
   /// شاشة اختيار الابن من داخل التطبيق.

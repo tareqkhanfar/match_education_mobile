@@ -8,6 +8,7 @@ import '../state/screen_usage.dart';
 import '../theme/nav.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../models/json.dart';
 
 /// القائمة: بطاقة المستخدم، بحث، ما يُستعمل فعلاً، ثم أقسام مطويّة.
 ///
@@ -138,7 +139,7 @@ class _MenuScreenState extends State<MenuScreen> {
                         s.roleLabel(app.role),
                         if (session?.academicYear?.isNotEmpty == true)
                           session!.academicYear!,
-                      ].where((v) => v.isNotEmpty).join(' · '),
+                      ].where((v) => v.isNotEmpty).join(' · ').bidi,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 12, color: c.muted),

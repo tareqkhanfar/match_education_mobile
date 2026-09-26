@@ -7,6 +7,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../models/json.dart';
 
 /// كشف حساب الابن المختار.
 ///
@@ -518,7 +519,7 @@ class _LedgerTileState extends State<_LedgerTile> {
                       [
                         row.reference,
                         if (row.period.isNotEmpty) row.period,
-                      ].join(' · '),
+                      ].join(' · ').bidi,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 10.5, color: c.muted),
@@ -813,7 +814,7 @@ class _PaymentBody extends StatelessWidget {
             text: [
               p.referenceNo!,
               if (p.referenceDate.isNotEmpty) p.referenceDate,
-            ].join(' · '),
+            ].join(' · ').bidi,
           ),
         if (p.allocations.isNotEmpty) ...[
           const SizedBox(height: 4),
@@ -828,7 +829,7 @@ class _PaymentBody extends StatelessWidget {
           const SizedBox(height: 4),
           for (final a in p.allocations)
             _Line(
-              [a.invoice, if (a.period.isNotEmpty) a.period].join(' · '),
+              [a.invoice, if (a.period.isNotEmpty) a.period].join(' · ').bidi,
               a.amount,
             ),
         ],
@@ -919,7 +920,7 @@ class _Terms extends StatelessWidget {
                   _Line(s.overdueLabel, p.overdue, color: c.danger),
                 const SizedBox(height: 4),
                 Text(
-                  p.invoices.join(' · '),
+                  p.invoices.join(' · ').bidi,
                   style: TextStyle(fontSize: 10.5, color: c.muted),
                 ),
               ],
@@ -1015,7 +1016,7 @@ class _InstallmentRow extends StatelessWidget {
                     [
                       x.invoice ?? '',
                       x.period ?? '',
-                    ].where((e) => e.isNotEmpty).join(' · '),
+                    ].where((e) => e.isNotEmpty).join(' · ').bidi,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 10.5, color: c.muted),

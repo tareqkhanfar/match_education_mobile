@@ -9,6 +9,7 @@ import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import 'home_screen.dart' show lessonStatus;
 import 'lesson_plan_sheet.dart';
+import '../models/json.dart';
 
 /// The week's timetable: a row of day chips, then that day's lessons as cards
 /// with a tinted time chip — the prototype's `isSchedule` branch.
@@ -319,5 +320,5 @@ class _SlotCard extends StatelessWidget {
     slot.className,
     slot.teacher,
     slot.room,
-  ].where((v) => v != null && v.isNotEmpty).join(' · ');
+  ].where((v) => v != null && v.isNotEmpty).join(' · ').bidi;
 }

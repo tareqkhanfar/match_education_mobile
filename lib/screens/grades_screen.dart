@@ -6,6 +6,7 @@ import '../state/app_state.dart';
 import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../models/json.dart';
 
 /// Grades: a ring showing the overall average and the standing in the section,
 /// then one card per subject with a tinted bar — the prototype's `isGrades`.
@@ -924,8 +925,10 @@ class _GradesData {
   }
 
   /// «2025-2026 · الفصل الأول» — السياق الزمني للعلامات المعروضة.
-  String get periodLabel =>
-      [?academicYear, ?academicTerm].where((v) => v.isNotEmpty).join(' · ');
+  String get periodLabel => [
+    ?academicYear,
+    ?academicTerm,
+  ].where((v) => v.isNotEmpty).join(' · ').bidi;
 
   String get termLabel {
     final term = grades['academic_term'] as String?;

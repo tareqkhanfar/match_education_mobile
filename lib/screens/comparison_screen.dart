@@ -7,6 +7,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../models/json.dart';
 
 /// موقع الطالب من شعبته، مادةً مادة.
 ///
@@ -92,7 +93,7 @@ class _ComparisonScreenState extends State<ComparisonScreen> {
         final period = [
           ?d.academicYear,
           ?d.academicTerm,
-        ].where((v) => v.isNotEmpty).join(' · ');
+        ].where((v) => v.isNotEmpty).join(' · ').bidi;
 
         return RefreshIndicator(
           onRefresh: () async => _reload(),

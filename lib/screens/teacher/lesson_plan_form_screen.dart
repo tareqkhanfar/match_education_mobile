@@ -111,7 +111,10 @@ class _LessonPlanFormScreenState extends State<LessonPlanFormScreen> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           Text(
-            [heading, v.str('date')].where((x) => x.isNotEmpty).join(' · '),
+            [
+              heading,
+              v.str('date'),
+            ].where((x) => x.isNotEmpty).join(' · ').bidi,
             style: TextStyle(fontSize: 12.5, color: context.c.muted),
           ),
           FieldLabel(L('عنوان الدرس', 'Lesson title').of(context)),

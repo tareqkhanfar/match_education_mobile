@@ -1089,7 +1089,7 @@ class _TemplatesSheetState extends State<_TemplatesSheet> {
                                   'from ${t.str('owner_name')}',
                                 ).of(context),
                               if (t.str('subject').isNotEmpty) t.str('subject'),
-                            ].where((x) => x.isNotEmpty).join(' · '),
+                            ].where((x) => x.isNotEmpty).join(' · ').bidi,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(fontSize: 11.5, color: c.muted),

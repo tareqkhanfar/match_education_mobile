@@ -1087,7 +1087,7 @@ class _TransferSheetState extends State<_TransferSheet> {
                             comp.strOr('quarter'),
                             comp.strOr('category'),
                             '${L('من', 'out of').of(context)} ${fmtNum(comp.dblOr('max_score'))}',
-                          ].whereType<String>().join(' · '),
+                          ].whereType<String>().join(' · ').bidi,
                           style: TextStyle(fontSize: 11.5, color: c.muted),
                         ),
                         onTap: () => setState(

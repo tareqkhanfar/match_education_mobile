@@ -7,6 +7,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../models/json.dart';
 
 /// Fees: a gradient hero carrying the outstanding balance and a pay action,
 /// then the invoices — the prototype's `isFees` branch.
@@ -269,7 +270,7 @@ class _InvoiceRow extends StatelessWidget {
                           ? invoice.outstanding
                           : invoice.total,
                     ),
-                  ].join(' · '),
+                  ].join(' · ').bidi,
                   style: TextStyle(fontSize: 11.5, color: c.muted),
                 ),
               ],

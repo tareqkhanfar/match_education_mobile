@@ -7,6 +7,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../models/json.dart';
 
 /// Online quizzes. The prototype leads with an open quiz in a primary-outlined
 /// card and lists the rest below; here the lead card appears only when a quiz
@@ -139,7 +140,7 @@ class _OpenQuizCard extends StatelessWidget {
             [
               if (quiz.questions > 0) s.questionsCount(quiz.questions),
               if (quiz.minutes > 0) s.minutesCount(quiz.minutes),
-            ].join(' · '),
+            ].join(' · ').bidi,
             style: TextStyle(fontSize: 12, color: c.muted),
           ),
           const SizedBox(height: 13),
@@ -228,7 +229,7 @@ class _QuizRowCard extends StatelessWidget {
                   [
                     if (quiz.questions > 0) s.questionsCount(quiz.questions),
                     if (quiz.minutes > 0) s.minutesCount(quiz.minutes),
-                  ].join(' · '),
+                  ].join(' · ').bidi,
                   style: TextStyle(fontSize: 11.5, color: c.muted),
                 ),
               ],

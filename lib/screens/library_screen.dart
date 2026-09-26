@@ -8,6 +8,7 @@ import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/paged_list.dart';
+import '../models/json.dart';
 
 /// المكتبة: الكتب المتاحة واستعارات الطالب.
 ///
@@ -149,7 +150,7 @@ class _LoanCard extends StatelessWidget {
                   [
                     if (loan.issueDate != null) s.borrowedOn(loan.issueDate!),
                     if (loan.dueDate != null) s.returnBy(loan.dueDate!),
-                  ].join(' · '),
+                  ].join(' · ').bidi,
                   style: TextStyle(fontSize: 11.5, color: c.muted),
                 ),
               ],
@@ -215,7 +216,7 @@ class _BooksTab extends StatelessWidget {
                     [
                       b.author,
                       b.shelf,
-                    ].where((v) => v != null && v.isNotEmpty).join(' · '),
+                    ].where((v) => v != null && v.isNotEmpty).join(' · ').bidi,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 11.5, color: c.muted),

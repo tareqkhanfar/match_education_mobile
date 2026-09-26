@@ -119,3 +119,13 @@ List<String> sortGrades(Iterable<String> grades) => [...grades]
     final r = gradeRank(a).compareTo(gradeRank(b));
     return r != 0 ? r : a.compareTo(b);
   });
+
+// لا يبدأ المقطع بعد حرف لاتيني أو رقم أو شرطة، فالمعرّفات مثل
+// «ACC-PAY-2026-00049» تبقى كما هي.
+final _mixedRun = RegExp('(?<![\u2066\\w-])\\d+(?:[-/:.]\\d+)+(?!\\w)');
+
+extension BidiText on String {
+  /// نصّ عربي فيه تواريخ أو سنوات أو أوقات: Flutter يقلب «2026-09-02» إلى
+  /// «02-09-2026» داخل سطر عربي، فيُعزل كل مقطع رقمي موصول باتجاه LTR.
+  String get bidi => replaceAllMapped(_mixedRun, (m) => '\u2066${m[0]}\u2069');
+}

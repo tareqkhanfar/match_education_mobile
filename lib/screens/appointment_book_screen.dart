@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
+import '../models/json.dart';
 
 /// حجز موعد: اختيار الموظّف، ثم وقت من أوقاته المتاحة.
 ///
@@ -179,7 +180,7 @@ class _AppointmentBookScreenState extends State<AppointmentBookScreen> {
                                   ] else if (m.subjects.isNotEmpty) ...[
                                     const SizedBox(height: 3),
                                     Text(
-                                      m.subjects.join(' · '),
+                                      m.subjects.join(' · ').bidi,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(

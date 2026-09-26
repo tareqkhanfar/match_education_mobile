@@ -8,6 +8,7 @@ import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import 'staff/behaviour_screen.dart';
+import '../models/json.dart';
 
 /// السلوك والصحة.
 ///
@@ -564,7 +565,7 @@ class _HealthCard extends StatelessWidget {
                 value: [
                   record.emergencyContact,
                   record.emergencyPhone,
-                ].where(_has).join(' · '),
+                ].where(_has).join(' · ').bidi,
               ),
           ],
           if (record.visits > 0) ...[
