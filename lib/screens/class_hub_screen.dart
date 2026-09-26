@@ -104,8 +104,9 @@ class _TeacherClassesScreenState extends State<TeacherClassesScreen> {
               'تعذّر تحميل الشعب',
               'Could not load sections',
             ).of(context),
-            onRetry: () =>
-                setState(() => _future = context.read<Api>().teacherClasses()),
+            onRetry: () => setState(() {
+              _future = context.read<Api>().teacherClasses();
+            }),
           );
         }
         final rows = snap.data!;
@@ -240,7 +241,10 @@ class _ClassHubScreenState extends State<ClassHubScreen> {
       ),
     );
     // العدّادات قد تغيّرت (واجب جديد، منشور…).
-    if (mounted) setState(() => _future = _load());
+    if (mounted)
+      setState(() {
+        _future = _load();
+      });
   }
 
   @override
@@ -259,7 +263,9 @@ class _ClassHubScreenState extends State<ClassHubScreen> {
             return ErrorView(
               error: snap.error,
               title: L('تعذّر عرض الروابط', 'Could not load').of(context),
-              onRetry: () => setState(() => _future = _load()),
+              onRetry: () => setState(() {
+                _future = _load();
+              }),
             );
           }
           final d = snap.data!;

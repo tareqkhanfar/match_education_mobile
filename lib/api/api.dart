@@ -1300,18 +1300,6 @@ class Api {
 
   // ------------------------------------------------------------- quizzes
 
-  Future<List<QuizRow>> listQuizzes({String? student, String? status}) async {
-    final data = await client.get<dynamic>('quizzes.list_quizzes', {
-      'student': ?student,
-      'status': ?status,
-    });
-    final items = data is Map ? data['items'] as List? : data as List?;
-    return items
-            ?.map((e) => QuizRow.fromJson(e as Map<String, dynamic>))
-            .toList() ??
-        const [];
-  }
-
   // ------------------------------------------------------------- reports
 
   // التقارير: `ReportsApi` في reports_screen.dart.

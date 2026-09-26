@@ -80,8 +80,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
           return ErrorView(
             error: snap.error,
             title: s.cannotLoadReports,
-            onRetry: () =>
-                setState(() => _future = context.read<Api>().reportsOverview()),
+            onRetry: () => setState(() {
+              _future = context.read<Api>().reportsOverview();
+            }),
           );
         }
         final d = snap.data!;
@@ -95,7 +96,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
                   subjects.length;
         return RefreshIndicator(
           onRefresh: () async {
-            setState(() => _future = context.read<Api>().reportsOverview());
+            setState(() {
+              _future = context.read<Api>().reportsOverview();
+            });
             await _future;
           },
           child: ListView(

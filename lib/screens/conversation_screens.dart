@@ -182,7 +182,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 return ErrorView(
                   error: snap.error,
                   title: Strings.of(context).cannotLoadMessages,
-                  onRetry: () => setState(() => _future = _load()),
+                  onRetry: () => setState(() {
+                    _future = _load();
+                  }),
                 );
               }
               final messages = data!.objs('messages');

@@ -74,15 +74,15 @@ class _ClassesScreenState extends State<ClassesScreen> {
             children: [
               _ClassesTab(
                 future: _classes,
-                onRetry: () => setState(
-                  () => _classes = context.read<Api>().listClasses(),
-                ),
+                onRetry: () => setState(() {
+                  _classes = context.read<Api>().listClasses();
+                }),
               ),
               _SubjectsTab(
                 future: _subjects,
-                onRetry: () => setState(
-                  () => _subjects = context.read<Api>().listSubjects(),
-                ),
+                onRetry: () => setState(() {
+                  _subjects = context.read<Api>().listSubjects();
+                }),
               ),
             ],
           ),

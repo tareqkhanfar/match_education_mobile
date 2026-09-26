@@ -682,7 +682,9 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
               return ErrorView(
                 error: snap.error,
                 title: L('تعذّر تحميل الفاتورة', 'Could not load').of(context),
-                onRetry: () => setState(() => _future = _load()),
+                onRetry: () => setState(() {
+                  _future = _load();
+                }),
               );
             }
             final (f, payments) = snap.data!;

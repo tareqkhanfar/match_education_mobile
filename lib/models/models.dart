@@ -637,42 +637,6 @@ class NotificationRow {
   final String categoryLabel;
 }
 
-class QuizRow {
-  QuizRow({
-    required this.id,
-    required this.title,
-    required this.subject,
-    this.questions = 0,
-    this.minutes = 0,
-    this.status = '',
-    this.score,
-    this.maxScore,
-    this.dueDate,
-  });
-
-  factory QuizRow.fromJson(Map<String, dynamic> json) => QuizRow(
-    id: (json['id'] ?? json['name']) as String? ?? '',
-    title: json['title'] as String? ?? '',
-    subject: (json['subject'] ?? json['course']) as String? ?? '',
-    questions: (json['questions'] as num?)?.toInt() ?? 0,
-    minutes: (json['duration'] as num?)?.toInt() ?? 0,
-    status: json['status'] as String? ?? '',
-    score: (json['score'] as num?)?.toDouble(),
-    maxScore: (json['max_score'] as num?)?.toDouble(),
-    dueDate: json['due_date'] as String?,
-  );
-
-  final String id;
-  final String title;
-  final String subject;
-  final int questions;
-  final int minutes;
-  final String status;
-  final double? score;
-  final double? maxScore;
-  final String? dueDate;
-}
-
 class GroupRef {
   GroupRef({
     required this.name,

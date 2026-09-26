@@ -845,7 +845,9 @@ class _ActivityParticipantsScreenState
             return ErrorView(
               error: snap.error,
               title: Strings.of(context).cannotLoadParticipants,
-              onRetry: () => setState(() => _future = _load()),
+              onRetry: () => setState(() {
+                _future = _load();
+              }),
             );
           }
           final d = snap.data!;
