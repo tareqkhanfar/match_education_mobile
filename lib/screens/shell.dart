@@ -46,6 +46,7 @@ import 'help_screen.dart';
 import 'staff/issue_accounts_screen.dart';
 import 'staff/secretaries_screen.dart';
 import 'staff/term_review_screen.dart';
+import 'staff/promotion_screen.dart';
 import 'statement_screen.dart';
 import 'family_finance_screen.dart';
 import 'quizzes_screen.dart';
@@ -804,6 +805,7 @@ Widget buildAppScreen(
     AppScreen.issueAccounts => const IssueAccountsScreen(),
     AppScreen.secretaries => const SecretariesScreen(),
     AppScreen.termReview => const TermReviewScreen(),
+    AppScreen.promotion => const PromotionScreen(),
     AppScreen.statement => const StatementScreen(),
     AppScreen.familyFinance => FamilyFinanceScreen(onNavigate: onNavigate),
     AppScreen.profile => const ProfileScreen(),

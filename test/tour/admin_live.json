@@ -11637,5 +11637,81 @@
  "enrollment.enrollment_detail": {
   "id": "EDU-ENR-DRAFT",
   "courses": []
+ },
+ "promotion.options": {
+  "programs": [
+   {
+    "id": "الصف الأول",
+    "name": "الصف الأول",
+    "level": 1,
+    "next_program": "الصف الثاني"
+   },
+   {
+    "id": "توجيهي علمي",
+    "name": "توجيهي علمي",
+    "level": 12,
+    "next_program": null
+   }
+  ],
+  "years": [
+   "2027-2028",
+   "2026-2027"
+  ],
+  "terms": [
+   {
+    "id": "2026-2027 (الفصل الاول)",
+    "name": "الفصل الاول",
+    "academic_year": "2026-2027"
+   },
+   {
+    "id": "2027-2028 (الفصل الاول)",
+    "name": "الفصل الاول",
+    "academic_year": "2027-2028"
+   }
+  ],
+  "default_year": "2026-2027",
+  "default_term": "2026-2027 (الفصل الاول)"
+ },
+ "promotion.preview": {
+  "program": "الصف الأول",
+  "next_program": "الصف الثاني",
+  "next_program_missing": false,
+  "academic_year": "2026-2027",
+  "academic_term": "2026-2027 (الفصل الاول)",
+  "classes": [
+   {
+    "name": "الصف الأول - أ",
+    "class_name": "الصف الأول - أ"
+   }
+  ],
+  "marks_ready": true,
+  "pending_courses": [],
+  "students": [
+   {
+    "student": "EDU-STU-2026-00001",
+    "student_name": "سارة سامي السعدي",
+    "student_group": "الصف الأول - أ",
+    "class_name": "الصف الأول - أ",
+    "eligible": true,
+    "blockers": []
+   },
+   {
+    "student": "EDU-STU-2026-00002",
+    "student_name": "يوسف كريم شاهين",
+    "student_group": "الصف الأول - أ",
+    "class_name": "الصف الأول - أ",
+    "eligible": false,
+    "blockers": [
+     {
+      "check": "no_outstanding_fees",
+      "label": "لا توجد مستحقات مالية",
+      "detail": "عليه 350 ₪"
+     }
+    ]
+   }
+  ],
+  "total": 2,
+  "eligible_count": 1,
+  "blocked_count": 1
  }
 }

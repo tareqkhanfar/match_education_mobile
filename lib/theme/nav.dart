@@ -56,6 +56,7 @@ enum AppScreen {
   issueAccounts,
   secretaries,
   termReview,
+  promotion,
   statement,
   familyFinance,
   profile,
@@ -101,6 +102,7 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'issue-accounts' => AppScreen.issueAccounts,
   'secretaries' => AppScreen.secretaries,
   'term-review' => AppScreen.termReview,
+  'promotion' => AppScreen.promotion,
   'statement' => AppScreen.statement,
   'family-finance' => AppScreen.familyFinance,
   'menu' => AppScreen.menu,
@@ -701,6 +703,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           Icons.how_to_reg_rounded,
           AppScreen.enrollment,
         ),
+        MenuEntry(
+          L('الترفيع', 'Promotion'),
+          Icons.trending_up_rounded,
+          AppScreen.promotion,
+        ),
       ],
     ),
     MenuGroup(L('السجلات', 'Records'), Icons.folder_shared_rounded, [
@@ -959,6 +966,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           L('التسجيل الدراسي', 'Enrolment'),
           Icons.how_to_reg_rounded,
           AppScreen.enrollment,
+        ),
+        MenuEntry(
+          L('الترفيع', 'Promotion'),
+          Icons.trending_up_rounded,
+          AppScreen.promotion,
         ),
       ],
     ),
@@ -1391,6 +1403,10 @@ const screenMeta = <AppScreen, ScreenMeta>{
   AppScreen.termReview: ScreenMeta(
     L('اعتماد ونشر النتائج', 'Review and publish'),
     L('مراجعة علامات الفصل ونشرها', "Check the term's marks and publish them"),
+  ),
+  AppScreen.promotion: ScreenMeta(
+    L('الترفيع', 'Promotion'),
+    L('نقل الصف إلى العام التالي', 'Moving a grade up a year'),
   ),
   AppScreen.help: ScreenMeta(
     L('مركز المساعدة', 'Help centre'),

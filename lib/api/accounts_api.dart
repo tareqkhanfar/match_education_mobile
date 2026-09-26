@@ -428,4 +428,38 @@ extension AccountsApi on Api {
       'enrollment': id,
     }),
   );
+
+  // ----------------------------------------------------------------- الترفيع
+
+  Future<Map<String, dynamic>> promotionOptions() async =>
+      asMap(await client.get<dynamic>('promotion.options'));
+
+  Future<Map<String, dynamic>> promotionPreview({
+    required String program,
+    String? academicYear,
+    String? academicTerm,
+  }) async => asMap(
+    await client.get<dynamic>('promotion.preview', {
+      'program': program,
+      'academic_year': ?academicYear,
+      'academic_term': ?academicTerm,
+    }),
+  );
+
+  Future<Map<String, dynamic>> promote(Map<String, dynamic> payload) async =>
+      asMap(
+        await client.post<dynamic>('promotion.promote', {'payload': payload}),
+      );
+
+  Future<Map<String, dynamic>> markRepeated(
+    String student,
+    String group, {
+    String? notes,
+  }) async => asMap(
+    await client.post<dynamic>('promotion.mark_repeated', {
+      'student': student,
+      'student_group': group,
+      'notes': ?notes,
+    }),
+  );
 }
