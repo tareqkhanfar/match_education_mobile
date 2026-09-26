@@ -24,6 +24,8 @@ import 'package:match_education/screens/staff/drive_screen.dart';
 import 'package:match_education/screens/staff/resource_form_screen.dart';
 import 'package:match_education/screens/staff/results_screens.dart';
 import 'package:match_education/screens/staff/specialist_forms_screen.dart';
+import 'package:match_education/screens/conversation_screens.dart';
+import 'package:match_education/screens/staff/subjects_screen.dart';
 import 'package:match_education/screens/teacher/grade_calculation_screen.dart';
 import 'package:match_education/screens/teacher/term_screen.dart';
 import 'package:match_education/models/json.dart';
@@ -1193,6 +1195,41 @@ void main() {
         if (fileId != null) await ok(api.deleteDriveItem(fileId, 'file'));
         await ok(api.deleteDriveItem(folder, 'folder'));
       }
+    });
+  });
+
+  group('messages and subjects', () {
+    test('audience: her sections and subject, the office', () async {
+      final a = await ok(api.audience());
+      expect(a.objs('groups').map((g) => g.str('id')), contains(section));
+      expect(a.objs('courses').map((c) => c.str('id')), [course]);
+      expect(
+        a.objs('people').map((p) => p.str('user')),
+        contains('secretary@match-edu.ps'),
+      );
+    });
+
+    test('a conversation opens with its participants', () async {
+      final inbox = await ok(api.conversations());
+      if (inbox.isEmpty) return;
+      final c = await ok(api.conversationOf(inbox.first.thread));
+      expect(
+        c.objs('participants').map((p) => p.str('user')),
+        contains('teacher@match-edu.ps'),
+      );
+      expect(c.flag('observing'), isFalse);
+    });
+
+    test('an empty message is refused', () async {
+      await expectLater(
+        api.sendChat(body: '  ', recipients: ['secretary@match-edu.ps']),
+        throwsA(isA<ApiError>()),
+      );
+    });
+
+    test('her subjects only', () async {
+      final rows = await ok(api.subjects());
+      expect(rows.map((r) => r.str('id')), [course]);
     });
   });
 

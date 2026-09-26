@@ -440,9 +440,6 @@ class Api {
         const [];
   }
 
-  Future<Map<String, dynamic>> conversation(String thread) => client
-      .get<Map<String, dynamic>>('communication.thread', {'thread': thread});
-
   /// Announcements the school has published to this persona.
   Future<List<AnnouncementRow>> announcements({int limit = 25}) async {
     final data = await client.get<dynamic>('communication.list_announcements', {
@@ -454,32 +451,6 @@ class Api {
             .toList() ??
         const [];
   }
-
-  /// People this user may message, for the compose picker.
-  Future<List<ContactRef>> contacts() async {
-    final data = await client.get<dynamic>('communication.contacts');
-    final items = data is Map ? data['items'] as List? : data as List?;
-    return items
-            ?.map((e) => ContactRef.fromJson(e as Map<String, dynamic>))
-            .toList() ??
-        const [];
-  }
-
-  /// Send one message. The backend takes a single `recipient` user id — a
-  /// broadcast is several calls, not a list.
-  Future<void> sendMessage({
-    required String recipient,
-    required String body,
-    String? thread,
-    String? subject,
-    String? aboutStudent,
-  }) => client.post<dynamic>('communication.send_message', {
-    'recipient': recipient,
-    'body': body,
-    'thread': ?thread,
-    'subject': ?subject,
-    'about_student': ?aboutStudent,
-  });
 
   // -------------------------------------------------------------- alerts
 
