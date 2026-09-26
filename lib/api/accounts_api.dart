@@ -157,4 +157,24 @@ extension AccountsApi on Api {
   Future<Map<String, dynamic>> surveyResults(String survey) async => asMap(
     await client.get<dynamic>('surveys.survey_results', {'survey': survey}),
   );
+
+  // ------------------------------------------------------------------ العطل
+
+  Future<Map<String, dynamic>> saveHoliday({
+    required String date,
+    required String description,
+    String? holiday,
+  }) async => asMap(
+    await client.post<dynamic>('academic_context.save_holiday', {
+      'date': date,
+      'description': description,
+      'holiday': ?holiday,
+    }),
+  );
+
+  Future<Map<String, dynamic>> deleteHoliday(String holiday) async => asMap(
+    await client.post<dynamic>('academic_context.delete_holiday', {
+      'holiday': holiday,
+    }),
+  );
 }

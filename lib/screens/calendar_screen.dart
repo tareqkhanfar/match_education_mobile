@@ -6,6 +6,8 @@ import '../l10n/strings.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/bidi_text.dart';
+import '../api/accounts_api.dart';
+import '../widgets/teacher_kit.dart';
 
 /// التقويم الدراسي: العطل القادمة أولاً، ثم عطل العام كاملاً.
 ///
@@ -30,6 +32,31 @@ class _CalendarScreenState extends State<CalendarScreen> {
       all = await api.holidays();
     } catch (_) {}
     return _CalendarData(upcoming: upcoming, all: all);
+  }
+
+  void _reload() => setState(() {
+    _future = _load();
+  });
+
+  /// Add a holiday, or change / remove one (the office only).
+  Future<void> _edit({Map<String, dynamic>? holiday}) async {
+    final res = await showAppSheet<_HolidayEdit>(
+      context,
+      child: _HolidaySheet(holiday: holiday),
+    );
+    if (res == null || !mounted) return;
+    final api = context.read<Api>();
+    final done = await runAction(
+      context,
+      () => res.delete
+          ? api.deleteHoliday(holiday!['id'] as String)
+          : api.saveHoliday(
+              date: res.date,
+              description: res.description,
+              holiday: holiday?['id'] as String?,
+            ),
+    );
+    if (done != null && mounted) _reload();
   }
 
   @override
@@ -64,8 +91,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
           final d = snapshot.data!;
           final upcoming = d.upcomingList;
           final rest = _showWeekly ? d.allHolidays : d.officialHolidays;
+          final canEdit = d.all['canEdit'] == true;
 
-          return ListView(
+          final list = ListView(
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
             children: [
               if (d.todayIsHoliday)
@@ -148,9 +176,30 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 EmptyState(icon: Icons.event_rounded, title: s.noHolidays)
               else
                 for (final h in rest) ...[
-                  _HolidayRow(holiday: h),
+                  _HolidayRow(
+                    holiday: h,
+                    onTap: canEdit && h['weeklyOff'] != true
+                        ? () => _edit(holiday: h)
+                        : null,
+                  ),
                   const SizedBox(height: 9),
                 ],
+              if (canEdit) const SizedBox(height: 70),
+            ],
+          );
+          if (!canEdit) return list;
+          return Stack(
+            children: [
+              Positioned.fill(child: list),
+              Positioned(
+                bottom: 18,
+                left: 18,
+                child: FilledButton.icon(
+                  onPressed: () => _edit(),
+                  icon: const Icon(Icons.add_rounded),
+                  label: Text(L('إضافة عطلة', 'Add a holiday').of(context)),
+                ),
+              ),
             ],
           );
         },
@@ -221,9 +270,10 @@ class _UpcomingCard extends StatelessWidget {
 }
 
 class _HolidayRow extends StatelessWidget {
-  const _HolidayRow({required this.holiday});
+  const _HolidayRow({required this.holiday, this.onTap});
 
   final Map<String, dynamic> holiday;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -236,6 +286,7 @@ class _HolidayRow extends StatelessWidget {
       opacity: past ? 0.55 : 1,
       child: AppCard(
         radius: 14,
+        onTap: onTap,
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
         child: Row(
           children: [
@@ -288,4 +339,118 @@ class _CalendarData {
   /// العطل الرسمية دون السبت والجمعة.
   List<Map<String, dynamic>> get officialHolidays =>
       allHolidays.where((h) => h['weeklyOff'] != true).toList();
+}
+
+class _HolidayEdit {
+  const _HolidayEdit({
+    this.date = '',
+    this.description = '',
+    this.delete = false,
+  });
+  final String date;
+  final String description;
+  final bool delete;
+}
+
+class _HolidaySheet extends StatefulWidget {
+  const _HolidaySheet({this.holiday});
+
+  final Map<String, dynamic>? holiday;
+
+  @override
+  State<_HolidaySheet> createState() => _HolidaySheetState();
+}
+
+class _HolidaySheetState extends State<_HolidaySheet> {
+  late final _desc = TextEditingController(
+    text: (widget.holiday?['description'] as String?) ?? '',
+  );
+  late DateTime? _date = DateTime.tryParse(
+    (widget.holiday?['date'] as String?) ?? '',
+  );
+
+  @override
+  void dispose() {
+    _desc.dispose();
+    super.dispose();
+  }
+
+  String _iso(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final editing = widget.holiday != null;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SheetHeader(
+          title: editing
+              ? L('تعديل العطلة', 'Edit holiday').of(context)
+              : L('عطلة جديدة', 'New holiday').of(context),
+        ),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          onPressed: () async {
+            final now = DateTime.now();
+            final picked = await showDatePicker(
+              context: context,
+              initialDate: _date ?? now,
+              firstDate: DateTime(now.year - 1),
+              lastDate: DateTime(now.year + 2),
+            );
+            if (picked != null) setState(() => _date = picked);
+          },
+          icon: const Icon(Icons.event_rounded),
+          label: Num(
+            _date == null
+                ? L('اختر التاريخ', 'Pick the date').of(context)
+                : _iso(_date!),
+          ),
+        ),
+        const SizedBox(height: 10),
+        AppTextField(
+          controller: _desc,
+          hint: L(
+            'سبب العطلة (مثال: عيد المولد النبوي)',
+            'Reason (e.g. a public holiday)',
+          ).of(context),
+        ),
+        const SizedBox(height: 14),
+        FilledButton(
+          onPressed: _date == null
+              ? null
+              : () => Navigator.of(context).pop(
+                  _HolidayEdit(
+                    date: _iso(_date!),
+                    description: _desc.text.trim().isEmpty
+                        ? 'عطلة'
+                        : _desc.text.trim(),
+                  ),
+                ),
+          child: Text(L('حفظ', 'Save').of(context)),
+        ),
+        if (editing) ...[
+          const SizedBox(height: 8),
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: c.danger),
+            onPressed: () async {
+              final ok = await confirmAction(
+                context,
+                title: L('حذف العطلة؟', 'Delete the holiday?').of(context),
+                confirm: L('حذف', 'Delete').of(context),
+                danger: true,
+              );
+              if (ok && context.mounted) {
+                Navigator.of(context).pop(const _HolidayEdit(delete: true));
+              }
+            },
+            child: Text(L('حذف العطلة', 'Delete holiday').of(context)),
+          ),
+        ],
+      ],
+    );
+  }
 }
