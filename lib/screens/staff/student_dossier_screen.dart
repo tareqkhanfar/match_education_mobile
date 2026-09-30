@@ -34,7 +34,6 @@ enum _Tab {
   attendance,
   work,
   behaviour,
-  health,
   billing,
   services,
   timetable,
@@ -58,7 +57,6 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
     _Tab.attendance => L('الحضور', 'Attendance'),
     _Tab.work => L('الواجبات والاختبارات', 'Homework & quizzes'),
     _Tab.behaviour => L('السلوك', 'Behaviour'),
-    _Tab.health => L('الصحة', 'Health'),
     _Tab.billing => L('المالية', 'Fees'),
     _Tab.services => L('الخدمات', 'Services'),
     _Tab.timetable => L('الجدول', 'Timetable'),
@@ -160,7 +158,6 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
                   _Tab.attendance => _attendance(d),
                   _Tab.work => _work(d),
                   _Tab.behaviour => _behaviour(d),
-                  _Tab.health => _health(d),
                   _Tab.billing => _billing(d),
                   _Tab.services => _services(d),
                   _Tab.timetable => _timetable(d),
@@ -412,64 +409,6 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
   }
 
   // --------------------------------------------------------------- الصحة
-
-  List<Widget> _health(Map<String, dynamic> d) {
-    final h = d.obj('health');
-    final rec = h['record'] == null ? null : h.obj('record');
-    final visits = h.objs('visits');
-    String? unit(String key, String ar, String en) {
-      final v = rec?.dblOr(key);
-      return v == null || v == 0
-          ? null
-          : '${fmtNum(v)} ${L(ar, en).of(context)}';
-    }
-
-    return [
-      SectionLabel(L('الملف الصحي', 'Health record').of(context)),
-      if (rec == null)
-        _Empty(L('لا يوجد ملف صحي', 'No health record').of(context))
-      else
-        _Fields(
-          fields: [
-            (L('فصيلة الدم', 'Blood group'), rec.strOr('bloodGroup')),
-            (L('الطول', 'Height'), unit('heightCm', 'سم', 'cm')),
-            (L('الوزن', 'Weight'), unit('weightKg', 'كغ', 'kg')),
-            (L('آخر فحص', 'Last check-up'), rec.strOr('lastCheckup')),
-            (L('أمراض مزمنة', 'Conditions'), rec.strOr('conditions')),
-            (L('الحساسية', 'Allergies'), rec.strOr('allergies')),
-            (L('أدوية', 'Medication'), rec.strOr('medications')),
-            (L('احتياجات خاصة', 'Special needs'), rec.strOr('specialNeeds')),
-            (L('التطعيمات', 'Immunisations'), rec.strOr('immunisations')),
-            (
-              L('جهة الطوارئ', 'Emergency contact'),
-              rec.strOr('emergencyContact'),
-            ),
-            (L('هاتف الطوارئ', 'Emergency phone'), rec.strOr('emergencyPhone')),
-            (L('الطبيب', 'Physician'), rec.strOr('physician')),
-            (L('هاتف الطبيب', 'Physician phone'), rec.strOr('physicianPhone')),
-            (L('ملاحظات', 'Notes'), rec.strOr('notes')),
-          ],
-        ),
-      SectionLabel(L('زيارات العيادة', 'Clinic visits').of(context)),
-      if (visits.isEmpty) _Empty(L('لا توجد زيارات', 'No visits').of(context)),
-      for (final v in visits)
-        _Line(
-          title: codeLabel(context, v.strOr('type')),
-          subtitle: [
-            v.str('date').length >= 16
-                ? v.str('date').substring(0, 16)
-                : v.str('date'),
-            codeLabel(context, v.strOr('outcome')),
-            if (v.flag('parentNotified'))
-              L('أُبلغ ولي الأمر', 'Parent notified').of(context),
-          ].where((x) => x.isNotEmpty).join(' · ').bidi,
-          note: [
-            v.str('complaint'),
-            v.str('treatment'),
-          ].where((x) => x.isNotEmpty).join(' — '),
-        ),
-    ];
-  }
 
   // -------------------------------------------------------------- المالية
 

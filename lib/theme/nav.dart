@@ -344,8 +344,8 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
     MenuGroup(L('شؤوني', 'Personal'), Icons.badge_rounded, [
       MenuEntry(L('رسومي', 'My fees'), Icons.payments_rounded, AppScreen.fees),
       MenuEntry(
-        L('سلوكي وصحتي', 'Behaviour & health'),
-        Icons.monitor_heart_rounded,
+        L('سلوكي', 'Behaviour'),
+        Icons.emoji_emotions_rounded,
         AppScreen.wellbeing,
       ),
       MenuEntry(
@@ -501,8 +501,8 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
     ]),
     MenuGroup(L('شؤون الأبناء', "Their affairs"), Icons.badge_rounded, [
       MenuEntry(
-        L('السلوك والصحة', 'Behaviour & health'),
-        Icons.monitor_heart_rounded,
+        L('السلوك', 'Behaviour'),
+        Icons.emoji_emotions_rounded,
         AppScreen.wellbeing,
       ),
       MenuEntry(
@@ -658,8 +658,8 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         AppScreen.reports,
       ),
       MenuEntry(
-        L('السلوك والصحة', 'Behaviour & health'),
-        Icons.monitor_heart_rounded,
+        L('السلوك', 'Behaviour'),
+        Icons.emoji_emotions_rounded,
         AppScreen.wellbeing,
       ),
       MenuEntry(
@@ -856,8 +856,8 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           AppScreen.attendance,
         ),
         MenuEntry(
-          L('السلوك والصحة', 'Behaviour & health'),
-          Icons.health_and_safety_rounded,
+          L('السلوك', 'Behaviour'),
+          Icons.emoji_emotions_rounded,
           AppScreen.wellbeing,
         ),
         MenuEntry(
@@ -1115,8 +1115,8 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           AppScreen.attendance,
         ),
         MenuEntry(
-          L('السلوك والصحة', 'Behaviour & health'),
-          Icons.health_and_safety_rounded,
+          L('السلوك', 'Behaviour'),
+          Icons.emoji_emotions_rounded,
           AppScreen.wellbeing,
         ),
         MenuEntry(
@@ -1258,8 +1258,8 @@ const screenMeta = <AppScreen, ScreenMeta>{
     L('نظرة على الحضور والأداء', 'Attendance and performance'),
   ),
   AppScreen.wellbeing: ScreenMeta(
-    L('السلوك والصحة', 'Behaviour & health'),
-    L('الملاحظات والملف الصحي', 'Notes and health file'),
+    L('السلوك', 'Behaviour'),
+    L('الملاحظات والنقاط', 'Notes and points'),
   ),
   AppScreen.activities: ScreenMeta(
     L('الأنشطة والرحلات', 'Activities & trips'),

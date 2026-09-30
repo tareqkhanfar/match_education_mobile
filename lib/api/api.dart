@@ -513,31 +513,6 @@ class Api {
   Future<void> saveBehaviour(Map<String, dynamic> payload) =>
       client.post<dynamic>('wellbeing.save_behaviour', {'payload': payload});
 
-  /// The health register — staff only.
-  Future<List<HealthRecord>> listHealthRecords({
-    String? search,
-    int page = 1,
-    int pageSize = 20,
-  }) async {
-    final data = await client.get<dynamic>('wellbeing.list_health_records', {
-      'search': ?search,
-      'page': page,
-      'page_size': pageSize,
-    });
-    final items = data is Map ? data['items'] as List? : data as List?;
-    return items
-            ?.map((e) => HealthRecord.fromJson(e as Map<String, dynamic>))
-            .toList() ??
-        const [];
-  }
-
-  /// One student's health file, including clinic visits. Families may read
-  /// their own child's.
-  Future<Map<String, dynamic>> healthRecord(String student) =>
-      client.get<Map<String, dynamic>>('wellbeing.get_health_record', {
-        'student': student,
-      });
-
   // الأنشطة: `ActivitiesApi` في activities_screen.dart.
 
   // ------------------------------------------------------------ resources

@@ -114,11 +114,6 @@ void main() {
       expect(find.text(ar ? 'تأخّر' : 'Late arrival'), findsWidgets);
       await shoot(tester, 'dossier-3-behaviour-$lang');
 
-      await _tab(tester, ar ? 'الصحة' : 'Health');
-      expect(find.text('O+'), findsOneWidget);
-      if (ar) expect(find.text('Illness'), findsNothing);
-      expect(find.text(ar ? 'مرض' : 'Illness'), findsOneWidget);
-
       await _tab(tester, ar ? 'الخدمات' : 'Services');
       expect(find.text('مقدمة في الرياضيات'), findsOneWidget);
 

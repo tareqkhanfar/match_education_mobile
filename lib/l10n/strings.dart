@@ -517,9 +517,8 @@ class Strings {
   String get issueDocument => _('إصدار وثيقة', 'Issue a document');
   String get absenceAlert => _('تنبيه غياب', 'Absence alert');
 
-  // ------------------------------------------------ السلوك والصحة
+  // ------------------------------------------------ السلوك
   String get behaviour => _('السلوك', 'Behaviour');
-  String get healthFile => _('الملف الصحي', 'Health file');
   String get behaviourBalance => _('رصيد السلوك', 'Behaviour points');
   String get positiveNote => _('ملاحظة إيجابية', 'Positive note');
   String get negativeNote => _('ملاحظة سلبية', 'Negative note');
@@ -545,15 +544,6 @@ class Strings {
       _('لم تُسجَّل أي ملاحظة حتى الآن', 'No notes recorded yet');
   String get cannotLoadBehaviour =>
       _('تعذّر تحميل سجل السلوك', 'Could not load behaviour');
-  String get cannotLoadHealth =>
-      _('تعذّر تحميل الملف الصحي', 'Could not load the health file');
-  String get noHealthFiles => _('لا توجد ملفات صحية', 'No health files');
-  String get allergy => _('حساسية', 'Allergy');
-  String get chronicConditions => _('أمراض مزمنة', 'Chronic conditions');
-  String get medications => _('أدوية', 'Medications');
-  String get emergency => _('طوارئ', 'Emergency');
-  String get clinicVisitsTitle => _('زيارات العيادة', 'Clinic visits');
-  String get visit => _('زيارة', 'Visit');
   String get noSectionsAssigned =>
       _('لا توجد شعب مسندة إليك', 'No sections assigned to you');
   String get noStudentsInSection =>
@@ -1309,8 +1299,6 @@ class Strings {
   String minutesCount(int n) => plural(n, 'دقيقة', 'minute', 'minutes');
   String childrenCount(int n) => plural(n, 'أبناء', 'child', 'children');
   String viewsCount(int n) => plural(n, 'مشاهدة', 'view', 'views');
-  String clinicVisits(int n) =>
-      plural(n, 'زيارة للعيادة', 'clinic visit', 'clinic visits');
   String participantsCount(int n) =>
       plural(n, 'مشارك', 'participant', 'participants');
 

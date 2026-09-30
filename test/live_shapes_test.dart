@@ -170,14 +170,6 @@ void main() {
     expect(b.typeRaw.toLowerCase(), anyOf('positive', 'negative'));
   });
 
-  test('wellbeing.list_health_records rows map onto HealthRecord', () {
-    final rows = (fx['health'] as Map)['items'] as List;
-    if (rows.isEmpty) return;
-    final h = HealthRecord.fromJson(rows.first as Map<String, dynamic>);
-    expect(h.student, isNotEmpty);
-    expect(h.studentName, isNotEmpty);
-  });
-
   group('communication', () {
     test('inbox rows carry from_user so a reply can be addressed', () {
       final rows = fx['inbox'] as List;
@@ -227,18 +219,6 @@ void main() {
     // net_points يجمع الإيجابي والسلبي — وهو ما تعرضه بطاقة الرصيد.
     expect(page.negative + page.positive, greaterThan(0));
     expect(page.hasSummary, isTrue);
-  });
-
-  test('get_health_record يضع الملف داخل record بأسماء حقول أطول', () {
-    final h = HealthRecord.fromJson(
-      fx['health_detail'] as Map<String, dynamic>,
-    );
-    expect(h.student, isNotEmpty);
-    expect(h.studentName, isNotEmpty);
-    // emergency_contact_name لا emergency_contact.
-    expect(h.emergencyContact, isNotNull);
-    // visits قائمة هنا وعدد في القائمة العامة.
-    expect(h.visits, greaterThanOrEqualTo(0));
   });
 
   group('لوحات الأدوار', () {

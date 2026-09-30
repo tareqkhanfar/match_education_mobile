@@ -292,30 +292,6 @@ extension AccountsApi on Api {
     }),
   );
 
-  // ------------------------------------------------------------------ الصحة
-
-  Future<Map<String, dynamic>> saveHealthRecord(
-    Map<String, dynamic> payload,
-  ) async => asMap(
-    await client.post<dynamic>('wellbeing.save_health_record', {
-      'payload': payload,
-    }),
-  );
-
-  Future<Map<String, dynamic>> saveHealthVisit(
-    Map<String, dynamic> payload,
-  ) async => asMap(
-    await client.post<dynamic>('wellbeing.save_health_visit', {
-      'payload': payload,
-    }),
-  );
-
-  Future<Map<String, dynamic>> deleteHealthVisit(String visit) async => asMap(
-    await client.post<dynamic>('wellbeing.delete_health_visit', {
-      'visit': visit,
-    }),
-  );
-
   // ------------------------------------------------ محرر السجلات (طالب/ولي/معلم)
 
   /// `{doctype, name, sections: [{label, fields: [{fieldname, label,
