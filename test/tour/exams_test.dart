@@ -200,7 +200,18 @@ void main() {
       await shoot(tester, 'exams-4-edit-$lang');
 
       // Pick a room: capacity 35 against 1 pupil, so no warning.
-      await tester.ensureVisible(find.byIcon(Icons.meeting_room_rounded));
+      // The form grew a «pick from the section's week» button above the
+      // date, so the room field is built only once scrolled to.
+      await tester.dragUntilVisible(
+        find.byIcon(Icons.meeting_room_rounded),
+        find
+            .descendant(
+              of: find.byType(ExamFormScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+        const Offset(0, -200),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.meeting_room_rounded));
       await tester.pumpAndSettle();

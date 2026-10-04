@@ -10398,5 +10398,362 @@
   ],
   "canEdit": false,
   "persona": "teacher"
+ },
+ "periodic_evaluations.options": {
+  "forms": [
+   {
+    "id": "MS-PRF-2026-00001",
+    "title": "التقييم الشهري",
+    "periodType": "شهري",
+    "academicYear": "2025-2026",
+    "isActive": true,
+    "openPeriod": "شهر (1)",
+    "heading": "التقييم الشهري للطالب",
+    "principalName": "",
+    "printLogo": "",
+    "periods": [
+     "شهر (1)",
+     "شهر (2)",
+     "شهر (3)",
+     "شهر (4)",
+     "شهر (5)",
+     "شهر (6)",
+     "شهر (7)",
+     "شهر (8)",
+     "شهر (9)",
+     "شهر (10)"
+    ],
+    "programs": [
+     "الصف التاسع"
+    ],
+    "scale": [
+     {
+      "label": "ممتاز",
+      "tone": "success"
+     },
+     {
+      "label": "جيد جدا",
+      "tone": "info"
+     },
+     {
+      "label": "جيد",
+      "tone": "primary"
+     },
+     {
+      "label": "مقبول",
+      "tone": "warning"
+     },
+     {
+      "label": "ضعيف",
+      "tone": "danger"
+     }
+    ],
+    "criteria": [
+     {
+      "key": "0f2347ca",
+      "label": "التقييم",
+      "scope": "subject",
+      "type": "scale"
+     },
+     {
+      "key": "89c2a64f",
+      "label": "النظافة والسلوك",
+      "scope": "homeroom",
+      "type": "scale"
+     },
+     {
+      "key": "6fc1d36e",
+      "label": "ملاحظات مربي الصف",
+      "scope": "homeroom",
+      "type": "text"
+     }
+    ],
+    "notes": ""
+   }
+  ],
+  "sections": [
+   {
+    "id": "شعبة اختبار ب",
+    "name": "شعبة اختبار ب",
+    "program": "الصف الأول",
+    "homeroom": null,
+    "isHomeroom": false,
+    "courses": [
+     {
+      "id": "الأحياء",
+      "name": "الأحياء",
+      "teachers": []
+     }
+    ]
+   },
+   {
+    "id": "الصف التاسع - أ",
+    "name": "الصف التاسع - أ",
+    "program": "الصف التاسع",
+    "homeroom": null,
+    "isHomeroom": false,
+    "courses": [
+     {
+      "id": "الأحياء",
+      "name": "الأحياء",
+      "teachers": []
+     }
+    ]
+   }
+  ],
+  "canManage": false,
+  "presets": {
+   "periods": {
+    "شهري": [
+     "شهر (1)",
+     "شهر (2)",
+     "شهر (3)",
+     "شهر (4)",
+     "شهر (5)",
+     "شهر (6)",
+     "شهر (7)",
+     "شهر (8)",
+     "شهر (9)",
+     "شهر (10)"
+    ],
+    "كل شهرين": [
+     "الفترة الأولى",
+     "الفترة الثانية",
+     "الفترة الثالثة",
+     "الفترة الرابعة",
+     "الفترة الخامسة"
+    ],
+    "نصفي": [
+     "الفصل الأول",
+     "الفصل الثاني"
+    ],
+    "سنوي": [
+     "نهاية العام"
+    ]
+   },
+   "headings": {
+    "شهري": "التقييم الشهري للطالب",
+    "كل شهرين": "التقييم الدوري للطالب",
+    "نصفي": "التقييم النصفي للطالب",
+    "سنوي": "التقييم السنوي للطالب"
+   },
+   "scale": [
+    {
+     "label": "ممتاز",
+     "tone": "success"
+    },
+    {
+     "label": "جيد جدا",
+     "tone": "info"
+    },
+    {
+     "label": "جيد",
+     "tone": "primary"
+    },
+    {
+     "label": "مقبول",
+     "tone": "warning"
+    },
+    {
+     "label": "ضعيف",
+     "tone": "danger"
+    }
+   ],
+   "criteria": [
+    {
+     "label": "التقييم",
+     "scope": "subject",
+     "type": "scale"
+    },
+    {
+     "label": "النظافة والسلوك",
+     "scope": "homeroom",
+     "type": "scale"
+    },
+    {
+     "label": "ملاحظات مربي الصف",
+     "scope": "homeroom",
+     "type": "text"
+    }
+   ]
+  },
+  "programs": [],
+  "academicYear": "2025-2026"
+ },
+ "periodic_evaluations.sheet": {
+  "form": {
+   "id": "MS-PRF-2026-00001",
+   "title": "التقييم الشهري",
+   "periodType": "شهري",
+   "academicYear": "2025-2026",
+   "isActive": true,
+   "openPeriod": "شهر (1)",
+   "heading": "التقييم الشهري للطالب",
+   "principalName": "",
+   "printLogo": "",
+   "periods": [
+    "شهر (1)",
+    "شهر (2)",
+    "شهر (3)",
+    "شهر (4)",
+    "شهر (5)",
+    "شهر (6)",
+    "شهر (7)",
+    "شهر (8)",
+    "شهر (9)",
+    "شهر (10)"
+   ],
+   "programs": [
+    "الصف التاسع"
+   ],
+   "scale": [
+    {
+     "label": "ممتاز",
+     "tone": "success"
+    },
+    {
+     "label": "جيد جدا",
+     "tone": "info"
+    },
+    {
+     "label": "جيد",
+     "tone": "primary"
+    },
+    {
+     "label": "مقبول",
+     "tone": "warning"
+    },
+    {
+     "label": "ضعيف",
+     "tone": "danger"
+    }
+   ],
+   "criteria": [
+    {
+     "key": "0f2347ca",
+     "label": "التقييم",
+     "scope": "subject",
+     "type": "scale"
+    },
+    {
+     "key": "89c2a64f",
+     "label": "النظافة والسلوك",
+     "scope": "homeroom",
+     "type": "scale"
+    },
+    {
+     "key": "6fc1d36e",
+     "label": "ملاحظات مربي الصف",
+     "scope": "homeroom",
+     "type": "text"
+    }
+   ],
+   "notes": ""
+  },
+  "period": "شهر (1)",
+  "section": {
+   "id": "الصف التاسع - أ",
+   "name": "الصف التاسع - أ",
+   "program": "الصف التاسع",
+   "batch": "أ",
+   "academicYear": "2025-2026",
+   "homeroom": {
+    "id": "أ. أحمد العبد الله",
+    "name": "أ. أحمد العبد الله"
+   }
+  },
+  "scope": "subject",
+  "course": "الأحياء",
+  "courseName": "الأحياء",
+  "criteria": [
+   {
+    "key": "0f2347ca",
+    "label": "التقييم",
+    "scope": "subject",
+    "type": "scale"
+   }
+  ],
+  "students": [
+   {
+    "id": "EDU-STU-2026-00229",
+    "name": "فاطمة عمر درويش 229",
+    "roll": 1
+   },
+   {
+    "id": "EDU-STU-2026-00230",
+    "name": "يوسف كريم شاهين 230",
+    "roll": 2
+   },
+   {
+    "id": "EDU-STU-2026-00231",
+    "name": "سلمى سامي حمدان 231",
+    "roll": 3
+   },
+   {
+    "id": "EDU-STU-2026-00232",
+    "name": "خالد أحمد قاسم 232",
+    "roll": 4
+   },
+   {
+    "id": "EDU-STU-2026-00233",
+    "name": "رزان عمر أبو راس 233",
+    "roll": 5
+   },
+   {
+    "id": "EDU-STU-2026-00234",
+    "name": "كريم كريم الحلبي 234",
+    "roll": 6
+   },
+   {
+    "id": "EDU-STU-2026-00235",
+    "name": "دانا سامي زيدان 235",
+    "roll": 7
+   },
+   {
+    "id": "EDU-STU-2026-00236",
+    "name": "بشار أحمد المصري 236",
+    "roll": 8
+   },
+   {
+    "id": "EDU-STU-2026-00237",
+    "name": "لينا عمر النجار 237",
+    "roll": 9
+   },
+   {
+    "id": "EDU-STU-2026-00238",
+    "name": "أنس كريم الخطيب 238",
+    "roll": 10
+   },
+   {
+    "id": "EDU-STU-2026-00239",
+    "name": "سارة سامي السعدي 239",
+    "roll": 11
+   },
+   {
+    "id": "EDU-STU-2026-00240",
+    "name": "أحمد أحمد العبد الله 240",
+    "roll": 12
+   }
+  ],
+  "values": {
+   "EDU-STU-2026-00237": {
+    "0f2347ca": "جيد"
+   },
+   "EDU-STU-2026-00230": {
+    "0f2347ca": "ممتاز"
+   }
+  },
+  "by": {
+   "EDU-STU-2026-00237": {
+    "name": "أ. رانيا سمير",
+    "on": "2026-10-04 22:31"
+   },
+   "EDU-STU-2026-00230": {
+    "name": "أ. رانيا سمير",
+    "on": "2026-10-04 22:31"
+   }
+  },
+  "editable": true,
+  "reason": ""
  }
 }

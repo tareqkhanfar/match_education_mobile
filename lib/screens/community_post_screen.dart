@@ -10,6 +10,7 @@ import '../widgets/kit.dart';
 import '../widgets/moderation.dart';
 import 'community_compose_screen.dart';
 import '../widgets/bidi_text.dart';
+import '../widgets/linkified_text.dart';
 
 /// منشور واحد بتعليقاته.
 ///
@@ -276,8 +277,8 @@ class _CommunityPostScreenState extends State<CommunityPostScreen> {
                       ],
                       if (post.plainBody.isNotEmpty) ...[
                         const SizedBox(height: 11),
-                        Text(
-                          post.plainBody,
+                        LinkifiedText(
+                          htmlToLinkText(post.body),
                           style: TextStyle(
                             fontSize: 14,
                             height: 1.8,
@@ -497,10 +498,10 @@ class _Comment extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 5),
-                  Text(
+                  LinkifiedText(
                     hidden
                         ? s.hiddenByModerator
-                        : stripHtml((comment['body'] ?? '') as String),
+                        : htmlToLinkText((comment['body'] ?? '') as String),
                     style: TextStyle(
                       fontSize: 12.5,
                       height: 1.7,

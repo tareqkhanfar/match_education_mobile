@@ -111,4 +111,22 @@ extension StaffApi on Api {
           'student': student,
         }),
       );
+
+  /// كل ما سُجّل للطالب من نماذج وتقييمات وطلبات، مع النداء الذي يطبع كلّاً.
+  Future<Map<String, dynamic>> studentDocuments(String student) async => asMap(
+    await client.get<dynamic>('student_forms.student_documents', {
+      'student': student,
+    }),
+  );
+
+  /// يطبع مستنداً بالنداء الذي سمّاه الخادم له (`print.method` و
+  /// `print.params` في قائمة «النماذج»).
+  Future<Map<String, dynamic>> callPrint(
+    String method,
+    Map<String, dynamic> params,
+  ) async => asMap(
+    await client.get<dynamic>(method, {
+      for (final e in params.entries) e.key: '${e.value}',
+    }),
+  );
 }

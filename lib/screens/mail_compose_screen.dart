@@ -84,6 +84,18 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
 
   MailAudience? _audience;
   final Set<String> _groups = {};
+
+  /// أشخاص من الجمهور أُلغي تحديدهم — لا يتّسع بهم الجمهور أبداً.
+  final Set<String> _exclude = {};
+  Future<Map<String, dynamic>>? _audiencePreview;
+
+  void _refreshPreview() {
+    _exclude.clear();
+    _audiencePreview = _audience == null
+        ? null
+        : context.read<Api>().previewAudience(_audience!.key, _groups.toList());
+  }
+
   final List<ContactRef> _to = [];
   final List<ContactRef> _cc = [];
   final List<ContactRef> _bcc = [];
@@ -236,6 +248,8 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
     if (_audience != null) 'audience': _audience!.key,
     if (_audience != null && _groups.isNotEmpty)
       'audience_groups': _groups.toList(),
+    if (_audience != null && _exclude.isNotEmpty)
+      'audience_exclude': _exclude.toList(),
     'to': _to.map((c) => c.user).toList(),
     'cc': _cc.map((c) => c.user).toList(),
     'bcc': _bcc.map((c) => c.user).toList(),
@@ -359,6 +373,7 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
                         onTap: () => setState(() {
                           _audience = _audience?.key == a.key ? null : a;
                           _groups.clear();
+                          _refreshPreview();
                         }),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
@@ -420,11 +435,20 @@ class _MailComposeScreenState extends State<MailComposeScreen> {
                             _groups.contains(id)
                                 ? _groups.remove(id)
                                 : _groups.add(id);
+                            _refreshPreview();
                           }),
                         ),
                     ],
                   );
                 },
+              ),
+            ],
+            if (_audiencePreview != null) ...[
+              const SizedBox(height: 12),
+              _AudienceRecipients(
+                future: _audiencePreview!,
+                excluded: _exclude,
+                onChanged: () => setState(() {}),
               ),
             ],
             const SizedBox(height: 16),
@@ -1157,6 +1181,133 @@ class _TemplatesSheetState extends State<_TemplatesSheet> {
           );
         },
       ),
+    );
+  }
+}
+
+/// من يصله الجمهور المختار — كلهم محدَّدون، وإلغاء التحديد يستبعد صاحبه من
+/// هذه الرسالة.
+class _AudienceRecipients extends StatefulWidget {
+  const _AudienceRecipients({
+    required this.future,
+    required this.excluded,
+    required this.onChanged,
+  });
+
+  final Future<Map<String, dynamic>> future;
+  final Set<String> excluded;
+  final VoidCallback onChanged;
+
+  @override
+  State<_AudienceRecipients> createState() => _AudienceRecipientsState();
+}
+
+class _AudienceRecipientsState extends State<_AudienceRecipients> {
+  String _find = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final ar = Strings.of(context).isArabic;
+    return FutureBuilder<Map<String, dynamic>>(
+      future: widget.future,
+      builder: (context, snap) {
+        if (snap.connectionState == ConnectionState.waiting) {
+          return const LinearProgressIndicator(minHeight: 2);
+        }
+        final all = snap.data?.objs('recipients') ?? const [];
+        if (all.isEmpty) {
+          return Text(
+            ar ? 'لا يوجد مستلمون في هذا الجمهور.' : 'Nobody in this audience.',
+            style: TextStyle(fontSize: 12, color: c.muted),
+          );
+        }
+        final shown = _find.trim().isEmpty
+            ? all
+            : all.where((r) => r.str('name').contains(_find.trim())).toList();
+        final kept = all.length - widget.excluded.length;
+        return Container(
+          padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+          decoration: BoxDecoration(
+            color: c.card,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: c.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Num(
+                      ar
+                          ? 'المستلمون ($kept من ${all.length})'
+                          : 'Recipients ($kept of ${all.length})',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w800,
+                        color: c.fg,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      widget.excluded.clear();
+                      widget.onChanged();
+                    },
+                    child: Text(ar ? 'الكل' : 'All'),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      widget.excluded.addAll(all.map((r) => r.str('user')));
+                      widget.onChanged();
+                    },
+                    child: Text(ar ? 'لا أحد' : 'None'),
+                  ),
+                ],
+              ),
+              if (all.length > 8)
+                TextField(
+                  onChanged: (v) => setState(() => _find = v),
+                  decoration: InputDecoration(
+                    isDense: true,
+                    prefixIcon: const Icon(Icons.search_rounded, size: 18),
+                    hintText: ar ? 'ابحث في المستلمين…' : 'Search recipients…',
+                  ),
+                ),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 260),
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    for (final r in shown)
+                      CheckboxListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        value: !widget.excluded.contains(r.str('user')),
+                        onChanged: (on) {
+                          on == true
+                              ? widget.excluded.remove(r.str('user'))
+                              : widget.excluded.add(r.str('user'));
+                          widget.onChanged();
+                        },
+                        title: Text(
+                          r.str('name'),
+                          style: TextStyle(fontSize: 13, color: c.fg),
+                        ),
+                        secondary: Text(
+                          r.str('role'),
+                          style: TextStyle(fontSize: 11, color: c.muted),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

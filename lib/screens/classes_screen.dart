@@ -591,7 +591,69 @@ class _ClassFormScreenState extends State<ClassFormScreen> {
     text: (widget.row?.capacity ?? 0) > 0 ? '${widget.row!.capacity}' : '',
   );
   late String? _program = widget.row?.program;
+  // مربي الصف: معلم واحد للشعبة. يُضاف إلى معلمي الشعبة دون أن يُزال أحد.
+  late String? _homeroom = widget.row?.homeroomId;
+  late String? _homeroomName = widget.row?.homeroomId == null
+      ? null
+      : widget.row?.homeroom;
   bool _saving = false;
+
+  Future<void> _pickHomeroom() async {
+    final api = context.read<Api>();
+    final picked = await showAppSheet<(String, String)>(
+      context,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * .75,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SheetHeader(title: L('مربي الصف', 'Homeroom teacher').of(context)),
+            Flexible(
+              child: FutureBuilder<List<TeacherRow>>(
+                future: api.listTeachers(),
+                builder: (context, snap) {
+                  if (!snap.hasData) {
+                    return const Padding(
+                      padding: EdgeInsets.all(20),
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  }
+                  return ListView(
+                    shrinkWrap: true,
+                    children: [
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.block_rounded),
+                        title: Text(L('بدون', 'None').of(context)),
+                        onTap: () => Navigator.of(context).pop(('', '')),
+                      ),
+                      for (final t in snap.data!)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.person_rounded),
+                          title: Text(t.name),
+                          selected: t.id == _homeroom,
+                          onTap: () =>
+                              Navigator.of(context).pop((t.id, t.name)),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _homeroom = picked.$1.isEmpty ? null : picked.$1;
+      _homeroomName = picked.$1.isEmpty ? null : picked.$2;
+    });
+  }
 
   @override
   void dispose() {
@@ -620,6 +682,9 @@ class _ClassFormScreenState extends State<ClassFormScreen> {
         'program': _program,
         if (_capacity.text.trim().isNotEmpty)
           'max_strength': int.tryParse(_capacity.text.trim()) ?? 0,
+        // Only when changed: a missing key leaves the homeroom as it is.
+        if (_homeroom != widget.row?.homeroomId)
+          'homeroom_instructor': _homeroom ?? '',
       }),
     );
     if (!mounted) return;
@@ -665,6 +730,13 @@ class _ClassFormScreenState extends State<ClassFormScreen> {
           ),
           FieldLabel(L('عدد المقاعد', 'Seats').of(context)),
           AppTextField(controller: _capacity, number: true),
+          FieldLabel(L('مربي الصف', 'Homeroom teacher').of(context)),
+          PickerBox(
+            icon: Icons.person_pin_rounded,
+            text: _homeroomName ?? L('غير محدد', 'Not set').of(context),
+            placeholder: _homeroomName == null,
+            onTap: _pickHomeroom,
+          ),
           if (widget.row != null)
             Padding(
               padding: const EdgeInsets.only(top: 10),

@@ -116,6 +116,9 @@ class _StudentsListState extends State<_StudentsList> {
   GlobalKey<PagedListState<StudentRow>> _listKey = GlobalKey();
   String? _grade;
 
+  /// «بدون شعبة»: يُعرض كخيار في شريط الصفوف نفسه، للإدارة.
+  static const _noSection = '__no_section__';
+
   void _setGrade(String? g) {
     if (g == _grade) return;
     setState(() {
@@ -147,11 +150,20 @@ class _StudentsListState extends State<_StudentsList> {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 18),
-              itemCount: grades.length + 1,
+              itemCount: grades.length + 2,
               separatorBuilder: (_, _) => const SizedBox(width: 7),
               itemBuilder: (context, i) {
-                final value = i == 0 ? null : grades[i - 1];
-                final label = i == 0 ? s.allGrades : grades[i - 1];
+                final last = i == grades.length + 1;
+                final value = i == 0
+                    ? null
+                    : last
+                    ? _noSection
+                    : grades[i - 1];
+                final label = i == 0
+                    ? s.allGrades
+                    : last
+                    ? L('بدون شعبة', 'No section').of(context)
+                    : grades[i - 1];
                 final active = value == _grade;
                 return GestureDetector(
                   onTap: () => _setGrade(value),
@@ -178,8 +190,12 @@ class _StudentsListState extends State<_StudentsList> {
           );
         },
       ),
-      fetch: (page, search) =>
-          api.listStudents(page: page, search: search, program: _grade),
+      fetch: (page, search) => api.listStudents(
+        page: page,
+        search: search,
+        program: _grade == _noSection ? null : _grade,
+        noSection: _grade == _noSection,
+      ),
       itemBuilder: (context, s) => _StudentCard(student: s),
     );
   }

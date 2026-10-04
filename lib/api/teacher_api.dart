@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../models/json.dart';
 import '../models/period.dart';
 import 'api.dart';
@@ -196,6 +198,35 @@ extension TeacherApi on Api {
     'program': program,
   });
 
+  /// امتحان جديد تحت بند فيه امتحانات (لا أرباع ولا بنود) — من ورقة العلامات.
+  Future<Map<String, dynamic>> addAssessment({
+    required String studentGroup,
+    required String course,
+    required String parent,
+    required String name,
+    double? maxScore,
+  }) => _post('gradebook.add_assessment', {
+    'student_group': studentGroup,
+    'course': course,
+    'parent': parent,
+    'name': name,
+    'max_score': maxScore,
+  });
+
+  /// العلامة العظمى لامتحان داخل بند — حصّته من وزن البند. وزن البند نفسه لا
+  /// يُعدَّل من هنا أبداً، والخادم يرفضه.
+  Future<Map<String, dynamic>> setAssessmentMax({
+    required String studentGroup,
+    required String course,
+    required String componentName,
+    required double maxScore,
+  }) => _post('gradebook.set_assessment_max', {
+    'student_group': studentGroup,
+    'course': course,
+    'component_name': componentName,
+    'max_score': maxScore,
+  });
+
   Future<Map<String, dynamic>> classTermGrades(
     String studentGroup,
     String course,
@@ -362,6 +393,18 @@ extension TeacherApi on Api {
   Future<Map<String, dynamic>> examFormOptions() =>
       _getMap('exams.form_options');
 
+  /// أسبوع الشعبة حصةً حصة: درسها، وامتحاناتها، وامتحانات طلابها مع شعب
+  /// أخرى، والعطل — لاختيار موعد الامتحان من الجدول.
+  Future<Map<String, dynamic>> examAvailability({
+    required String studentGroup,
+    required String weekStart,
+    String? exam,
+  }) => _getMap('exams.availability', {
+    'student_group': studentGroup,
+    'week_start': weekStart,
+    'exam': exam,
+  });
+
   /// من لديه من طلاب الشعبة امتحان آخر في ذلك اليوم، وهل اليوم عطلة.
   Future<Map<String, dynamic>> examConflicts({
     required String studentGroup,
@@ -465,4 +508,87 @@ extension TeacherApi on Api {
   /// أيام العطل القادمة: `{holidays: [{date, reason}]}`.
   Future<Map<String, dynamic>> upcomingHolidays([int days = 365]) =>
       _getMap('academic_context.upcoming_holidays', {'days': '$days'});
+
+  // ------------------------------------------- نماذج التقييم الدورية
+
+  /// النماذج والشعب (بموادّها) التي يعمل فيها المستخدم: المعلم مواده وشعبته
+  /// التي هو مربيها، والإدارة كل الشعب.
+  Future<Map<String, dynamic>> periodicOptions() =>
+      _getMap('periodic_evaluations.options');
+
+  /// شعبة أمام نموذج في فترة: طلابها ومعايير المادة (أو حقول مربي الصف).
+  Future<Map<String, dynamic>> periodicSheet({
+    required String form,
+    required String period,
+    required String studentGroup,
+    required String scope,
+    String? course,
+  }) => _getMap('periodic_evaluations.sheet', {
+    'form': form,
+    'period': period,
+    'student_group': studentGroup,
+    'scope': scope,
+    'course': scope == 'subject' ? course : null,
+  });
+
+  Future<Map<String, dynamic>> savePeriodicSheet({
+    required String form,
+    required String period,
+    required String studentGroup,
+    required String scope,
+    String? course,
+    required Map<String, Map<String, dynamic>> rows,
+  }) => _post('periodic_evaluations.save_sheet', {
+    'payload': {
+      'form': form,
+      'period': period,
+      'student_group': studentGroup,
+      'scope': scope,
+      if (scope == 'subject') 'course': course,
+      'rows': rows,
+    },
+  });
+
+  /// كل ما أدخله معلمو الشعبة في الفترة، وما ينقص — للإدارة.
+  Future<Map<String, dynamic>> periodicOverview({
+    required String form,
+    required String period,
+    required String studentGroup,
+  }) => _getMap('periodic_evaluations.overview', {
+    'form': form,
+    'period': period,
+    'student_group': studentGroup,
+  });
+
+  /// تقرير الطالب (أو طلاب الشعبة كلهم) كما يُطبع — صفحة لكل طالب.
+  Future<Map<String, dynamic>> periodicCards({
+    required String form,
+    required String period,
+    required String studentGroup,
+    List<String> students = const [],
+  }) => _getMap('periodic_evaluations.print_cards', {
+    'form': form,
+    'period': period,
+    'student_group': studentGroup,
+    if (students.isNotEmpty) 'students': jsonEncode(students),
+  });
+
+  /// يفتح فترة واحدة للمعلمين، أو يغلق الإدخال (فترة فارغة) — للإدارة.
+  Future<Map<String, dynamic>> setPeriodicOpenPeriod({
+    required String form,
+    required String period,
+  }) => _post('periodic_evaluations.set_open_period', {
+    'form': form,
+    'period': period,
+  });
+
+  /// الخطة الأسبوعية للشعبة كما تُطبع: المواد × أيام الأسبوع، وفي كل خانة
+  /// تحضير الحصة. التاريخ الهجري يُترك للكتابة باليد إن لم يُرسَل.
+  Future<Map<String, dynamic>> weeklyPlan({
+    required String studentGroup,
+    required String weekStart,
+  }) => _getMap('weekly_plan.weekly_plan', {
+    'student_group': studentGroup,
+    'week_start': weekStart,
+  });
 }

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import '../models/models.dart';
 import 'client.dart';
 
@@ -598,19 +599,24 @@ class Api {
     String? batch,
     String? paymentStatus,
     String? enrolmentStatus,
+    bool noSection = false,
     int page = 1,
     int pageSize = 25,
   }) async {
-    final data = await client
-        .get<Map<String, dynamic>>('students.list_students', {
-          'search': ?search,
-          'program': ?program,
-          'batch': ?batch,
-          'payment_status': ?paymentStatus,
-          'enrolment_status': ?enrolmentStatus,
-          'page': page,
-          'page_size': pageSize,
-        });
+    final data = await client.get<Map<String, dynamic>>(
+      'students.list_students',
+      {
+        // طلاب هذا العام الذين لا يجلسون في أي شعبة.
+        if (noSection) 'no_section': 1,
+        'search': ?search,
+        'program': ?program,
+        'batch': ?batch,
+        'payment_status': ?paymentStatus,
+        'enrolment_status': ?enrolmentStatus,
+        'page': page,
+        'page_size': pageSize,
+      },
+    );
     return (
       items: ((data['items'] as List?) ?? const [])
           .map((e) => StudentRow.fromJson(e as Map<String, dynamic>))
@@ -1024,6 +1030,16 @@ class Api {
       groups: ((d['groups'] as List?) ?? const []).cast<Map<String, dynamic>>(),
     );
   }
+
+  /// من يصله الجمهور فعلاً لهذا المرسل — التوسيع نفسه الذي يجريه الإرسال —
+  /// ليرى الأسماء ويستبعد من يشاء.
+  Future<Map<String, dynamic>> previewAudience(
+    String audience, [
+    List<String> groups = const [],
+  ]) async => await client.get<Map<String, dynamic>>(
+    'mail_policy.preview_audience',
+    {'audience': audience, if (groups.isNotEmpty) 'groups': jsonEncode(groups)},
+  );
 
   // ==================================================== طلبات الطباعة
 

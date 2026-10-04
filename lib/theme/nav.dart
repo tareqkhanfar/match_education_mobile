@@ -27,6 +27,10 @@ enum AppScreen {
   people,
   classes,
   admissions,
+  admissionRequests,
+  transfers,
+  coverTable,
+  dutyRota,
   exams,
   enrollment,
   finals,
@@ -36,6 +40,7 @@ enum AppScreen {
   security,
   mail,
   evaluations,
+  periodicEvaluations,
   classLog,
   term,
   marksRecord,
@@ -67,6 +72,8 @@ enum AppScreen {
 AppScreen? screenFromId(String? id) => switch (id) {
   'home' => AppScreen.home,
   'schedule' => AppScreen.schedule,
+  'admission-requests' => AppScreen.admissionRequests,
+  'transfers' => AppScreen.transfers,
   'attendance' => AppScreen.attendance,
   'grades' => AppScreen.grades,
   'assignments' => AppScreen.assignments,
@@ -82,6 +89,7 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'certificates' => AppScreen.certificates,
   'mail' => AppScreen.mail,
   'evaluations' => AppScreen.evaluations,
+  'periodic-evaluations' => AppScreen.periodicEvaluations,
   'class-log' => AppScreen.classLog,
   'term' => AppScreen.term,
   'record' => AppScreen.marksRecord,
@@ -665,6 +673,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
       MenuEntry(
         L('نماذج التقييم', 'Assessment forms'),
         Icons.fact_check_rounded,
+        AppScreen.periodicEvaluations,
+      ),
+      MenuEntry(
+        L('نماذج المهارات والتقارير', 'Skills forms & reports'),
+        Icons.checklist_rounded,
         AppScreen.evaluations,
       ),
       MenuEntry(
@@ -694,9 +707,19 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
       Icons.person_add_rounded,
       [
         MenuEntry(
+          L('طلبات المتسع', 'Admission requests'),
+          Icons.assignment_turned_in_rounded,
+          AppScreen.admissionRequests,
+        ),
+        MenuEntry(
           L('طلبات الالتحاق', 'Applications'),
           Icons.person_add_rounded,
           AppScreen.admissions,
+        ),
+        MenuEntry(
+          L('الطلاب المنقولون', 'Transferred pupils'),
+          Icons.logout_rounded,
+          AppScreen.transfers,
         ),
         MenuEntry(
           L('التسجيل الدراسي', 'Enrolment'),
@@ -763,6 +786,16 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           AppScreen.schedule,
         ),
         MenuEntry(
+          L('جدول الإشغال', 'Cover table'),
+          Icons.grid_view_rounded,
+          AppScreen.coverTable,
+        ),
+        MenuEntry(
+          L('جدول المناوبة', 'Duty rota'),
+          Icons.shield_rounded,
+          AppScreen.dutyRota,
+        ),
+        MenuEntry(
           L('جدول الامتحانات', 'Exam schedule'),
           Icons.event_available_rounded,
           AppScreen.exams,
@@ -802,6 +835,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           L('شهادات الأرباع', 'Quarter results'),
           Icons.description_rounded,
           AppScreen.quarterResults,
+        ),
+        MenuEntry(
+          L('نماذج التقييم', 'Assessment forms'),
+          Icons.fact_check_rounded,
+          AppScreen.periodicEvaluations,
         ),
         MenuEntry(
           L('نماذج المهارات والتقارير', 'Skills forms & reports'),
@@ -958,9 +996,19 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
       Icons.person_add_rounded,
       [
         MenuEntry(
+          L('طلبات المتسع', 'Admission requests'),
+          Icons.assignment_turned_in_rounded,
+          AppScreen.admissionRequests,
+        ),
+        MenuEntry(
           L('طلبات الالتحاق', 'Applications'),
           Icons.person_add_rounded,
           AppScreen.admissions,
+        ),
+        MenuEntry(
+          L('الطلاب المنقولون', 'Transferred pupils'),
+          Icons.logout_rounded,
+          AppScreen.transfers,
         ),
         MenuEntry(
           L('التسجيل الدراسي', 'Enrolment'),
@@ -1022,6 +1070,16 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           AppScreen.schedule,
         ),
         MenuEntry(
+          L('جدول الإشغال', 'Cover table'),
+          Icons.grid_view_rounded,
+          AppScreen.coverTable,
+        ),
+        MenuEntry(
+          L('جدول المناوبة', 'Duty rota'),
+          Icons.shield_rounded,
+          AppScreen.dutyRota,
+        ),
+        MenuEntry(
           L('جدول الامتحانات', 'Exam schedule'),
           Icons.event_available_rounded,
           AppScreen.exams,
@@ -1061,6 +1119,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           L('شهادات الأرباع', 'Quarter results'),
           Icons.description_rounded,
           AppScreen.quarterResults,
+        ),
+        MenuEntry(
+          L('نماذج التقييم', 'Assessment forms'),
+          Icons.fact_check_rounded,
+          AppScreen.periodicEvaluations,
         ),
         MenuEntry(
           L('نماذج المهارات والتقارير', 'Skills forms & reports'),
@@ -1320,6 +1383,26 @@ const screenMeta = <AppScreen, ScreenMeta>{
   AppScreen.mail: ScreenMeta(
     L('المراسلات', 'Mail'),
     L('صندوق الوارد', 'Inbox'),
+  ),
+  AppScreen.admissionRequests: ScreenMeta(
+    L('طلبات المتسع', 'Admission requests'),
+    L('الخطوة قبل طلب الالتحاق', 'Before the application'),
+  ),
+  AppScreen.transfers: ScreenMeta(
+    L('الطلاب المنقولون', 'Transferred pupils'),
+    L('النقل إلى مدرسة أخرى وشهادة الانتقال', 'Leaving for another school'),
+  ),
+  AppScreen.coverTable: ScreenMeta(
+    L('جدول الإشغال', 'Cover table'),
+    L('المعلمون المتاحون في كل حصة', 'Who is free each period'),
+  ),
+  AppScreen.dutyRota: ScreenMeta(
+    L('جدول المناوبة', 'Duty rota'),
+    L('الاستراحات وآخر الدوام', 'Breaks and end of day'),
+  ),
+  AppScreen.periodicEvaluations: ScreenMeta(
+    L('نماذج التقييم', 'Assessment forms'),
+    L('التقييم الشهري والدوري للطلاب', 'Monthly and termly reports'),
   ),
   AppScreen.evaluations: ScreenMeta(
     L('التقييمات', 'Evaluations'),

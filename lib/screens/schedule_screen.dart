@@ -11,6 +11,9 @@ import 'home_screen.dart' show lessonStatus;
 import 'lesson_plan_sheet.dart';
 import '../models/json.dart';
 import '../widgets/bidi_text.dart';
+import '../api/teacher_api.dart';
+import '../widgets/teacher_kit.dart';
+import 'staff/specialist_forms_screen.dart' show printFormHtml;
 
 /// The week's timetable: a row of day chips, then that day's lessons as cards
 /// with a tinted time chip — the prototype's `isSchedule` branch.
@@ -95,12 +98,47 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
 
   void _pick(int index) => setState(() => _selected = index);
 
+  /// «طباعة الخطة الأسبوعية»: الشعبة والأسبوع، ثم الخطة كما تُطبع.
+  Future<void> _printWeeklyPlan() async {
+    final api = context.read<Api>();
+    final picked = await showAppSheet<(String, String)>(
+      context,
+      child: _WeeklyPlanPicker(firstWeek: _week.first),
+    );
+    if (picked == null || !mounted) return;
+    await printFormHtml(
+      context,
+      () => api.weeklyPlan(studentGroup: picked.$1, weekStart: picked.$2),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final c = context.c;
+    final staff = const {
+      Role.teacher,
+      Role.admin,
+      Role.secretary,
+    }.contains(context.watch<AppState>().role);
     return Column(
       children: [
+        if (staff)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 10),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ToolButton(
+                icon: Icons.print_rounded,
+                label: L(
+                  'طباعة الخطة الأسبوعية',
+                  'Print the weekly plan',
+                ).of(context),
+                tone: Tone.primary,
+                onTap: _printWeeklyPlan,
+              ),
+            ),
+          ),
         SizedBox(
           height: 62,
           child: ListView.separated(
@@ -322,4 +360,104 @@ class _SlotCard extends StatelessWidget {
     slot.teacher,
     slot.room,
   ].where((v) => v != null && v.isNotEmpty).join(' · ').bidi;
+}
+
+class _WeeklyPlanPicker extends StatefulWidget {
+  const _WeeklyPlanPicker({required this.firstWeek});
+
+  final DateTime firstWeek;
+
+  @override
+  State<_WeeklyPlanPicker> createState() => _WeeklyPlanPickerState();
+}
+
+class _WeeklyPlanPickerState extends State<_WeeklyPlanPicker> {
+  late final Future<List<Map<String, dynamic>>> _classes = context
+      .read<Api>()
+      .teacherClasses();
+  late DateTime _week = widget.firstWeek;
+  String? _group;
+
+  String _iso(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return FutureBuilder<List<Map<String, dynamic>>>(
+      future: _classes,
+      builder: (context, snap) {
+        final classes = snap.data ?? const [];
+        _group ??= classes.isEmpty ? null : classes.first.str('name');
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SheetHeader(
+              title: L(
+                'طباعة الخطة الأسبوعية',
+                'Print the weekly plan',
+              ).of(context),
+            ),
+            if (!snap.hasData)
+              const Padding(
+                padding: EdgeInsets.all(20),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else ...[
+              FieldLabel(L('الشعبة', 'Section').of(context)),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final g in classes)
+                    ChoiceChip(
+                      label: Text(g.str('student_group_name', g.str('name'))),
+                      selected: _group == g.str('name'),
+                      onSelected: (_) => setState(() => _group = g.str('name')),
+                    ),
+                ],
+              ),
+              FieldLabel(L('الأسبوع', 'Week').of(context)),
+              Row(
+                children: [
+                  IconButton(
+                    onPressed: () => setState(
+                      () => _week = _week.subtract(const Duration(days: 7)),
+                    ),
+                    icon: const Icon(Icons.chevron_right_rounded),
+                  ),
+                  Expanded(
+                    child: Center(
+                      child: Num(
+                        '${_iso(_week)} – ${_iso(_week.add(const Duration(days: 4)))}',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: c.fg,
+                        ),
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => setState(
+                      () => _week = _week.add(const Duration(days: 7)),
+                    ),
+                    icon: const Icon(Icons.chevron_left_rounded),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              PrimaryButton(
+                label: L('معاينة وطباعة', 'Preview & print').of(context),
+                icon: Icons.print_rounded,
+                onPressed: _group == null
+                    ? null
+                    : () => Navigator.of(context).pop((_group!, _iso(_week))),
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
 }

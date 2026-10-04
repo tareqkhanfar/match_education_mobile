@@ -229,8 +229,12 @@ class _AttendanceRegisterState extends State<AttendanceRegister> {
           return EmptyState(
             icon: Icons.groups_rounded,
             title: L(
-              'لا شعب مسندة إليك',
-              'No sections assigned to you',
+              'لا شعب تأخذ حضورها',
+              'No sections to take attendance for',
+            ).of(context),
+            subtitle: L(
+              'إن جعلت المدرسة الحضور لمربي الصف فقط، تظهر هنا الشعبة التي أنت مربيها وحدها.',
+              'If the school lets only class teachers take attendance, only your homeroom section shows here.',
             ).of(context),
           );
         }

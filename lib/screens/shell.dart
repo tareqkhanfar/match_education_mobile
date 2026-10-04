@@ -69,6 +69,10 @@ import 'teacher/quizzes_screen.dart';
 import 'teacher/term_screen.dart';
 import '../models/json.dart';
 import '../widgets/bidi_text.dart';
+import 'teacher/periodic_evaluations_screen.dart';
+import 'staff/admission_requests_screen.dart';
+import 'staff/transfers_screen.dart';
+import 'staff/cover_duty_screen.dart';
 
 /// The signed-in shell: header, scrolling body and the five-tab bar, matching
 /// the prototype's `inApp` branch.
@@ -784,6 +788,13 @@ Widget buildAppScreen(
     AppScreen.calendar => const CalendarScreen(),
     AppScreen.security => const SecurityScreen(),
     AppScreen.mail => const MailScreen(),
+    AppScreen.admissionRequests => const AdmissionRequestsScreen(),
+    AppScreen.transfers => const TransfersScreen(),
+    AppScreen.coverTable => const CoverTableScreen(),
+    AppScreen.dutyRota => const DutyRotaScreen(),
+    AppScreen.periodicEvaluations => PeriodicEvaluationsScreen(
+      office: role != Role.teacher,
+    ),
     AppScreen.evaluations =>
       staff ? const StaffEvaluationsScreen() : const EvaluationsScreen(),
     AppScreen.classLog =>

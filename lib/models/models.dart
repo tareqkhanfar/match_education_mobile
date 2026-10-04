@@ -967,6 +967,7 @@ class ClassRow {
     this.students = 0,
     this.capacity = 0,
     this.homeroom,
+    this.homeroomId,
     this.subjects = const [],
   });
 
@@ -979,6 +980,7 @@ class ClassRow {
     students: (json['students'] as num?)?.toInt() ?? 0,
     capacity: (json['capacity'] as num?)?.toInt() ?? 0,
     homeroom: json['homeroom'] as String?,
+    homeroomId: json['homeroomId'] as String?,
     subjects: ((json['subjects'] as List?) ?? const []).cast<String>(),
   );
 
@@ -990,6 +992,9 @@ class ClassRow {
   final int students;
   final int capacity;
   final String? homeroom;
+
+  /// مربي الصف المعيَّن على الشعبة (Instructor)، إن عُيِّن.
+  final String? homeroomId;
   final List<String> subjects;
 
   /// المقاعد الشاغرة، أو null حين لا سعة محدّدة.

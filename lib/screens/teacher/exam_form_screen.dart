@@ -183,6 +183,28 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
     _scheduleCheck();
   }
 
+  /// موعد من أسبوع الشعبة: يوم وحصة (أو حصص متتالية) — يُحوَّل إلى ساعات
+  /// الحصص نفسها كما يقرؤها الخادم من دوام الشعبة.
+  Future<void> _pickFromWeek() async {
+    final group = _group;
+    if (group == null) return;
+    final picked = await showAppSheet<(String, String, String)>(
+      context,
+      child: _WeekPicker(
+        group: group,
+        exam: _exam?.strOr('id'),
+        initialDate: _date,
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _date = picked.$1;
+      _from = _time(picked.$2) ?? _from;
+      _to = _time(picked.$3) ?? _to;
+    });
+    _scheduleCheck();
+  }
+
   Future<void> _pickRoom() async {
     final c = context.c;
     final picked = await showAppSheet<String>(
@@ -446,6 +468,19 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
                 ),
             ],
           ),
+          if (_group != null) ...[
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.grid_view_rounded, size: 18),
+              label: Text(
+                L(
+                  'اختيار الموعد من أسبوع الشعبة (بالحصص)',
+                  "Pick from the section's week (by period)",
+                ).of(context),
+              ),
+              onPressed: _pickFromWeek,
+            ),
+          ],
           FieldLabel(L('التاريخ', 'Date').of(context), required: true),
           PickerBox(
             icon: Icons.event_rounded,
@@ -729,6 +764,307 @@ class _ConflictsPanel extends StatelessWidget {
             ],
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// أسبوع الشعبة حصةً حصة: الدرس، والامتحانات المحجوزة (للشعبة بالأحمر،
+/// ولطلابها مع شعبة أخرى بالبرتقالي)، والعطل. لمسة على مربع تختار اليوم
+/// والحصة، ولمسة على مربع لاحق في اليوم نفسه تمدّ الامتحان إليه.
+class _WeekPicker extends StatefulWidget {
+  const _WeekPicker({required this.group, this.exam, this.initialDate});
+
+  final String group;
+  final String? exam;
+  final String? initialDate;
+
+  @override
+  State<_WeekPicker> createState() => _WeekPickerState();
+}
+
+class _WeekPickerState extends State<_WeekPicker> {
+  late DateTime _week = _sunday(
+    DateTime.tryParse(widget.initialDate ?? '') ?? DateTime.now(),
+  );
+  late Future<Map<String, dynamic>> _future = _load();
+  String? _day;
+  int _first = 0;
+  int _last = 0;
+
+  static DateTime _sunday(DateTime d) {
+    final day = DateTime(d.year, d.month, d.day);
+    return day.subtract(Duration(days: day.weekday % 7));
+  }
+
+  Future<Map<String, dynamic>> _load() => context.read<Api>().examAvailability(
+    studentGroup: widget.group,
+    weekStart: isoDate(_week),
+    exam: widget.exam,
+  );
+
+  void _move(int weeks) => setState(() {
+    _week = _week.add(Duration(days: 7 * weeks));
+    _future = _load();
+  });
+
+  void _tap(String date, int order) => setState(() {
+    if (date == _day && _first > 0 && order > _first && _last == _first) {
+      _last = order;
+    } else {
+      _day = date;
+      _first = order;
+      _last = order;
+    }
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final ar = Strings.of(context).isArabic;
+    final today = isoDate(DateTime.now());
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * .85,
+      ),
+      child: FutureBuilder<Map<String, dynamic>>(
+        future: _future,
+        builder: (context, snap) {
+          final data = snap.data;
+          final periods = data?.objs('periods') ?? const [];
+          final days = data?.objs('days') ?? const [];
+          String time(int order, bool start) {
+            for (final p in periods) {
+              if (p.integer('order') == order) {
+                return p.str(start ? 'from' : 'to');
+              }
+            }
+            return '';
+          }
+
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SheetHeader(
+                title: L(
+                  'اختر من أسبوع الشعبة',
+                  "The section's week",
+                ).of(context),
+              ),
+              Row(
+                children: [
+                  IconButton(
+                    onPressed: () => _move(-1),
+                    icon: const Icon(Icons.chevron_right_rounded),
+                  ),
+                  Expanded(
+                    child: Center(
+                      child: Num(
+                        '${isoDate(_week)} – ${isoDate(_week.add(const Duration(days: 4)))}',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: c.fg,
+                        ),
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => _move(1),
+                    icon: const Icon(Icons.chevron_left_rounded),
+                  ),
+                ],
+              ),
+              if (snap.connectionState == ConnectionState.waiting)
+                const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else if (periods.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(
+                    L(
+                      'لا توجد أوقات حصص لهذه الشعبة — اختر الساعة يدوياً.',
+                      'No period times for this section — set the clock by hand.',
+                    ).of(context),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: c.muted),
+                  ),
+                )
+              else
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Table(
+                      columnWidths: const {0: FixedColumnWidth(54)},
+                      children: [
+                        TableRow(
+                          children: [
+                            const SizedBox.shrink(),
+                            for (final d in days)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 4),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      d.str('label'),
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w800,
+                                        color: c.fg,
+                                      ),
+                                    ),
+                                    Num(
+                                      d.str('date').length >= 10
+                                          ? d.str('date').substring(5)
+                                          : d.str('date'),
+                                      style: TextStyle(
+                                        fontSize: 9.5,
+                                        color: c.muted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                        ),
+                        for (final (pi, p) in periods.indexed)
+                          TableRow(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 6,
+                                ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      p.str('name'),
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w700,
+                                        color: c.fg,
+                                      ),
+                                    ),
+                                    Num(
+                                      p.str('from'),
+                                      style: TextStyle(
+                                        fontSize: 9,
+                                        color: c.muted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              for (final d in days)
+                                Builder(
+                                  builder: (context) {
+                                    final cells = d.objs('cells');
+                                    final cell = pi < cells.length
+                                        ? cells[pi]
+                                        : const <String, dynamic>{};
+                                    final booked = cell.objs('exams');
+                                    final holiday = d.str('holiday').isNotEmpty;
+                                    final past =
+                                        d.str('date').compareTo(today) < 0;
+                                    final order = p.integer('order');
+                                    final chosen =
+                                        d.str('date') == _day &&
+                                        order >= _first &&
+                                        order <= _last &&
+                                        _first > 0;
+                                    final own = booked.any(
+                                      (e) => e.flag('own'),
+                                    );
+                                    final (bg, fg) = chosen
+                                        ? (c.primary, Colors.white)
+                                        : holiday
+                                        ? (c.bg, c.muted)
+                                        : booked.isNotEmpty
+                                        ? c.tone(own ? Tone.danger : Tone.warm)
+                                        : (c.card, c.muted);
+                                    return Padding(
+                                      padding: const EdgeInsets.all(2),
+                                      child: InkWell(
+                                        borderRadius: BorderRadius.circular(8),
+                                        onTap: holiday || past
+                                            ? null
+                                            : () => _tap(d.str('date'), order),
+                                        child: Container(
+                                          height: 44,
+                                          alignment: Alignment.center,
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 2,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: bg,
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                            border: Border.all(
+                                              color: chosen
+                                                  ? c.primary
+                                                  : c.border,
+                                            ),
+                                          ),
+                                          child: Text(
+                                            holiday
+                                                ? (pi == 0
+                                                      ? (ar ? 'عطلة' : 'Off')
+                                                      : '')
+                                                : booked.isNotEmpty
+                                                ? booked.first.str('course')
+                                                : cell.str('lesson'),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              fontSize: 9.5,
+                                              fontWeight:
+                                                  booked.isNotEmpty || chosen
+                                                  ? FontWeight.w800
+                                                  : FontWeight.w500,
+                                              color: past && !chosen
+                                                  ? c.muted.withValues(
+                                                      alpha: .5,
+                                                    )
+                                                  : fg,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                            ],
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 8),
+              Text(
+                L(
+                  'أحمر: امتحان للشعبة · برتقالي: امتحان لطلابها مع شعبة أخرى. المس مربعاً ثم مربعاً لاحقاً في اليوم نفسه للتمديد.',
+                  'Red: this section has an exam · Orange: its pupils sit one with another section. Tap a square, then a later one the same day to extend.',
+                ).of(context),
+                style: TextStyle(fontSize: 10.5, height: 1.5, color: c.muted),
+              ),
+              const SizedBox(height: 10),
+              PrimaryButton(
+                label: _day == null
+                    ? L('اختر مربعاً', 'Pick a square').of(context)
+                    : '${L('اعتماد', 'Use').of(context)} ${time(_first, true)}–${time(_last, false)}',
+                icon: Icons.check_rounded,
+                onPressed: _day == null
+                    ? null
+                    : () => Navigator.of(
+                        context,
+                      ).pop((_day!, time(_first, true), time(_last, false))),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

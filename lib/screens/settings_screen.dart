@@ -16,6 +16,9 @@ import 'change_password_screen.dart';
 import 'server_settings_sheet.dart';
 import '../models/json.dart';
 import '../widgets/bidi_text.dart';
+import '../api/api.dart';
+import '../models/models.dart' show Role;
+import '../widgets/teacher_kit.dart' show runAction;
 
 /// كل إعدادات التطبيق في مكان واحد.
 ///
@@ -261,6 +264,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ),
 
+        if (app.role == Role.admin) const _SchoolPolicies(),
+
         _Group(
           title: s.aboutApp,
           children: const [
@@ -274,6 +279,63 @@ class _SettingsScreenState extends State<SettingsScreen> {
         const SizedBox(height: 8),
         _SignOutButton(app: app),
       ],
+    );
+  }
+}
+
+/// إعدادات المدرسة التي يملكها المدير — تُقرأ من الخادم وتُحفظ فيه.
+class _SchoolPolicies extends StatefulWidget {
+  const _SchoolPolicies();
+
+  @override
+  State<_SchoolPolicies> createState() => _SchoolPoliciesState();
+}
+
+class _SchoolPoliciesState extends State<_SchoolPolicies> {
+  late Future<Map<String, dynamic>> _future = _load();
+
+  Future<Map<String, dynamic>> _load() async => asMap(
+    await context.read<Api>().client.get<dynamic>('settings.get_settings'),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Map<String, dynamic>>(
+      future: _future,
+      builder: (context, snap) {
+        if (!snap.hasData) return const SizedBox.shrink();
+        final on = snap.data!.obj('policies').flag('attendance_homeroom_only');
+        return _Group(
+          title: L('إعدادات المدرسة', 'School settings').of(context),
+          children: [
+            _Toggle(
+              icon: Icons.how_to_reg_rounded,
+              label: L(
+                'الحضور لمربي الصف فقط',
+                'Attendance by class teachers only',
+              ).of(context),
+              sub: L(
+                'لا يأخذ الحضور من المعلمين إلا مربي الصف لشعبته، إضافةً إلى الإدارة والسكرتارية.',
+                'Only a section\'s class teacher (and the office) takes its attendance.',
+              ).of(context),
+              value: on,
+              onChanged: (v) async {
+                final api = context.read<Api>();
+                final res = await runAction(
+                  context,
+                  () async => asMap(
+                    await api.client.post<dynamic>('settings.save_settings', {
+                      'payload': {'attendance_homeroom_only': v ? 1 : 0},
+                    }),
+                  ),
+                  success: L('تم حفظ الإعداد', 'Saved').of(context),
+                );
+                if (res != null && mounted) setState(() => _future = _load());
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 }

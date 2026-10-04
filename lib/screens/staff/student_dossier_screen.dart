@@ -13,6 +13,7 @@ import '../../widgets/account_card.dart';
 import 'record_editor.dart';
 import '../../widgets/teacher_kit.dart';
 import 'evaluations_screen.dart';
+import 'specialist_forms_screen.dart' show printFormHtml;
 import '../../widgets/bidi_text.dart';
 
 /// ملف الطالب للطاقم — نظير صفحة الطالب في الويب، بأقسامها كلها.
@@ -39,6 +40,7 @@ enum _Tab {
   timetable,
   family,
   documents,
+  forms,
 }
 
 class _StudentDossierScreenState extends State<StudentDossierScreen> {
@@ -62,6 +64,7 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
     _Tab.timetable => L('الجدول', 'Timetable'),
     _Tab.family => L('الأسرة والتسجيل', 'Family & enrolment'),
     _Tab.documents => L('المستندات', 'Documents'),
+    _Tab.forms => L('النماذج', 'Forms'),
   }.of(context);
 
   @override
@@ -167,6 +170,10 @@ class _StudentDossierScreenState extends State<StudentDossierScreen> {
                     AccountCard(doctype: 'Student', name: widget.student),
                     const SizedBox(height: 12),
                     RecordAttachments(doctype: 'Student', name: widget.student),
+                  ],
+                  _Tab.forms => [
+                    const SizedBox(height: 8),
+                    _StudentForms(student: widget.student),
                   ],
                 },
               ],
@@ -962,4 +969,146 @@ class _Empty extends StatelessWidget {
     padding: const EdgeInsets.all(14),
     child: Text(text, style: TextStyle(fontSize: 12.5, color: context.c.muted)),
   );
+}
+
+/// «النماذج»: كل نموذج عُبّئ للطالب، وتقييماته الدورية وتقييمات المهارات
+/// والسلوك، وطلبات النقل والمتسع — كلٌّ يُعرض ويُطبع كما تطبعه شاشته.
+class _StudentForms extends StatefulWidget {
+  const _StudentForms({required this.student});
+
+  final String student;
+
+  @override
+  State<_StudentForms> createState() => _StudentFormsState();
+}
+
+class _StudentFormsState extends State<_StudentForms> {
+  late final Future<Map<String, dynamic>> _future = context
+      .read<Api>()
+      .studentDocuments(widget.student);
+  String? _kind;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final api = context.read<Api>();
+    return FutureBuilder<Map<String, dynamic>>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.connectionState == ConnectionState.waiting) {
+          return const Skeleton(height: 160, radius: 18);
+        }
+        if (snap.hasError) {
+          return ErrorView(
+            error: snap.error,
+            title: L('تعذّر التحميل', 'Could not load').of(context),
+          );
+        }
+        final d = snap.data!;
+        final kinds = d.obj('kinds');
+        final counts = d.obj('counts');
+        final items = [
+          for (final i in d.objs('items'))
+            if (_kind == null || i.str('kind') == _kind) i,
+        ];
+        Tone toneOf(String k) => switch (k) {
+          'periodic' => Tone.success,
+          'evaluation' => Tone.info,
+          'request' => Tone.warm,
+          _ => Tone.primary,
+        };
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                ChoiceChip(
+                  label: Text(
+                    '${L('الكل', 'All').of(context)} (${d.objs('items').length})',
+                  ),
+                  selected: _kind == null,
+                  onSelected: (_) => setState(() => _kind = null),
+                ),
+                for (final k in kinds.keys)
+                  if (counts.integer(k) > 0)
+                    ChoiceChip(
+                      label: Text('${kinds.str(k)} (${counts.integer(k)})'),
+                      selected: _kind == k,
+                      onSelected: (_) => setState(() => _kind = k),
+                    ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            if (items.isEmpty)
+              EmptyState(
+                icon: Icons.description_outlined,
+                title: L(
+                  'لا توجد نماذج لهذا الطالب بعد',
+                  'No forms for this pupil yet',
+                ).of(context),
+              ),
+            for (final i in items)
+              AppCard(
+                radius: 14,
+                padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            i.str('title'),
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w800,
+                              color: c.fg,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Pill(
+                                kinds.str(i.str('kind')),
+                                tone: toneOf(i.str('kind')),
+                              ),
+                              if (i.str('status').isNotEmpty)
+                                Pill(i.str('status'), tone: Tone.muted),
+                              Text(
+                                [
+                                  i.str('subtitle'),
+                                  i.str('by'),
+                                  i.str('date'),
+                                ].where((x) => x.isNotEmpty).join(' · ').bidi,
+                                style: TextStyle(fontSize: 11, color: c.muted),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: L('عرض وطباعة', 'View & print').of(context),
+                      icon: Icon(Icons.print_rounded, color: c.primary),
+                      onPressed: () => printFormHtml(
+                        context,
+                        () => api.callPrint(
+                          i.obj('print').str('method'),
+                          i.obj('print').obj('params'),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
 }

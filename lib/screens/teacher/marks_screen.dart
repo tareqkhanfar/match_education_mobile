@@ -82,6 +82,9 @@ class _TeacherMarksScreenState extends State<TeacherMarksScreen> {
   final Map<String, Map<String, String>> _edits = {};
   bool _saving = false;
 
+  /// الأرباع المطويّة — للعرض فقط؛ الحفظ والمجموع يشملان كل الأعمدة.
+  final Set<String> _hiddenQuarters = {};
+
   bool get _dirty => _edits.values.any((m) => m.isNotEmpty);
   int get _dirtyCount => _edits.values.fold(0, (n, m) => n + m.length);
 
@@ -165,24 +168,46 @@ class _TeacherMarksScreenState extends State<TeacherMarksScreen> {
       final name = comp.str('component_name');
       if (!touched.contains(name)) continue;
       final marks = <Map<String, dynamic>>[];
+      // علامة كانت محفوظة ثم مُسحت: تُحذف. تجاهلها كان يجعل المسح لا يحفظ
+      // شيئاً ويعلن «تم حفظ 0 علامة».
+      final clear = <String>[];
       for (final r in sheet.rows) {
-        final raw = _text(sheet, r.str('student'), name);
+        final student = r.str('student');
+        final raw = _text(sheet, student, name);
         // خانة فارغة تعني «لم يُرصد بعد»، لا صفراً.
-        if (raw.trim().isEmpty) continue;
-        marks.add({'student': r.str('student'), 'score': parseNumber(raw)});
+        if (raw.trim().isEmpty) {
+          if (_edits[student]?.containsKey(name) == true &&
+              sheet.saved(student, name) != null) {
+            clear.add(student);
+          }
+          continue;
+        }
+        marks.add({'student': student, 'score': parseNumber(raw)});
       }
-      if (marks.isEmpty) continue;
+      if (marks.isEmpty && clear.isEmpty) continue;
       columns.add({
         'component_name': name,
         'component_type': comp.strOr('component_type'),
         'max_score': comp.dblOr('max_score'),
         'weight': comp.dblOr('weight'),
         'marks': marks,
+        'clear': clear,
       });
     }
     if (columns.isEmpty) {
       setState(_edits.clear);
       return;
+    }
+    // من بقي بلا علامة في الأعمدة التي عُمل عليها — تنبيه لا منع.
+    final missing = <String, List<String>>{};
+    for (final col in columns) {
+      final name = col['component_name'] as String;
+      final who = [
+        for (final r in sheet.rows)
+          if (_text(sheet, r.str('student'), name).trim().isEmpty)
+            r.str('student_name', r.str('student')),
+      ];
+      if (who.isNotEmpty) missing[name] = who;
     }
     setState(() => _saving = true);
     final api = context.read<Api>();
@@ -204,6 +229,55 @@ class _TeacherMarksScreenState extends State<TeacherMarksScreen> {
         _future = _load();
       }
     });
+    if (res != null && missing.isNotEmpty && mounted) {
+      await _warnMissing(missing);
+    }
+  }
+
+  Future<void> _warnMissing(Map<String, List<String>> missing) async {
+    final c = context.c;
+    final ar = Strings.of(context).isArabic;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: c.card,
+        title: Text(
+          ar ? 'تنبيه — طلاب بلا علامة' : 'Heads up — students without a mark',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w800,
+            color: c.fg,
+          ),
+        ),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final e in missing.entries) ...[
+                Text(
+                  ar
+                      ? '${e.key}: ${e.value.length} طالباً'
+                      : '${e.key}: ${e.value.length} students',
+                  style: TextStyle(fontWeight: FontWeight.w800, color: c.fg),
+                ),
+                Text(
+                  e.value.take(8).join('، ') + (e.value.length > 8 ? '…' : ''),
+                  style: TextStyle(fontSize: 12, height: 1.6, color: c.muted),
+                ),
+                const SizedBox(height: 8),
+              ],
+            ],
+          ),
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(ar ? 'حسناً' : 'OK'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -411,7 +485,20 @@ class _TeacherMarksScreenState extends State<TeacherMarksScreen> {
       );
     }
 
-    final column = sheet.component(_column ?? '') ?? sheet.components.first;
+    final quarters = <String>{
+      for (final comp in sheet.components)
+        if ((comp.strOr('quarter') ?? '').isNotEmpty) comp.str('quarter'),
+    }.toList();
+    final visible = [
+      for (final comp in sheet.components)
+        if (!_hiddenQuarters.contains(comp.strOr('quarter') ?? '')) comp,
+    ];
+    final shownColumns = visible.isEmpty ? sheet.components : visible;
+    final column =
+        (shownColumns.any((c) => c.str('component_name') == _column)
+            ? sheet.component(_column ?? '')
+            : null) ??
+        shownColumns.first;
     final name = column.str('component_name');
     final max = column.dbl('max_score');
     final stat = sheet.stats[name] ?? const <String, dynamic>{};
@@ -423,13 +510,42 @@ class _TeacherMarksScreenState extends State<TeacherMarksScreen> {
       children: [
         tools,
         const SizedBox(height: 12),
+        if (quarters.length > 1) ...[
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                L('الأرباع:', 'Quarters:').of(context),
+                style: TextStyle(fontSize: 12, color: c.muted),
+              ),
+              for (final q in quarters)
+                FilterChip(
+                  label: Text(q),
+                  selected: !_hiddenQuarters.contains(q),
+                  onSelected: (on) => setState(() {
+                    if (on) {
+                      _hiddenQuarters.remove(q);
+                    } else if (quarters
+                            .where((x) => !_hiddenQuarters.contains(x))
+                            .length >
+                        1) {
+                      _hiddenQuarters.add(q);
+                    }
+                  }),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+        ],
         // الامتحانات: شريط أفقي، بحالة كل منها.
         SizedBox(
           height: 40,
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: [
-              for (final comp in sheet.components)
+              for (final comp in shownColumns)
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: 6),
                   child: _ColumnChip(
@@ -976,6 +1092,58 @@ class _ColumnActions extends StatelessWidget {
           },
           tone: Tone.warm,
         ),
+        if (parent != null)
+          tile(
+            Icons.straighten_rounded,
+            L('تعديل العلامة العظمى', 'Change the maximum').of(context),
+            '${L('من', 'Out of').of(context)} ${fmtNum(sheet.component(component)?.dbl('max_score') ?? 0)} — '
+            '${L('وزن البند ثابت', 'the category weight stays').of(context)}',
+            () async {
+              final value = await _askNumber(
+                context,
+                title:
+                    '${L('العلامة العظمى لـ', 'Maximum for ').of(context)}«$component»',
+                initial: sheet.component(component)?.dbl('max_score') ?? 0,
+              );
+              if (value == null || !context.mounted) return;
+              await act(
+                () => api.setAssessmentMax(
+                  studentGroup: choice.group,
+                  course: choice.course!,
+                  componentName: component,
+                  maxScore: value,
+                ),
+              );
+            },
+            tone: Tone.info,
+          ),
+        if (parent != null)
+          tile(
+            Icons.playlist_add_rounded,
+            '${L('إضافة امتحان تحت', 'Add an assessment under').of(context)} «${parent!.str('component_name')}»',
+            L(
+              'يظهر لكل شعب المادة التي تتبع الخطة نفسها',
+              'Appears for every section on the same plan',
+            ).of(context),
+            () async {
+              final result = await _askNewAssessment(
+                context,
+                suggestion: _nextName(parent!.strs('children')),
+                max: sheet.component(component)?.dbl('max_score') ?? 10,
+              );
+              if (result == null || !context.mounted) return;
+              await act(
+                () => api.addAssessment(
+                  studentGroup: choice.group,
+                  course: choice.course!,
+                  parent: parent!.str('component_name'),
+                  name: result.$1,
+                  maxScore: result.$2,
+                ),
+              );
+            },
+            tone: Tone.success,
+          ),
         if (parent != null && parent!.strs('children').length > 1)
           tile(
             Icons.functions_rounded,
@@ -1562,4 +1730,120 @@ class _ChangeLogSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+/// «امتحان 3» → «امتحان 4»؛ وإلا يُضاف رقم.
+String _nextName(List<String> siblings) {
+  final last = siblings.isEmpty ? '' : siblings.last;
+  final m = RegExp(r'^(.*?)(\d+)\s*$').firstMatch(last);
+  final next = m != null
+      ? '${m.group(1)}${int.parse(m.group(2)!) + 1}'
+      : '${last.isEmpty ? 'امتحان' : last} ${siblings.length + 1}';
+  return siblings.contains(next) ? '' : next;
+}
+
+Future<double?> _askNumber(
+  BuildContext context, {
+  required String title,
+  required double initial,
+}) async {
+  final ctrl = TextEditingController(text: fmtNum(initial));
+  final c = context.c;
+  final s = Strings.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      backgroundColor: c.card,
+      title: Text(
+        title,
+        style: TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w800,
+          color: c.fg,
+        ),
+      ),
+      content: TextField(
+        controller: ctrl,
+        autofocus: true,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        textDirection: TextDirection.ltr,
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(s.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(s.isArabic ? 'حفظ' : 'Save'),
+        ),
+      ],
+    ),
+  );
+  final value = parseNumber(ctrl.text);
+  ctrl.dispose();
+  if (ok != true || value == null || value <= 0) return null;
+  return value;
+}
+
+Future<(String, double)?> _askNewAssessment(
+  BuildContext context, {
+  required String suggestion,
+  required double max,
+}) async {
+  final name = TextEditingController(text: suggestion);
+  final out = TextEditingController(text: fmtNum(max));
+  final c = context.c;
+  final s = Strings.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      backgroundColor: c.card,
+      title: Text(
+        s.isArabic ? 'امتحان جديد' : 'New assessment',
+        style: TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w800,
+          color: c.fg,
+        ),
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: name,
+            autofocus: true,
+            decoration: InputDecoration(
+              labelText: s.isArabic ? 'اسم الامتحان' : 'Name',
+            ),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: out,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textDirection: TextDirection.ltr,
+            decoration: InputDecoration(
+              labelText: s.isArabic ? 'العلامة العظمى' : 'Out of',
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(s.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(s.isArabic ? 'إضافة' : 'Add'),
+        ),
+      ],
+    ),
+  );
+  final n = name.text.trim();
+  final m = parseNumber(out.text);
+  name.dispose();
+  out.dispose();
+  if (ok != true || n.isEmpty || m == null || m <= 0) return null;
+  return (n, m);
 }

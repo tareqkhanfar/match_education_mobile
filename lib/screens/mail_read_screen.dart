@@ -12,6 +12,7 @@ import '../widgets/moderation.dart';
 import 'mail_compose_screen.dart';
 import '../widgets/teacher_kit.dart';
 import '../widgets/bidi_text.dart';
+import '../widgets/linkified_text.dart';
 
 /// شاشة قراءة كاملة — لا نافذة منبثقة، كما يفعل عميل البريد.
 class MailReadScreen extends StatefulWidget {
@@ -312,8 +313,8 @@ class _MailReadScreenState extends State<MailReadScreen> {
                         ),
                       ],
                       const SizedBox(height: 18),
-                      Text(
-                        m.plainBody,
+                      LinkifiedText(
+                        htmlToLinkText(m.body ?? ''),
                         style: TextStyle(
                           fontSize: 14,
                           height: 1.8,
@@ -452,8 +453,8 @@ class _ThreadItem extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 7),
-            Text(
-              stripHtml((item['body'] ?? '') as String),
+            LinkifiedText(
+              htmlToLinkText((item['body'] ?? '') as String),
               style: TextStyle(fontSize: 12.5, height: 1.7, color: c.muted),
             ),
           ],
