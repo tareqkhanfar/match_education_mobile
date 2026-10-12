@@ -80,8 +80,8 @@ class _SecretariesScreenState extends State<SecretariesScreen> {
                         EmptyState(
                           icon: Icons.support_agent_rounded,
                           title: L(
-                            'لا يوجد سكرتارية',
-                            'No secretaries',
+                            'لا يوجد موظفون',
+                            'No staff yet',
                           ).of(context),
                         ),
                       ],
@@ -116,6 +116,14 @@ class _SecretariesScreenState extends State<SecretariesScreen> {
                                       ),
                                     ),
                                     const SizedBox(height: 3),
+                                    Text(
+                                      st.str('roleLabel', 'سكرتارية'),
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: c.primary,
+                                      ),
+                                    ),
                                     acc == null
                                         ? Text(
                                             L(
@@ -177,7 +185,7 @@ class _SecretariesScreenState extends State<SecretariesScreen> {
                         ),
                         const SizedBox(width: 7),
                         Text(
-                          L('إضافة سكرتير/ة', 'Add secretary').of(context),
+                          L('إضافة موظف', 'Add staff').of(context),
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
@@ -394,6 +402,20 @@ class _StaffFormScreenState extends State<StaffFormScreen> {
       ),
   };
   late String _status = widget.staff?.str('status', 'Active') ?? 'Active';
+  // الدور يحدد صلاحياته: سكرتارية، نائب المدير، مشرف (للاطلاع على شعبه)، ممرض.
+  late String _role = widget.staff?.str('role', 'secretary') ?? 'secretary';
+  late final Set<String> _programs = {
+    ...?widget.staff?.strs('supervisedPrograms'),
+  };
+  late final Set<String> _groups = {
+    for (final g
+        in widget.staff?.objs('supervisedGroups') ??
+            const <Map<String, dynamic>>[])
+      g.str('id'),
+  };
+  late final Future<Map<String, dynamic>> _options = context
+      .read<Api>()
+      .staffOptions();
   late String _gender = widget.staff?.str('gender') ?? '';
   bool _createAccount = true;
   bool _saving = false;
@@ -414,12 +436,27 @@ class _StaffFormScreenState extends State<StaffFormScreen> {
       );
       return;
     }
+    if (_role == 'supervisor' && _programs.isEmpty && _groups.isEmpty) {
+      showAppToast(
+        context,
+        L(
+          'حدّد الصفوف أو الشعب التي يشرف عليها',
+          'Choose what the supervisor oversees',
+        ).of(context),
+      );
+      return;
+    }
     setState(() => _saving = true);
     final payload = {
       if (widget.staff != null) 'id': widget.staff!.str('id'),
       for (final f in _fields) f: _c[f]!.text.trim(),
       'status': _status,
       'gender': _gender,
+      'role': _role,
+      if (_role == 'supervisor') ...{
+        'supervisedPrograms': _programs.toList(),
+        'supervisedGroups': _groups.toList(),
+      },
       if (widget.staff == null) 'createAccount': _createAccount ? 1 : 0,
     };
     try {
@@ -449,7 +486,7 @@ class _StaffFormScreenState extends State<StaffFormScreen> {
   Widget build(BuildContext context) {
     return TeacherPage(
       title: widget.staff == null
-          ? L('سكرتير/ة جديد', 'New secretary').of(context)
+          ? L('موظف جديد', 'New staff member').of(context)
           : L('تعديل الملف', 'Edit file').of(context),
       bottom: Padding(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 10),
@@ -463,6 +500,118 @@ class _StaffFormScreenState extends State<StaffFormScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 26),
         children: [
+          FieldLabel(L('الدور في النظام', 'Role').of(context)),
+          FutureBuilder<Map<String, dynamic>>(
+            future: _options,
+            builder: (context, snap) {
+              final roles = (snap.data ?? const <String, dynamic>{}).objs(
+                'roles',
+              );
+              final list = roles.isEmpty
+                  ? [
+                      {'key': 'secretary', 'label': 'سكرتارية'},
+                      {'key': 'vice_principal', 'label': 'نائب المدير'},
+                      {'key': 'supervisor', 'label': 'مشرف'},
+                      {'key': 'nurse', 'label': 'ممرض'},
+                    ]
+                  : roles;
+              return Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final r in list)
+                    ChoiceChip(
+                      label: Text(r.str('label')),
+                      selected: _role == r.str('key'),
+                      onSelected: (_) => setState(() => _role = r.str('key')),
+                    ),
+                ],
+              );
+            },
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 4),
+            child: Text(
+              switch (_role) {
+                'vice_principal' => L(
+                  'صلاحيات المدير على كامل المدرسة ما عدا الأمور المالية (تُفعَّل من الإعدادات)، مع تقارير القيادة.',
+                  'The principal\'s access except finance, plus leadership reports.',
+                ),
+                'supervisor' => L(
+                  'اطّلاع فقط على الأمور الأكاديمية للصفوف والشعب التي تحددها أدناه — لا تعديل.',
+                  'Read-only academic access to the grades and sections chosen below.',
+                ),
+                'nurse' => L(
+                  'الملفات الصحية وزيارات العيادة ونماذج التمريض وتقاريرها فقط.',
+                  'Health files, clinic visits and nursing forms only.',
+                ),
+                _ => L(
+                  'القبول والتسجيل والطلاب والرسوم.',
+                  'Admissions, students and fees.',
+                ),
+              }.of(context),
+              style: TextStyle(fontSize: 11.5, color: context.c.muted),
+            ),
+          ),
+          if (_role == 'supervisor')
+            FutureBuilder<Map<String, dynamic>>(
+              future: _options,
+              builder: (context, snap) {
+                final data = snap.data ?? const <String, dynamic>{};
+                final programs = data.objs('programs');
+                final groups = data
+                    .objs('groups')
+                    .where((g) => !_programs.contains(g.str('program')))
+                    .toList();
+                return AppCard(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      FieldLabel(
+                        L('صفوف كاملة (كل شعبها)', 'Whole grades').of(context),
+                      ),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          for (final p in programs)
+                            FilterChip(
+                              label: Text(p.str('label')),
+                              selected: _programs.contains(p.str('id')),
+                              onSelected: (on) => setState(
+                                () => on
+                                    ? _programs.add(p.str('id'))
+                                    : _programs.remove(p.str('id')),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      FieldLabel(
+                        L('أو شعب بعينها', 'Or single sections').of(context),
+                      ),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          for (final g in groups)
+                            FilterChip(
+                              label: Text(g.str('label')),
+                              selected: _groups.contains(g.str('id')),
+                              onSelected: (on) => setState(
+                                () => on
+                                    ? _groups.add(g.str('id'))
+                                    : _groups.remove(g.str('id')),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
           _field('fullName', L('الاسم الكامل', 'Full name')),
           _field('jobTitle', L('المسمى الوظيفي', 'Job title')),
           FieldLabel(L('الجنس', 'Gender').of(context)),

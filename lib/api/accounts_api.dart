@@ -81,6 +81,10 @@ extension AccountsApi on Api {
         await client.post<dynamic>('staff.save_staff', {'payload': payload}),
       );
 
+  /// الأدوار التي يحملها ملف الطاقم، والصفوف والشعب التي يُعطاها المشرف.
+  Future<Map<String, dynamic>> staffOptions() async =>
+      asMap(await client.get<dynamic>('staff.staff_options'));
+
   Future<void> deleteStaff(String name) =>
       client.post<dynamic>('staff.delete_staff', {'name': name});
 

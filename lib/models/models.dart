@@ -99,6 +99,10 @@ class Session {
     this.mustChangePassword = false,
     this.academicYear,
     this.academicTerm,
+    this.staffRole,
+    this.roleLabel = '',
+    this.readOnly = false,
+    this.hidesFinance = false,
   });
 
   factory Session.fromJson(Map<String, dynamic> json) {
@@ -114,6 +118,10 @@ class Session {
       scope: SessionScope.fromJson(json['scope'] as Map<String, dynamic>?),
       academicYear: context['academic_year'] as String?,
       academicTerm: context['academic_term'] as String?,
+      staffRole: staffRoleFromName(json['staffRole'] as String?),
+      roleLabel: json['roleLabel'] as String? ?? '',
+      readOnly: json['readOnly'] == true,
+      hidesFinance: json['hidesFinance'] == true,
     );
   }
 
@@ -131,6 +139,19 @@ class Session {
   final String? academicYear;
   final String? academicTerm;
 
+  /// A staff role riding on [role] (نائب المدير، مشرف، ممرض): the screens follow
+  /// [role]; [allowsScreen] narrows them. The server enforces the same rules.
+  final StaffRole? staffRole;
+
+  /// The role as the person is called — «نائب المدير» rather than «مدير المدرسة».
+  final String roleLabel;
+
+  /// A supervisor: everything is for reading.
+  final bool readOnly;
+
+  /// Money stays out of this person's screens.
+  final bool hidesFinance;
+
   /// Two-letter monogram for the avatar tile, matching the prototype's
   /// `initials` (which drops the "أ." honorific first).
   String get initials => monogram(name);
@@ -146,8 +167,22 @@ class Session {
     language: language,
     academicYear: academicYear,
     academicTerm: academicTerm,
+    staffRole: staffRole,
+    roleLabel: roleLabel,
+    readOnly: readOnly,
+    hidesFinance: hidesFinance,
   );
 }
+
+/// Staff roles that ride on a persona (match_schools utils.role_policy).
+enum StaffRole { vicePrincipal, supervisor, nurse }
+
+StaffRole? staffRoleFromName(String? name) => switch (name) {
+  'vice_principal' => StaffRole.vicePrincipal,
+  'supervisor' => StaffRole.supervisor,
+  'nurse' => StaffRole.nurse,
+  _ => null,
+};
 
 /// First letter of the first two words — the prototype builds every avatar
 /// tile this way. Honorifics are dropped so "أ. هيثم درويش" reads "هد".

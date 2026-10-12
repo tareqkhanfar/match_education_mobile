@@ -24,6 +24,7 @@ import 'fees_screen.dart';
 import 'grades_screen.dart';
 import 'home_screen.dart';
 import 'calendar_screen.dart';
+import 'staff/leadership_reports_screen.dart';
 import 'child_picker_screen.dart';
 import 'finals_screen.dart';
 import 'library_screen.dart';
@@ -140,7 +141,7 @@ class _AppShellState extends State<AppShell> {
     final c = context.c;
     final app = context.watch<AppState>();
     final role = app.role;
-    final tabs = tabsByRole[role]!;
+    final tabs = tabsFor(app.session, role);
     // القائمة هي شاشة الهبوط، والرئيسية تبويب داخلها. كلتاهما تُصدَّران
     // بترويسة شخصية: الاسم والصورة والفصل الحالي، لا عنوان شاشة جافّ.
     final personal = _screen == AppScreen.home || _screen == AppScreen.menu;
@@ -183,6 +184,32 @@ class _AppShellState extends State<AppShell> {
                 // الفترة تُبدَّل من سطرها تحت الاسم، كما في ترويسة الويب.
                 onPeriod: personal ? () => showPeriodSheet(context) : null,
               ),
+              // حساب المشرف للاطلاع: يُقال مرة في أعلى كل شاشة، فلا يُفاجأ
+              // برفض الحفظ.
+              if (app.session?.readOnly == true)
+                Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.fromLTRB(18, 0, 18, 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 7,
+                  ),
+                  decoration: BoxDecoration(
+                    color: c.primary.withValues(alpha: .08),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    L(
+                      'حساب ${app.session!.roleLabel} للاطلاع فقط — تعرض الشاشات الشعب التي تشرف عليها',
+                      'Read-only ${app.session!.roleLabel} account — screens show the sections you supervise',
+                    ).of(context),
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: c.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
               // الشاشات تبقى حيّة بين التنقّلات: التبديل فوري ولا يُعاد
               // تحميل الشبكة في كل ضغطة تبويب. المفتاح يحمل الابن المختار
               // حتى يُعاد البناء عند تبديل ولي الأمر لابنه فقط.
@@ -293,8 +320,29 @@ class _ScreenHostState extends State<_ScreenHost> {
     if (!_built.contains(widget.screen)) _built.add(widget.screen);
   }
 
-  Widget _build(AppScreen screen) =>
-      buildAppScreen(screen, widget.role, widget.onNavigate);
+  Widget _build(AppScreen screen) {
+    final session = context.read<AppState>().session;
+    // رابطٌ أو اختصار يقود دوراً إلى شاشة خارج صلاحياته: يُقال السبب بدل
+    // رفضٍ من الخادم بلا شرح.
+    if (!allowsScreen(session, screen)) {
+      return EmptyState(
+        icon: Icons.lock_outline_rounded,
+        title: L(
+          'هذه الشاشة خارج صلاحيات ${session?.roleLabel ?? ''}',
+          'This screen is outside your role',
+        ).of(context),
+        subtitle: L(
+          session?.staffRole == StaffRole.nurse
+              ? 'صلاحيات التمريض: الملفات الصحية ونماذج التمريض.'
+              : session?.staffRole == StaffRole.supervisor
+              ? 'صلاحيات المشرف: الأمور الأكاديمية للشعب التي يشرف عليها.'
+              : 'الأمور المالية غير متاحة لدورك.',
+          'Not available to your role.',
+        ).of(context),
+      );
+    }
+    return buildAppScreen(screen, widget.role, widget.onNavigate);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -815,6 +863,7 @@ Widget buildAppScreen(
     AppScreen.help => const HelpScreen(),
     AppScreen.issueAccounts => const IssueAccountsScreen(),
     AppScreen.secretaries => const SecretariesScreen(),
+    AppScreen.leadershipReports => const LeadershipReportsScreen(),
     AppScreen.termReview => const TermReviewScreen(),
     AppScreen.promotion => const PromotionScreen(),
     AppScreen.statement => const StatementScreen(),

@@ -7,6 +7,8 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/nav.dart';
+import 'staff/leadership_reports_screen.dart';
+import 'staff/staff_role_home.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/bidi_text.dart';
@@ -49,6 +51,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<Map<String, dynamic>> _load() async {
     final app = context.read<AppState>();
     final api = context.read<Api>();
+    // المشرف والممرض لهما شاشتهما (staff_role_home)؛ لوحة الإدارة ليست لهما.
+    final staff = app.session?.staffRole;
+    if (staff == StaffRole.supervisor || staff == StaffRole.nurse) return {};
     // A guardian's home is one child's overview; every other persona gets the
     // role-shaped summary.
     final data = app.role == Role.parent && app.activeChild != null
@@ -79,6 +84,14 @@ class _HomeScreenState extends State<HomeScreen> {
     final s = Strings.of(context);
     final app = context.watch<AppState>();
     final role = app.role;
+    switch (app.session?.staffRole) {
+      case StaffRole.supervisor:
+        return SupervisorHome(onNavigate: widget.onNavigate);
+      case StaffRole.nurse:
+        return NurseHome(onNavigate: widget.onNavigate);
+      default:
+        break;
+    }
 
     return RefreshIndicator(
       onRefresh: _refresh,
@@ -113,6 +126,13 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               if (app.children.length > 1) ...[
                 _ChildSwitcher(app: app),
+                const SizedBox(height: 14),
+              ],
+              // نائب المدير: قائد المعلمين، يبدأ بملخص القيادة.
+              if (app.session?.staffRole == StaffRole.vicePrincipal) ...[
+                LeadershipSummaryCard(
+                  onOpen: () => widget.onNavigate(AppScreen.leadershipReports),
+                ),
                 const SizedBox(height: 14),
               ],
               if (role == Role.student || role == Role.parent) ...[

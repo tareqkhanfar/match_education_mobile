@@ -78,7 +78,7 @@ class _MenuScreenState extends State<MenuScreen> {
     final c = context.c;
     final app = context.watch<AppState>();
     final session = app.session;
-    final groups = menuGroupsByRole[app.role] ?? const <MenuGroup>[];
+    final groups = menuFor(session, app.role);
 
     final needle = _query.trim();
     final matches = needle.isEmpty

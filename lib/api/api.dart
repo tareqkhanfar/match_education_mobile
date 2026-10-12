@@ -63,6 +63,36 @@ class Api {
   ///
   /// `week_start` is normalised to the Sunday of that week by the backend.
   /// Pass `student` to look at one child of a guardian.
+  /// The week with what sits under its title: a section's class teacher and
+  /// supervisors, or a teacher's weekly quota against their lessons.
+  Future<({Map<String, List<ScheduleSlot>> days, Map<String, dynamic> info})>
+  timetableWeek({
+    String? weekStart,
+    String? student,
+    String? studentGroup,
+  }) async {
+    final data = await client.get<Map<String, dynamic>>('academics.timetable', {
+      'week_start': ?weekStart,
+      'student': ?student,
+      'student_group': ?studentGroup,
+    });
+    final raw = data['days'] as Map<String, dynamic>? ?? const {};
+    final days = raw.map(
+      (day, slots) => MapEntry(
+        day,
+        (slots as List?)
+                ?.map((e) => ScheduleSlot.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const <ScheduleSlot>[],
+      ),
+    );
+    final info = data['info'];
+    return (
+      days: days,
+      info: info is Map<String, dynamic> ? info : const <String, dynamic>{},
+    );
+  }
+
   Future<Map<String, List<ScheduleSlot>>> weekTimetable({
     String? weekStart,
     String? student,

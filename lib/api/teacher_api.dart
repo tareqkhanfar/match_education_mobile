@@ -469,6 +469,26 @@ extension TeacherApi on Api {
   Future<Map<String, dynamic>> saveLessonPlan(Map<String, dynamic> payload) =>
       _post('lesson_plans.save_lesson_plan', {'payload': payload});
 
+  /// حصص المادة نفسها للمعلّم نفسه في شعبه الأخرى، خلال أسبوع من الحصة.
+  Future<List<Map<String, dynamic>>> lessonPlanCopyTargets(
+    String courseSchedule,
+  ) async => asMap(
+    await client.get<dynamic>('lesson_plans.copy_targets', {
+      'course_schedule': courseSchedule,
+    }),
+  ).objs('lessons');
+
+  /// `{copied, skipped}` — حصةٌ لها تحضير خاص تُترك ما لم يُطلب الاستبدال.
+  Future<Map<String, dynamic>> copyLessonPlan(
+    String source,
+    List<String> targets, {
+    bool overwrite = false,
+  }) => _post('lesson_plans.copy_lesson_plan', {
+    'source': source,
+    'targets': jsonEncode(targets),
+    'overwrite': overwrite ? 1 : 0,
+  });
+
   Future<void> deleteLessonPlan(String courseSchedule) => _post(
     'lesson_plans.delete_lesson_plan',
     {'course_schedule': courseSchedule},

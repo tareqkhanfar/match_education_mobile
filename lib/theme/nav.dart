@@ -60,6 +60,7 @@ enum AppScreen {
   help,
   issueAccounts,
   secretaries,
+  leadershipReports,
   termReview,
   promotion,
   statement,
@@ -109,6 +110,7 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'help' => AppScreen.help,
   'issue-accounts' => AppScreen.issueAccounts,
   'secretaries' => AppScreen.secretaries,
+  'leadership-reports' => AppScreen.leadershipReports,
   'term-review' => AppScreen.termReview,
   'promotion' => AppScreen.promotion,
   'statement' => AppScreen.statement,
@@ -750,7 +752,7 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         AppScreen.guardians,
       ),
       MenuEntry(
-        L('السكرتارية', 'Secretaries'),
+        L('الطاقم الإداري', 'Office staff'),
         Icons.support_agent_rounded,
         AppScreen.secretaries,
       ),
@@ -968,6 +970,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           L('التقارير', 'Reports'),
           Icons.bar_chart_rounded,
           AppScreen.reports,
+        ),
+        MenuEntry(
+          L('تقارير القيادة', 'Leadership reports'),
+          Icons.insights_rounded,
+          AppScreen.leadershipReports,
         ),
       ],
     ),
@@ -1479,9 +1486,19 @@ const screenMeta = <AppScreen, ScreenMeta>{
     L('إصدار الحسابات', 'Issue accounts'),
     L('حسابات دخول بالجملة إلى Excel', 'Bulk sign-in accounts to Excel'),
   ),
+  AppScreen.leadershipReports: ScreenMeta(
+    L('تقارير القيادة', 'Leadership reports'),
+    L(
+      'العلامات ونشاط المعلمين والمناوبات والالتزام',
+      'Marks, teacher activity, duty and compliance',
+    ),
+  ),
   AppScreen.secretaries: ScreenMeta(
-    L('السكرتارية', 'Secretaries'),
-    L('ملفاتهم وحساباتهم', 'Their files and accounts'),
+    L('الطاقم الإداري', 'Office staff'),
+    L(
+      'السكرتارية ونائب المدير والمشرفون والتمريض',
+      'Secretaries, vice principal, supervisors, nurse',
+    ),
   ),
   AppScreen.termReview: ScreenMeta(
     L('اعتماد ونشر النتائج', 'Review and publish'),
@@ -1583,3 +1600,110 @@ const teacherScreenMeta = <AppScreen, ScreenMeta>{
     L('المواد التي أدرّسها وصفوفها', 'The subjects I teach'),
   ),
 };
+
+// --- Staff roles -------------------------------------------------------------
+// نائب المدير والمشرف والممرض يركبون على دور (مدير، معلّم، سكرتارية)؛ هذه
+// القوائم تضيّق ما يراه كلٌّ منهم، وهي نفسها التي يفرضها الخادم في
+// `utils.role_policy` — فلا تعرض القائمة ما سيرفضه الخادم.
+
+const _alwaysScreens = {
+  AppScreen.home,
+  AppScreen.menu,
+  AppScreen.mail,
+  AppScreen.community,
+  AppScreen.help,
+  AppScreen.surveys,
+  AppScreen.security,
+  AppScreen.profile,
+  AppScreen.settings,
+  AppScreen.calendar,
+};
+
+/// المشرف: الأمور الأكاديمية لشعبه، للاطلاع.
+const _supervisorScreens = {
+  ..._alwaysScreens,
+  AppScreen.schedule,
+  AppScreen.attendance,
+  AppScreen.grades,
+  AppScreen.assignments,
+  AppScreen.quizzes,
+  AppScreen.resources,
+  AppScreen.exams,
+  AppScreen.classLog,
+  AppScreen.periodicEvaluations,
+  AppScreen.evaluations,
+  AppScreen.marksRecord,
+  AppScreen.quarterResults,
+  AppScreen.finals,
+  AppScreen.term,
+  AppScreen.classes,
+  AppScreen.people,
+  AppScreen.subjects,
+  AppScreen.comparison,
+};
+
+/// الممرض: الصحة ونماذج التمريض.
+const _nurseScreens = {
+  ..._alwaysScreens,
+  AppScreen.wellbeing,
+  AppScreen.specialistForms,
+};
+
+const _financeScreens = {
+  AppScreen.fees,
+  AppScreen.statement,
+  AppScreen.familyFinance,
+};
+
+/// Whether this person's role reaches [screen].
+bool allowsScreen(Session? session, AppScreen screen) {
+  if (session == null) return true;
+  if (session.hidesFinance && _financeScreens.contains(screen)) return false;
+  return switch (session.staffRole) {
+    StaffRole.supervisor => _supervisorScreens.contains(screen),
+    StaffRole.nurse => _nurseScreens.contains(screen),
+    _ => true,
+  };
+}
+
+/// The bottom tabs for this person: the role's, with a staff role's
+/// unreachable tabs replaced — the nurse's office tabs are fees and alerts.
+List<TabItem> tabsFor(Session? session, Role role) {
+  if (session?.staffRole == StaffRole.nurse) {
+    return const [
+      TabItem(AppScreen.home, L('الرئيسية', 'Home'), Icons.home_rounded),
+      TabItem(
+        AppScreen.specialistForms,
+        L('نماذج التمريض', 'Nursing forms'),
+        Icons.medical_services_rounded,
+      ),
+      TabItem(AppScreen.menu, L('القائمة', 'Menu'), Icons.apps_rounded),
+      TabItem(AppScreen.mail, L('المراسلات', 'Mail'), Icons.mail_rounded),
+      TabItem(
+        AppScreen.community,
+        L('المجتمع', 'Community'),
+        Icons.groups_2_rounded,
+      ),
+    ];
+  }
+  final tabs = tabsByRole[role]!;
+  return [
+    for (final t in tabs)
+      if (allowsScreen(session, t.screen))
+        t
+      else
+        TabItem(AppScreen.home, L('الرئيسية', 'Home'), Icons.home_rounded),
+  ];
+}
+
+/// The menu's groups for this person, emptied groups dropped.
+List<MenuGroup> menuFor(Session? session, Role role) => [
+  for (final g in menuGroupsByRole[role] ?? const <MenuGroup>[])
+    if (g.items.any(
+      (e) => e.screen == null || allowsScreen(session, e.screen!),
+    ))
+      MenuGroup(g.title, g.icon, [
+        for (final e in g.items)
+          if (e.screen == null || allowsScreen(session, e.screen!)) e,
+      ]),
+];

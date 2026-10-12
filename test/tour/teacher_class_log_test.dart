@@ -236,8 +236,7 @@ void main() {
         find.byType(TextField).at(1),
         'أن يشتق دالة ضمنية',
       );
-      await tester.tap(find.byType(Switch));
-      await tester.pumpAndSettle();
+      // A new plan starts hidden from families: saved untouched, it is a draft.
       await tester.tap(find.text(lang == 'ar' ? 'حفظ التحضير' : 'Save plan'));
       await tester.pumpAndSettle();
       final p =
@@ -257,6 +256,70 @@ void main() {
         'notes': '',
         'is_published': 0,
       });
+    });
+
+    testWidgets('plan: copied to the same subject in other sections ($lang)', (
+      tester,
+    ) async {
+      phone(tester);
+      final server = FakeServer(
+        fixtures: {
+          ...teacherLive,
+          'lesson_plans.copy_targets': {
+            'lessons': [
+              {
+                'course_schedule': 'EDU-CSH-2026-01001',
+                'class_name': 'الصف الأول - ب',
+                'date': '2026-10-12',
+                'from': '08:00',
+                'hasPlan': false,
+              },
+              {
+                'course_schedule': 'EDU-CSH-2026-01002',
+                'class_name': 'الصف الأول - ج',
+                'date': '2026-10-13',
+                'from': '09:00',
+                'hasPlan': true,
+              },
+            ],
+          },
+        },
+      );
+      server.onPost['lesson_plans.copy_lesson_plan'] = (_) => {
+        'copied': 1,
+        'skipped': 0,
+      };
+      final (api, app) = await teacher(server);
+      await tester.pumpWidget(
+        host(api, app, LessonPlanSheet(slot: _slot), locale: lang),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.text(lang == 'ar' ? 'حضّر هذه الحصة' : 'Prepare this lesson'),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).at(0), 'الاشتقاق الضمني');
+      await tester.tap(
+        find.text(lang == 'ar' ? 'نسخ لشعب أخرى' : 'Copy to sections'),
+      );
+      await tester.pumpAndSettle();
+      // Saved first: copying copies what is saved.
+      expect(
+        server.posts.where((x) => x.method == 'lesson_plans.save_lesson_plan'),
+        hasLength(1),
+      );
+      await shoot(tester, 'plan-copy-$lang');
+      // The lesson without a plan is ticked; the one with its own is not.
+      await tester.tap(
+        find.text(lang == 'ar' ? 'نسخ إلى 1 حصة' : 'Copy to 1 lessons'),
+      );
+      await tester.pumpAndSettle();
+      final copy = server.posts.singleWhere(
+        (x) => x.method == 'lesson_plans.copy_lesson_plan',
+      );
+      expect(copy.body['source'], _lesson);
+      expect(copy.body['targets'], '["EDU-CSH-2026-01001"]');
+      expect(copy.body['overwrite'], 0);
     });
 
     testWidgets('plan: shown as text, draft flagged, delete ($lang)', (
