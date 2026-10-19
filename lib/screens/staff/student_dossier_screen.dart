@@ -797,6 +797,14 @@ class _Identity extends StatelessWidget {
                 L('الهاتف', 'Phone'),
                 p.strOr('phone') == null ? null : '‎${p.str('phone')}',
               ),
+              (
+                L('جوال الأب', "Father's mobile"),
+                p.strOr('fatherMobile') == null ? null : '‎${p.str('fatherMobile')}',
+              ),
+              (
+                L('جوال الأم', "Mother's mobile"),
+                p.strOr('motherMobile') == null ? null : '‎${p.str('motherMobile')}',
+              ),
               (L('البريد', 'Email'), p.strOr('email')),
               (L('العنوان', 'Address'), p.strOr('address')),
               (L('المدينة', 'City'), p.strOr('city')),

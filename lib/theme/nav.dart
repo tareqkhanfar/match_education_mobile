@@ -1642,11 +1642,12 @@ const _supervisorScreens = {
   AppScreen.comparison,
 };
 
-/// الممرض: الصحة ونماذج التمريض.
+/// الممرض: الصحة ونماذج التمريض والحضور والغياب.
 const _nurseScreens = {
   ..._alwaysScreens,
   AppScreen.wellbeing,
   AppScreen.specialistForms,
+  AppScreen.attendance,
 };
 
 const _financeScreens = {

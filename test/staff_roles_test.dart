@@ -55,7 +55,7 @@ void main() {
     final nr = _session(Role.secretary, staff: 'nurse', hidesFinance: true);
     expect(allowsScreen(nr, AppScreen.specialistForms), isTrue);
     expect(allowsScreen(nr, AppScreen.fees), isFalse);
-    expect(allowsScreen(nr, AppScreen.attendance), isFalse);
+    expect(allowsScreen(nr, AppScreen.attendance), isTrue);
     final tabs = tabsFor(nr, Role.secretary).map((t) => t.screen).toList();
     expect(tabs, isNot(contains(AppScreen.fees)));
     expect(tabs, contains(AppScreen.specialistForms));

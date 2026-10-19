@@ -267,8 +267,8 @@ class NurseHome extends StatelessWidget {
                     ),
                     Text(
                       L(
-                        'نماذج التمريض والمراسلات. الملف الصحي وزيارات العيادة وتقاريرها من نسخة الويب.',
-                        'Nursing forms and mail. Health files, clinic visits and their reports are on the web.',
+                        'نماذج التمريض والحضور والغياب والمراسلات. الملف الصحي وزيارات العيادة وتقاريرها من نسخة الويب.',
+                        'Nursing forms, attendance and mail. Health files, clinic visits and their reports are on the web.',
                       ).of(context),
                       style: TextStyle(fontSize: 12, color: c.muted),
                     ),
@@ -284,6 +284,11 @@ class NurseHome extends StatelessWidget {
             AppScreen.specialistForms,
             L('نماذج التمريض', 'Nursing forms'),
             Icons.assignment_rounded,
+          ),
+          (
+            AppScreen.attendance,
+            L('الحضور والغياب', 'Attendance'),
+            Icons.how_to_reg_rounded,
           ),
           (AppScreen.mail, L('المراسلات', 'Mail'), Icons.mail_rounded),
           (
