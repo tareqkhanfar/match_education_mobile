@@ -1122,8 +1122,8 @@ class _ColumnActions extends StatelessWidget {
             Icons.playlist_add_rounded,
             '${L('إضافة امتحان تحت', 'Add an assessment under').of(context)} «${parent!.str('component_name')}»',
             L(
-              'يظهر لكل شعب المادة التي تتبع الخطة نفسها',
-              'Appears for every section on the same plan',
+              'لهذه الشعبة فقط — لا يظهر في شعب المادة الأخرى',
+              'This section only — the other sections are unaffected',
             ).of(context),
             () async {
               final result = await _askNewAssessment(
@@ -1162,6 +1162,7 @@ class _ColumnActions extends StatelessWidget {
               if (result == null || !context.mounted) return;
               await act(
                 () => api.setAggregation(
+                  studentGroup: choice.group,
                   course: choice.course!,
                   componentName: parent!.str('component_name'),
                   mode: result.$1,

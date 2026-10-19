@@ -184,13 +184,16 @@ extension TeacherApi on Api {
   });
 
   /// كيف يجمع التصنيف امتحاناته: `sum` | `average` | `best_n` | `worst_drop`.
+  /// للشعبة المفتوحة وحدها: شعبة أخرى من المادة نفسها تبقى على طريقتها.
   Future<Map<String, dynamic>> setAggregation({
+    required String studentGroup,
     required String course,
     required String componentName,
     required String mode,
     int n = 0,
     String? program,
   }) => _post('gradebook.set_aggregation', {
+    'student_group': studentGroup,
     'course': course,
     'component_name': componentName,
     'mode': mode,

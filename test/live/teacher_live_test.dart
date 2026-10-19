@@ -258,6 +258,7 @@ void main() {
 
       await ok(
         api.setAggregation(
+          studentGroup: section,
           course: course,
           componentName: 'الاختبارات القصيرة',
           mode: 'best_n',
@@ -267,6 +268,7 @@ void main() {
       );
       await ok(
         api.setAggregation(
+          studentGroup: section,
           course: course,
           componentName: 'الاختبارات القصيرة',
           mode: 'sum',
