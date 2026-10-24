@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../models/json.dart';
 import '../models/models.dart';
 import 'client.dart';
 
@@ -1233,6 +1234,10 @@ class Api {
 
   Future<void> unblockUser(String user) =>
       client.post<dynamic>('moderation.unblock_user', {'user': user});
+
+  /// الصفحات التي حجبتها المدرسة عن صاحب الحساب، ولماذا (حجب الصفحات).
+  Future<Map<String, dynamic>> pageBlocks() async =>
+      asMap(await client.get<dynamic>('page_blocks.mine', const {}));
 
   Future<List<BlockedUser>> myBlocks() async {
     final d = await client.get<Map<String, dynamic>>(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/strings.dart';
+import '../models/json.dart';
 import '../models/models.dart';
 
 /// Tabs, menu groups and screen titles, transcribed from the prototype's
@@ -1708,3 +1709,80 @@ List<MenuGroup> menuFor(Session? session, Role role) => [
           if (e.screen == null || allowsScreen(session, e.screen!)) e,
       ]),
 ];
+
+/// صفحات الموقع التي تقابل كل شاشة: حجبٌ على الصفحة يُغلق الشاشة أيضاً
+/// (حجب الصفحات). الرئيسية والتنبيهات والملف الشخصي وكلمة المرور والمساعدة
+/// والإعدادات لا تُحجب أبداً، فلا تظهر هنا.
+const screenPages = <AppScreen, List<String>>{
+  AppScreen.schedule: ['/app/timetable'],
+  AppScreen.attendance: ['/app/attendance'],
+  AppScreen.grades: ['/app/gradebook', '/app/record'],
+  AppScreen.assignments: ['/app/assignments'],
+  AppScreen.fees: ['/app/fees'],
+  AppScreen.statement: ['/app/fees'],
+  AppScreen.familyFinance: ['/app/fees'],
+  AppScreen.chat: ['/app/communication'],
+  AppScreen.quizzes: ['/app/quizzes'],
+  AppScreen.reports: ['/app/reports'],
+  AppScreen.wellbeing: ['/app/health', '/app/behaviour'],
+  AppScreen.activities: ['/app/activities'],
+  AppScreen.resources: ['/app/resources'],
+  AppScreen.surveys: ['/app/surveys'],
+  AppScreen.certificates: ['/app/certificates'],
+  AppScreen.people: ['/app/students'],
+  AppScreen.classes: ['/app/classes'],
+  AppScreen.admissions: ['/app/admissions'],
+  AppScreen.admissionRequests: ['/app/admission-requests'],
+  AppScreen.transfers: ['/app/transfers'],
+  AppScreen.coverTable: ['/app/day-schedule'],
+  AppScreen.dutyRota: ['/app/day-schedule'],
+  AppScreen.exams: ['/app/exams'],
+  AppScreen.enrollment: ['/app/enrollment'],
+  AppScreen.finals: ['/app/finals'],
+  AppScreen.library: ['/app/library'],
+  AppScreen.transport: ['/app/transport'],
+  AppScreen.calendar: ['/app/calendar'],
+  AppScreen.mail: ['/app/mail'],
+  AppScreen.evaluations: ['/app/evaluations'],
+  AppScreen.periodicEvaluations: ['/app/periodic-evaluations'],
+  AppScreen.classLog: ['/app/class-log'],
+  AppScreen.term: ['/app/term'],
+  AppScreen.termReview: ['/app/term'],
+  AppScreen.marksRecord: ['/app/record'],
+  AppScreen.quarterResults: ['/app/quarter-results'],
+  AppScreen.specialistForms: [
+    '/app/forms/nursing',
+    '/app/forms/counselling',
+    '/app/forms/school',
+  ],
+  AppScreen.appraisal: ['/app/appraisal'],
+  AppScreen.drive: ['/app/files'],
+  AppScreen.classFiles: ['/app/files'],
+  AppScreen.subjects: ['/app/subjects'],
+  AppScreen.teachers: ['/app/teachers'],
+  AppScreen.guardians: ['/app/guardians'],
+  AppScreen.appointments: ['/app/appointments'],
+  AppScreen.community: ['/app/community'],
+  AppScreen.printRequests: ['/app/print-requests'],
+  AppScreen.secretaries: ['/app/secretaries'],
+  AppScreen.leadershipReports: ['/app/leadership-reports'],
+  AppScreen.promotion: ['/app/promotion'],
+};
+
+/// الحجب الذي يُغلق [screen] على صاحب الحساب، أو `null`.
+Map<String, dynamic>? blockOfScreen(
+  Map<String, dynamic>? data,
+  AppScreen screen,
+) {
+  if (data == null) return null;
+  final pages = screenPages[screen];
+  if (pages == null) return null;
+  for (final b in data.objs('blocks')) {
+    if (b.flag('everything')) return b;
+    final closed = asStrings(b['pages']);
+    for (final page in pages) {
+      if (closed.any((p) => page == p || page.startsWith('$p/'))) return b;
+    }
+  }
+  return null;
+}

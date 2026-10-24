@@ -48,6 +48,28 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   String? _activeChild;
   PeriodContext? _period;
   int _periodVersion = 0;
+  Map<String, dynamic>? _pageBlocks;
+  DateTime _pageBlocksAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// ما حجبته المدرسة عن صاحب الحساب (حجب الصفحات)، أو `null` قبل تحميله.
+  Map<String, dynamic>? get pageBlocks => _pageBlocks;
+
+  /// يُحدَّث عند الدخول، ثم مرة في الدقيقة على الأكثر مع التنقّل بين الشاشات
+  /// والعودة إلى التطبيق — فيسري حجبٌ جديد دون إعادة تشغيل.
+  Future<void> refreshPageBlocks({bool force = false}) async {
+    if (_session == null) return;
+    if (!force &&
+        DateTime.now().difference(_pageBlocksAt) < const Duration(minutes: 1)) {
+      return;
+    }
+    _pageBlocksAt = DateTime.now();
+    try {
+      _pageBlocks = await api.pageBlocks();
+      notifyListeners();
+    } catch (_) {
+      // بلا اتصال: يبقى آخر ما عُرف.
+    }
+  }
 
   Session? get session => _session;
 
@@ -114,6 +136,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) return;
     if (!signedIn) return;
+    unawaited(refreshPageBlocks());
     // فحص واحد كل خمس دقائق يكفي؛ الاستئناف المتكرّر لا يُغرق الشبكة.
     if (DateTime.now().difference(_lastCheck) < const Duration(minutes: 5)) {
       return;
@@ -176,6 +199,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       await _restoreActiveChild(prefs);
       unawaited(Push.init(api));
       unawaited(loadPeriod());
+      unawaited(refreshPageBlocks(force: true));
     }
     _lastCheck = DateTime.now();
     _ready = true;
@@ -256,6 +280,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       // الابن الواحد لا سؤال فيه، فيُفتح مباشرة.
       if (role == Role.parent && children.length > 1) _activeChild = null;
       unawaited(loadPeriod());
+      unawaited(refreshPageBlocks(force: true));
       // تسجيل الجهاز بعد الدخول لا قبله: التسجيل يربط الرمز بالحساب،
       // ويحتاج جلسة قائمة.
       unawaited(Push.init(api));
@@ -322,6 +347,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
     await _forgetSession();
     _session = null;
+    _pageBlocks = null;
     _activeChild = null;
     _signInError = Strings(_language).errAuth;
     notifyListeners();
@@ -337,6 +363,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     await prefs.setBool(_signedOutKey, true);
     await _forgetSession();
     _session = null;
+    _pageBlocks = null;
     _activeChild = null;
     _period = null;
     AppLock.instance.reset();

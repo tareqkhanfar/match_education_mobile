@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart' hide Text;
 import 'package:provider/provider.dart';
 
@@ -318,10 +320,16 @@ class _ScreenHostState extends State<_ScreenHost> {
   void didUpdateWidget(covariant _ScreenHost old) {
     super.didUpdateWidget(old);
     if (!_built.contains(widget.screen)) _built.add(widget.screen);
+    if (old.screen != widget.screen) {
+      unawaited(context.read<AppState>().refreshPageBlocks());
+    }
   }
 
   Widget _build(AppScreen screen) {
     final session = context.read<AppState>().session;
+    // صفحة حجبتها المدرسة عن صاحب الحساب: يُقال له ذلك ولماذا وإلى متى.
+    final block = blockOfScreen(context.watch<AppState>().pageBlocks, screen);
+    if (block != null) return _PageBlockedView(block: block);
     // رابطٌ أو اختصار يقود دوراً إلى شاشة خارج صلاحياته: يُقال السبب بدل
     // رفضٍ من الخادم بلا شرح.
     if (!allowsScreen(session, screen)) {
@@ -872,4 +880,96 @@ Widget buildAppScreen(
     AppScreen.settings => SettingsScreen(onOpen: onNavigate),
     AppScreen.menu => MenuScreen(onNavigate: onNavigate),
   };
+}
+
+/// ما يراه من حُجبت عنه صفحة: قرار الإدارة ورسالتها ومتى يُرفع.
+class _PageBlockedView extends StatelessWidget {
+  const _PageBlockedView({required this.block});
+
+  final Map<String, dynamic> block;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final ends = block.str('endsOn');
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(22, 40, 22, 30),
+      children: [
+        Center(
+          child: Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+              color: c.tone(Tone.muted).$1,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Icon(
+              block.flag('everything')
+                  ? Icons.block_rounded
+                  : Icons.lock_rounded,
+              size: 32,
+              color: c.tone(Tone.muted).$2,
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          block.flag('everything')
+              ? L(
+                  'الوصول محجوب مؤقتاً',
+                  'Access is temporarily blocked',
+                ).of(context)
+              : L('هذه الصفحة محجوبة', 'This page is blocked').of(context),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          L('بقرار من إدارة المدرسة', "By the school's decision").of(context),
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 12.5, color: c.muted),
+        ),
+        const SizedBox(height: 20),
+        AppCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                block.str('title'),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 14.5,
+                ),
+              ),
+              if (block.str('message').isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(
+                  block.str('message'),
+                  style: TextStyle(fontSize: 13, color: c.muted, height: 1.5),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Icon(Icons.event_rounded, size: 16, color: c.muted),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                ends.isNotEmpty
+                    ? '${L('يُرفع الحجب تلقائياً', 'Lifts automatically').of(context)}: ${ends.length > 16 ? ends.substring(0, 16) : ends}'
+                    : L(
+                        'يبقى حتى ترفعه إدارة المدرسة.',
+                        'Until the school lifts it.',
+                      ).of(context),
+                style: TextStyle(fontSize: 12, color: c.muted),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }
