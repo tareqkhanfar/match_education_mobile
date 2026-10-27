@@ -309,7 +309,13 @@ void main() {
         hasLength(1),
       );
       await shoot(tester, 'plan-copy-$lang');
-      // The lesson without a plan is ticked; the one with its own is not.
+      // Nothing is ticked to begin with: the teacher picks the sections.
+      expect(
+        find.text(lang == 'ar' ? 'نسخ إلى 0 حصة' : 'Copy to 0 lessons'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('الصف الأول - ب'));
+      await tester.pumpAndSettle();
       await tester.tap(
         find.text(lang == 'ar' ? 'نسخ إلى 1 حصة' : 'Copy to 1 lessons'),
       );

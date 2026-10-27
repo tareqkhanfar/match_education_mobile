@@ -351,12 +351,10 @@ class _CopyPlanSheetState extends State<_CopyPlanSheet> {
       future: _targets,
       builder: (context, snap) {
         final lessons = snap.data ?? const <Map<String, dynamic>>[];
-        final picked =
-            _chosen ??
-            {
-              for (final l in lessons)
-                if (!l.flag('hasPlan')) l.str('course_schedule'),
-            };
+        // لا شيء مختار في البداية: المعلم يختار الشعب بنفسه، و«تحديد الكل»
+        // بضغطة.
+        final picked = _chosen ?? <String>{};
+        final allPicked = lessons.isNotEmpty && picked.length == lessons.length;
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -384,6 +382,33 @@ class _CopyPlanSheetState extends State<_CopyPlanSheet> {
                 ),
               )
             else ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  children: [
+                    Text(
+                      '${picked.length} / ${lessons.length}',
+                      style: TextStyle(color: c.muted, fontSize: 12),
+                    ),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: () => setState(() {
+                        _chosen = allPicked
+                            ? <String>{}
+                            : {
+                                for (final l in lessons)
+                                  l.str('course_schedule'),
+                              };
+                      }),
+                      child: Text(
+                        allPicked
+                            ? L('إلغاء التحديد', 'Clear').of(context)
+                            : L('تحديد الكل', 'Select all').of(context),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               for (final l in lessons)
                 CheckboxListTile(
                   value: picked.contains(l.str('course_schedule')),
