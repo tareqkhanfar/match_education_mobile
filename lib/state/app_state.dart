@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/api.dart';
@@ -14,6 +13,7 @@ import '../models/period.dart';
 import 'app_lock.dart';
 import 'push.dart';
 import 'saved_credentials.dart';
+import '../api/secure_storage.dart';
 
 /// Session, theme and the active-child choice — the mobile counterpart of the
 /// web app's `AppProvider` (`src/lib/app-context.tsx`).
@@ -35,9 +35,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// آخر جلسة معروفة، ليفتح التطبيق على صاحبه حين لا يصل إلى الخادم.
   static const _sessionCacheKey = 'match_edu_session_cache';
-  static const _secure = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
-  );
+  // المخزن الآمن الوحيد في التطبيق — انظر secure_storage.dart.
 
   Session? _session;
   bool _ready = false;
@@ -163,7 +161,45 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
+  /// كم ينتظر الإقلاع الخادمَ قبل أن يفتح على آخر حساب معروف: شبكة
+  /// بطيئة لا تُبقي التطبيق على شاشة التحميل.
+  static const _bootNetwork = Duration(seconds: 12);
+
+  /// ترك المستخدم الإقلاع بزر «تسجيل الدخول من جديد»: ما يصل بعدها من
+  /// الإقلاع القديم لا يُطبَّق.
+  bool _abandoned = false;
+
+  /// الإقلاع لا يعلق أبداً.
+  ///
+  /// قبل هذا كان أي استثناء أثناء الإقلاع — مخزن آمن تالف على أندرويد
+  /// خصوصاً — يوقفه قبل `_ready = true`، والدالة تُستدعى بلا انتظار فلا
+  /// يراه أحد: يبقى التطبيق يدور على شاشة التحميل حتى «مسح البيانات».
+  /// الآن ينتهي دائماً: بالحساب، أو بآخر حساب معروف، أو بشاشة الدخول.
   Future<void> bootstrap() async {
+    try {
+      await _bootstrap();
+    } catch (e) {
+      debugPrint('bootstrap: $e');
+      if (!_abandoned) _session = null;
+    } finally {
+      _lastCheck = DateTime.now();
+      _ready = true;
+      notifyListeners();
+    }
+  }
+
+  /// مخرج المستخدم من إقلاع طال: يُمسح ما على الجهاز من جلسة وبيانات
+  /// محفوظة ويفتح شاشة الدخول — بدل «مسح بيانات التطبيق» من الإعدادات.
+  Future<void> startOver() async {
+    _abandoned = true;
+    _session = null;
+    await secureWipe();
+    await api.client.clearSession();
+    _ready = true;
+    notifyListeners();
+  }
+
+  Future<void> _bootstrap() async {
     final prefs = await SharedPreferences.getInstance();
     final storedTheme = prefs.getString(_themeKey);
     if (storedTheme == 'dark') _themeMode = ThemeMode.dark;
@@ -173,7 +209,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     Session? session;
     if (api.client.hasSession) {
       try {
-        session = await api.me();
+        session = await api.me().timeout(_bootNetwork);
         await _cacheSession();
       } on ApiError catch (e) {
         if (e.isUnauthorised) {
@@ -194,6 +230,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     // أن يُتذكَّر — نُدخله بهدوء بدل أن نعرض عليه شاشة الدخول.
     session ??= await _silentSignIn();
 
+    if (_abandoned) return;
     _session = session;
     if (session != null) {
       await _restoreActiveChild(prefs);
@@ -201,9 +238,6 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       unawaited(loadPeriod());
       unawaited(refreshPageBlocks(force: true));
     }
-    _lastCheck = DateTime.now();
-    _ready = true;
-    notifyListeners();
   }
 
   /// الدخول بكلمة المرور المحفوظة، دون أي أثر على الشاشة.
@@ -217,7 +251,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final saved = await SavedCredentials.read();
     if (saved == null) return null;
     try {
-      final session = await api.login(saved.email, saved.password);
+      final session = await api
+          .login(saved.email, saved.password)
+          .timeout(_bootNetwork);
       await _cacheSession();
       return session;
     } on ApiError catch (e) {
@@ -232,13 +268,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final raw = api.lastSessionJson;
     if (raw == null) return;
     try {
-      await _secure.write(key: _sessionCacheKey, value: jsonEncode(raw));
+      await secureWrite(_sessionCacheKey, jsonEncode(raw));
     } catch (_) {}
   }
 
   Future<Session?> _cachedSession() async {
     try {
-      final raw = await _secure.read(key: _sessionCacheKey);
+      final raw = await secureRead(_sessionCacheKey);
       if (raw == null || raw.isEmpty) return null;
       return Session.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } catch (_) {
@@ -248,7 +284,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> _forgetSession() async {
     try {
-      await _secure.delete(key: _sessionCacheKey);
+      await secureDelete(_sessionCacheKey);
     } catch (_) {}
   }
 

@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
 import 'logger.dart';
+import 'secure_storage.dart';
 
 /// Where the session cookie is kept between runs.
 ///
@@ -17,21 +17,25 @@ abstract class TokenStore {
   Future<void> delete();
 }
 
-/// The real store — the OS keychain / Android keystore.
+/// The real store — the OS keychain / Android keystore, through the app's one
+/// secure store (`secure_storage.dart`). Never throws and never waits long: a
+/// token that cannot be read means signing in again, not an app stuck on its
+/// splash.
 class SecureTokenStore implements TokenStore {
-  const SecureTokenStore([this._storage = const FlutterSecureStorage()]);
+  const SecureTokenStore();
 
-  final FlutterSecureStorage _storage;
   static const _key = 'match_edu_sid';
 
   @override
-  Future<String?> read() => _storage.read(key: _key);
+  Future<String?> read() => secureRead(_key);
 
   @override
-  Future<void> write(String value) => _storage.write(key: _key, value: value);
+  Future<void> write(String value) async {
+    await secureWrite(_key, value);
+  }
 
   @override
-  Future<void> delete() => _storage.delete(key: _key);
+  Future<void> delete() => secureDelete(_key);
 }
 
 /// In-memory store, for tests and for any run without a keychain.

@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import '../api/secure_storage.dart';
 
 /// بيانات الدخول المحفوظة على الجهاز.
 ///
@@ -16,12 +16,8 @@ class SavedCredentials {
   static const _emailKey = 'saved_email';
   static const _passwordKey = 'saved_password';
 
-  // الإصدار ١١ من المكتبة يشترط compileSdk 37، وهذا المشروع مثبّت على 36
-  // لأن حزمة الـSDK هنا تُنزّل API 37 في مجلّد "android-37.0" لا يستطيع
-  // Gradle حلّه. فبقينا على الإصدار ٩، ومعه يلزم طلب التعمية صراحةً.
-  static const _store = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
-  );
+  // المخزن الآمن الوحيد في التطبيق (secure_storage.dart): إعداد واحد
+  // لكل القيم، ومهلة لكل قراءة، فلا يعلق الإقلاع على مفتاح تالف.
 
   /// ما هو محفوظ الآن، أو `null` إن لم يُحفظ شيء.
   ///
@@ -30,8 +26,8 @@ class SavedCredentials {
   /// يمنع صاحبه من الدخول.
   static Future<({String email, String password})?> read() async {
     try {
-      final email = await _store.read(key: _emailKey);
-      final password = await _store.read(key: _passwordKey);
+      final email = await secureRead(_emailKey);
+      final password = await secureRead(_passwordKey);
       if (email == null || password == null) return null;
       if (email.isEmpty || password.isEmpty) return null;
       return (email: email, password: password);
@@ -45,8 +41,8 @@ class SavedCredentials {
 
   static Future<void> save(String email, String password) async {
     try {
-      await _store.write(key: _emailKey, value: email);
-      await _store.write(key: _passwordKey, value: password);
+      await secureWrite(_emailKey, email);
+      await secureWrite(_passwordKey, password);
     } catch (e) {
       debugPrint('SavedCredentials.save: $e');
     }
@@ -58,9 +54,9 @@ class SavedCredentials {
   /// غيّرها.
   static Future<void> updatePasswordIfSaved(String password) async {
     try {
-      final email = await _store.read(key: _emailKey);
+      final email = await secureRead(_emailKey);
       if (email == null || email.isEmpty) return;
-      await _store.write(key: _passwordKey, value: password);
+      await secureWrite(_passwordKey, password);
     } catch (e) {
       debugPrint('SavedCredentials.update: $e');
     }
@@ -68,8 +64,8 @@ class SavedCredentials {
 
   static Future<void> clear() async {
     try {
-      await _store.delete(key: _emailKey);
-      await _store.delete(key: _passwordKey);
+      await secureDelete(_emailKey);
+      await secureDelete(_passwordKey);
     } catch (e) {
       debugPrint('SavedCredentials.clear: $e');
     }

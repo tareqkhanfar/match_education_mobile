@@ -1,4 +1,4 @@
-import 'dart:async' show unawaited;
+import 'dart:async' show Timer, unawaited;
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/material.dart';
@@ -182,8 +182,33 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
   }
 }
 
-class _Splash extends StatelessWidget {
+/// شاشة التحميل. إن طال الانتظار تعرض مخرجاً: «تسجيل الدخول من جديد» يمسح
+/// ما على الجهاز من جلسة ويفتح شاشة الدخول — بدل أن يبقى المستخدم يدور حتى
+/// يمسح بيانات التطبيق من إعدادات أندرويد.
+class _Splash extends StatefulWidget {
   const _Splash();
+
+  @override
+  State<_Splash> createState() => _SplashState();
+}
+
+class _SplashState extends State<_Splash> {
+  bool _slow = false;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(seconds: 12), () {
+      if (mounted) setState(() => _slow = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -191,29 +216,57 @@ class _Splash extends StatelessWidget {
     return Scaffold(
       backgroundColor: c.sidebar,
       body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 76,
-              height: 76,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.95),
-                borderRadius: BorderRadius.circular(22),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 76,
+                height: 76,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.95),
+                  borderRadius: BorderRadius.circular(22),
+                ),
+                child: Image.asset(
+                  'assets/brand/app-logo.png',
+                  fit: BoxFit.contain,
+                ),
               ),
-              child: Image.asset(
-                'assets/brand/app-logo.png',
-                fit: BoxFit.contain,
+              const SizedBox(height: 22),
+              SizedBox(
+                width: 22,
+                height: 22,
+                child: CircularProgressIndicator(strokeWidth: 2.2, color: c.warm),
               ),
-            ),
-            const SizedBox(height: 22),
-            SizedBox(
-              width: 22,
-              height: 22,
-              child: CircularProgressIndicator(strokeWidth: 2.2, color: c.warm),
-            ),
-          ],
+              if (_slow) ...[
+                const SizedBox(height: 22),
+                Text(
+                  L(
+                    'يستغرق التحميل وقتاً أطول من المعتاد.',
+                    'This is taking longer than usual.',
+                  ).of(context),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.85),
+                    fontSize: 13.5,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: () => context.read<AppState>().startOver(),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    side: BorderSide(color: Colors.white.withValues(alpha: 0.6)),
+                  ),
+                  child: Text(
+                    L('تسجيل الدخول من جديد', 'Sign in again').of(context),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
