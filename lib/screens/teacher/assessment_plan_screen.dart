@@ -184,6 +184,10 @@ class _AssessmentPlanScreenState extends State<AssessmentPlanScreen> {
         course: widget.course,
         categories: categories,
         termTotal: _termTotal,
+        // كما تظهر هنا: علامة المادة في كل ربع (قد تختلف عن وزن الربع).
+        quarterTotals: {
+          for (final q in _quarters) q.str('name'): _quarterTotal(q.str('name')),
+        },
         certificateMax: _certMax,
       ),
       success: L('تم حفظ خطة التقييم', 'Assessment plan saved').of(context),

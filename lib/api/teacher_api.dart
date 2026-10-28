@@ -82,11 +82,13 @@ extension TeacherApi on Api {
     required String course,
     required List<Map<String, dynamic>> categories,
     double? termTotal,
+    Map<String, double>? quarterTotals,
     double? certificateMax,
   }) => _post('assessment_plan.save_plan', {
     'course': course,
     'categories': categories,
     'term_total': ?termTotal,
+    'quarter_totals': ?quarterTotals,
     'certificate_max': ?certificateMax,
   });
 
