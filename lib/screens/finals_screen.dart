@@ -252,8 +252,10 @@ class _SubjectRow extends StatelessWidget {
             // On the certificate's own scale («170/200»); a percentage only
             // for rows from before the scale existed.
             Num(
-              subject['certificate_mark'] != null &&
-                      subject['certificate_max'] != null
+              subject['pass_fail'] == true && subject['verdict'] != null
+                  ? subject['verdict'] as String
+                  : subject['certificate_mark'] != null &&
+                        subject['certificate_max'] != null
                   ? '${fmtNum(subject['certificate_mark'] as num)}/${fmtNum(subject['certificate_max'] as num)}'
                   : '${pct.round()}%',
               style: TextStyle(

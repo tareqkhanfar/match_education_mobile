@@ -908,7 +908,10 @@ class _GradesData {
       return _SubjectRow(
         name: (row['course'] ?? row['subject'] ?? row['name']) as String? ?? '',
         percentage: percentage,
-        scoreLabel: score != null && max != null
+        // «مرض / غير مرض» subjects print the verdict, not a mark.
+        scoreLabel: row['pass_fail'] == true && row['verdict'] != null
+            ? row['verdict'] as String
+            : score != null && max != null
             ? '${score.round()}/${max.round()}'
             : '${percentage.round()}%',
         // التقدير بلغة الشاشة: الخادم يرسل العربية وحدها، والرمز ثابت.

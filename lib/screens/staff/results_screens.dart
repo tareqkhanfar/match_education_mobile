@@ -440,7 +440,9 @@ class _QuarterCard extends StatelessWidget {
                   Num(
                     // On the certificate's scale, as printed; the raw
                     // term marks only for an older server.
-                    asMap(e.value)['certificateMarks'] != null
+                    asMap(e.value)['passFail'] == true
+                        ? asMap(e.value).str('verdict')
+                        : asMap(e.value)['certificateMarks'] != null
                         ? '${fmtNum(asMap(e.value).dblOr('certificateMarks'))} / ${fmtNum(asMap(e.value).dblOr('certificateTotal'))}'
                         : '${fmtNum(asMap(e.value).dblOr('marks'))} / ${fmtNum(asMap(e.value).dblOr('totalMarks'))}',
                     style: TextStyle(fontSize: 12, color: c.fg),
