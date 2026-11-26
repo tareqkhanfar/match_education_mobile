@@ -103,6 +103,7 @@ class Session {
     this.roleLabel = '',
     this.readOnly = false,
     this.hidesFinance = false,
+    this.rewards = false,
   });
 
   factory Session.fromJson(Map<String, dynamic> json) {
@@ -122,8 +123,12 @@ class Session {
       roleLabel: json['roleLabel'] as String? ?? '',
       readOnly: json['readOnly'] == true,
       hidesFinance: json['hidesFinance'] == true,
+      rewards: (json['features'] as Map?)?['rewards'] == true,
     );
   }
+
+  /// The school has the التحفيز add-on (session `features.rewards`).
+  final bool rewards;
 
   final String user;
   final String email;

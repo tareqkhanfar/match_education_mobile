@@ -17,6 +17,9 @@
   "context": {
    "academic_year": "2025-2026",
    "academic_term": "2025-2026 (الفصل الثاني)"
+  },
+  "features": {
+   "rewards": true
   }
  },
  "academics.list_subjects": [
@@ -21276,5 +21279,1087 @@
     "missing": 129
    }
   ]
+ },
+ "rewards.overview": {
+  "accessories": [
+   {
+    "key": "none",
+    "level": 1,
+    "title": "بدون"
+   },
+   {
+    "key": "cap",
+    "level": 1,
+    "title": "قبعة"
+   },
+   {
+    "key": "bow",
+    "level": 1,
+    "title": "فيونكة"
+   },
+   {
+    "key": "glasses",
+    "level": 2,
+    "title": "نظارة"
+   },
+   {
+    "key": "headphones",
+    "level": 3,
+    "title": "سماعات"
+   },
+   {
+    "key": "flower",
+    "level": 4,
+    "title": "زهرة"
+   },
+   {
+    "key": "star",
+    "level": 5,
+    "title": "نجمة"
+   },
+   {
+    "key": "scarf",
+    "level": 6,
+    "title": "وشاح"
+   },
+   {
+    "key": "graduation",
+    "level": 7,
+    "title": "قبعة التخرج"
+   },
+   {
+    "key": "halo",
+    "level": 8,
+    "title": "هالة"
+   },
+   {
+    "key": "crown",
+    "level": 9,
+    "title": "تاج"
+   },
+   {
+    "key": "laurel",
+    "level": 10,
+    "title": "إكليل الغار"
+   }
+  ],
+  "avatarParts": {
+   "bg": 6,
+   "body": 8,
+   "eyes": 6,
+   "mouth": 6
+  },
+  "canSetup": true,
+  "enabled": true,
+  "enabledOn": "2026-11-26",
+  "levels": [
+   {
+    "level": 1,
+    "points": 0,
+    "title": "مبتدئ"
+   },
+   {
+    "level": 2,
+    "points": 50,
+    "title": "مستكشف"
+   },
+   {
+    "level": 3,
+    "points": 120,
+    "title": "نشيط"
+   },
+   {
+    "level": 4,
+    "points": 220,
+    "title": "مجتهد"
+   },
+   {
+    "level": 5,
+    "points": 350,
+    "title": "متألق"
+   },
+   {
+    "level": 6,
+    "points": 520,
+    "title": "مبدع"
+   },
+   {
+    "level": 7,
+    "points": 730,
+    "title": "متميز"
+   },
+   {
+    "level": 8,
+    "points": 980,
+    "title": "قائد"
+   },
+   {
+    "level": 9,
+    "points": 1280,
+    "title": "نجم"
+   },
+   {
+    "level": 10,
+    "points": 1650,
+    "title": "أسطورة"
+   }
+  ],
+  "skills": [
+   {
+    "code": "participation",
+    "color": "#2563eb",
+    "enabled": true,
+    "icon": "✋",
+    "points": 1,
+    "sortOrder": 0,
+    "standard": true,
+    "title": "مشاركة"
+   },
+   {
+    "code": "effort",
+    "color": "#ea580c",
+    "enabled": true,
+    "icon": "💪",
+    "points": 1,
+    "sortOrder": 1,
+    "standard": true,
+    "title": "اجتهاد"
+   },
+   {
+    "code": "helping",
+    "color": "#16a34a",
+    "enabled": true,
+    "icon": "🤝",
+    "points": 2,
+    "sortOrder": 2,
+    "standard": true,
+    "title": "مساعدة زميل"
+   },
+   {
+    "code": "teamwork",
+    "color": "#7c3aed",
+    "enabled": true,
+    "icon": "🧩",
+    "points": 1,
+    "sortOrder": 3,
+    "standard": true,
+    "title": "عمل جماعي"
+   },
+   {
+    "code": "creativity",
+    "color": "#ca8a04",
+    "enabled": true,
+    "icon": "💡",
+    "points": 2,
+    "sortOrder": 4,
+    "standard": true,
+    "title": "إبداع"
+   },
+   {
+    "code": "kindness",
+    "color": "#0d9488",
+    "enabled": true,
+    "icon": "💚",
+    "points": 1,
+    "sortOrder": 5,
+    "standard": true,
+    "title": "لطف واحترام"
+   },
+   {
+    "code": "leadership",
+    "color": "#db2777",
+    "enabled": true,
+    "icon": "⭐",
+    "points": 2,
+    "sortOrder": 6,
+    "standard": true,
+    "title": "قيادة"
+   },
+   {
+    "code": "discipline",
+    "color": "#475569",
+    "enabled": true,
+    "icon": "✅",
+    "points": 1,
+    "sortOrder": 7,
+    "standard": true,
+    "title": "التزام ونظام"
+   }
+  ],
+  "vendor": true
+ },
+ "rewards.board": {
+  "cap": 15,
+  "forgottenDays": 14,
+  "group": {
+   "id": "الصف الأول - أ",
+   "label": "الصف الأول - أ",
+   "program": "الصف الأول"
+  },
+  "lesson": null,
+  "recent": [
+   {
+    "at": "09:00",
+    "by": "أ. أحمد العبد الله",
+    "canUndo": true,
+    "icon": "💡",
+    "id": "MS-RWD-2026-02640",
+    "points": 2,
+    "skill": "إبداع",
+    "student": "EDU-STU-2026-00006",
+    "studentName": "كريم"
+   }
+  ],
+  "sections": [
+   {
+    "current": false,
+    "id": "الصف الأول - أ",
+    "label": "الصف الأول - أ",
+    "program": "الصف الأول",
+    "students": 11
+   },
+   {
+    "current": false,
+    "id": "الصف الأول - ب",
+    "label": "الصف الأول - ب",
+    "program": "الصف الأول",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الأول - ج",
+    "label": "الصف الأول - ج",
+    "program": "الصف الأول",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الأول - د",
+    "label": "الصف الأول - د",
+    "program": "الصف الأول",
+    "students": 1
+   },
+   {
+    "current": false,
+    "id": "الصف التاسع - أ",
+    "label": "الصف التاسع - أ",
+    "program": "الصف التاسع",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف التاسع - ب",
+    "label": "الصف التاسع - ب",
+    "program": "الصف التاسع",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الثالث - أ",
+    "label": "الصف الثالث - أ",
+    "program": "الصف الثالث",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الثالث - ب",
+    "label": "الصف الثالث - ب",
+    "program": "الصف الثالث",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الثامن - أ",
+    "label": "الصف الثامن - أ",
+    "program": "الصف الثامن",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الثامن - ب",
+    "label": "الصف الثامن - ب",
+    "program": "الصف الثامن",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الثامن - ج",
+    "label": "الصف الثامن - ج",
+    "program": "الصف الثامن",
+    "students": 0
+   },
+   {
+    "current": false,
+    "id": "الصف الثاني - أ",
+    "label": "الصف الثاني - أ",
+    "program": "الصف الثاني",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الثاني - ب",
+    "label": "الصف الثاني - ب",
+    "program": "الصف الثاني",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الثاني عشر - أ",
+    "label": "الصف الثاني عشر - أ",
+    "program": "الصف الثاني عشر",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الثاني عشر - ب",
+    "label": "الصف الثاني عشر - ب",
+    "program": "الصف الثاني عشر",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الحادي عشر - أ",
+    "label": "الصف الحادي عشر - أ",
+    "program": "الصف الحادي عشر",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الحادي عشر - ب",
+    "label": "الصف الحادي عشر - ب",
+    "program": "الصف الحادي عشر",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الخامس - أ",
+    "label": "الصف الخامس - أ",
+    "program": "الصف الخامس",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الخامس - ب",
+    "label": "الصف الخامس - ب",
+    "program": "الصف الخامس",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الرابع - أ",
+    "label": "الصف الرابع - أ",
+    "program": "الصف الرابع",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الرابع - ب",
+    "label": "الصف الرابع - ب",
+    "program": "الصف الرابع",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف الرابع - ج",
+    "label": "الصف الرابع - ج",
+    "program": "الصف الرابع",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف السابع - أ",
+    "label": "الصف السابع - أ",
+    "program": "الصف السابع",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف السابع - ب",
+    "label": "الصف السابع - ب",
+    "program": "الصف السابع",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف السابع - ج",
+    "label": "الصف السابع - ج",
+    "program": "الصف السابع",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف السادس - أ",
+    "label": "الصف السادس - أ",
+    "program": "الصف السادس",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف السادس - ب",
+    "label": "الصف السادس - ب",
+    "program": "الصف السادس",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف العاشر - أ",
+    "label": "الصف العاشر - أ",
+    "program": "الصف العاشر",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف العاشر - ب",
+    "label": "الصف العاشر - ب",
+    "program": "الصف العاشر",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "الصف العاشر - ج",
+    "label": "الصف العاشر - ج",
+    "program": "الصف العاشر",
+    "students": 12
+   },
+   {
+    "current": false,
+    "id": "شعبة اختبار ب",
+    "label": "شعبة اختبار ب",
+    "program": "الصف الأول",
+    "students": 0
+   }
+  ],
+  "skills": [
+   {
+    "code": "participation",
+    "color": "#2563eb",
+    "enabled": true,
+    "icon": "✋",
+    "points": 1,
+    "sortOrder": 0,
+    "standard": true,
+    "title": "مشاركة"
+   },
+   {
+    "code": "effort",
+    "color": "#ea580c",
+    "enabled": true,
+    "icon": "💪",
+    "points": 1,
+    "sortOrder": 1,
+    "standard": true,
+    "title": "اجتهاد"
+   },
+   {
+    "code": "helping",
+    "color": "#16a34a",
+    "enabled": true,
+    "icon": "🤝",
+    "points": 2,
+    "sortOrder": 2,
+    "standard": true,
+    "title": "مساعدة زميل"
+   },
+   {
+    "code": "teamwork",
+    "color": "#7c3aed",
+    "enabled": true,
+    "icon": "🧩",
+    "points": 1,
+    "sortOrder": 3,
+    "standard": true,
+    "title": "عمل جماعي"
+   },
+   {
+    "code": "creativity",
+    "color": "#ca8a04",
+    "enabled": true,
+    "icon": "💡",
+    "points": 2,
+    "sortOrder": 4,
+    "standard": true,
+    "title": "إبداع"
+   },
+   {
+    "code": "kindness",
+    "color": "#0d9488",
+    "enabled": true,
+    "icon": "💚",
+    "points": 1,
+    "sortOrder": 5,
+    "standard": true,
+    "title": "لطف واحترام"
+   },
+   {
+    "code": "leadership",
+    "color": "#db2777",
+    "enabled": true,
+    "icon": "⭐",
+    "points": 2,
+    "sortOrder": 6,
+    "standard": true,
+    "title": "قيادة"
+   },
+   {
+    "code": "discipline",
+    "color": "#475569",
+    "enabled": true,
+    "icon": "✅",
+    "points": 1,
+    "sortOrder": 7,
+    "standard": true,
+    "title": "التزام ونظام"
+   }
+  ],
+  "students": [
+   {
+    "avatar": null,
+    "firstName": "سلمى",
+    "forgotten": true,
+    "id": "EDU-STU-2026-00003",
+    "image": null,
+    "lastEncouraged": "2026-08-02",
+    "level": 1,
+    "name": "سلمى سامي حمدان 3",
+    "today": 0,
+    "year": 23
+   },
+   {
+    "avatar": null,
+    "firstName": "خالد",
+    "forgotten": true,
+    "id": "EDU-STU-2026-00004",
+    "image": null,
+    "lastEncouraged": null,
+    "level": 1,
+    "name": "خالد أحمد قاسم 4",
+    "today": 0,
+    "year": 11
+   },
+   {
+    "avatar": null,
+    "firstName": "كريم",
+    "forgotten": false,
+    "id": "EDU-STU-2026-00006",
+    "image": null,
+    "lastEncouraged": "2026-11-26",
+    "level": 1,
+    "name": "كريم كريم الحلبي 6",
+    "today": 2,
+    "year": 13
+   },
+   {
+    "avatar": null,
+    "firstName": "دانا",
+    "forgotten": true,
+    "id": "EDU-STU-2026-00007",
+    "image": null,
+    "lastEncouraged": null,
+    "level": 1,
+    "name": "دانا سامي زيدان 7",
+    "today": 0,
+    "year": 9
+   },
+   {
+    "avatar": null,
+    "firstName": "بشار",
+    "forgotten": true,
+    "id": "EDU-STU-2026-00008",
+    "image": null,
+    "lastEncouraged": null,
+    "level": 1,
+    "name": "بشار أحمد المصري 8",
+    "today": 0,
+    "year": 8
+   },
+   {
+    "avatar": null,
+    "firstName": "لينا",
+    "forgotten": true,
+    "id": "EDU-STU-2026-00009",
+    "image": null,
+    "lastEncouraged": null,
+    "level": 1,
+    "name": "لينا عمر النجار 9",
+    "today": 0,
+    "year": 9
+   },
+   {
+    "avatar": null,
+    "firstName": "أنس",
+    "forgotten": true,
+    "id": "EDU-STU-2026-00010",
+    "image": null,
+    "lastEncouraged": null,
+    "level": 1,
+    "name": "أنس كريم الخطيب 10",
+    "today": 0,
+    "year": 8
+   },
+   {
+    "avatar": null,
+    "firstName": "أحمد",
+    "forgotten": true,
+    "id": "EDU-STU-2026-00012",
+    "image": null,
+    "lastEncouraged": null,
+    "level": 1,
+    "name": "أحمد أحمد العبد الله 12",
+    "today": 0,
+    "year": 2
+   },
+   {
+    "avatar": null,
+    "firstName": "سارة",
+    "forgotten": true,
+    "id": "EDU-STU-2026-00011",
+    "image": null,
+    "lastEncouraged": null,
+    "level": 1,
+    "name": "سارة سامي السعدي 11",
+    "today": 0,
+    "year": 2
+   },
+   {
+    "avatar": null,
+    "firstName": "رزان",
+    "forgotten": true,
+    "id": "EDU-STU-2026-00005",
+    "image": null,
+    "lastEncouraged": null,
+    "level": 1,
+    "name": "رزان عمر أبو راس 5",
+    "today": 0,
+    "year": 9
+   },
+   {
+    "avatar": {
+     "acc": "cap",
+     "bg": 4,
+     "body": 3,
+     "eyes": 2,
+     "mouth": 1
+    },
+    "firstName": "يوسف",
+    "forgotten": true,
+    "id": "EDU-STU-2026-00002",
+    "image": null,
+    "lastEncouraged": null,
+    "level": 1,
+    "name": "يوسف كريم شاهين 2",
+    "today": 0,
+    "year": 42
+   }
+  ],
+  "totals": {
+   "today": 2,
+   "week": 2
+  }
+ },
+ "rewards.cup?period=week": {
+  "from": "2026-11-22",
+  "label": "2026-11-22 — 2026-11-28",
+  "period": "week",
+  "programs": [
+   {
+    "id": "الصف الأول",
+    "label": "الصف الأول"
+   },
+   {
+    "id": "الصف التاسع",
+    "label": "الصف التاسع"
+   },
+   {
+    "id": "الصف الثالث",
+    "label": "الصف الثالث"
+   },
+   {
+    "id": "الصف الثامن",
+    "label": "الصف الثامن"
+   },
+   {
+    "id": "الصف الثاني",
+    "label": "الصف الثاني"
+   },
+   {
+    "id": "الصف الثاني عشر",
+    "label": "الصف الثاني عشر"
+   },
+   {
+    "id": "الصف الحادي عشر",
+    "label": "الصف الحادي عشر"
+   },
+   {
+    "id": "الصف الخامس",
+    "label": "الصف الخامس"
+   },
+   {
+    "id": "الصف الرابع",
+    "label": "الصف الرابع"
+   },
+   {
+    "id": "الصف السابع",
+    "label": "الصف السابع"
+   },
+   {
+    "id": "الصف السادس",
+    "label": "الصف السادس"
+   },
+   {
+    "id": "الصف العاشر",
+    "label": "الصف العاشر"
+   }
+  ],
+  "sections": [
+   {
+    "average": 4.6,
+    "id": "الصف الأول - ب",
+    "label": "الصف الأول - ب",
+    "mine": false,
+    "points": 55,
+    "program": "الصف الأول",
+    "programLabel": "الصف الأول",
+    "rank": 1,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.2,
+    "id": "الصف الأول - أ",
+    "label": "الصف الأول - أ",
+    "mine": false,
+    "points": 2,
+    "program": "الصف الأول",
+    "programLabel": "الصف الأول",
+    "rank": 2,
+    "rankInGrade": 2,
+    "students": 11
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الأول - ج",
+    "label": "الصف الأول - ج",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الأول",
+    "programLabel": "الصف الأول",
+    "rank": 3,
+    "rankInGrade": 3,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الأول - د",
+    "label": "الصف الأول - د",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الأول",
+    "programLabel": "الصف الأول",
+    "rank": 4,
+    "rankInGrade": 4,
+    "students": 1
+   },
+   {
+    "average": 0.0,
+    "id": "الصف التاسع - أ",
+    "label": "الصف التاسع - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف التاسع",
+    "programLabel": "الصف التاسع",
+    "rank": 5,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف التاسع - ب",
+    "label": "الصف التاسع - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف التاسع",
+    "programLabel": "الصف التاسع",
+    "rank": 6,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثالث - أ",
+    "label": "الصف الثالث - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثالث",
+    "programLabel": "الصف الثالث",
+    "rank": 7,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثالث - ب",
+    "label": "الصف الثالث - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثالث",
+    "programLabel": "الصف الثالث",
+    "rank": 8,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثامن - أ",
+    "label": "الصف الثامن - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثامن",
+    "programLabel": "الصف الثامن",
+    "rank": 9,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثامن - ب",
+    "label": "الصف الثامن - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثامن",
+    "programLabel": "الصف الثامن",
+    "rank": 10,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثاني - أ",
+    "label": "الصف الثاني - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثاني",
+    "programLabel": "الصف الثاني",
+    "rank": 11,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثاني - ب",
+    "label": "الصف الثاني - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثاني",
+    "programLabel": "الصف الثاني",
+    "rank": 12,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثاني عشر - أ",
+    "label": "الصف الثاني عشر - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثاني عشر",
+    "programLabel": "الصف الثاني عشر",
+    "rank": 13,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثاني عشر - ب",
+    "label": "الصف الثاني عشر - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثاني عشر",
+    "programLabel": "الصف الثاني عشر",
+    "rank": 14,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الحادي عشر - أ",
+    "label": "الصف الحادي عشر - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الحادي عشر",
+    "programLabel": "الصف الحادي عشر",
+    "rank": 15,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الحادي عشر - ب",
+    "label": "الصف الحادي عشر - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الحادي عشر",
+    "programLabel": "الصف الحادي عشر",
+    "rank": 16,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الخامس - أ",
+    "label": "الصف الخامس - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الخامس",
+    "programLabel": "الصف الخامس",
+    "rank": 17,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الخامس - ب",
+    "label": "الصف الخامس - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الخامس",
+    "programLabel": "الصف الخامس",
+    "rank": 18,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الرابع - أ",
+    "label": "الصف الرابع - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الرابع",
+    "programLabel": "الصف الرابع",
+    "rank": 19,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الرابع - ب",
+    "label": "الصف الرابع - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الرابع",
+    "programLabel": "الصف الرابع",
+    "rank": 20,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الرابع - ج",
+    "label": "الصف الرابع - ج",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الرابع",
+    "programLabel": "الصف الرابع",
+    "rank": 21,
+    "rankInGrade": 3,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف السابع - أ",
+    "label": "الصف السابع - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف السابع",
+    "programLabel": "الصف السابع",
+    "rank": 22,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف السابع - ب",
+    "label": "الصف السابع - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف السابع",
+    "programLabel": "الصف السابع",
+    "rank": 23,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف السابع - ج",
+    "label": "الصف السابع - ج",
+    "mine": false,
+    "points": 0,
+    "program": "الصف السابع",
+    "programLabel": "الصف السابع",
+    "rank": 24,
+    "rankInGrade": 3,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف السادس - أ",
+    "label": "الصف السادس - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف السادس",
+    "programLabel": "الصف السادس",
+    "rank": 25,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف السادس - ب",
+    "label": "الصف السادس - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف السادس",
+    "programLabel": "الصف السادس",
+    "rank": 26,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف العاشر - أ",
+    "label": "الصف العاشر - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف العاشر",
+    "programLabel": "الصف العاشر",
+    "rank": 27,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف العاشر - ب",
+    "label": "الصف العاشر - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف العاشر",
+    "programLabel": "الصف العاشر",
+    "rank": 28,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف العاشر - ج",
+    "label": "الصف العاشر - ج",
+    "mine": false,
+    "points": 0,
+    "program": "الصف العاشر",
+    "programLabel": "الصف العاشر",
+    "rank": 29,
+    "rankInGrade": 3,
+    "students": 12
+   }
+  ],
+  "to": "2026-11-28"
  }
 }

@@ -7,6 +7,7 @@ import '../l10n/strings.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/nav.dart';
+import 'rewards_screen.dart';
 import 'staff/leadership_reports_screen.dart';
 import 'staff/staff_role_home.dart';
 import '../theme/tokens.dart';
@@ -142,6 +143,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   slots: model.schedule,
                 ),
                 const SizedBox(height: 14),
+                RewardsHomeCard(
+                  onOpen: () => widget.onNavigate(AppScreen.rewards),
+                ),
+              ],
+              if (role == Role.teacher && (app.session?.rewards ?? false)) ...[
+                _ClassModeCard(
+                  onOpen: () => widget.onNavigate(AppScreen.classMode),
+                ),
+                const SizedBox(height: 14),
               ],
               if (model.kpis.isNotEmpty) ...[
                 GridView.count(
@@ -216,6 +226,56 @@ class _HomeScreenState extends State<HomeScreen> {
 
 /// The guardian's child picker. Without one choice held here, each screen
 /// would show whichever child it happened to load first.
+/// The way into «الحصة الذكية» from the teacher's home (التحفيز add-on).
+class _ClassModeCard extends StatelessWidget {
+  const _ClassModeCard({required this.onOpen});
+
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final ar = context.isArabic;
+    return AppCard(
+      onTap: onOpen,
+      color: c.primary,
+      borderColor: c.primary,
+      padding: const EdgeInsets.all(14),
+      child: Row(
+        children: [
+          const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 26),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  ar ? 'الحصة الذكية' : 'Smart lesson',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                  ),
+                ),
+                Text(
+                  ar
+                      ? 'شجّع طلاب حصتك الآن بكبسة'
+                      : 'Encourage the pupils in your lesson with a tap',
+                  style: const TextStyle(fontSize: 11.5, color: Colors.white70),
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            ar ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+            color: Colors.white,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ChildSwitcher extends StatelessWidget {
   const _ChildSwitcher({required this.app});
 

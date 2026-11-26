@@ -66,6 +66,8 @@ enum AppScreen {
   promotion,
   statement,
   familyFinance,
+  rewards,
+  classMode,
   profile,
   settings,
   menu,
@@ -116,6 +118,8 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'promotion' => AppScreen.promotion,
   'statement' => AppScreen.statement,
   'family-finance' => AppScreen.familyFinance,
+  'rewards' => AppScreen.rewards,
+  'class-mode' => AppScreen.classMode,
   'menu' => AppScreen.menu,
   _ => null,
 };
@@ -261,6 +265,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
     ]),
     MenuGroup(L('علاماتي وتقييمي', 'Marks & assessment'), Icons.grade_rounded, [
       MenuEntry(
+        L('إنجازاتي', 'My achievements'),
+        Icons.emoji_events_rounded,
+        AppScreen.rewards,
+      ),
+      MenuEntry(
         L('علاماتي', 'My grades'),
         Icons.grade_rounded,
         AppScreen.grades,
@@ -373,6 +382,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
   ],
   Role.parent: [
     MenuGroup(L('يوم الأبناء', "Their day"), Icons.today_rounded, [
+      MenuEntry(
+        L('إنجازات الأبناء', "Children's achievements"),
+        Icons.emoji_events_rounded,
+        AppScreen.rewards,
+      ),
       MenuEntry(
         L('الجدول الدراسي', 'Timetable'),
         Icons.calendar_month_rounded,
@@ -530,6 +544,16 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
   ],
   Role.teacher: [
     MenuGroup(L('صفوفي اليوم', 'My classes today'), Icons.today_rounded, [
+      MenuEntry(
+        L('الحصة الذكية', 'Smart lesson'),
+        Icons.auto_awesome_rounded,
+        AppScreen.classMode,
+      ),
+      MenuEntry(
+        L('كأس الشعب', 'Section cup'),
+        Icons.emoji_events_rounded,
+        AppScreen.rewards,
+      ),
       MenuEntry(
         L('جدولي', 'My timetable'),
         Icons.calendar_month_rounded,
@@ -699,6 +723,16 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
   // يملك الصفحات نفسها، وإعدادات المدرسة للمدير وحده.
   Role.admin: [
     MenuGroup(L('عام', 'General'), Icons.dashboard_rounded, [
+      MenuEntry(
+        L('الحصة الذكية', 'Smart lesson'),
+        Icons.auto_awesome_rounded,
+        AppScreen.classMode,
+      ),
+      MenuEntry(
+        L('كأس الشعب', 'Section cup'),
+        Icons.emoji_events_rounded,
+        AppScreen.rewards,
+      ),
       MenuEntry(
         L('التقويم الدراسي', 'School calendar'),
         Icons.calendar_month_rounded,
@@ -994,6 +1028,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
   Role.secretary: [
     MenuGroup(L('عام', 'General'), Icons.dashboard_rounded, [
       MenuEntry(
+        L('كأس الشعب', 'Section cup'),
+        Icons.emoji_events_rounded,
+        AppScreen.rewards,
+      ),
+      MenuEntry(
         L('التقويم الدراسي', 'School calendar'),
         Icons.calendar_month_rounded,
         AppScreen.calendar,
@@ -1284,6 +1323,14 @@ class ScreenMeta {
 }
 
 const screenMeta = <AppScreen, ScreenMeta>{
+  AppScreen.rewards: ScreenMeta(
+    L('التحفيز والإنجازات', 'Rewards'),
+    L('المستوى والأوسمة وكأس الشعب', 'Level, badges and the section cup'),
+  ),
+  AppScreen.classMode: ScreenMeta(
+    L('الحصة الذكية', 'Smart lesson'),
+    L('تشجيع الطلاب بكبسة', 'Encourage pupils with a tap'),
+  ),
   AppScreen.profile: ScreenMeta(
     L('ملفي الشخصي', 'My profile'),
     L('بياناتك وحسابك', 'Your details and account'),
@@ -1651,6 +1698,8 @@ const _nurseScreens = {
   AppScreen.attendance,
 };
 
+const _rewardScreens = {AppScreen.rewards, AppScreen.classMode};
+
 const _financeScreens = {
   AppScreen.fees,
   AppScreen.statement,
@@ -1661,6 +1710,8 @@ const _financeScreens = {
 bool allowsScreen(Session? session, AppScreen screen) {
   if (session == null) return true;
   if (session.hidesFinance && _financeScreens.contains(screen)) return false;
+  // A paid add-on: its screens stay out until the school has it.
+  if (!session.rewards && _rewardScreens.contains(screen)) return false;
   return switch (session.staffRole) {
     StaffRole.supervisor => _supervisorScreens.contains(screen),
     StaffRole.nurse => _nurseScreens.contains(screen),
@@ -1767,6 +1818,8 @@ const screenPages = <AppScreen, List<String>>{
   AppScreen.secretaries: ['/app/secretaries'],
   AppScreen.leadershipReports: ['/app/leadership-reports'],
   AppScreen.promotion: ['/app/promotion'],
+  AppScreen.rewards: ['/app/rewards'],
+  AppScreen.classMode: ['/app/class-mode'],
 };
 
 /// الحجب الذي يُغلق [screen] على صاحب الحساب، أو `null`.

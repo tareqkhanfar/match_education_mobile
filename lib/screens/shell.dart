@@ -11,6 +11,8 @@ import '../theme/nav.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/period_sheet.dart';
+import 'class_mode_screen.dart';
+import 'rewards_screen.dart';
 import 'activities_screen.dart';
 import 'admissions_screen.dart';
 import 'alerts_screen.dart';
@@ -734,6 +736,7 @@ class _NotificationTile extends StatelessWidget {
       'fee' || 'fees' || 'payment' => Icons.payments_rounded,
       'announcement' => Icons.campaign_rounded,
       'print' => Icons.print_rounded,
+      'reward' => Icons.emoji_events_rounded,
       _ => Icons.notifications_rounded,
     };
     final (bg, fg) = c.tone(tone);
@@ -876,6 +879,8 @@ Widget buildAppScreen(
     AppScreen.promotion => const PromotionScreen(),
     AppScreen.statement => const StatementScreen(),
     AppScreen.familyFinance => FamilyFinanceScreen(onNavigate: onNavigate),
+    AppScreen.rewards => const RewardsScreen(),
+    AppScreen.classMode => const ClassModeScreen(),
     AppScreen.profile => const ProfileScreen(),
     AppScreen.settings => SettingsScreen(onOpen: onNavigate),
     AppScreen.menu => MenuScreen(onNavigate: onNavigate),

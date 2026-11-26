@@ -99,6 +99,9 @@ class FakeServer {
     for (final k in fixtures.keys) {
       if (k.startsWith('$method?')) return fixtures[k];
     }
+    // Sign-in asks which pages are closed to the account (حجب الصفحات);
+    // the recorded accounts had none. Captured before that call existed.
+    if (method == 'page_blocks.mine') return {'blocks': <Object>[]};
     misses.add(exact);
     return <String, dynamic>{};
   }

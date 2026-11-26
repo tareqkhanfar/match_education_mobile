@@ -28,6 +28,9 @@
   "context": {
    "academic_year": "2026-2027",
    "academic_term": "2026-2027 (الفصل الاول)"
+  },
+  "features": {
+   "rewards": true
   }
  },
  "academic_context.get_context": {
@@ -5286,5 +5289,1688 @@
   "from": "2026-09-27",
   "to": "2026-11-08",
   "canEdit": false
+ },
+ "rewards.overview": {
+  "accessories": [
+   {
+    "key": "none",
+    "level": 1,
+    "title": "بدون"
+   },
+   {
+    "key": "cap",
+    "level": 1,
+    "title": "قبعة"
+   },
+   {
+    "key": "bow",
+    "level": 1,
+    "title": "فيونكة"
+   },
+   {
+    "key": "glasses",
+    "level": 2,
+    "title": "نظارة"
+   },
+   {
+    "key": "headphones",
+    "level": 3,
+    "title": "سماعات"
+   },
+   {
+    "key": "flower",
+    "level": 4,
+    "title": "زهرة"
+   },
+   {
+    "key": "star",
+    "level": 5,
+    "title": "نجمة"
+   },
+   {
+    "key": "scarf",
+    "level": 6,
+    "title": "وشاح"
+   },
+   {
+    "key": "graduation",
+    "level": 7,
+    "title": "قبعة التخرج"
+   },
+   {
+    "key": "halo",
+    "level": 8,
+    "title": "هالة"
+   },
+   {
+    "key": "crown",
+    "level": 9,
+    "title": "تاج"
+   },
+   {
+    "key": "laurel",
+    "level": 10,
+    "title": "إكليل الغار"
+   }
+  ],
+  "avatarParts": {
+   "bg": 6,
+   "body": 8,
+   "eyes": 6,
+   "mouth": 6
+  },
+  "canSetup": false,
+  "enabled": true,
+  "enabledOn": "2026-11-26",
+  "levels": [
+   {
+    "level": 1,
+    "points": 0,
+    "title": "مبتدئ"
+   },
+   {
+    "level": 2,
+    "points": 50,
+    "title": "مستكشف"
+   },
+   {
+    "level": 3,
+    "points": 120,
+    "title": "نشيط"
+   },
+   {
+    "level": 4,
+    "points": 220,
+    "title": "مجتهد"
+   },
+   {
+    "level": 5,
+    "points": 350,
+    "title": "متألق"
+   },
+   {
+    "level": 6,
+    "points": 520,
+    "title": "مبدع"
+   },
+   {
+    "level": 7,
+    "points": 730,
+    "title": "متميز"
+   },
+   {
+    "level": 8,
+    "points": 980,
+    "title": "قائد"
+   },
+   {
+    "level": 9,
+    "points": 1280,
+    "title": "نجم"
+   },
+   {
+    "level": 10,
+    "points": 1650,
+    "title": "أسطورة"
+   }
+  ],
+  "skills": [
+   {
+    "code": "participation",
+    "color": "#2563eb",
+    "enabled": true,
+    "icon": "✋",
+    "points": 1,
+    "sortOrder": 0,
+    "standard": true,
+    "title": "مشاركة"
+   },
+   {
+    "code": "effort",
+    "color": "#ea580c",
+    "enabled": true,
+    "icon": "💪",
+    "points": 1,
+    "sortOrder": 1,
+    "standard": true,
+    "title": "اجتهاد"
+   },
+   {
+    "code": "helping",
+    "color": "#16a34a",
+    "enabled": true,
+    "icon": "🤝",
+    "points": 2,
+    "sortOrder": 2,
+    "standard": true,
+    "title": "مساعدة زميل"
+   },
+   {
+    "code": "teamwork",
+    "color": "#7c3aed",
+    "enabled": true,
+    "icon": "🧩",
+    "points": 1,
+    "sortOrder": 3,
+    "standard": true,
+    "title": "عمل جماعي"
+   },
+   {
+    "code": "creativity",
+    "color": "#ca8a04",
+    "enabled": true,
+    "icon": "💡",
+    "points": 2,
+    "sortOrder": 4,
+    "standard": true,
+    "title": "إبداع"
+   },
+   {
+    "code": "kindness",
+    "color": "#0d9488",
+    "enabled": true,
+    "icon": "💚",
+    "points": 1,
+    "sortOrder": 5,
+    "standard": true,
+    "title": "لطف واحترام"
+   },
+   {
+    "code": "leadership",
+    "color": "#db2777",
+    "enabled": true,
+    "icon": "⭐",
+    "points": 2,
+    "sortOrder": 6,
+    "standard": true,
+    "title": "قيادة"
+   },
+   {
+    "code": "discipline",
+    "color": "#475569",
+    "enabled": true,
+    "icon": "✅",
+    "points": 1,
+    "sortOrder": 7,
+    "standard": true,
+    "title": "التزام ونظام"
+   }
+  ],
+  "vendor": false
+ },
+ "rewards.progress": {
+  "accessories": [
+   {
+    "key": "none",
+    "level": 1,
+    "title": "بدون"
+   },
+   {
+    "key": "cap",
+    "level": 1,
+    "title": "قبعة"
+   },
+   {
+    "key": "bow",
+    "level": 1,
+    "title": "فيونكة"
+   },
+   {
+    "key": "glasses",
+    "level": 2,
+    "title": "نظارة"
+   },
+   {
+    "key": "headphones",
+    "level": 3,
+    "title": "سماعات"
+   },
+   {
+    "key": "flower",
+    "level": 4,
+    "title": "زهرة"
+   },
+   {
+    "key": "star",
+    "level": 5,
+    "title": "نجمة"
+   },
+   {
+    "key": "scarf",
+    "level": 6,
+    "title": "وشاح"
+   },
+   {
+    "key": "graduation",
+    "level": 7,
+    "title": "قبعة التخرج"
+   },
+   {
+    "key": "halo",
+    "level": 8,
+    "title": "هالة"
+   },
+   {
+    "key": "crown",
+    "level": 9,
+    "title": "تاج"
+   },
+   {
+    "key": "laurel",
+    "level": 10,
+    "title": "إكليل الغار"
+   }
+  ],
+  "avatar": {
+   "acc": "cap",
+   "bg": 4,
+   "body": 3,
+   "eyes": 2,
+   "mouth": 1
+  },
+  "avatarParts": {
+   "bg": 6,
+   "body": 8,
+   "eyes": 6,
+   "mouth": 6
+  },
+  "badgeCount": 0,
+  "badges": [
+   {
+    "best": null,
+    "family": "streak",
+    "icon": "📅",
+    "next": {
+     "code": "streak-bronze",
+     "description": "10 أيام من الحضور المتواصل",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 10,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 60,
+    "tiers": [
+     {
+      "code": "streak-bronze",
+      "description": "10 أيام من الحضور المتواصل",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 10,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "streak-silver",
+      "description": "30 يوماً من الحضور المتواصل",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 30,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "streak-gold",
+      "description": "60 يوماً من الحضور المتواصل",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 60,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "المنضبط",
+    "value": 6
+   },
+   {
+    "best": null,
+    "family": "points",
+    "icon": "💎",
+    "next": {
+     "code": "points-bronze",
+     "description": "100 نقطة هذا العام",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 100,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 42,
+    "tiers": [
+     {
+      "code": "points-bronze",
+      "description": "100 نقطة هذا العام",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 100,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "points-silver",
+      "description": "500 نقطة هذا العام",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 500,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "points-gold",
+      "description": "1000 نقطة هذا العام",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 1000,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "جامع النقاط",
+    "value": 42
+   },
+   {
+    "best": null,
+    "family": "quiz",
+    "icon": "🏆",
+    "next": {
+     "code": "quiz-bronze",
+     "description": "3 اختبارات قصيرة بنتيجة ممتازة",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 3,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 33,
+    "tiers": [
+     {
+      "code": "quiz-bronze",
+      "description": "3 اختبارات قصيرة بنتيجة ممتازة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 3,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "quiz-silver",
+      "description": "10 اختبارات قصيرة بنتيجة ممتازة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 10,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "quiz-gold",
+      "description": "20 اختباراً قصيرة بنتيجة ممتازة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 20,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "المتفوق",
+    "value": 1
+   },
+   {
+    "best": null,
+    "family": "homework",
+    "icon": "📚",
+    "next": {
+     "code": "homework-bronze",
+     "description": "10 واجبات سُلّمت في موعدها",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 10,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 30,
+    "tiers": [
+     {
+      "code": "homework-bronze",
+      "description": "10 واجبات سُلّمت في موعدها",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 10,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "homework-silver",
+      "description": "30 واجباً سُلّمت في موعدها",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 30,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "homework-gold",
+      "description": "60 واجباً سُلّمت في موعدها",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 60,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "المثابر",
+    "value": 3
+   },
+   {
+    "best": null,
+    "family": "improve",
+    "icon": "🚀",
+    "next": {
+     "code": "improve-bronze",
+     "description": "اختباران بتحسّن واضح",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 2,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 0,
+    "tiers": [
+     {
+      "code": "improve-bronze",
+      "description": "اختباران بتحسّن واضح",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 2,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "improve-silver",
+      "description": "5 اختبارات بتحسّن واضح",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 5,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "improve-gold",
+      "description": "10 اختبارات بتحسّن واضح",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 10,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "صاحب القفزة",
+    "value": 0
+   },
+   {
+    "best": null,
+    "family": "reader",
+    "icon": "📖",
+    "next": {
+     "code": "reader-bronze",
+     "description": "3 كتب أُعيدت إلى المكتبة في موعدها",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 3,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 0,
+    "tiers": [
+     {
+      "code": "reader-bronze",
+      "description": "3 كتب أُعيدت إلى المكتبة في موعدها",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 3,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "reader-silver",
+      "description": "10 كتب أُعيدت إلى المكتبة في موعدها",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 10,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "reader-gold",
+      "description": "20 كتاباً أُعيدت إلى المكتبة في موعدها",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 20,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "القارئ",
+    "value": 0
+   },
+   {
+    "best": null,
+    "family": "active",
+    "icon": "🎯",
+    "next": {
+     "code": "active-bronze",
+     "description": "حضور 3 أنشطة",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 3,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 0,
+    "tiers": [
+     {
+      "code": "active-bronze",
+      "description": "حضور 3 أنشطة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 3,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "active-silver",
+      "description": "حضور 8 أنشطة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 8,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "active-gold",
+      "description": "حضور 15 نشاطاً",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 15,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "النشيط",
+    "value": 0
+   },
+   {
+    "best": null,
+    "family": "participation",
+    "icon": "✋",
+    "next": {
+     "code": "participation-bronze",
+     "description": "التشجيع على المشاركة 10 مرات",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 10,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 0,
+    "tiers": [
+     {
+      "code": "participation-bronze",
+      "description": "التشجيع على المشاركة 10 مرات",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 10,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "participation-silver",
+      "description": "التشجيع على المشاركة 30 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 30,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "participation-gold",
+      "description": "التشجيع على المشاركة 60 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 60,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "المشارك",
+    "value": 0
+   },
+   {
+    "best": null,
+    "family": "effort",
+    "icon": "💪",
+    "next": {
+     "code": "effort-bronze",
+     "description": "التشجيع على الاجتهاد 10 مرات",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 10,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 0,
+    "tiers": [
+     {
+      "code": "effort-bronze",
+      "description": "التشجيع على الاجتهاد 10 مرات",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 10,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "effort-silver",
+      "description": "التشجيع على الاجتهاد 30 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 30,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "effort-gold",
+      "description": "التشجيع على الاجتهاد 60 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 60,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "المجتهد",
+    "value": 0
+   },
+   {
+    "best": null,
+    "family": "helping",
+    "icon": "🤝",
+    "next": {
+     "code": "helping-bronze",
+     "description": "مساعدة الزملاء 5 مرات",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 5,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 0,
+    "tiers": [
+     {
+      "code": "helping-bronze",
+      "description": "مساعدة الزملاء 5 مرات",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 5,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "helping-silver",
+      "description": "مساعدة الزملاء 15 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 15,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "helping-gold",
+      "description": "مساعدة الزملاء 30 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 30,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "اليد المساعدة",
+    "value": 0
+   },
+   {
+    "best": null,
+    "family": "teamwork",
+    "icon": "🧩",
+    "next": {
+     "code": "teamwork-bronze",
+     "description": "التشجيع على العمل الجماعي 5 مرات",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 5,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 0,
+    "tiers": [
+     {
+      "code": "teamwork-bronze",
+      "description": "التشجيع على العمل الجماعي 5 مرات",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 5,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "teamwork-silver",
+      "description": "التشجيع على العمل الجماعي 15 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 15,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "teamwork-gold",
+      "description": "التشجيع على العمل الجماعي 30 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 30,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "روح الفريق",
+    "value": 0
+   },
+   {
+    "best": null,
+    "family": "creativity",
+    "icon": "💡",
+    "next": {
+     "code": "creativity-bronze",
+     "description": "التشجيع على الإبداع 5 مرات",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 5,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 0,
+    "tiers": [
+     {
+      "code": "creativity-bronze",
+      "description": "التشجيع على الإبداع 5 مرات",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 5,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "creativity-silver",
+      "description": "التشجيع على الإبداع 15 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 15,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "creativity-gold",
+      "description": "التشجيع على الإبداع 30 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 30,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "المبدع",
+    "value": 0
+   },
+   {
+    "best": null,
+    "family": "kindness",
+    "icon": "💚",
+    "next": {
+     "code": "kindness-bronze",
+     "description": "التشجيع على اللطف والاحترام 5 مرات",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 5,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 0,
+    "tiers": [
+     {
+      "code": "kindness-bronze",
+      "description": "التشجيع على اللطف والاحترام 5 مرات",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 5,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "kindness-silver",
+      "description": "التشجيع على اللطف والاحترام 15 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 15,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "kindness-gold",
+      "description": "التشجيع على اللطف والاحترام 30 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 30,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "القلب الطيب",
+    "value": 0
+   },
+   {
+    "best": null,
+    "family": "leadership",
+    "icon": "⭐",
+    "next": {
+     "code": "leadership-bronze",
+     "description": "التشجيع على القيادة 5 مرات",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 5,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 0,
+    "tiers": [
+     {
+      "code": "leadership-bronze",
+      "description": "التشجيع على القيادة 5 مرات",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 5,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "leadership-silver",
+      "description": "التشجيع على القيادة 15 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 15,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "leadership-gold",
+      "description": "التشجيع على القيادة 30 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 30,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "القائد",
+    "value": 0
+   },
+   {
+    "best": null,
+    "family": "discipline",
+    "icon": "✅",
+    "next": {
+     "code": "discipline-bronze",
+     "description": "التشجيع على الالتزام 10 مرات",
+     "earned": false,
+     "earnedOn": null,
+     "threshold": 10,
+     "tier": "Bronze",
+     "tierLabel": "برونزي"
+    },
+    "progress": 0,
+    "tiers": [
+     {
+      "code": "discipline-bronze",
+      "description": "التشجيع على الالتزام 10 مرات",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 10,
+      "tier": "Bronze",
+      "tierLabel": "برونزي"
+     },
+     {
+      "code": "discipline-silver",
+      "description": "التشجيع على الالتزام 30 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 30,
+      "tier": "Silver",
+      "tierLabel": "فضي"
+     },
+     {
+      "code": "discipline-gold",
+      "description": "التشجيع على الالتزام 60 مرة",
+      "earned": false,
+      "earnedOn": null,
+      "threshold": 60,
+      "tier": "Gold",
+      "tierLabel": "ذهبي"
+     }
+    ],
+    "title": "الملتزم",
+    "value": 0
+   }
+  ],
+  "bySource": [
+   {
+    "label": "واجب",
+    "points": 21,
+    "source": "Homework"
+   },
+   {
+    "label": "اختبار قصير",
+    "points": 12,
+    "source": "Quiz"
+   },
+   {
+    "label": "حضور",
+    "points": 9,
+    "source": "Attendance"
+   }
+  ],
+  "canEditAvatar": true,
+  "cup": {
+   "average": 0.2,
+   "id": "الصف الأول - أ",
+   "label": "الصف الأول - أ",
+   "of": 4,
+   "points": 2,
+   "program": "الصف الأول",
+   "rank": 2,
+   "rankInGrade": 2,
+   "students": 11
+  },
+  "level": {
+   "floor": 0,
+   "level": 1,
+   "next": 50,
+   "nextTitle": "مستكشف",
+   "points": 42,
+   "progress": 84,
+   "title": "مبتدئ"
+  },
+  "levels": [
+   {
+    "level": 1,
+    "points": 0,
+    "title": "مبتدئ"
+   },
+   {
+    "level": 2,
+    "points": 50,
+    "title": "مستكشف"
+   },
+   {
+    "level": 3,
+    "points": 120,
+    "title": "نشيط"
+   },
+   {
+    "level": 4,
+    "points": 220,
+    "title": "مجتهد"
+   },
+   {
+    "level": 5,
+    "points": 350,
+    "title": "متألق"
+   },
+   {
+    "level": 6,
+    "points": 520,
+    "title": "مبدع"
+   },
+   {
+    "level": 7,
+    "points": 730,
+    "title": "متميز"
+   },
+   {
+    "level": 8,
+    "points": 980,
+    "title": "قائد"
+   },
+   {
+    "level": 9,
+    "points": 1280,
+    "title": "نجم"
+   },
+   {
+    "level": 10,
+    "points": 1650,
+    "title": "أسطورة"
+   }
+  ],
+  "points": {
+   "today": 0,
+   "week": 0,
+   "year": 42
+  },
+  "recent": [
+   {
+    "by": "",
+    "date": "2026-08-30",
+    "icon": "📚",
+    "id": "MS-RWD-2026-02565",
+    "label": "واجب سُلّم متأخراً",
+    "note": "",
+    "points": 1,
+    "source": "Homework"
+   },
+   {
+    "by": "",
+    "date": "2026-08-30",
+    "icon": "📚",
+    "id": "MS-RWD-2026-02564",
+    "label": "واجب سُلّم متأخراً",
+    "note": "",
+    "points": 1,
+    "source": "Homework"
+   },
+   {
+    "by": "",
+    "date": "2026-08-30",
+    "icon": "📚",
+    "id": "MS-RWD-2026-02563",
+    "label": "واجب سُلّم متأخراً",
+    "note": "",
+    "points": 1,
+    "source": "Homework"
+   },
+   {
+    "by": "",
+    "date": "2026-08-05",
+    "icon": "📚",
+    "id": "MS-RWD-2026-02571",
+    "label": "واجب بعلامة ممتازة",
+    "note": "",
+    "points": 3,
+    "source": "Homework"
+   },
+   {
+    "by": "",
+    "date": "2026-08-04",
+    "icon": "📝",
+    "id": "MS-RWD-2026-02574",
+    "label": "إنجاز اختبار قصير",
+    "note": "",
+    "points": 2,
+    "source": "Quiz"
+   },
+   {
+    "by": "",
+    "date": "2026-08-04",
+    "icon": "📝",
+    "id": "MS-RWD-2026-02573",
+    "label": "اختبار قصير بنتيجة ممتازة",
+    "note": "100%",
+    "points": 8,
+    "source": "Quiz"
+   },
+   {
+    "by": "",
+    "date": "2026-08-04",
+    "icon": "📝",
+    "id": "MS-RWD-2026-02572",
+    "label": "إنجاز اختبار قصير",
+    "note": "",
+    "points": 2,
+    "source": "Quiz"
+   },
+   {
+    "by": "",
+    "date": "2026-08-04",
+    "icon": "📅",
+    "id": "MS-RWD-2026-02527",
+    "label": "حضور يوم دراسي",
+    "note": "",
+    "points": 1,
+    "source": "Attendance"
+   },
+   {
+    "by": "",
+    "date": "2026-08-03",
+    "icon": "📚",
+    "id": "MS-RWD-2026-02570",
+    "label": "واجب سُلّم في موعده",
+    "note": "",
+    "points": 5,
+    "source": "Homework"
+   },
+   {
+    "by": "",
+    "date": "2026-08-03",
+    "icon": "📚",
+    "id": "MS-RWD-2026-02569",
+    "label": "واجب سُلّم في موعده",
+    "note": "",
+    "points": 5,
+    "source": "Homework"
+   },
+   {
+    "by": "",
+    "date": "2026-08-03",
+    "icon": "📚",
+    "id": "MS-RWD-2026-02568",
+    "label": "واجب سُلّم في موعده",
+    "note": "",
+    "points": 5,
+    "source": "Homework"
+   },
+   {
+    "by": "",
+    "date": "2026-08-03",
+    "icon": "📅",
+    "id": "MS-RWD-2026-02515",
+    "label": "حضور يوم دراسي",
+    "note": "",
+    "points": 1,
+    "source": "Attendance"
+   },
+   {
+    "by": "",
+    "date": "2026-07-29",
+    "icon": "📅",
+    "id": "MS-RWD-2026-02461",
+    "label": "حضور يوم دراسي",
+    "note": "",
+    "points": 1,
+    "source": "Attendance"
+   },
+   {
+    "by": "",
+    "date": "2026-07-22",
+    "icon": "📅",
+    "id": "MS-RWD-2026-02409",
+    "label": "حضور يوم دراسي",
+    "note": "",
+    "points": 1,
+    "source": "Attendance"
+   },
+   {
+    "by": "",
+    "date": "2026-07-15",
+    "icon": "📅",
+    "id": "MS-RWD-2026-02354",
+    "label": "حضور يوم دراسي",
+    "note": "",
+    "points": 1,
+    "source": "Attendance"
+   },
+   {
+    "by": "",
+    "date": "2026-07-08",
+    "icon": "📅",
+    "id": "MS-RWD-2026-02302",
+    "label": "حضور يوم دراسي",
+    "note": "",
+    "points": 1,
+    "source": "Attendance"
+   },
+   {
+    "by": "",
+    "date": "2026-06-24",
+    "icon": "📅",
+    "id": "MS-RWD-2026-02196",
+    "label": "حضور يوم دراسي",
+    "note": "",
+    "points": 1,
+    "source": "Attendance"
+   },
+   {
+    "by": "",
+    "date": "2026-06-17",
+    "icon": "📅",
+    "id": "MS-RWD-2026-02141",
+    "label": "حضور يوم دراسي",
+    "note": "",
+    "points": 1,
+    "source": "Attendance"
+   },
+   {
+    "by": "",
+    "date": "2026-06-10",
+    "icon": "📅",
+    "id": "MS-RWD-2026-02088",
+    "label": "حضور يوم دراسي",
+    "note": "",
+    "points": 1,
+    "source": "Attendance"
+   }
+  ],
+  "streak": {
+   "best": 6,
+   "current": 6
+  },
+  "student": {
+   "firstName": "يوسف",
+   "id": "EDU-STU-2026-00002",
+   "image": null,
+   "name": "يوسف كريم شاهين 2",
+   "section": "الصف الأول - أ",
+   "sectionLabel": "الصف الأول - أ"
+  }
+ },
+ "rewards.cup?period=week": {
+  "from": "2026-11-22",
+  "label": "2026-11-22 — 2026-11-28",
+  "period": "week",
+  "programs": [
+   {
+    "id": "الصف الأول",
+    "label": "الصف الأول"
+   },
+   {
+    "id": "الصف التاسع",
+    "label": "الصف التاسع"
+   },
+   {
+    "id": "الصف الثالث",
+    "label": "الصف الثالث"
+   },
+   {
+    "id": "الصف الثامن",
+    "label": "الصف الثامن"
+   },
+   {
+    "id": "الصف الثاني",
+    "label": "الصف الثاني"
+   },
+   {
+    "id": "الصف الثاني عشر",
+    "label": "الصف الثاني عشر"
+   },
+   {
+    "id": "الصف الحادي عشر",
+    "label": "الصف الحادي عشر"
+   },
+   {
+    "id": "الصف الخامس",
+    "label": "الصف الخامس"
+   },
+   {
+    "id": "الصف الرابع",
+    "label": "الصف الرابع"
+   },
+   {
+    "id": "الصف السابع",
+    "label": "الصف السابع"
+   },
+   {
+    "id": "الصف السادس",
+    "label": "الصف السادس"
+   },
+   {
+    "id": "الصف العاشر",
+    "label": "الصف العاشر"
+   }
+  ],
+  "sections": [
+   {
+    "average": 4.6,
+    "id": "الصف الأول - ب",
+    "label": "الصف الأول - ب",
+    "mine": false,
+    "points": 55,
+    "program": "الصف الأول",
+    "programLabel": "الصف الأول",
+    "rank": 1,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.2,
+    "id": "الصف الأول - أ",
+    "label": "الصف الأول - أ",
+    "mine": true,
+    "points": 2,
+    "program": "الصف الأول",
+    "programLabel": "الصف الأول",
+    "rank": 2,
+    "rankInGrade": 2,
+    "students": 11
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الأول - ج",
+    "label": "الصف الأول - ج",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الأول",
+    "programLabel": "الصف الأول",
+    "rank": 3,
+    "rankInGrade": 3,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الأول - د",
+    "label": "الصف الأول - د",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الأول",
+    "programLabel": "الصف الأول",
+    "rank": 4,
+    "rankInGrade": 4,
+    "students": 1
+   },
+   {
+    "average": 0.0,
+    "id": "الصف التاسع - أ",
+    "label": "الصف التاسع - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف التاسع",
+    "programLabel": "الصف التاسع",
+    "rank": 5,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف التاسع - ب",
+    "label": "الصف التاسع - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف التاسع",
+    "programLabel": "الصف التاسع",
+    "rank": 6,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثالث - أ",
+    "label": "الصف الثالث - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثالث",
+    "programLabel": "الصف الثالث",
+    "rank": 7,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثالث - ب",
+    "label": "الصف الثالث - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثالث",
+    "programLabel": "الصف الثالث",
+    "rank": 8,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثامن - أ",
+    "label": "الصف الثامن - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثامن",
+    "programLabel": "الصف الثامن",
+    "rank": 9,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثامن - ب",
+    "label": "الصف الثامن - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثامن",
+    "programLabel": "الصف الثامن",
+    "rank": 10,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثاني - أ",
+    "label": "الصف الثاني - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثاني",
+    "programLabel": "الصف الثاني",
+    "rank": 11,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثاني - ب",
+    "label": "الصف الثاني - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثاني",
+    "programLabel": "الصف الثاني",
+    "rank": 12,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثاني عشر - أ",
+    "label": "الصف الثاني عشر - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثاني عشر",
+    "programLabel": "الصف الثاني عشر",
+    "rank": 13,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الثاني عشر - ب",
+    "label": "الصف الثاني عشر - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الثاني عشر",
+    "programLabel": "الصف الثاني عشر",
+    "rank": 14,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الحادي عشر - أ",
+    "label": "الصف الحادي عشر - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الحادي عشر",
+    "programLabel": "الصف الحادي عشر",
+    "rank": 15,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الحادي عشر - ب",
+    "label": "الصف الحادي عشر - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الحادي عشر",
+    "programLabel": "الصف الحادي عشر",
+    "rank": 16,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الخامس - أ",
+    "label": "الصف الخامس - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الخامس",
+    "programLabel": "الصف الخامس",
+    "rank": 17,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الخامس - ب",
+    "label": "الصف الخامس - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الخامس",
+    "programLabel": "الصف الخامس",
+    "rank": 18,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الرابع - أ",
+    "label": "الصف الرابع - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الرابع",
+    "programLabel": "الصف الرابع",
+    "rank": 19,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الرابع - ب",
+    "label": "الصف الرابع - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الرابع",
+    "programLabel": "الصف الرابع",
+    "rank": 20,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف الرابع - ج",
+    "label": "الصف الرابع - ج",
+    "mine": false,
+    "points": 0,
+    "program": "الصف الرابع",
+    "programLabel": "الصف الرابع",
+    "rank": 21,
+    "rankInGrade": 3,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف السابع - أ",
+    "label": "الصف السابع - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف السابع",
+    "programLabel": "الصف السابع",
+    "rank": 22,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف السابع - ب",
+    "label": "الصف السابع - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف السابع",
+    "programLabel": "الصف السابع",
+    "rank": 23,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف السابع - ج",
+    "label": "الصف السابع - ج",
+    "mine": false,
+    "points": 0,
+    "program": "الصف السابع",
+    "programLabel": "الصف السابع",
+    "rank": 24,
+    "rankInGrade": 3,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف السادس - أ",
+    "label": "الصف السادس - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف السادس",
+    "programLabel": "الصف السادس",
+    "rank": 25,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف السادس - ب",
+    "label": "الصف السادس - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف السادس",
+    "programLabel": "الصف السادس",
+    "rank": 26,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف العاشر - أ",
+    "label": "الصف العاشر - أ",
+    "mine": false,
+    "points": 0,
+    "program": "الصف العاشر",
+    "programLabel": "الصف العاشر",
+    "rank": 27,
+    "rankInGrade": 1,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف العاشر - ب",
+    "label": "الصف العاشر - ب",
+    "mine": false,
+    "points": 0,
+    "program": "الصف العاشر",
+    "programLabel": "الصف العاشر",
+    "rank": 28,
+    "rankInGrade": 2,
+    "students": 12
+   },
+   {
+    "average": 0.0,
+    "id": "الصف العاشر - ج",
+    "label": "الصف العاشر - ج",
+    "mine": false,
+    "points": 0,
+    "program": "الصف العاشر",
+    "programLabel": "الصف العاشر",
+    "rank": 29,
+    "rankInGrade": 3,
+    "students": 12
+   }
+  ],
+  "to": "2026-11-28"
  }
 }

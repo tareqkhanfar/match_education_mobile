@@ -2,17 +2,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:match_education/models/models.dart';
 import 'package:match_education/theme/nav.dart';
 
-Session _session(Role role, {String? staff, bool hidesFinance = false}) =>
-    Session.fromJson({
-      'user': 'u@x',
-      'email': 'u@x',
-      'role': role.name,
-      'name': 'Test',
-      'staffRole': staff,
-      'roleLabel': 'X',
-      'readOnly': staff == 'supervisor',
-      'hidesFinance': hidesFinance,
-    });
+Session _session(
+  Role role, {
+  String? staff,
+  bool hidesFinance = false,
+  bool rewards = false,
+}) => Session.fromJson({
+  'user': 'u@x',
+  'email': 'u@x',
+  'role': role.name,
+  'name': 'Test',
+  'staffRole': staff,
+  'roleLabel': 'X',
+  'readOnly': staff == 'supervisor',
+  'hidesFinance': hidesFinance,
+  'features': {'rewards': rewards},
+});
 
 void main() {
   test('session reads the staff role', () {
@@ -68,11 +73,26 @@ void main() {
 
   test('ordinary roles are untouched', () {
     for (final role in Role.values) {
-      final s = _session(role);
+      // With every add-on the school can buy, nothing is taken away.
+      final s = _session(role, rewards: true);
       expect(tabsFor(s, role).length, tabsByRole[role]!.length);
       expect(
         menuFor(s, role).expand((g) => g.items).length,
         (menuGroupsByRole[role] ?? const []).expand((g) => g.items).length,
+      );
+    }
+  });
+
+  test('a paid add-on stays out of the menu until the school has it', () {
+    for (final role in Role.values) {
+      final off = menuFor(_session(role), role).expand((g) => g.items);
+      expect(
+        off.where(
+          (e) =>
+              e.screen == AppScreen.rewards || e.screen == AppScreen.classMode,
+        ),
+        isEmpty,
+        reason: role.name,
       );
     }
   });
