@@ -6151,5 +6151,753 @@
     "missing": 129
    }
   ]
+ },
+ "leadership_reports.teacher_follow_up?date_from=2026-03-03&date_to=2026-09-03": {
+  "academicTerm": "2025-2026 (الفصل الثاني)",
+  "academicYear": "2025-2026",
+  "dateFrom": "2026-03-03",
+  "dateTo": "2026-09-03",
+  "rows": [
+   {
+    "actions": 2,
+    "activeDays": 2,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "لم يُدخل علامات",
+     "لا تحضير",
+     "بلا حساب دخول"
+    ],
+    "lastActive": null,
+    "lessons": 3,
+    "logPct": 0.0,
+    "marksMissing": 0,
+    "marksPct": 0.0,
+    "prepPct": 0.0,
+    "state": "bad",
+    "teacher": "أ. اختبار",
+    "teacherName": "أ. اختبار"
+   },
+   {
+    "actions": 8,
+    "activeDays": 6,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "لم يُدخل علامات",
+     "لا تحضير",
+     "بلا حساب دخول"
+    ],
+    "lastActive": null,
+    "lessons": 4,
+    "logPct": 0.0,
+    "marksMissing": 0,
+    "marksPct": 0.0,
+    "prepPct": 0.0,
+    "state": "bad",
+    "teacher": "أ. بشار قاسم",
+    "teacherName": "أ. بشار قاسم"
+   },
+   {
+    "actions": 1,
+    "activeDays": 1,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "لم يُدخل علامات",
+     "لا تحضير",
+     "بلا حساب دخول"
+    ],
+    "lastActive": null,
+    "lessons": 16,
+    "logPct": 0.0,
+    "marksMissing": 0,
+    "marksPct": 0.0,
+    "prepPct": 0.0,
+    "state": "bad",
+    "teacher": "أ. خالد المصري",
+    "teacherName": "أ. خالد المصري"
+   },
+   {
+    "actions": 0,
+    "activeDays": 0,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "لم يُدخل علامات",
+     "لا تحضير",
+     "بلا حساب دخول"
+    ],
+    "lastActive": null,
+    "lessons": 8,
+    "logPct": 0.0,
+    "marksMissing": 0,
+    "marksPct": 0.0,
+    "prepPct": 0.0,
+    "state": "bad",
+    "teacher": "أ. دانا أبو راس",
+    "teacherName": "أ. دانا أبو راس"
+   },
+   {
+    "actions": 1,
+    "activeDays": 1,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "لم يُدخل علامات",
+     "لا تحضير",
+     "بلا حساب دخول"
+    ],
+    "lastActive": null,
+    "lessons": 16,
+    "logPct": 0.0,
+    "marksMissing": 0,
+    "marksPct": 0.0,
+    "prepPct": 0.0,
+    "state": "bad",
+    "teacher": "أ. رزان زيدان",
+    "teacherName": "أ. رزان زيدان"
+   },
+   {
+    "actions": 1,
+    "activeDays": 1,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "لم يُدخل علامات",
+     "لا تحضير",
+     "بلا حساب دخول"
+    ],
+    "lastActive": null,
+    "lessons": 19,
+    "logPct": 0.0,
+    "marksMissing": 0,
+    "marksPct": 0.0,
+    "prepPct": 0.0,
+    "state": "bad",
+    "teacher": "أ. سلمى النجار",
+    "teacherName": "أ. سلمى النجار"
+   },
+   {
+    "actions": 1,
+    "activeDays": 1,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "لم يُدخل علامات",
+     "لا تحضير",
+     "بلا حساب دخول"
+    ],
+    "lastActive": null,
+    "lessons": 11,
+    "logPct": 0.0,
+    "marksMissing": 0,
+    "marksPct": 0.0,
+    "prepPct": 0.0,
+    "state": "bad",
+    "teacher": "أ. فاطمة السعدي",
+    "teacherName": "أ. فاطمة السعدي"
+   },
+   {
+    "actions": 0,
+    "activeDays": 0,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "لم يُدخل علامات",
+     "لا تحضير",
+     "بلا حساب دخول"
+    ],
+    "lastActive": null,
+    "lessons": 12,
+    "logPct": 0.0,
+    "marksMissing": 144,
+    "marksPct": 0.0,
+    "prepPct": 0.0,
+    "state": "bad",
+    "teacher": "أ. كريم الحلبي",
+    "teacherName": "أ. كريم الحلبي"
+   },
+   {
+    "actions": 1,
+    "activeDays": 1,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "لم يُدخل علامات",
+     "لا تحضير",
+     "بلا حساب دخول"
+    ],
+    "lastActive": null,
+    "lessons": 15,
+    "logPct": 0.0,
+    "marksMissing": 0,
+    "marksPct": 0.0,
+    "prepPct": 0.0,
+    "state": "bad",
+    "teacher": "أ. يوسف الخطيب",
+    "teacherName": "أ. يوسف الخطيب"
+   },
+   {
+    "actions": 1,
+    "activeDays": 1,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "علامات ناقصة: 62",
+     "لا تحضير"
+    ],
+    "lastActive": "2026-11-26 09:00",
+    "lessons": 10,
+    "logPct": 0.0,
+    "marksMissing": 62,
+    "marksPct": 29.5,
+    "prepPct": 0.0,
+    "state": "warn",
+    "teacher": "أ. أحمد العبد الله",
+    "teacherName": "أ. أحمد العبد الله"
+   },
+   {
+    "actions": 7,
+    "activeDays": 7,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "لا تحضير",
+     "لم يدخل منذ 40 يوماً"
+    ],
+    "lastActive": "2026-10-17 15:18",
+    "lessons": 3,
+    "logPct": 0.0,
+    "marksMissing": 0,
+    "marksPct": 100.0,
+    "prepPct": 0.0,
+    "state": "warn",
+    "teacher": "أ. أنس شاهين",
+    "teacherName": "أ. أنس شاهين"
+   },
+   {
+    "actions": 8,
+    "activeDays": 8,
+    "depthPct": null,
+    "earlyPct": null,
+    "gaps": [
+     "لم يُدخل علامات",
+     "لم يدخل منذ 57 يوماً"
+    ],
+    "lastActive": "2026-09-30 22:01",
+    "lessons": 0,
+    "logPct": null,
+    "marksMissing": 48,
+    "marksPct": 0.0,
+    "prepPct": null,
+    "state": "warn",
+    "teacher": "أ. رانيا سمير",
+    "teacherName": "أ. رانيا سمير"
+   }
+  ],
+  "summary": {
+   "bad": 9,
+   "good": 0,
+   "logPct": 0.0,
+   "marksPct": 21.6,
+   "prepPct": 0.0,
+   "teachers": 12,
+   "warn": 3
+  }
+ },
+ "leadership_reports.weekly_preparation?date_from=2026-03-03&date_to=2026-09-03": {
+  "academicTerm": "2025-2026 (الفصل الثاني)",
+  "academicYear": "2025-2026",
+  "dateFrom": "2026-03-03",
+  "dateTo": "2026-09-03",
+  "rows": [
+   {
+    "depthPct": null,
+    "early": 0,
+    "earlyPct": null,
+    "lessons": 10,
+    "missing": 10,
+    "prepPct": 0.0,
+    "prepared": 0,
+    "teacher": "أ. أحمد العبد الله",
+    "teacherName": "أ. أحمد العبد الله",
+    "weeks": {
+     "2026-08-02": {
+      "lessons": 4,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     },
+     "2026-08-16": {
+      "lessons": 6,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     }
+    },
+    "weeksComplete": 0,
+    "weeksNone": 2
+   },
+   {
+    "depthPct": null,
+    "early": 0,
+    "earlyPct": null,
+    "lessons": 3,
+    "missing": 3,
+    "prepPct": 0.0,
+    "prepared": 0,
+    "teacher": "أ. أنس شاهين",
+    "teacherName": "أ. أنس شاهين",
+    "weeks": {
+     "2026-08-16": {
+      "lessons": 3,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     }
+    },
+    "weeksComplete": 0,
+    "weeksNone": 1
+   },
+   {
+    "depthPct": null,
+    "early": 0,
+    "earlyPct": null,
+    "lessons": 3,
+    "missing": 3,
+    "prepPct": 0.0,
+    "prepared": 0,
+    "teacher": "أ. اختبار",
+    "teacherName": "أ. اختبار",
+    "weeks": {
+     "2026-08-16": {
+      "lessons": 3,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     }
+    },
+    "weeksComplete": 0,
+    "weeksNone": 1
+   },
+   {
+    "depthPct": null,
+    "early": 0,
+    "earlyPct": null,
+    "lessons": 4,
+    "missing": 4,
+    "prepPct": 0.0,
+    "prepared": 0,
+    "teacher": "أ. بشار قاسم",
+    "teacherName": "أ. بشار قاسم",
+    "weeks": {
+     "2026-08-02": {
+      "lessons": 4,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     }
+    },
+    "weeksComplete": 0,
+    "weeksNone": 1
+   },
+   {
+    "depthPct": null,
+    "early": 0,
+    "earlyPct": null,
+    "lessons": 16,
+    "missing": 16,
+    "prepPct": 0.0,
+    "prepared": 0,
+    "teacher": "أ. خالد المصري",
+    "teacherName": "أ. خالد المصري",
+    "weeks": {
+     "2026-08-02": {
+      "lessons": 16,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     }
+    },
+    "weeksComplete": 0,
+    "weeksNone": 1
+   },
+   {
+    "depthPct": null,
+    "early": 0,
+    "earlyPct": null,
+    "lessons": 8,
+    "missing": 8,
+    "prepPct": 0.0,
+    "prepared": 0,
+    "teacher": "أ. دانا أبو راس",
+    "teacherName": "أ. دانا أبو راس",
+    "weeks": {
+     "2026-08-02": {
+      "lessons": 8,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     }
+    },
+    "weeksComplete": 0,
+    "weeksNone": 1
+   },
+   {
+    "depthPct": null,
+    "early": 0,
+    "earlyPct": null,
+    "lessons": 16,
+    "missing": 16,
+    "prepPct": 0.0,
+    "prepared": 0,
+    "teacher": "أ. رزان زيدان",
+    "teacherName": "أ. رزان زيدان",
+    "weeks": {
+     "2026-08-02": {
+      "lessons": 16,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     }
+    },
+    "weeksComplete": 0,
+    "weeksNone": 1
+   },
+   {
+    "depthPct": null,
+    "early": 0,
+    "earlyPct": null,
+    "lessons": 19,
+    "missing": 19,
+    "prepPct": 0.0,
+    "prepared": 0,
+    "teacher": "أ. سلمى النجار",
+    "teacherName": "أ. سلمى النجار",
+    "weeks": {
+     "2026-08-02": {
+      "lessons": 16,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     },
+     "2026-08-16": {
+      "lessons": 3,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     }
+    },
+    "weeksComplete": 0,
+    "weeksNone": 2
+   },
+   {
+    "depthPct": null,
+    "early": 0,
+    "earlyPct": null,
+    "lessons": 11,
+    "missing": 11,
+    "prepPct": 0.0,
+    "prepared": 0,
+    "teacher": "أ. فاطمة السعدي",
+    "teacherName": "أ. فاطمة السعدي",
+    "weeks": {
+     "2026-08-02": {
+      "lessons": 8,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     },
+     "2026-08-16": {
+      "lessons": 3,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     }
+    },
+    "weeksComplete": 0,
+    "weeksNone": 2
+   },
+   {
+    "depthPct": null,
+    "early": 0,
+    "earlyPct": null,
+    "lessons": 12,
+    "missing": 12,
+    "prepPct": 0.0,
+    "prepared": 0,
+    "teacher": "أ. كريم الحلبي",
+    "teacherName": "أ. كريم الحلبي",
+    "weeks": {
+     "2026-08-02": {
+      "lessons": 12,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     }
+    },
+    "weeksComplete": 0,
+    "weeksNone": 1
+   },
+   {
+    "depthPct": null,
+    "early": 0,
+    "earlyPct": null,
+    "lessons": 15,
+    "missing": 15,
+    "prepPct": 0.0,
+    "prepared": 0,
+    "teacher": "أ. يوسف الخطيب",
+    "teacherName": "أ. يوسف الخطيب",
+    "weeks": {
+     "2026-08-02": {
+      "lessons": 12,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     },
+     "2026-08-16": {
+      "lessons": 3,
+      "pct": 0.0,
+      "prepared": 0,
+      "state": "none"
+     }
+    },
+    "weeksComplete": 0,
+    "weeksNone": 2
+   }
+  ],
+  "source": "lessons",
+  "summary": {
+   "depthPct": null,
+   "earlyPct": null,
+   "lessons": 117,
+   "missing": 117,
+   "prepPct": 0.0,
+   "prepared": 0,
+   "teachers": 11,
+   "teachersNone": 11,
+   "thisWeekComplete": 0
+  },
+  "weeks": [
+   {
+    "label": "08-02",
+    "week": "2026-08-02"
+   },
+   {
+    "label": "08-16",
+    "week": "2026-08-16"
+   }
+  ]
+ },
+ "leadership_reports.subject_performance?date_from=2026-03-03&date_to=2026-09-03": {
+  "academicTerm": "2025-2026 (الفصل الثاني)",
+  "academicYear": "2025-2026",
+  "dateFrom": "2026-03-03",
+  "dateTo": "2026-09-03",
+  "programs": [
+   {
+    "program": "الصف الأول",
+    "rows": [
+     {
+      "average": 62.3,
+      "below": 5,
+      "cells": {
+       "الصف الأول - أ": {
+        "average": 62.3,
+        "below": 5,
+        "students": 11
+       }
+      },
+      "course": "الأحياء",
+      "name": "الأحياء"
+     },
+     {
+      "average": 96.7,
+      "below": 0,
+      "cells": {
+       "الصف الأول - أ": {
+        "average": 99.1,
+        "below": 0,
+        "students": 11
+       },
+       "الصف الأول - ج": {
+        "average": 87.8,
+        "below": 0,
+        "students": 3
+       }
+      },
+      "course": "التربية الفنية",
+      "name": "التربية الفنية"
+     },
+     {
+      "average": 73.0,
+      "below": 0,
+      "cells": {
+       "الصف الأول - أ": {
+        "average": 73.0,
+        "below": 0,
+        "students": 11
+       }
+      },
+      "course": "الرياضيات",
+      "name": "الرياضيات"
+     }
+    ],
+    "sections": [
+     {
+      "id": "الصف الأول - أ",
+      "label": "الصف الأول - أ"
+     },
+     {
+      "id": "الصف الأول - ج",
+      "label": "الصف الأول - ج"
+     }
+    ]
+   },
+   {
+    "program": "الصف الرابع",
+    "rows": [
+     {
+      "average": 65.9,
+      "below": 0,
+      "cells": {
+       "الصف الرابع - ب": {
+        "average": 65.9,
+        "below": 0,
+        "students": 2
+       }
+      },
+      "course": "الرياضيات",
+      "name": "الرياضيات"
+     }
+    ],
+    "sections": [
+     {
+      "id": "الصف الرابع - ب",
+      "label": "الصف الرابع - ب"
+     }
+    ]
+   }
+  ],
+  "summary": {
+   "average": 78.3,
+   "below": 5,
+   "sections": 3,
+   "subjects": 3
+  },
+  "threshold": 50.0
+ },
+ "leadership_reports.students_at_risk?date_from=2026-03-03&date_to=2026-09-03": {
+  "academicTerm": "2025-2026 (الفصل الثاني)",
+  "academicYear": "2025-2026",
+  "bySubject": [
+   {
+    "name": "الأحياء",
+    "students": 5
+   }
+  ],
+  "dateFrom": "2026-03-03",
+  "dateTo": "2026-09-03",
+  "rows": [
+   {
+    "absences": 0,
+    "average": 67.0,
+    "name": "أحمد أحمد العبد الله 12",
+    "negative": 0,
+    "program": "الصف الأول",
+    "section": "الصف الأول - أ",
+    "sectionLabel": "الصف الأول - أ",
+    "student": "EDU-STU-2026-00012",
+    "weak": [
+     {
+      "course": "الأحياء",
+      "name": "الأحياء",
+      "percent": 41.0
+     }
+    ],
+    "weakCount": 1
+   },
+   {
+    "absences": 0,
+    "average": 69.0,
+    "name": "سارة سامي السعدي 11",
+    "negative": 0,
+    "program": "الصف الأول",
+    "section": "الصف الأول - أ",
+    "sectionLabel": "الصف الأول - أ",
+    "student": "EDU-STU-2026-00011",
+    "weak": [
+     {
+      "course": "الأحياء",
+      "name": "الأحياء",
+      "percent": 40.0
+     }
+    ],
+    "weakCount": 1
+   },
+   {
+    "absences": 0,
+    "average": 70.0,
+    "name": "خالد أحمد قاسم 4",
+    "negative": 0,
+    "program": "الصف الأول",
+    "section": "الصف الأول - أ",
+    "sectionLabel": "الصف الأول - أ",
+    "student": "EDU-STU-2026-00004",
+    "weak": [
+     {
+      "course": "الأحياء",
+      "name": "الأحياء",
+      "percent": 40.0
+     }
+    ],
+    "weakCount": 1
+   },
+   {
+    "absences": 3,
+    "average": 72.7,
+    "name": "أنس كريم الخطيب 10",
+    "negative": 0,
+    "program": "الصف الأول",
+    "section": "الصف الأول - أ",
+    "sectionLabel": "الصف الأول - أ",
+    "student": "EDU-STU-2026-00010",
+    "weak": [
+     {
+      "course": "الأحياء",
+      "name": "الأحياء",
+      "percent": 40.0
+     }
+    ],
+    "weakCount": 1
+   },
+   {
+    "absences": 2,
+    "average": 76.0,
+    "name": "دانا سامي زيدان 7",
+    "negative": 0,
+    "program": "الصف الأول",
+    "section": "الصف الأول - أ",
+    "sectionLabel": "الصف الأول - أ",
+    "student": "EDU-STU-2026-00007",
+    "weak": [
+     {
+      "course": "الأحياء",
+      "name": "الأحياء",
+      "percent": 46.0
+     }
+    ],
+    "weakCount": 1
+   }
+  ],
+  "summary": {
+   "atRisk": 5,
+   "students": 16,
+   "threeOrMore": 0,
+   "twoOrMore": 0
+  },
+  "threshold": 50.0
  }
 }

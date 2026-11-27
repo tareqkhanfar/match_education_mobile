@@ -6972,5 +6972,83 @@
    }
   ],
   "to": "2026-11-28"
+ },
+ "absence_report.options": {
+  "defaultRange": {
+   "dateFrom": "2026-03-03",
+   "dateTo": "2026-11-26"
+  },
+  "family": true,
+  "programs": [],
+  "reasons": [],
+  "scope": "family",
+  "sections": [],
+  "showsContacts": false,
+  "students": [
+   {
+    "id": "EDU-STU-2026-00002",
+    "label": "يوسف كريم شاهين 2"
+   }
+  ]
+ },
+ "absence_report.student_file?date_from=2026-03-03&date_to=2026-11-26&student=EDU-STU-2026-00002": {
+  "days": [
+   {
+    "date": "2026-07-01",
+    "reason": "",
+    "status": "Absent",
+    "statusLabel": "غائب",
+    "weekday": "الأربعاء"
+   },
+   {
+    "date": "2026-06-03",
+    "reason": "",
+    "status": "Absent",
+    "statusLabel": "غائب",
+    "weekday": "الأربعاء"
+   }
+  ],
+  "guardians": [],
+  "image": null,
+  "months": [
+   {
+    "absent": 1,
+    "excused": 0,
+    "month": "2026-06",
+    "present": 3,
+    "rate": 25.0
+   },
+   {
+    "absent": 1,
+    "excused": 0,
+    "month": "2026-07",
+    "present": 4,
+    "rate": 20.0
+   },
+   {
+    "absent": 0,
+    "excused": 0,
+    "month": "2026-08",
+    "present": 2,
+    "rate": 0.0
+   }
+  ],
+  "name": "يوسف كريم شاهين 2",
+  "period": {
+   "dateFrom": "2026-03-03",
+   "dateTo": "2026-11-26"
+  },
+  "sectionLabel": "الصف الأول - أ",
+  "student": "EDU-STU-2026-00002",
+  "summary": {
+   "absent": 2,
+   "currentStreak": 0,
+   "currentStreakFrom": "",
+   "days": 11,
+   "excused": 0,
+   "longestStreak": 1,
+   "present": 9,
+   "rate": 18.2
+  }
  }
 }

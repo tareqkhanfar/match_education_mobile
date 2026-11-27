@@ -44,12 +44,11 @@ void main() {
           Role.teacher => await teacher(server),
           _ => await family(server),
         };
+        // Only what this account's menu actually offers (a plain teacher
+        // has no follow-up reports — those are a supervisor's).
+        if (!allowsScreen(app.session, screen)) return;
         await tester.pumpWidget(
-          host(
-            api,
-            app,
-            Scaffold(body: buildAppScreen(screen, role, (_) {})),
-          ),
+          host(api, app, Scaffold(body: buildAppScreen(screen, role, (_) {}))),
         );
         for (var i = 0; i < 6; i++) {
           await tester.pump(const Duration(milliseconds: 300));

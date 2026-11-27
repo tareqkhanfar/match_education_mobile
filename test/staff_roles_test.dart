@@ -76,9 +76,18 @@ void main() {
       // With every add-on the school can buy, nothing is taken away.
       final s = _session(role, rewards: true);
       expect(tabsFor(s, role).length, tabsByRole[role]!.length);
+      // Less only what is a supervisor's or the office's own: follow-up
+      // reports read other teachers' work.
       expect(
         menuFor(s, role).expand((g) => g.items).length,
-        (menuGroupsByRole[role] ?? const []).expand((g) => g.items).length,
+        (menuGroupsByRole[role] ?? const [])
+            .expand((g) => g.items)
+            .where(
+              (e) =>
+                  role != Role.teacher ||
+                  e.screen != AppScreen.leadershipReports,
+            )
+            .length,
       );
     }
   });
@@ -94,6 +103,25 @@ void main() {
         isEmpty,
         reason: role.name,
       );
+    }
+  });
+
+  test('a supervisor reads follow-up reports in their own words', () {
+    final sup = _session(Role.teacher, staff: 'supervisor');
+    expect(allowsScreen(sup, AppScreen.leadershipReports), isTrue);
+    expect(allowsScreen(sup, AppScreen.absenceReport), isTrue);
+    expect(
+      allowsScreen(_session(Role.teacher), AppScreen.leadershipReports),
+      isFalse,
+    );
+    final labels = [
+      for (final g in menuFor(sup, Role.teacher)) ...[
+        g.title.ar,
+        for (final e in g.items) e.label.ar,
+      ],
+    ];
+    for (final mine in ['شعبي', 'طلابي', 'جدولي', 'صفوفي اليوم']) {
+      expect(labels, isNot(contains(mine)), reason: mine);
     }
   });
 }

@@ -46,6 +46,10 @@ const _presetLabels = {
 };
 
 const _reportLabels = {
+  LeadershipReport.followUp: L('متابعة المعلمين', 'Teacher follow-up'),
+  LeadershipReport.prep: L('التحضير الأسبوعي', 'Weekly preparation'),
+  LeadershipReport.performance: L('أداء المواد', 'Subject performance'),
+  LeadershipReport.atRisk: L('طلاب يحتاجون دعماً', 'Pupils at risk'),
   LeadershipReport.marks: L('إدخال العلامات', 'Marks entry'),
   LeadershipReport.activity: L('نشاط المعلمين', 'Teacher activity'),
   LeadershipReport.duty: L('المناوبات والإشغالات', 'Duty & cover'),
@@ -55,6 +59,10 @@ const _reportLabels = {
 };
 
 const _reportIcons = {
+  LeadershipReport.followUp: Icons.manage_search_rounded,
+  LeadershipReport.prep: Icons.edit_calendar_rounded,
+  LeadershipReport.performance: Icons.leaderboard_rounded,
+  LeadershipReport.atRisk: Icons.health_and_safety_rounded,
   LeadershipReport.marks: Icons.fact_check_rounded,
   LeadershipReport.activity: Icons.insights_rounded,
   LeadershipReport.duty: Icons.shield_rounded,
@@ -273,6 +281,10 @@ class _LeadershipReportsScreenState extends State<LeadershipReportsScreen> {
                     LeadershipReport.attendance => _AttendanceView(d),
                     LeadershipReport.logs => _LogsView(d),
                     LeadershipReport.sections => _SectionsView(d),
+                    LeadershipReport.followUp => _FollowUpView(d),
+                    LeadershipReport.prep => _PrepView(d),
+                    LeadershipReport.performance => _PerformanceView(d),
+                    LeadershipReport.atRisk => _AtRiskView(d),
                   };
                 },
               ),
@@ -2554,6 +2566,449 @@ class _TopList extends StatelessWidget {
               ),
         ],
       ),
+    );
+  }
+}
+
+// ------------------------------------------------ متابعة المعلمين
+
+/// One line per teacher: marks, weekly preparation, class log and activity,
+/// with the gaps said in words — the supervisor's first read.
+class _FollowUpView extends StatelessWidget {
+  const _FollowUpView(this.d);
+
+  final Map<String, dynamic> d;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = d.obj('summary');
+    final rows = d.objs('rows');
+    if (rows.isEmpty) {
+      return EmptyState(
+        icon: Icons.manage_search_rounded,
+        title: L(
+          'لا يوجد معلمون ضمن هذا الاختيار',
+          'No teachers match this choice',
+        ).of(context),
+      );
+    }
+    Tone tone(String state) => switch (state) {
+      'good' => Tone.success,
+      'bad' => Tone.danger,
+      _ => Tone.warm,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Kpis([
+          (
+            L('معلمون بلا ملاحظات', 'All in order').of(context),
+            '${s.integer('good')}',
+            '${L('من', 'of').of(context)} ${s.integer('teachers')}',
+            Icons.verified_rounded,
+            Tone.success,
+          ),
+          (
+            L('بحاجة متابعة', 'Need a word').of(context),
+            '${s.integer('warn')}',
+            L('ملاحظة أو اثنتان', 'One or two gaps').of(context),
+            Icons.info_rounded,
+            s.integer('warn') > 0 ? Tone.warm : Tone.success,
+          ),
+          (
+            L('بحاجة تدخّل', 'Need action').of(context),
+            '${s.integer('bad')}',
+            L('ثلاث ملاحظات فأكثر', 'Three gaps or more').of(context),
+            Icons.report_rounded,
+            s.integer('bad') > 0 ? Tone.danger : Tone.success,
+          ),
+          (
+            L('إدخال العلامات', 'Marks entered').of(context),
+            _pct(s.dblOr('marksPct')),
+            '${L('التحضير', 'Preparation').of(context)}: ${_pct(s.dblOr('prepPct'))}',
+            Icons.fact_check_rounded,
+            _rate(s.dblOr('marksPct')),
+          ),
+        ]),
+        const SizedBox(height: 6),
+        _ListHead(L('المعلمون', 'Teachers').of(context)),
+        _Cards([
+          for (final r in rows)
+            _RowCard(
+              title: r.str('teacherName'),
+              pill: Pill(switch (r.str('state')) {
+                'good' => L('منتظم', 'On track').of(context),
+                'bad' => L('بحاجة تدخّل', 'Action').of(context),
+                _ => L('متابعة', 'Follow up').of(context),
+              }, tone: tone(r.str('state'))),
+              figs: [
+                _Fig(
+                  L('العلامات', 'Marks').of(context),
+                  _pct(r.dblOr('marksPct')),
+                  tone: _rate(r.dblOr('marksPct')),
+                ),
+                _Fig(
+                  L('التحضير', 'Prepared').of(context),
+                  _pct(r.dblOr('prepPct')),
+                  tone: _rate(r.dblOr('prepPct'), 85, 50),
+                ),
+                _Fig(
+                  L('عمق التحضير', 'Depth').of(context),
+                  _pct(r.dblOr('depthPct')),
+                ),
+                _Fig(
+                  L('سجل الحصص', 'Logged').of(context),
+                  _pct(r.dblOr('logPct')),
+                ),
+                _Fig(
+                  L('أيام نشاط', 'Active days').of(context),
+                  '${r.integer('activeDays')}',
+                ),
+              ],
+              footer: [for (final g in r.strs('gaps')) '• $g'],
+            ),
+        ]),
+      ],
+    );
+  }
+}
+
+// ------------------------------------------------ التحضير الأسبوعي
+
+/// How many of each teacher's lessons were prepared, how early and how fully,
+/// and week by week.
+class _PrepView extends StatelessWidget {
+  const _PrepView(this.d);
+
+  final Map<String, dynamic> d;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = d.obj('summary');
+    final rows = d.objs('rows');
+    final weeks = d.objs('weeks');
+    if (rows.isEmpty) {
+      return EmptyState(
+        icon: Icons.edit_calendar_rounded,
+        title: L(
+          'لا توجد حصص في هذه الفترة',
+          'No lessons in this period',
+        ).of(context),
+      );
+    }
+    final prep = s.dblOr('prepPct');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Kpis([
+          (
+            L('حصص محضّرة', 'Lessons prepared').of(context),
+            _pct(prep),
+            '${s.integer('prepared')} / ${s.integer('lessons')}',
+            Icons.menu_book_rounded,
+            _rate(prep, 85, 50),
+          ),
+          (
+            L('حُضّرت مسبقاً', 'Prepared ahead').of(context),
+            _pct(s.dblOr('earlyPct')),
+            L('قبل يوم الحصة', 'Before the lesson day').of(context),
+            Icons.schedule_rounded,
+            _rate(s.dblOr('earlyPct'), 70, 40),
+          ),
+          (
+            L('عمق التحضير', 'Depth').of(context),
+            _pct(s.dblOr('depthPct')),
+            L(
+              'حقول خطة الدرس المعبّأة',
+              'Lesson-plan fields filled',
+            ).of(context),
+            Icons.layers_rounded,
+            _rate(s.dblOr('depthPct'), 70, 40),
+          ),
+          (
+            L('معلمون بلا تحضير', 'Teachers with none').of(context),
+            '${s.integer('teachersNone')}',
+            '${L('من', 'of').of(context)} ${s.integer('teachers')}',
+            Icons.person_off_rounded,
+            s.integer('teachersNone') > 0 ? Tone.danger : Tone.success,
+          ),
+        ]),
+        _ChartCard(
+          title: L(
+            'نسبة التحضير حسب المعلم',
+            'Preparation by teacher',
+          ).of(context),
+          chart: ReportChart(
+            memoryKey: 'lead-prep',
+            labels: [for (final r in rows) r.str('teacherName')],
+            series: [
+              ChartSeries(
+                L('محضّرة', 'Prepared').of(context),
+                ReportChart.column(rows, 'prepPct'),
+              ),
+              ChartSeries(
+                L('مسبقاً', 'Ahead').of(context),
+                ReportChart.column(rows, 'earlyPct'),
+              ),
+            ],
+            suffix: '%',
+            domainMax: 100,
+            initial: ChartKind.hbar,
+            kinds: const [ChartKind.hbar, ChartKind.bar],
+          ),
+        ),
+        const SizedBox(height: 6),
+        _ListHead(L('المعلمون', 'Teachers').of(context)),
+        _Cards([
+          for (final r in rows)
+            _RowCard(
+              title: r.str('teacherName'),
+              progress: r.dblOr('prepPct'),
+              progressLabel: L('محضّرة', 'Prepared').of(context),
+              progressTone: _rate(r.dblOr('prepPct'), 85, 50),
+              figs: [
+                _Fig(
+                  L('الحصص', 'Lessons').of(context),
+                  '${r.integer('lessons')}',
+                ),
+                _Fig(
+                  L('بلا تحضير', 'Missing').of(context),
+                  '${r.integer('missing')}',
+                  tone: r.integer('missing') > 0 ? Tone.danger : null,
+                ),
+                _Fig(
+                  L('مسبقاً', 'Ahead').of(context),
+                  _pct(r.dblOr('earlyPct')),
+                ),
+                _Fig(
+                  L('العمق', 'Depth').of(context),
+                  _pct(r.dblOr('depthPct')),
+                ),
+                _Fig(
+                  L('أسابيع كاملة', 'Full weeks').of(context),
+                  '${r.integer('weeksComplete')} / ${weeks.length}',
+                ),
+              ],
+              footer: [
+                for (final w in weeks)
+                  if (r.obj('weeks').obj(w.str('week')).isNotEmpty)
+                    '${w.str('label')}: ${r.obj('weeks').obj(w.str('week')).integer('prepared')}/${r.obj('weeks').obj(w.str('week')).integer('lessons')}',
+              ],
+            ),
+        ]),
+      ],
+    );
+  }
+}
+
+// ------------------------------------------------ أداء المواد
+
+/// Each subject across a grade's sections: where one section lags its
+/// sisters in the same subject.
+class _PerformanceView extends StatelessWidget {
+  const _PerformanceView(this.d);
+
+  final Map<String, dynamic> d;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final s = d.obj('summary');
+    final programs = d.objs('programs');
+    final threshold = d.dbl('threshold', 50);
+    if (programs.isEmpty) {
+      return EmptyState(
+        icon: Icons.leaderboard_rounded,
+        title: L(
+          'لا توجد علامات منشورة في هذه الفترة',
+          'No published marks in this period',
+        ).of(context),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Kpis([
+          (
+            L('المعدل العام', 'Overall average').of(context),
+            _pct(s.dblOr('average')),
+            '${s.integer('subjects')} ${L('مادة', 'subjects').of(context)} · ${s.integer('sections')} ${L('شعبة', 'sections').of(context)}',
+            Icons.leaderboard_rounded,
+            _rate(s.dblOr('average'), 75, threshold),
+          ),
+          (
+            L('علامات دون الحد', 'Below the line').of(context),
+            '${s.integer('below')}',
+            '${L('الحد', 'Line').of(context)} ${_n(threshold)}%',
+            Icons.trending_down_rounded,
+            s.integer('below') > 0 ? Tone.warm : Tone.success,
+          ),
+        ]),
+        for (final g in programs) ...[
+          const SizedBox(height: 6),
+          _ListHead(g.str('program')),
+          for (final row in g.objs('rows'))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: AppCard(
+                radius: 15,
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            row.str('name'),
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              color: c.fg,
+                            ),
+                          ),
+                        ),
+                        Num(
+                          _pct(row.dblOr('average')),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w900,
+                            color: c.fg,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        for (final sec in g.objs('sections'))
+                          if (row.obj('cells').obj(sec.str('id')).isNotEmpty)
+                            Builder(
+                              builder: (context) {
+                                final cell = row
+                                    .obj('cells')
+                                    .obj(sec.str('id'));
+                                final avg = cell.dblOr('average');
+                                final behind =
+                                    avg != null &&
+                                    row.dblOr('average') != null &&
+                                    avg < row.dblOr('average')! - 10;
+                                final (bg, fg) = c.tone(
+                                  behind
+                                      ? Tone.danger
+                                      : (avg != null && avg < threshold
+                                            ? Tone.warm
+                                            : Tone.muted),
+                                );
+                                return Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 9,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: bg,
+                                    borderRadius: BorderRadius.circular(99),
+                                  ),
+                                  child: Text(
+                                    '${sec.str('label')}: ${_pct(avg)}',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w800,
+                                      color: fg,
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
+// ------------------------------------------------ طلاب يحتاجون دعماً
+
+/// Pupils below the line in one subject or more, with their absences and
+/// behaviour notes beside — who needs a word, and in what.
+class _AtRiskView extends StatelessWidget {
+  const _AtRiskView(this.d);
+
+  final Map<String, dynamic> d;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = d.obj('summary');
+    final rows = d.objs('rows');
+    final threshold = d.dbl('threshold', 50);
+    if (rows.isEmpty) {
+      return EmptyState(
+        icon: Icons.health_and_safety_rounded,
+        title: L(
+          'لا يوجد طلاب دون الحد في هذه الفترة',
+          'No pupils below the line in this period',
+        ).of(context),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Kpis([
+          (
+            L('طلاب دون الحد', 'Below the line').of(context),
+            '${s.integer('atRisk')}',
+            '${L('من', 'of').of(context)} ${s.integer('students')} · ${L('الحد', 'line').of(context)} ${_n(threshold)}%',
+            Icons.health_and_safety_rounded,
+            s.integer('atRisk') > 0 ? Tone.warm : Tone.success,
+          ),
+          (
+            L('في مادتين فأكثر', 'In two subjects or more').of(context),
+            '${s.integer('twoOrMore')}',
+            '${L('ثلاث فأكثر', 'Three or more').of(context)}: ${s.integer('threeOrMore')}',
+            Icons.report_rounded,
+            s.integer('twoOrMore') > 0 ? Tone.danger : Tone.success,
+          ),
+        ]),
+        const SizedBox(height: 6),
+        _ListHead(L('الطلاب', 'Pupils').of(context)),
+        _Cards([
+          for (final r in rows)
+            _RowCard(
+              title: r.str('name'),
+              subtitle: r.str('sectionLabel'),
+              pill: Pill(
+                '${r.integer('weakCount')} ${L('مادة', 'subjects').of(context)}',
+                tone: r.integer('weakCount') >= 2 ? Tone.danger : Tone.warm,
+              ),
+              figs: [
+                _Fig(
+                  L('المعدل', 'Average').of(context),
+                  _pct(r.dblOr('average')),
+                ),
+                _Fig(
+                  L('غياب', 'Absences').of(context),
+                  '${r.integer('absences')}',
+                  tone: r.integer('absences') > 5 ? Tone.danger : null,
+                ),
+                _Fig(
+                  L('سلوك سلبي', 'Negative notes').of(context),
+                  '${r.integer('negative')}',
+                  tone: r.integer('negative') > 0 ? Tone.warm : null,
+                ),
+              ],
+              footer: [
+                for (final w in r.objs('weak'))
+                  '${w.str('name')}: ${_pct(w.dblOr('percent'))}',
+              ],
+            ),
+        ]),
+      ],
     );
   }
 }

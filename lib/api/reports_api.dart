@@ -56,21 +56,38 @@ class LeadershipFilters {
 
 /// التقارير الستة كما يسمّيها الخادم (`leadership_reports.<method>`).
 enum LeadershipReport {
+  followUp('teacher_follow_up'),
+  prep('weekly_preparation'),
   marks('marks_completion'),
   activity('teacher_activity'),
   duty('duty_cover'),
   attendance('attendance_compliance'),
   logs('class_log_compliance'),
-  sections('section_overview');
+  sections('section_overview'),
+  performance('subject_performance'),
+  atRisk('students_at_risk');
 
   const LeadershipReport(this.method);
   final String method;
 
   /// أيّ المرشّحات يستعملها التقرير — الويب يُخفي الباقي ولا يرسله.
   bool get usesTeacher =>
-      this == marks || this == activity || this == duty || this == logs;
+      this == marks ||
+      this == activity ||
+      this == duty ||
+      this == logs ||
+      this == followUp ||
+      this == prep ||
+      this == performance;
   bool get usesSection =>
-      this == marks || this == attendance || this == logs || this == sections;
+      this == marks ||
+      this == attendance ||
+      this == logs ||
+      this == sections ||
+      this == followUp ||
+      this == prep ||
+      this == performance ||
+      this == atRisk;
   bool get usesDates => this != marks;
 }
 

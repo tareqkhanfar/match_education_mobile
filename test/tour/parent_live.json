@@ -7082,5 +7082,88 @@
    }
   ],
   "to": "2026-11-28"
+ },
+ "absence_report.options": {
+  "defaultRange": {
+   "dateFrom": "2026-03-03",
+   "dateTo": "2026-11-26"
+  },
+  "family": true,
+  "programs": [],
+  "reasons": [],
+  "scope": "family",
+  "sections": [],
+  "showsContacts": false,
+  "students": [
+   {
+    "id": "EDU-STU-2026-00003",
+    "label": "سلمى سامي حمدان 3"
+   },
+   {
+    "id": "EDU-STU-2026-00002",
+    "label": "يوسف كريم شاهين 2"
+   },
+   {
+    "id": "EDU-STU-2026-00336",
+    "label": "أحمد أحمد العبد الله 336"
+   },
+   {
+    "id": "EDU-STU-2026-00335",
+    "label": "سارة سامي السعدي 335"
+   }
+  ]
+ },
+ "absence_report.student_file?date_from=2026-03-03&date_to=2026-11-26&student=EDU-STU-2026-00003": {
+  "days": [
+   {
+    "date": "2026-06-10",
+    "reason": "",
+    "status": "Absent",
+    "statusLabel": "غائب",
+    "weekday": "الأربعاء"
+   }
+  ],
+  "guardians": [],
+  "image": null,
+  "months": [
+   {
+    "absent": 1,
+    "excused": 0,
+    "month": "2026-06",
+    "present": 3,
+    "rate": 25.0
+   },
+   {
+    "absent": 0,
+    "excused": 0,
+    "month": "2026-07",
+    "present": 5,
+    "rate": 0.0
+   },
+   {
+    "absent": 0,
+    "excused": 0,
+    "month": "2026-08",
+    "present": 2,
+    "rate": 0.0
+   }
+  ],
+  "name": "سلمى سامي حمدان 3",
+  "period": {
+   "dateFrom": "2026-03-03",
+   "dateTo": "2026-11-26"
+  },
+  "sectionLabel": "الصف الأول - أ",
+  "student": "EDU-STU-2026-00003",
+  "summary": {
+   "absent": 1,
+   "currentStreak": 0,
+   "currentStreakFrom": "",
+   "days": 11,
+   "excused": 0,
+   "longestStreak": 1,
+   "present": 10,
+   "rate": 9.1
+  }
  }
 }

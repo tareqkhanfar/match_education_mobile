@@ -68,6 +68,10 @@ enum AppScreen {
   familyFinance,
   rewards,
   classMode,
+  weeklyPrep,
+  examSchedule,
+  invigilation,
+  absenceReport,
   profile,
   settings,
   menu,
@@ -120,6 +124,10 @@ AppScreen? screenFromId(String? id) => switch (id) {
   'family-finance' => AppScreen.familyFinance,
   'rewards' => AppScreen.rewards,
   'class-mode' => AppScreen.classMode,
+  'weekly-prep' => AppScreen.weeklyPrep,
+  'exam-schedule' => AppScreen.examSchedule,
+  'exam-invigilation' => AppScreen.invigilation,
+  'absence-report' => AppScreen.absenceReport,
   'menu' => AppScreen.menu,
   _ => null,
 };
@@ -251,6 +259,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         L('حضوري', 'My attendance'),
         Icons.how_to_reg_rounded,
         AppScreen.attendance,
+      ),
+      MenuEntry(
+        L('تقرير غيابي', 'My absences'),
+        Icons.person_off_rounded,
+        AppScreen.absenceReport,
       ),
       MenuEntry(
         L('واجباتي', 'My homework'),
@@ -396,6 +409,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         L('حضور الأبناء', "Children's attendance"),
         Icons.how_to_reg_rounded,
         AppScreen.attendance,
+      ),
+      MenuEntry(
+        L('تقرير غياب الأبناء', "Children's absences"),
+        Icons.person_off_rounded,
+        AppScreen.absenceReport,
       ),
       MenuEntry(
         L('واجبات الأبناء', "Children's homework"),
@@ -570,6 +588,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         AppScreen.classLog,
       ),
       MenuEntry(
+        L('تحضير الحصص الأسبوعية', 'Weekly preparation'),
+        Icons.edit_calendar_rounded,
+        AppScreen.weeklyPrep,
+      ),
+      MenuEntry(
         L('شعبي', 'My sections'),
         Icons.class_rounded,
         AppScreen.classes,
@@ -628,6 +651,16 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           L('جدول الامتحانات', 'Exam schedule'),
           Icons.event_note_rounded,
           AppScreen.exams,
+        ),
+        MenuEntry(
+          L('برنامج الامتحانات', 'Exam programme'),
+          Icons.calendar_month_rounded,
+          AppScreen.examSchedule,
+        ),
+        MenuEntry(
+          L('برنامج مراقبة الامتحانات', 'Invigilation'),
+          Icons.verified_user_rounded,
+          AppScreen.invigilation,
         ),
       ],
     ),
@@ -691,6 +724,16 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
         L('تقارير صفوفي', 'Class reports'),
         Icons.analytics_rounded,
         AppScreen.reports,
+      ),
+      MenuEntry(
+        L('تقرير الغياب', 'Absence report'),
+        Icons.person_off_rounded,
+        AppScreen.absenceReport,
+      ),
+      MenuEntry(
+        L('تقارير المتابعة', 'Follow-up reports'),
+        Icons.insights_rounded,
+        AppScreen.leadershipReports,
       ),
       MenuEntry(
         L('السلوك', 'Behaviour'),
@@ -838,6 +881,16 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           AppScreen.exams,
         ),
         MenuEntry(
+          L('برنامج الامتحانات', 'Exam programme'),
+          Icons.calendar_month_rounded,
+          AppScreen.examSchedule,
+        ),
+        MenuEntry(
+          L('برنامج مراقبة الامتحانات', 'Invigilation'),
+          Icons.verified_user_rounded,
+          AppScreen.invigilation,
+        ),
+        MenuEntry(
           L('المواعيد والساعات المكتبية', 'Appointments'),
           Icons.event_rounded,
           AppScreen.appointments,
@@ -919,6 +972,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           Icons.menu_book_rounded,
           AppScreen.classLog,
         ),
+        MenuEntry(
+          L('تحضير الحصص الأسبوعية', 'Weekly preparation'),
+          Icons.edit_calendar_rounded,
+          AppScreen.weeklyPrep,
+        ),
       ],
     ),
     MenuGroup(
@@ -939,6 +997,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           L('التنبيهات والإنذارات', 'Alerts & warnings'),
           Icons.notification_important_rounded,
           AppScreen.alerts,
+        ),
+        MenuEntry(
+          L('تقرير الغياب', 'Absence report'),
+          Icons.person_off_rounded,
+          AppScreen.absenceReport,
         ),
       ],
     ),
@@ -1132,6 +1195,16 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           AppScreen.exams,
         ),
         MenuEntry(
+          L('برنامج الامتحانات', 'Exam programme'),
+          Icons.calendar_month_rounded,
+          AppScreen.examSchedule,
+        ),
+        MenuEntry(
+          L('برنامج مراقبة الامتحانات', 'Invigilation'),
+          Icons.verified_user_rounded,
+          AppScreen.invigilation,
+        ),
+        MenuEntry(
           L('المواعيد والساعات المكتبية', 'Appointments'),
           Icons.event_rounded,
           AppScreen.appointments,
@@ -1234,6 +1307,11 @@ const menuGroupsByRole = <Role, List<MenuGroup>>{
           Icons.notification_important_rounded,
           AppScreen.alerts,
         ),
+        MenuEntry(
+          L('تقرير الغياب', 'Absence report'),
+          Icons.person_off_rounded,
+          AppScreen.absenceReport,
+        ),
       ],
     ),
     MenuGroup(L('التواصل', 'Contact'), Icons.forum_rounded, [
@@ -1323,6 +1401,25 @@ class ScreenMeta {
 }
 
 const screenMeta = <AppScreen, ScreenMeta>{
+  AppScreen.weeklyPrep: ScreenMeta(
+    L('تحضير الحصص الأسبوعية', 'Weekly preparation'),
+    L('خطة الصف للأسبوع، مادةً مادة', "The grade's week, subject by subject"),
+  ),
+  AppScreen.examSchedule: ScreenMeta(
+    L('برنامج الامتحانات', 'Exam programme'),
+    L('أيام الامتحانات ومادة كل صف', 'Exam days and each grade\'s subject'),
+  ),
+  AppScreen.invigilation: ScreenMeta(
+    L('برنامج مراقبة الامتحانات', 'Invigilation'),
+    L('من يراقب أين في كل يوم امتحان', 'Who invigilates where, each exam day'),
+  ),
+  AppScreen.absenceReport: ScreenMeta(
+    L('تقرير الغياب', 'Absence report'),
+    L(
+      'من غاب، ومن يُتّصل به، والأنماط',
+      'Who was away, whom to call, the patterns',
+    ),
+  ),
   AppScreen.rewards: ScreenMeta(
     L('التحفيز والإنجازات', 'Rewards'),
     L('المستوى والأوسمة وكأس الشعب', 'Level, badges and the section cup'),
@@ -1637,6 +1734,25 @@ class NavStack {
   }
 }
 
+/// عناوين المشرف: يقرأ شعب غيره، فلا «شعبي» ولا «موادي».
+const supervisorScreenMeta = <AppScreen, ScreenMeta>{
+  AppScreen.classes: ScreenMeta(
+    L('الشعب', 'Sections'),
+    L('شعب الإشراف وكل ما يخصّها', 'The sections you supervise'),
+  ),
+  AppScreen.subjects: ScreenMeta(
+    L('المواد', 'Subjects'),
+    L('مواد شعب الإشراف', 'Subjects of your sections'),
+  ),
+  AppScreen.leadershipReports: ScreenMeta(
+    L('تقارير المتابعة', 'Follow-up reports'),
+    L(
+      'المعلمون والطلاب في شعب الإشراف',
+      'Teachers and pupils of your sections',
+    ),
+  ),
+};
+
 /// عناوين تخصّ المعلّم حيث تختلف الصفحة عنده عن صفحة الإدارة.
 const teacherScreenMeta = <AppScreen, ScreenMeta>{
   AppScreen.classes: ScreenMeta(
@@ -1688,6 +1804,9 @@ const _supervisorScreens = {
   AppScreen.people,
   AppScreen.subjects,
   AppScreen.comparison,
+  // تقارير المتابعة على شعب الإشراف، وتقرير الغياب (role_policy في الخادم).
+  AppScreen.leadershipReports,
+  AppScreen.absenceReport,
 };
 
 /// الممرض: الصحة ونماذج التمريض والحضور والغياب.
@@ -1696,6 +1815,7 @@ const _nurseScreens = {
   AppScreen.wellbeing,
   AppScreen.specialistForms,
   AppScreen.attendance,
+  AppScreen.absenceReport,
 };
 
 const _rewardScreens = {AppScreen.rewards, AppScreen.classMode};
@@ -1712,6 +1832,13 @@ bool allowsScreen(Session? session, AppScreen screen) {
   if (session.hidesFinance && _financeScreens.contains(screen)) return false;
   // A paid add-on: its screens stay out until the school has it.
   if (!session.rewards && _rewardScreens.contains(screen)) return false;
+  // Follow-up reports read other teachers' work: the office and the
+  // supervisors, never a plain teacher (the server refuses them too).
+  if (screen == AppScreen.leadershipReports &&
+      session.role == Role.teacher &&
+      session.staffRole != StaffRole.supervisor) {
+    return false;
+  }
   return switch (session.staffRole) {
     StaffRole.supervisor => _supervisorScreens.contains(screen),
     StaffRole.nurse => _nurseScreens.contains(screen),
@@ -1749,17 +1876,36 @@ List<TabItem> tabsFor(Session? session, Role role) {
   ];
 }
 
+/// A supervisor rides on the teacher's menu but has no «شعبي» or «طلابي»:
+/// they watch other people's sections. Their words, by the teacher's label.
+const _supervisorWords = <String, L>{
+  'صفوفي اليوم': L('الشعب اليوم', 'Sections today'),
+  'جدولي': L('الجدول الدراسي', 'Timetable'),
+  'تسجيل الحضور': L('الحضور والغياب', 'Attendance'),
+  'شعبي': L('الشعب', 'Sections'),
+  'طلابي': L('طلاب الشعب', "Sections' pupils"),
+  'موادي': L('المواد', 'Subjects'),
+  'علامات طلابي': L('علامات الطلاب', "Pupils' marks"),
+  'ترحيل علاماتي': L('ترحيل العلامات', 'Marks submission'),
+  'تقارير صفوفي': L('تقارير الشعب', 'Section reports'),
+};
+
 /// The menu's groups for this person, emptied groups dropped.
-List<MenuGroup> menuFor(Session? session, Role role) => [
-  for (final g in menuGroupsByRole[role] ?? const <MenuGroup>[])
-    if (g.items.any(
-      (e) => e.screen == null || allowsScreen(session, e.screen!),
-    ))
-      MenuGroup(g.title, g.icon, [
-        for (final e in g.items)
-          if (e.screen == null || allowsScreen(session, e.screen!)) e,
-      ]),
-];
+List<MenuGroup> menuFor(Session? session, Role role) {
+  final supervisor = session?.staffRole == StaffRole.supervisor;
+  L word(L l) => supervisor ? (_supervisorWords[l.ar] ?? l) : l;
+  return [
+    for (final g in menuGroupsByRole[role] ?? const <MenuGroup>[])
+      if (g.items.any(
+        (e) => e.screen == null || allowsScreen(session, e.screen!),
+      ))
+        MenuGroup(word(g.title), g.icon, [
+          for (final e in g.items)
+            if (e.screen == null || allowsScreen(session, e.screen!))
+              supervisor ? MenuEntry(word(e.label), e.icon, e.screen) : e,
+        ]),
+  ];
+}
 
 /// صفحات الموقع التي تقابل كل شاشة: حجبٌ على الصفحة يُغلق الشاشة أيضاً
 /// (حجب الصفحات). الرئيسية والتنبيهات والملف الشخصي وكلمة المرور والمساعدة
@@ -1820,6 +1966,10 @@ const screenPages = <AppScreen, List<String>>{
   AppScreen.promotion: ['/app/promotion'],
   AppScreen.rewards: ['/app/rewards'],
   AppScreen.classMode: ['/app/class-mode'],
+  AppScreen.weeklyPrep: ['/app/weekly-prep'],
+  AppScreen.examSchedule: ['/app/exam-schedule'],
+  AppScreen.invigilation: ['/app/exam-invigilation'],
+  AppScreen.absenceReport: ['/app/absence-report'],
 };
 
 /// الحجب الذي يُغلق [screen] على صاحب الحساب، أو `null`.

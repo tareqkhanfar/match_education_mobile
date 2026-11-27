@@ -11,7 +11,9 @@ import '../theme/nav.dart';
 import '../theme/tokens.dart';
 import '../widgets/kit.dart';
 import '../widgets/period_sheet.dart';
+import 'absence_report_screen.dart';
 import 'class_mode_screen.dart';
+import 'staff/school_sheets_screens.dart';
 import 'rewards_screen.dart';
 import 'activities_screen.dart';
 import 'admissions_screen.dart';
@@ -150,6 +152,9 @@ class _AppShellState extends State<AppShell> {
     // بترويسة شخصية: الاسم والصورة والفصل الحالي، لا عنوان شاشة جافّ.
     final personal = _screen == AppScreen.home || _screen == AppScreen.menu;
     final meta =
+        (app.session?.staffRole == StaffRole.supervisor
+            ? supervisorScreenMeta[_screen]
+            : null) ??
         (role == Role.teacher ? teacherScreenMeta[_screen] : null) ??
         screenMeta[_screen];
 
@@ -881,6 +886,10 @@ Widget buildAppScreen(
     AppScreen.familyFinance => FamilyFinanceScreen(onNavigate: onNavigate),
     AppScreen.rewards => const RewardsScreen(),
     AppScreen.classMode => const ClassModeScreen(),
+    AppScreen.weeklyPrep => const WeeklyPrepScreen(),
+    AppScreen.examSchedule => const ExamScheduleScreen(),
+    AppScreen.invigilation => const InvigilationScreen(),
+    AppScreen.absenceReport => const AbsenceReportScreen(),
     AppScreen.profile => const ProfileScreen(),
     AppScreen.settings => SettingsScreen(onOpen: onNavigate),
     AppScreen.menu => MenuScreen(onNavigate: onNavigate),

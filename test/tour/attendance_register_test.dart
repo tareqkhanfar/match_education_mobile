@@ -106,13 +106,11 @@ void main() {
       expect(find.text('مراجعة طبية'), findsOneWidget);
       expect(find.byTooltip(lang == 'ar' ? 'متأخر' : 'Late'), findsNothing);
       // Future days are out of reach.
+      // The day bar's «next» is chevron_right in both languages: the icon
+      // mirrors itself in Arabic, its IconData does not change.
       final next = tester.widget<IconButton>(
         find.ancestor(
-          of: find.byIcon(
-            lang == 'ar'
-                ? Icons.chevron_left_rounded
-                : Icons.chevron_right_rounded,
-          ),
+          of: find.byIcon(Icons.chevron_right_rounded),
           matching: find.byType(IconButton),
         ),
       );

@@ -111,6 +111,46 @@ class _SupervisorHomeState extends State<SupervisorHome> {
                 ],
               ),
               const SizedBox(height: 14),
+              // تقارير المتابعة: من حضّر ومن أدخل علاماته في شعب الإشراف.
+              AppCard(
+                onTap: () => widget.onNavigate(AppScreen.leadershipReports),
+                padding: const EdgeInsets.all(14),
+                child: Row(
+                  children: [
+                    Icon(Icons.insights_rounded, color: c.primary, size: 26),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            L('تقارير المتابعة', 'Follow-up reports').of(context),
+                            style: TextStyle(
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w800,
+                              color: c.fg,
+                            ),
+                          ),
+                          Text(
+                            L(
+                              'التحضير والعلامات ونشاط المعلمين، والطلاب الذين يحتاجون دعماً',
+                              'Preparation, marks, teacher activity, pupils at risk',
+                            ).of(context),
+                            style: TextStyle(fontSize: 11.5, color: c.muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      context.isArabic
+                          ? Icons.chevron_left_rounded
+                          : Icons.chevron_right_rounded,
+                      color: c.muted,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
               if (sections.isEmpty)
                 EmptyState(
                   icon: Icons.school_outlined,
